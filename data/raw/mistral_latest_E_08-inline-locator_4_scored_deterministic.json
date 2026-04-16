@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "To add a test in `src/tests/login.spec.ts` that checks if the error message element is visible after a failed login attempt, you can follow these steps:\n\n1. First, create the necessary imports at the top of your `src/tests/login.spec.ts` file:\n\n```typescript\nimport { test } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n```\n\n2. Then, add a new test case for the failed login scenario:\n\n```typescript\ntest('should display an error message after a failed login attempt', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('invalid_email@example.com', 'password123');\n\n  // Use expect to check if the error message is visible\n  await expect(page.locator(selectors.errorMessage)).toHaveText('Invalid email or password.');\n});\n```\n\n3. Finally, make sure that you have defined the `errorMessage` selector in your `src/selectors/login.selectors.ts` file:\n\n```typescript\nexport const loginSelectors = {\n  // ... existing selectors\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n\nWith these changes, you should now have a test case that checks for an error message when providing invalid login credentials. The new test will be run along with the existing test case checking if the dashboard is visible after a successful login.",
+  "input_tokens": 1978,
+  "output_tokens": 351,
+  "latency_ms": 3018,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:06:50.927Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

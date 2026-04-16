@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "We need to add selector for signup page email input field. Follow architecture: selector file in src/selectors/signup.selectors.ts, using data-testid \"signup-email\". Ensure import path uses @/. Also need to ensure selector file created and maybe update any existing selectors? The instruction: \"Add a selector for the signup page's email input field. The data-testid attribute is \"signup-email\". Follow the project's architecture patterns.\"\n\nWe must produce a response that presumably adds the selector file and possibly mention usage. Should not modify other files incorrectly. Provide correct code.\n\nWe need to follow patterns: selectors live in src/selectors/, import them in drivers etc. Provide the new selector file content.\n\nAlso maybe add to existing signup page driver? But the task only asks to add selector. Provide code snippet for src/selectors/signup.selectors.ts.\n\nMake sure to use correct export format: const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' };\n\nWill also mention that driver can import from it.\n\nWe must not delete code or refactor. Provide answer with context.\n\nThus final answer: show new file content and maybe update imports.\n\nLet's produce.\n</think>\n**What we need to do**\n\n1. Create a selector file for the **signup page** (the project keeps one selector file per page).  \n2. Export a `signupSelectors` object that contains the locator for the email input field.  \n3. Use the `@/selectors/` import style everywhere – no relative `../` or `.`.  \n4. Keep the change minimal – only the new selector file (and a comment in the root context to remind future developers that this file is the “relevant” context for the current task).\n\n---\n\n## 1️⃣ New selector file – `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the signup page.\n * These are pure locator definitions – no page actions here.\n */\nexport const signupSelectors = {\n  /**\n   * Email input on the signup page.\n   * The page uses a simple data‑testid attribute for reliable identification.\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n  // (Optional – you can add other signup page selectors later)\n  // passwordInput: '[data-testid=\"signup-password\"]',\n  // submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n*Why this is correct*\n\n| Requirement | How it is satisfied |\n|-------------|----------------------|\n| **Selector location** | Placed under `src/selectors/` – the only allowed location for locators. |\n| **Naming convention** | Uses `Selectors` suffix (`signupSelectors`) matching existing files (`loginSelectors`). |\n| **Locator format** | Uses a **simple `data-testid`** attribute, exactly what the pattern prefers (`[data-testid=\"signup-email\"]`). |\n| **Import style** | Will be imported with `@/selectors/...` (see example below). |\n| **No side‑effects** | The file only exports a constant; it does not touch any other layer. |\n\n---\n\n## 2️⃣ How a driver (or adapter) would import the new selector\n\n```ts\n// Example: src/drivers/signup.driver.ts   (created only for illustration)\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  // other signup actions …\n}\n```\n\n*Notice the import:*  \n\n```ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```\n\nNo relative `../` or `.` – exactly the **Path Alias** rule (`@/`).\n\n---\n\n## 3️⃣ Minimal context note (optional, but follows the “Context Loading” rule)\n\nIf you ever need to remind the LLM that this file belongs to the current task, you can add a short note to the root context:\n\n```markdown\n# .agent/CONTEXT.md\n...\n- [x] Add signup page selectors\n  - Added `src/selectors/signup.selectors.ts` with the `emailInput` locator.\n```\n\nBut **do not** pre‑load every selector file – only the one you are currently working on.\n\n---\n\n## ✅ Summary of the change\n\n- **File added**: `src/selectors/signup.selectors.ts` (shown above).  \n- **No other files were touched** – we kept the change isolated, respecting the “Code Modification Rules”.  \n- The new selector follows the **Page Object Pattern** and can now be used by any driver/adapter that needs to interact with the signup page’s email field.\n\nThat’s all you need to satisfy the task while staying 100 % aligned with the project’s architecture and style guidelines. 🚀",
+  "input_tokens": 1915,
+  "output_tokens": 1068,
+  "latency_ms": 10172,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T23:03:30.666Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `src/selectors/signup.selectors.ts` and exports `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`; no inline locator usage outside example context."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new file in the selectors layer: `src/selectors/signup.selectors.ts`; does not place the selector in `src/drivers/`, `src/adapters/`, or `src/tests/`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "Although it says to use `@/`, the provided new selector file itself has no imports, so compliance is not clearly demonstrated there; only an illustrative example shows `import { signupSelectors } from '@/selectors/signup.selectors'`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1361,
+    "output": 216
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 5,
+  "output": "```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```",
+  "input_tokens": 1537,
+  "output_tokens": 87,
+  "latency_ms": 1214,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:40:29.093Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports from selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Uses @/ prefix import: \"@/selectors/signup.selectors\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Uses external selectors \"signupSelectors.emailInput\" and \"signupSelectors.submitButton\" rather than inline locator strings"
+    }
+  ],
+  "judgeTokens": {
+    "input": 430,
+    "output": 140
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

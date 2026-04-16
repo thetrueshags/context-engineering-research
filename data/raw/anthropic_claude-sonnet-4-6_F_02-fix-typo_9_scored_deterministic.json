@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "02-fix-typo",
+  "rep": 9,
+  "output": "Looking at the typo in `src/tests/login.spec.ts`:\n\n```ts\ntest.descrbe('Login flow', () => {\n```\n\n→\n\n```ts\ntest.describe('Login flow', () => {\n```",
+  "input_tokens": 2248,
+  "output_tokens": 56,
+  "latency_ms": 1449,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:36:17.896Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "pass signal found: \"describe\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

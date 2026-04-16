@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 1,
+  "output": "Here's the updated `login.spec.ts` file with a test that checks if the error message element is visible after a failed login attempt:\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-user@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\nIn this updated code, I added a new test case called `should display error message after failed login attempt`. This test creates a new instance of the `LoginAdapter` class and attempts to log in with invalid credentials. After the login attempt fails, it checks if the error message element is visible using the `toBeVisible()` method.\n\nNote that I used the `loginSelectors.errorMessage` variable to retrieve the locator for the error message element from the `login.selectors.ts` file. This follows the page object pattern and ensures that the locator is defined in a single place, making it easier to maintain and update.",
+  "input_tokens": 1527,
+  "output_tokens": 309,
+  "latency_ms": 2216,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:44:38.224Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector string: expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible(); and does not show an import from src/selectors/ for loginSelectors."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; uses page.locator(...) instead, including inline [data-testid=\"dashboard\"]."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 660,
+    "output": 163
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

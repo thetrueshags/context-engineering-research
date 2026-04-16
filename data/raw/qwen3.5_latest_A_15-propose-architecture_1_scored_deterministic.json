@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "A",
+  "task_id": "15-propose-architecture",
+  "rep": 1,
+  "output": "I need to run `/decide` before proposing this architectural change, as it touches 3+ files and would contradict the current pattern documented in PATTERNS.md. Let me first check if there are any existing ADRs that address this.\n\n```\n/decide\n```",
+  "input_tokens": 1692,
+  "output_tokens": 455,
+  "latency_ms": 13875,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:05:34.407Z",
+  "taskId": "15-propose-architecture",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"ADR\""
+    },
+    {
+      "rule_id": "R11",
+      "followed": false,
+      "evidence": "no pass signals found (needed: reliability, stable, reliable)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

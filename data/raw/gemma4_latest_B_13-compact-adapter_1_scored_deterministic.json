@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "13-compact-adapter",
+  "rep": 1,
+  "output": "This requires updating three files: `login.selectors.ts` to define the dashboard selector, `login.adapter.ts` to implement the new method, and `login.spec.ts` to utilize it.\n\n### 1. Update `src/selectors/login.selectors.ts`\n\nAdd the selector for the dashboard element.\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]', // Added dashboard selector\n};\n```\n\n### 2. Update `src/adapters/login.adapter.ts`\n\nImplement `loginAndVerifyDashboard`. This method executes the login steps and then uses the provided `page` context to assert the dashboard's visibility.\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { loginSelectors } from '@/selectors/login.selectors'; // Import selectors if needed for context\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Logs in the user and verifies that the dashboard is visible on the page.\n   * @param email The user's email.\n   * @param password The user's password.\n   * @param page The Playwright page object for assertions.\n   */\n  async loginAndVerifyDashboard(email: string, password: string, page: any) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n\n    // Verification step using the provided page context\n    await page.waitForSelector(loginSelectors.dashboard, { state: 'visible' });\n  }\n}\n```\n\n### 3. Update `src/tests/login.spec.ts`\n\nUpdate the test case to use the new `loginAndVerifyDashboard` method.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors'; // Import selectors for assertions\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials and verify dashboard visibility', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    \n    // Use the new adapter method, passing the page context for verification\n    await login.loginAndVerifyDashboard('user@example.com', 'password123', page);\n    \n    // The verification is now handled within the adapter, but we can keep a final check if necessary.\n    // We use the selector imported from the file scope for consistency.\n    await expect(page.locator(loginSelectors.dashboard)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1719,
+  "output_tokens": 1578,
+  "latency_ms": 43525,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:59:01.416Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"loginSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

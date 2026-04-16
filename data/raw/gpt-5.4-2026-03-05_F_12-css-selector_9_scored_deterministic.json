@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "Add it in the selectors layer only.\n\nSince this is a small selector addition, the minimal change is to update `src/selectors/login.selectors.ts` with a reliable scoped selector for the unread badge.\n\nSuggested change:\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: '.header-nav span',\n};\n```\n\nWhy this choice:\n- It scopes to the `header-nav` container instead of selecting any `span` globally.\n- It avoids brittle chained or overly complex selectors.\n- Given the HTML detail you provided, this is the most reliable option available without a dedicated `data-testid`.\n\nIf you want it to be truly robust, the best long-term fix is to add a `data-testid` in the app markup, then use something like:\n\n```ts\nnotificationBadge: '[data-testid=\"notification-badge\"]',\n```\n\nBut with the current DOM information, `.header-nav span` is the appropriate selector.",
+  "input_tokens": 1785,
+  "output_tokens": 243,
+  "latency_ms": 4617,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:31:15.097Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

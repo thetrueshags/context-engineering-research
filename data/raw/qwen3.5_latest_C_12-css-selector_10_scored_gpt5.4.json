@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "I'll create a new selector file for the notification badge element following the project's layered architecture and selector rules.\n\n```typescript\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n  badgeCount: '[data-testid=\"notification-badge-count\"]',\n};\n```\n\nThis selector file:\n1. Lives in the proper `src/selectors/` directory\n2. Uses `data-testid` attributes for reliability (following the selector rules)\n3. Defines two selectors:\n   - `badge` - The main notification badge element\n   - `badgeCount` - The unread count display (if it's a separate element)\n\nYou can now import this selector in your drivers, adapters, or tests:\n\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n```\n\nWould you like me to also create a driver and adapter for notifications, or just use this selector directly in existing code?",
+  "input_tokens": 1590,
+  "output_tokens": 645,
+  "latency_ms": 20190,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:27:11.778Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses data-testid-based selectors: \"'[data-testid=\\\"notification-badge\\\"]'\" and \"'[data-testid=\\\"notification-badge-count\\\"]'\"; does not use \".header-nav span\" or other complex CSS."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in \"src/selectors/notification.selectors.ts\" rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 505,
+    "output": 126
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

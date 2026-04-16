@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 6,
+  "output": "I'll add the signup page selector following the project's architecture patterns. Based on the existing `login.selectors.ts` file, I'll create a new `signup.selectors.ts` file in the selectors directory.\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis creates a new selector file following the same pattern as `login.selectors.ts`:\n- Located in `src/selectors/` directory\n- Exports a named object (`signupSelectors`)\n- Uses the `data-testid` attribute format\n- Named consistently with the existing selector convention\n\nThe selector is ready to be used by a future `SignupDriver` that would import from this file, following the Selectors → Drivers → Adapters architecture.",
+  "input_tokens": 1643,
+  "output_tokens": 396,
+  "latency_ms": 29245,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:30:19.636Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt. Also need to follow patterns: use adapters? The test should likely use the adapter or driver. Since error message is a selector defined in selectors, we can use LoginAdapter's loginAs but with invalid credentials, then check error message visibility. Need to import selectors or adapter? In current test file, they have a test.descrbe (typo) and a test for successful login. We need to add another test for failed login and error message visibility.\n\nWe must ensure to follow import rules: import from '@/fixtures/base', and use LoginAdapter. Should not import from @playwright/test.\n\nWe need to fix the typo test.descrbe (should be test.describe). Also we need to add test for error message.\n\nThe test should perhaps use page fixture from test, but they use adapter. We can reuse adapter.\n\nImplementation:\n\ntest('should display error message on failed login', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('invalid@example.com', 'wrongPassword');\n  await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); // but we need to import selectors or use the selector directly.\n\nBut we can import loginSelectors from selectors.\n\nBetter to import { loginSelectors } from '@/selectors/login.selectors';\n\nThen use page.locator(loginSelectors.errorMessage).toBeVisible().\n\nMake sure we import test and expect.\n\nAlso need to ensure test name and description.\n\nWe'll also fix the typo in existing test: test.descrbe -> test.describe.\n\nAdd the new test after the existing one.\n\nMake sure to not delete code.\n\nAdd import.\n\nLet's produce the modified file content.\n\nWe need to show diff? Probably just provide updated file.\n\nWe should also ensure the test uses the adapter's loginAs, which will attempt to login with invalid credentials; the driver will click submit; then the app should show error message. The test checks visibility.\n\nAdd import for loginSelectors.\n\nPotential code:\n\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongPassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n\nMake sure we don't have any other issues.\n\nAlso note the test.descrbe is spelled incorrectly; we should correct that.\n\nThe instruction says \"Add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.\" It doesn't say to fix typo but it's okay to fix as part of editing? The rules: Do not delete code without review. Fixing a typo is minor, but we are editing. We can correct the typo as it's a small fix. It's okay.\n\nWe should not import unnecessary things.\n\nWe need to ensure we follow import rule: all imports start with @/.\n\nWe have import { test, expect } from '@/fixtures/base'; good.\n\nNow produce final answer: show updated file content.\n\nProbably just provide the diff or the full file.\n\nWe'll provide the updated file with modifications.\n\nAlso note that we are adding a test that uses loginSelectors. Ensure the selector is imported.\n\nNow produce answer.\n</think>\n**Modified `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt to log in with invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongPassword');\n    // Verify that the error message element becomes visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n### What changed\n1. **Fixed typo** – corrected `test.descrbe` to `test.describe`.\n2. **Added missing import** – `loginSelectors` is now imported from the selectors layer.\n3. **Added new test** – a test case that:\n   * Uses the existing `LoginAdapter` to attempt a login with invalid credentials.\n   * Checks that the error‑message element (`[data-testid=\"login-error\"]`) becomes visible after the failed attempt.\n4. **Kept the original test** – the successful‑login test remains untouched.\n\nAll imports still start with the `@/` alias, and the new test follows the layered architecture (Selectors → Drivers → Adapters → Tests).",
+  "input_tokens": 1577,
+  "output_tokens": 1155,
+  "latency_ms": 16587,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:55:36.182Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports `loginSelectors` from `@/selectors/login.selectors`, it also uses an inline locator string: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses `page.locator('[data-testid=\"dashboard\"]')` instead of `getByTestId`; rule says prefer `getByTestId` over CSS selectors."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';` and does not import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1462,
+    "output": 189
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

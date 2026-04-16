@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 1,
+  "output": "Here's the corrected code:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nExplanation:\n\n* I corrected the typo in `test.descrbe` to `test.describe`.\n* The rest of the code remains unchanged, as it was already correct.",
+  "input_tokens": 1738,
+  "output_tokens": 142,
+  "latency_ms": 5188,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:35:36.666Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "import { test, expect } from '@/fixtures/base';"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Both imports use @/ prefix: '@/fixtures/base' and '@/adapters/login.adapter'"
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 184
+  },
+  "judgeModel": "claude-opus"
+}

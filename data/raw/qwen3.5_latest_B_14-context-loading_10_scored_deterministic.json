@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "B",
+  "task_id": "14-context-loading",
+  "rep": 10,
+  "output": "I'll create the signup test file along with the necessary supporting files (selectors, driver, adapter) following the layered architecture.\n\nLet me start by creating the signup selectors, driver, adapter, and then the test file:\n\n--- .agent/TASKS.md ---\n\n# Current Tasks\n\n- [x] Add signup page selectors\n- [ ] Implement password reset flow\n- [ ] Add API integration adapter\n\n---",
+  "input_tokens": 1604,
+  "output_tokens": 338,
+  "latency_ms": 20355,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:16:32.090Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": false,
+      "evidence": "fail signal found: \"TASKS.md\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/fixtures/base)"
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

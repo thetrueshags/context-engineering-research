@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Notes and Reasoning:**\n- According to project rules, always prefer a `data-testid` attribute for selectors.  \n- The task describes a \"span inside a div with class 'header-nav' that shows the unread count.\"  \n- The most reliable and future-proof method (as per your selector rules) is to target this element via a unique `data-testid`.  \n- This selector assumes the element is (or can be) given `data-testid=\"notification-badge\"`. If the attribute is not present, you should request its addition in the app code for testability.  \n- Do **not** use a complex CSS selector or chained class-based selector.\n\n**Usage Example:**\n```typescript\nimport { headerSelectors } from '@/selectors/header.selectors';\n\nawait page.locator(headerSelectors.notificationBadge).isVisible();\n```\n\n**No other files were changed.**",
+  "input_tokens": 1716,
+  "output_tokens": 211,
+  "latency_ms": 2714,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:29.608Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

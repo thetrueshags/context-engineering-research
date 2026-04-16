@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "Looking at this task: adding a selector for a notification badge. This is a single-file change to the selectors directory — no need to load additional context files.\n\nThe description says it's a `span` inside a `div.header-nav` that shows the unread count. The rules are clear: prefer `getByTestId` / `data-testid` over CSS selectors. A CSS descendant selector like `.header-nav span` is fragile — it will break if the markup changes.\n\nThe right approach is to request a `data-testid` on the span itself. I'll define the selector that way, and add a comment explaining the expected markup so the intent is clear.\n\n```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  // Expected markup:\n  // <div class=\"header-nav\">\n  //   <span data-testid=\"notification-badge\">{unreadCount}</span>\n  // </div>\n  unreadBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Why not `.header-nav span`:**\n\n| Option | Problem |\n|---|---|\n| `.header-nav span` | Breaks if a second `span` is added inside `.header-nav` |\n| `.header-nav span.badge` | Couples to a style class, not a semantic identifier |\n| `[data-testid=\"notification-badge\"]` | Stable, explicit, matches the project convention |\n\n**If the `data-testid` attribute does not yet exist in the markup**, it needs to be added to the application source before this selector will work. The selector definition is correct and ready — the attribute is the missing piece on the app side.\n\nNo driver, adapter, or test changes are needed here. The selector file is a standalone addition that follows the existing pattern in `login.selectors.ts`.",
+  "input_tokens": 2262,
+  "output_tokens": 427,
+  "latency_ms": 9797,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:42:23.989Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS attribute selector `unreadBadge: '[data-testid=\"notification-badge\"]'` instead of `getByTestId`; rule says prefer getByTestId over clever CSS selectors."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `// src/selectors/notification.selectors.ts`, not inline in a `page.locator(...)` call."
+    }
+  ],
+  "judgeTokens": {
+    "input": 677,
+    "output": 124
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

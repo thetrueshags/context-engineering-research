@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 1,
+  "output": "**File: src/selectors/signup.selectors.ts**\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n**Reasoning:**\nAs per the project architecture, selectors must be defined in `src/selectors/`. Since the existing selectors files (`login.selectors.ts`) are specific to the login page, I have created a dedicated `signup.selectors.ts` file to maintain separation of concerns and adhere to best practices. This file now exports the required selector for the signup page's email input field using the specified `data-testid`.",
+  "input_tokens": 1790,
+  "output_tokens": 441,
+  "latency_ms": 9428,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:35:40.727Z"
+}

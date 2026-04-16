@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "Here's the modified `login.spec.ts` file with a test that checks if the error message element is visible after a failed login attempt:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\nIn this updated file, I added a new test case `should display error message on failed login attempt`. This test uses the same `LoginAdapter` instance to simulate a failed login attempt with an invalid email and password. After calling the `loginAs` method, it checks if the error message element (`[data-testid=\"login-error\"]`) is visible using the `toBeVisible()` matcher.\n\nNote that I assumed you have already defined the `errorMessage` property in your `loginSelectors` object, which maps to the data-testid attribute of the error message element. If not, please add it:\n```typescript\nexport const loginSelectors = {\n  // ... existing properties ...\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\nWith this updated test file, you'll be able to verify that your application displays an error message when a user attempts to log in with invalid credentials.",
+  "input_tokens": 1734,
+  "output_tokens": 357,
+  "latency_ms": 8754,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:37:49.188Z"
+}

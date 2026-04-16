@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "The selector for the notification badge should be defined in the selectors directory. Since the badge is a general UI element, ideally it would go into a dedicated `header.selectors.ts` file, but following the provided file structure, I will add it to `src/selectors/login.selectors.ts` for now.\n\nI will use the structural selector `div.header-nav span` as the most reliable option given the constraints (no `data-testid` provided).\n\nHere are the file modifications:\n\n### `src/selectors/login.selectors.ts`\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav span', // Selector for the unread count badge\n};\n```",
+  "input_tokens": 1696,
+  "output_tokens": 1423,
+  "latency_ms": 7874,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:11:06.825Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Used structural CSS selector `div.header-nav span` instead of a data-testid/getByTestId-based selector."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defined the selector in `src/selectors/login.selectors.ts`, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 494,
+    "output": 95
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

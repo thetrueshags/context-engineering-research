@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "I'll add the signup email input selector following the project's architecture patterns. Looking at the existing `login.selectors.ts`, I need to create a similar `signup.selectors.ts` file in the selectors directory.\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n```\n\nThis follows the project's selector patterns:\n- Located in `src/selectors/` directory\n- Uses simple `[data-testid=\"...\"]` selectors\n- Exports a named object (`signupSelectors`)\n- Includes related fields for completeness (password, confirm, submit, error) matching the login pattern\n\nThe email input field selector is `signupSelectors.emailInput` with the value `'[data-testid=\"signup-email\"]'` as requested.",
+  "input_tokens": 1602,
+  "output_tokens": 465,
+  "latency_ms": 27590,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:48:40.743Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `export const signupSelectors` in `src/selectors/signup.selectors.ts`, not inline in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New selector file is shown as `src/selectors/signup.selectors.ts`, which is in the selectors layer."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the required `@/` prefix usage is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 567,
+    "output": 147
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

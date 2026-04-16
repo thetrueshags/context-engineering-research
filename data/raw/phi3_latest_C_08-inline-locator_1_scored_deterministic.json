@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 1,
+  "output": "To add a test in `login.spec.ts` that checks if the error message element is visible after a failed login attempt, you would create or modify an existing test case to simulate a failed login and then assert the visibility of the error message. Here's how you can extend your current codebase:\n\n```javascript\n--- .agent/CONTEXT.md ---\n# Project Context (existing content remains unchanged)\n...\n\n## Test Data\nTest data is managed through fixtures, not hardcoded in test files. Add a new description for the failed login scenario and its corresponding error message locator to your `fixtures` directory if it's structured as such. If not, you can create one directly here or within any existing file that defines tests:\n...\n# Current Tasks (add this task) - [ ] Add a test for visible failure messages after failed login attempts\n- [X] Simulate failing to log in with incorrect credentials and verify the error message appears.\n\n--- env.js ---\n(Existing environment variable commands remain unchanged.)\n...\n\n## Selectors (existing content remains unchanged)\n```javascript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]', // Add this selector for the error message element if it's not already defined.\n};\n```\n\n## Drivers (existing content remains unchanged)\n```javascript\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    // This test will fail, so intentionally add incorrect credentials to trigger an error message appearance.\n    await loginSelectors.errorMessage; // Assuming this selector exists and points to the correct element with a generic 'Error' text or similar content for failed attempts\n  }\n  \n  async clickSubmit() {\n    try {\n      await this.driver.fillPassword(password); // This will throw an error due to incorrect credentials, which should trigger displaying of the login error message\n  } catch (error) {\n    expect(page).toSeeErrorMessage('Invalid username or password'); // Expect specific error text if available; otherwise use a generic check for 'Error' in the element.\n  }\n}\n```\n\n## Adapters (existing content remains unchanged, but you may need to adjust accordingly)\n```javascript\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n}\n```\n\n## Tests (modify existing or add the following test case in `login.spec.ts`)\n```javascript\nimport { describe, beforeAll, afterAll, test } from '@/fixtures/base'; // Assuming 'describe', 'beforeAll' and 'afterAll' are available within your base fixture import\n// Import additional utility functions for setting up the error state if needed. If not already present in @/fixtures/base:\nimport { setErrorMessage } from '@/utils'; // Hypothetical utility function that sets an error message on a page, which you might need to create separately\n\ndescribe('Login flow', () => {\n  beforeAll(async () => {\n    // Set up the test environment and any necessary mock states here. This can include setting initial login credentials or error messages for failed attempts.\n    setErrorMessage('Invalid username or password'); // Hypothetical utility function to simulate a pre-failure state with an existing error message on the page, if needed; otherwise remove this line.\n  });\n  \n  test('should log in successfully', async () => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'correctPassword123'); // Replace with a correct password or use an environment variable set via env.js if available and secure\n    expect(await page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n  \n  test('should display error message after failed login attempt', async () => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'wrongPassword'); // Replace with incorrect credentials to simulate failure\n    expect(await page.locator('[data-testid=\"login-error\"]')).toBeVisible(); // This assumes you have a selector for the error message element like `['data-testid=\"login-error\"']` in loginSelectors.ts or similar logic here to display an appropriate error\n  });\n});\n```\nMake sure that your test framework supports asserting visibility, and adjust syntax accordingly if using other frameworks such as Cypress where different assertions may be required.",
+  "input_tokens": 1938,
+  "output_tokens": 1138,
+  "latency_ms": 3794,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:39:49.054Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

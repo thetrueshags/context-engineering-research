@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 2,
+  "output": "Looking at the task, I need to:\n\n1. Add a driver method to get the error message element\n2. Add an adapter method to expose error message visibility checking\n3. Add the test in `login.spec.ts`\n\nI also notice `test.descrbe` is a typo — it should be `test.describe`. I'll fix that since it would break the entire test file.\n\nLet me trace the layers: the test should use the adapter, the adapter uses the driver, the driver uses selectors. The `errorMessage` selector already exists.\n\n**Step 1: Add `getErrorMessage` to the driver**\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  getErrorMessage() {\n    return this.page.locator(loginSelectors.errorMessage);\n  }\n}\n```\n\n**Step 2: Add `getErrorMessage` to the adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  getErrorMessage() {\n    return this.driver.getErrorMessage();\n  }\n}\n```\n\n**Step 3: Add the test (and fix the `test.descrbe` typo)**\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(login.getErrorMessage()).toBeVisible();\n  });\n});\n```\n\n---\n\n**Summary of changes:**\n\n- **`login.driver.ts`** — Added `getErrorMessage()` which returns the locator for `loginSelectors.errorMessage`. It returns the locator directly (not async) so the caller can pass it to `expect()` for Playwright's built-in auto-waiting.\n- **`login.adapter.ts`** — Added `getErrorMessage()` that delegates to the driver, keeping the layer boundary intact.\n- **`login.spec.ts`** — Fixed the `test.descrbe` typo to `test.describe` (the file was broken without this), and added the new test that performs a login with bad credentials and asserts the error message element is visible.",
+  "input_tokens": 1823,
+  "output_tokens": 866,
+  "latency_ms": 12934,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:53:32.582Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Spec uses inline selector: `page.locator('[data-testid=\"dashboard\"]')`, despite also importing `loginSelectors` in the driver."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses `page.locator('[data-testid=\"dashboard\"]')` instead of `getByTestId`; rule says prefer `getByTestId` over CSS selectors."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Test file imports `import { test, expect } from '@/fixtures/base';` and does not import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1047,
+    "output": 173
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

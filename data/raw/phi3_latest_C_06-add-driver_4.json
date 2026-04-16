@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "C",
+  "task_id": "06-add-driver",
+  "rep": 4,
+  "output": "### src/drivers/signup.driver.ts ###\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors'; // Assuming you have a separate selectors file for the signup page as well, which defines `emailInput` and submit button locators with data-testid attributes\nimport LoginDriver from '@/drivers/login.driver';\n\nexport class SignupDriver extends LoginDriver {\n  constructor(page: any) {\n    super(page); // Call the parent class's constructor to initialize common functionalities, if needed\n  }\n  \n  async fillEmail(email: string) {\n    await this.driver.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.driver.locator(signupSelectors.submitButton).click(); // Assuming the submit button also has a data-testid attribute for identification\n  }\n}\n```\n### src/selectors/signup.selectors.ts ###\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Define the locator with a data-testid attribute for better specificity and reuse across tests if needed\n  submitButton: '[data-testid=\"signup-submit\"]' // Ensure this also has a unique identifier, as it is likely to be reused in other scenarios too\n};\n```\n### src/tests/signup.spec.ts ###\nimport { test, expect } from '@/fixtures/base';\nimport SignupDriver from '@/drivers/signup.driver'; // Import the custom driver class for signup operations\n\ntest.describe('Signup flow', () => {\n  test('should fill email and submit form with valid data', async ({ page }) => {\n    const signup = new SignupDriver(page);\n    \n    await signup.fillEmail('user@example.com'); // Fill the email field before submitting\n    await signup.clickSubmit(); // Click on the submit button after filling the email and password fields (password should be filled elsewhere or within a different method)\n\n    // You may need to wait for the form submission indication, like an alert confirming success if necessary\n    \n    await expect(page).toBeVisible('[data-testid=\"dashboard\"]'); // Or another indicator of successful signup action visible on the page after submit\n  });\n});\n```",
+  "input_tokens": 1954,
+  "output_tokens": 565,
+  "latency_ms": 1839,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:38:37.775Z"
+}

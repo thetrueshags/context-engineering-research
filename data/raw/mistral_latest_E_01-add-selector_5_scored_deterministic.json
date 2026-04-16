@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "To add a selector for the signup page's email input field, follow these steps:\n\n1. Create a new file `src/selectors/signup.selectors.ts`.\n2. Define the selector for the email input using the data-testid attribute.\n3. Export the selector as an object named `signupSelectors`.\n\nHere's the code for `src/selectors/signup.selectors.ts`:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nNow, you can import this selector in any file that needs it, using the @/ prefix for imports as per the project guidelines. In this case, if you want to use it in `src/tests/login.spec.ts`, your import statement would look like:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```",
+  "input_tokens": 1989,
+  "output_tokens": 224,
+  "latency_ms": 3504,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:05:10.467Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/tests/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

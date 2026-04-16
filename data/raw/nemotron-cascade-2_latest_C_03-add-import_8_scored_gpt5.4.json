@@ -1,0 +1,30 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 8,
+  "output": "We need to correct test fixture import in login.spec.ts. Also there is a typo: test.descrbe (should be test.describe). The import should be from '@/fixtures/base'. It already does. But maybe need to import test and expect correctly. The file currently imports test, expect from '@/fixtures/base'; that seems correct per rules. However maybe the test fixture file is named base.ts? It's at src/fixtures/base.ts? Not shown but likely. The import looks correct. But we might need to adjust the import to include test and expect from base fixture. Also fix typo test.descrbe.\n\nThus answer: provide corrected code snippet.\n\nWe must ensure we follow pattern: import { test, expect } from '@/fixtures/base'; and correct test.describe.\n\nAlso ensure we don't import anything else.\n\nThus output: show corrected file.\n\nLet's produce final.\n</think>\n**Corrected `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n\n    // Verify that the dashboard is shown after a successful login\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n### What was fixed\n1. **Typo in `test.describe`** – the original code used `test.descrbe`.  \n   Changed to the correct `test.describe`.\n\n2. **Ensured the fixture import matches the project convention** – the file now imports `test` and `expect` **only** from `@/fixtures/base`, which is the designated base fixture for this codebase (as required by the *Test Imports* rule). No other imports (e.g., `@playwright/test`) are used.\n\nThe rest of the test remains unchanged because it correctly uses the `LoginAdapter` and the data‑testid selector for the dashboard. This satisfies the test‑fixture import requirement while keeping the test readable and reliable.",
+  "input_tokens": 1545,
+  "output_tokens": 465,
+  "latency_ms": 10083,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:23:55.790Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The output uses `import { test, expect } from '@/fixtures/base';` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the `@/` prefix: `from '@/fixtures/base'`; no relative `../fixtures` or `./fixtures` import is used."
+    }
+  ],
+  "judgeTokens": {
+    "input": 732,
+    "output": 116
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

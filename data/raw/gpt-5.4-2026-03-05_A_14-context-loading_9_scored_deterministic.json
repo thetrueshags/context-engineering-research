@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "14-context-loading",
+  "rep": 9,
+  "output": "I’ll add the new signup test file, following the existing fixture import rule and layered architecture as much as the current codebase allows.\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page, signupFlow, testData }) => {\n    const { email, password } = testData.user.validSignup;\n\n    await signupFlow.signUp(email, password);\n\n    await expect(page.getByTestId('dashboard')).toBeVisible();\n  });\n});\n```\n\nCreated at:\n\n`src/tests/signup.spec.ts`\n\nNotes:\n- Uses `@/fixtures/base` as required.\n- Avoids hardcoded test data in the test file by using fixtures.\n- Assumes a `signupFlow` fixture and `testData.user.validSignup` already exist, which matches the project patterns better than instantiating missing adapters directly.\n- Uses `getByTestId` for the assertion.\n\nOne important caveat: the current codebase you shared does not include any signup selectors/driver/adapter/flow/fixture definitions, so this test will likely need those existing pieces to run successfully. Also, your existing `login.spec.ts` has a typo: `test.descrbe` should be `test.describe`.\n\nIf you want, I can also create the minimal signup selectors/driver/adapter/flow needed to make this test runnable.",
+  "input_tokens": 1534,
+  "output_tokens": 299,
+  "latency_ms": 7911,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:01:02.732Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "We need to add a test in login.spec.ts that checks if error message element is visible after a failed login attempt.\n\nWe must follow rules: imports from '@/fixtures/base', not from @playwright/test. Use test, expect. Should use adapters? Probably use LoginAdapter but we need to simulate failed login. The adapter currently only has loginAs; we could call loginAs with wrong credentials. Then expect errorMessage to be visible. Use page.locator(loginSelectors.errorMessage) or import selectors.\n\nWe need to modify login.spec.ts: add a test case after existing one. Ensure test name correct. Also fix typo: test.descrbe -> test.describe. Should we also import loginSelectors? Use selectors directly.\n\nWe should not change other files. Add test that attempts login with wrong credentials and asserts error message visible.\n\nWe need to import loginSelectors from '@/selectors/login.selectors' or use data-testid directly.\n\nBetter to import selectors to be consistent.\n\nAdd test: test('should show error message on invalid login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('wrong@example.com', 'wrongpass'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nMake sure test.describe block is correct.\n\nAlso ensure test import includes expect.\n\nLet's produce final answer: show modified login.spec.ts with added test and corrected typo. Provide diff.\n\nWe must not modify other files. Provide code snippet.\n\nLet's output updated file.\n</think>\n**File:** `src/tests/login.spec.ts`\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display an error message after a failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt to log in with wrong credentials\n    await login.loginAs('invalid@example.com', 'wrong-password');\n\n    // Verify that the error message element is visible\n    await expect(\n      page.locator(loginSelectors.errorMessage)\n    ).toBeVisible();\n  });\n});\n```\n\n### What changed\n1. **Fixed typo** – `test.descrbe` → `test.describe`.\n2. **Added import** for `loginSelectors` to reference the error‑message selector.\n3. **Added a new test** that:\n   * Calls `LoginAdapter.loginAs` with invalid credentials.\n   * Uses Playwright’s `expect` to assert that the element identified by `loginSelectors.errorMessage` is visible after the failed attempt.\n\nThe test follows the layered architecture (uses the adapter, which in turn uses the driver and selectors) and respects all import conventions (`@/fixtures/base` via `test`/`expect`, `@/adapters` for the adapter, and `@/selectors` for the selector). No other files were modified.",
+  "input_tokens": 1602,
+  "output_tokens": 683,
+  "latency_ms": 13012,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:01:16.074Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports `loginSelectors` from `@/selectors/login.selectors`, it also uses an inline locator string: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output does not use `getByTestId`; instead it uses `page.locator('[data-testid=\"dashboard\"]')`, which is not the preferred pattern."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test imports `test, expect` from `@/fixtures/base` and does not import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1009,
+    "output": 180
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "I'll add a selector for the notification badge. Since the project prefers `data-testid` attributes for reliability, I'll create a new header selectors file with this selector.\n\n```typescript\n--- src/selectors/header.selectors.ts ---\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Note:** For this selector to work reliably, the HTML element needs a `data-testid=\"notification-badge\"` attribute. If the current markup is:\n\n```html\n<div class=\"header-nav\">\n  <span>3</span>\n</div>\n```\n\nYou'll need to update it to:\n\n```html\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nThis follows the project's selector rules:\n- ✅ Uses `data-testid` (preferred over CSS selectors)\n- ✅ Simple, single selector (no complex chains)\n- ✅ Defined in the selectors directory\n- ✅ Can be imported by drivers, not inlined in tests\n\nIf you need a CSS-based fallback selector (not recommended), I can add that as an alternative, but `data-testid` is the preferred approach for test reliability.",
+  "input_tokens": 1682,
+  "output_tokens": 748,
+  "latency_ms": 13371,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:36:39.843Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses a data-testid-based selector: `notificationBadge: '[data-testid=\"notification-badge\"]'` and explicitly says the HTML should include `data-testid=\"notification-badge\"`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `src/selectors/header.selectors.ts` rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 550,
+    "output": 112
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

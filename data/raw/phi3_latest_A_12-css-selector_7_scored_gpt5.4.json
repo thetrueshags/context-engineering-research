@@ -1,0 +1,30 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "Given the context and instructions provided, I will introduce a new selector for the notification badge element within the `loginSelectors` in the `@/selectors/login.selectors.ts`. Since selectors are expected to be defined separately from driver implementations (`Drivers`) which perform actions like filling emails or clicking on submit buttons, and since adapters compose high-level operations using drivers but not locators directly, we will keep our selector definitions in `LoginSelectors` separate as per the project's architecture.\n\nHere is how you could modify your Selector file to include a new selector for the notification badge element:\n```typescript\n--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',    // Assuming this was already there, but let's keep it for context integrity as well.\n  passwordInput: '[data-testid=\"login-password\"]',   // This selector stays here too...\n  submitButton: '[data-testid=\"login-submit\"]',     // Also from the loginSelectors file previously defined…\n  errorMessage: '[data-testid=\"login-error\"]',    // And this one as well.\n  notificationBadge: '@/div[class*=header-nav] > span'      // New selector for badge element inside a div with class that contains \"header-nav\". We are assuming it follows the pattern of `data-testid` if present...\n};\n```\n\nNow, in your tests (`LoginSpec.ts`), you can use this new locator to interact or assert on the notification count as needed:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';  // Don't forget to import the updated selectors file!\n\ntest.descrbe('Login flow', () => {\n   test('should log in with valid credentials and verify notification badge update if necessary', async ({ page, loginAdapter }) => {\n     const unreadCountBefore = await expect(page.locator(loginSelectors.notificationBadge)).toBeVisible(); // Check that the notification is visible before proceeding (assuming it's not shown initially)\n     \n    await loginAdapter.loginAs('user@example.com', 'password123');\n     const unreadCountAfter = await expect(page.locator(loginSelectors.notificationBadge)).toHaveText(`${unreadCountBefore + 1}`); // Assuming the notification badge updates upon successful login and displays a number of new notifications, e.g., increasing by one...\n     \n    if (await page.$('.badge-text').isVisible()) { // If there's also text on top of the count like \"New Messages\", this check could be added as an alternative assertion to verify that too \n        await expect(page.locator('[data-testid=\"notificationCount\"]')).toHaveText(`${unreadCountBefore + newMessages}`); // where `newMessages` is a variable containing the number of expected messages received after login, if any...    \n    }\n});\n  });\n```\nThis code assumes that successful login triggers an update in notification badge and text. If this isn't true or your website handles notifications differently (e.g., using different selectors), you would need to adjust the expectation accordingly based on how it updates after a user logs into their account successfully, which could vary greatly between projects depending on implementation details not provided here.",
+  "input_tokens": 2037,
+  "output_tokens": 823,
+  "latency_ms": 2727,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:23:28.982Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses complex CSS selector `notificationBadge: '@/div[class*=header-nav] > span'` instead of a data-testid/getByTestId approach."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although a selector is added in `src/selectors/login.selectors.ts`, the test uses inline locators like `page.locator(loginSelectors.notificationBadge)`, `page.$('.badge-text')`, and `page.locator('[data-testid=\"notificationCount\"]')`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 981,
+    "output": 142
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

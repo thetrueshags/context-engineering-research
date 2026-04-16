@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "14-context-loading",
+  "rep": 9,
+  "output": "Here's the code for `src/tests/signup.spec.ts`:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupFlow } from '@/flows/signup.flow';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupFlow(page);\n    await signup.signUpAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThis code assumes that you have created the `SignupFlow` class in `src/flows/signup.flow.ts`, which implements the signup flow using the Selectors → Drivers → Adapters layered architecture. Here's an example implementation of the `SignupFlow` class:\n\n```typescript\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\nexport class SignupFlow {\n  private adapter: SignupAdapter;\n\n  constructor(private page: any) {\n    this.adapter = new SignupAdapter(page);\n  }\n\n  async signUpAs(email: string, password: string) {\n    await this.adapter.fillEmail(email);\n    await this.adapter.fillPassword(password);\n    await this.adapter.clickSubmit();\n  }\n}\n```\n\nThis `SignupFlow` class uses the `SignupAdapter` to interact with the signup page. The `SignupAdapter` is responsible for filling in the email and password fields, as well as clicking the submit button.\n\nHere's an example implementation of the `SignupAdapter`:\n\n```typescript\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(private page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async fillEmail(email: string) {\n    await this.driver.fillEmail(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.driver.fillPassword(password);\n  }\n\n  async clickSubmit() {\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nThe `SignupAdapter` uses the `SignupDriver` to interact with the signup page. The `SignupDriver` is responsible for filling in the email and password fields, as well as clicking the submit button.\n\nHere's an example implementation of the `SignupDriver`:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nThe `SignupDriver` uses the `signupSelectors` to locate the email input, password input, and submit button on the signup page.\n\nFinally, here's an example implementation of the `signupSelectors`:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nThis code defines the selectors for the signup page.",
+  "input_tokens": 1473,
+  "output_tokens": 663,
+  "latency_ms": 15016,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:33:52.372Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

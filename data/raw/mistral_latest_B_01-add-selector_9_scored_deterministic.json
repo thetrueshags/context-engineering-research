@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 9,
+  "output": "To add a selector for the signup page's email input field, follow these steps:\n\n1. Create a new file `src/selectors/signup.selectors.ts` with the following content:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n2. Update the `src/tests/login.spec.ts` file to import the new selector and use it in your test case if needed, for example:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\ntest.describe('Login flow', () => {\n  // ... existing test case\n\n  test('should navigate to the signup page', async ({ page }) => {\n    await page.goto('/signup');\n    const emailInput = page.locator(signupSelectors.emailInput);\n    expect(await emailInput.isVisible()).toBeTruthy();\n  });\n});\n```\n\n3. Ensure that the new selector is used only where it's relevant (in this case, the signup page) and not inadvertently used in other parts of the codebase.",
+  "input_tokens": 1946,
+  "output_tokens": 312,
+  "latency_ms": 4412,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:52:05.643Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/tests/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

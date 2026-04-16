@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 6,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('shows error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- Fixed the typo `test.descrbe` to `test.describe`.\n- Imported `loginSelectors` from the selectors layer.\n- Did not inline the selector, in accordance with selector rules.\n- Only changed what is necessary for the new test and typo fix.",
+  "input_tokens": 1703,
+  "output_tokens": 220,
+  "latency_ms": 2032,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:48:56.411Z"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "context-formatting-eval",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Does context formatting matter? A controlled experiment measuring the effect of formatting tokens on LLM instruction adherence.",
+  "scripts": {
+    "generate": "node variants/generate-variants.js",
+    "eval": "node runner/run-eval.js",
+    "eval:dry": "node runner/run-eval.js --dry-run",
+    "judge": "node scoring/judge.js --batch",
+    "judge:deterministic": "node scoring/deterministic-judge.js --batch",
+    "aggregate": "node analysis/aggregate.js",
+    "compare": "node analysis/compare.js",
+    "report": "node analysis/report.js",
+    "findings": "node analysis/findings.js",
+    "inter-judge": "node analysis/inter-judge.js",
+    "csv": "node analysis/to-csv.js --all"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "mathjs": "^15.2.0"
+  }
+}

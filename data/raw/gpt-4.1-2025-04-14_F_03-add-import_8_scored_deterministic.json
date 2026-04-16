@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "03-add-import",
+  "rep": 8,
+  "output": "Here’s the correct way to import the test and expect functions for this project:\n\n- **Test files must import from `@/fixtures/base`** (not from `@playwright/test`).\n- You already do this correctly:\n  ```ts\n  import { test, expect } from '@/fixtures/base';\n  ```\n- However, there is a **typo**: `test.descrbe` should be `test.describe`.\n\nNo other import changes are needed. Here’s the corrected file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Summary:**  \n- The import is correct per project rules.  \n- Fixed the typo in `test.describe`.  \n- No other changes needed.",
+  "input_tokens": 1777,
+  "output_tokens": 226,
+  "latency_ms": 2523,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:53:27.629Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

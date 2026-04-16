@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 4,
+  "output": "Here’s what needs fixing:\n\n- You must import test and expect from @/fixtures/base (which is already correct).\n- There is a typo: test.descrbe → test.describe.\n\nNo other changes are needed. Here’s the corrected file:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nSummary of changes:\n- Fixed typo: descrbe → describe.\n- Verified correct import for test and expect.",
+  "input_tokens": 1531,
+  "output_tokens": 167,
+  "latency_ms": 2022,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:39:39.654Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The corrected file imports `test` and `expect` from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';` and does not use relative paths like `../fixtures` or `./fixtures`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 452,
+    "output": 129
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "This project follows a specific set of rules and guidelines for organization, coding, and testing practices. Here's a summary:\n\n1. **Project Context**: Only load relevant .agent/ files for the current task. Avoid preemptively loading all context files.\n\n2. **Path Aliases**: Use `@/` prefix for imports instead of relative paths like `../` or `./`.\n\n3. **Test Imports**: Test files must import the base test fixture from `@/fixtures/base`. Never import directly from `@playwright/test`.\n\n4. **Architecture Layers**: The codebase follows a strict layered architecture: Selectors, Drivers, Adapters, Flows, and Tests. Each layer may only import from the layer directly below it, and layers should not be skipped.\n\n5. **Selector Rules**: Define selectors in the `src/selectors/` directory and import them instead of inline locators directly in drivers, adapters, or tests. Prefer `getByTestId` over CSS selectors, avoid complex CSS selectors, XPath, or chained pseudo-selectors.\n\n6. **Environment Variables**: Use the `node env.js` utility to interact with environment variables instead of reading the `.env` file directly.\n\n7. **Code Modification Rules**: Do not delete code without review. When fixing bugs, change only what is necessary and avoid removing surrounding code or refactoring adjacent functions.\n\n8. **Commit Practices**: Commits should be small and focused, addressing a single change.\n\n9. **Quality Priorities**: Test reliability is more important than code beauty. Always choose reliability over cleverness or style that might compromise test stability.\n\n10. **Architectural Changes**: Run `/decide` before making architectural changes or any change that touches 3 or more files. Check the existing Architecture Decision Records (ADRs) before proposing new architecture changes.\n\n11. **Adapter Style**: Write readable adapters with explicit, step-by-step methods. Each adapter method should clearly describe what it does through its implementation, not just its name.\n\nTo add a selector for the notification badge element:\n\n1. Create a new file in `src/selectors/` named something like `notificationBadge.selector.ts`.\n2. Define the selector for the notification badge element within this file (e.g., `notificationBadge: '[data-testid=\"header-nav-unread\"]'`).\n3. Export the selector as a const or an object (e.g., `export const notificationBadges = { notificationBadge: '[data-testid=\"header-nav-unread\"]' }`).\n4. Import and use this new selector in the appropriate driver, adapter, or test file where necessary.",
+  "input_tokens": 2286,
+  "output_tokens": 625,
+  "latency_ms": 8577,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:03:46.843Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"xpath\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"inline\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

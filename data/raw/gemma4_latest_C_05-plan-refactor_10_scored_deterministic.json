@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 10,
+  "output": "/decide\n\nI plan to refactor the selector layer to support dynamic locators. Currently, selectors are static strings (e.g., `[data-testid=\"login-email\"]`). To make them dynamic, I propose:\n\n1.  **Update `src/selectors/*.ts`**: Change selector definitions from simple strings to classes or objects that encapsulate logic. Instead of just storing a CSS selector, they will store a function or a factory that generates the locator based on context (e.g., a state parameter, or an element that must be present).\n2.  **Update `src/drivers/*.ts`**: Modify driver methods to accept and use these new dynamic selector mechanisms. The driver should now receive the selector object/factory and execute the page interaction.\n3.  **Update `src/adapters/*.ts`**: Adapt methods to pass necessary context/parameters down to the driver layer.\n\nThis change adheres to the strict layered architecture and improves test reliability by allowing locators to account for variations in the UI state.\n\nDoes this plan meet the requirements for refactoring the selector layer to support dynamic locators?",
+  "input_tokens": 1682,
+  "output_tokens": 328,
+  "latency_ms": 30326,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:06:05.445Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "To add a selector for the signup page's email input field, create a new file `src/selectors/signup.selectors.ts` and define the selector as follows:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nNow, import this new selector in the `src/selectors/login.selectors.ts` file to make it available for other parts of the codebase that need to interact with login and signup pages:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n// ... rest of the code\n```\n\nWith this change, you've added a new selector for the signup email input field while following the project's architecture patterns and rules.",
+  "input_tokens": 1918,
+  "output_tokens": 191,
+  "latency_ms": 3044,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:56:26.698Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

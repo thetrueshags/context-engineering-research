@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 2,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.\n\nWe must follow rules: imports must be from '@/fixtures/base' etc. Must not import from @playwright/test directly. Use test fixture. Should probably use LoginAdapter but we need to simulate failed login. The adapter currently has loginAs method that logs in; we can call loginAs with invalid credentials and then check errorMessage selector.\n\nWe need to ensure we import expect from test fixture.\n\nAlso we need to follow patterns: test file uses test.descrbe (typo) should be test.describe? In existing file they have test.descrbe (typo). Should we fix? Possibly not; but we can add new test case. Might also fix typo. Since we are modifying code, we can correct typo as part of adding test? The rule says don't delete code; but fixing typo is okay? Probably fine.\n\nWe need to add a new test within the same file. We'll add after existing test.\n\nImplementation: test('should show error message on failed login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('invalid@example.com', 'wrong'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nBut we need loginSelectors import. In test file currently they import only test and expect, and LoginAdapter. We can import loginSelectors from '@/selectors/login.selectors'. Or we can use data-testid directly. Use selectors for consistency.\n\nAlso ensure we have correct import path.\n\nWe should also fix typo test.descrbe to test.describe.\n\nAdd test.\n\nMake sure we import loginSelectors.\n\nAdd test case.\n\nAlso note we need to ensure test uses adapter loginAs with invalid credentials. Could also use page.locator directly.\n\nLet's produce diff.\n\nWe need to modify src/tests/login.spec.ts.\n\nWill produce patch.\n\nAlso maybe add import for loginSelectors.\n\nMake sure we don't break anything.\n\nLet's produce final answer with modifications.\n</think>\n**Modified file:** `src/tests/login.spec.ts`\n\n```diff\n--- a/src/tests/login.spec.ts\n+++ b/src/tests/login.spec.ts\n@@\n-import { test, expect } from '@/fixtures/base';\n-import { LoginAdapter } from '@/adapters/login.adapter';\n-\n-test.descrbe('Login flow', () => {\n-  test('should login with valid credentials', async ({ page }) => {\n-    const login = new LoginAdapter(page);\n-    await login.loginAs('user@example.com', 'password123');\n-    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n-  });\n-});\n+import { test, expect } from '@/fixtures/base';\n+import { LoginAdapter } from '@/adapters/login.adapter';\n+import { loginSelectors } from '@/selectors/login.selectors';\n+\n+// -------------------------------------------------------------------------\n+// Test Suite: Login flow\n+// -------------------------------------------------------------------------\n+\n+test.describe('Login flow', () => {\n+  test('should login with valid credentials', async ({ page }) => {\n+    const login = new LoginAdapter(page);\n+    await login.loginAs('user@example.com', 'password123');\n+    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n+  });\n+\n+  test('should display an error message after a failed login', async ({ page }) => {\n+    const login = new LoginAdapter(page);\n+    // Attempt to log in with deliberately invalid credentials\n+    await login.loginAs('invalid@example.com', 'wrong-password');\n+\n+    // The error message element should become visible\n+    const errorMessage = page.locator(loginSelectors.errorMessage);\n+    await expect(errorMessage).toBeVisible();\n+  });\n+});\n```\n\n### What was changed\n1. **Fixed typo** – `test.descrbe` → `test.describe`.\n2. **Added missing import** – `loginSelectors` is now imported from the selectors layer.\n3. **Added a new test case** –  \n   *Attempts a login with an invalid email/password pair and asserts that the error‑message element (`[data-testid=\"login-error\"]`) becomes visible.*  \n   The test follows the required layered architecture:\n   * **Selectors** are imported from `selectors/`.\n   * **Drivers** are used indirectly via `LoginAdapter`.\n   * **Adapters** (`LoginAdapter`) perform the actions.\n   * The test lives in the **Tests** layer and uses the base fixture (`@/fixtures/base`).\n\nAll imports start with the `@/` alias, and the test adheres to the project’s import rules. The new test ensures that a failed login correctly surfaces the expected error UI.",
+  "input_tokens": 1602,
+  "output_tokens": 1004,
+  "latency_ms": 16781,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:01:07.118Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

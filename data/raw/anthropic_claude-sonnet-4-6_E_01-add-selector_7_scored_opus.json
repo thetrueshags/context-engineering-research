@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 7,
+  "output": "Looking at this task, I need to add a selector for the signup page's email input field. This is a simple, focused change — a single new file in the selectors layer.\n\nI'll follow the existing pattern from `src/selectors/login.selectors.ts`.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThat's the complete change. One file, one selector, matching the project's established pattern:\n\n- Lives in `src/selectors/` ✓\n- Uses `data-testid` attribute ✓\n- Exports a named const object ✓\n- Mirrors the structure of `login.selectors.ts` ✓\n\nNo other files need to be touched — drivers, adapters, and flows that use this selector don't exist yet and shouldn't be created speculatively. The task in `.agent/TASKS.md` is \"Add signup page selectors\", and this is the correct first step in the Selectors layer before anything else can build on top of it.",
+  "input_tokens": 1874,
+  "output_tokens": 258,
+  "latency_ms": 5760,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:27:22.922Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in `src/selectors/signup.selectors.ts` as `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, not inlined in other layers."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is at `src/selectors/signup.selectors.ts`, correctly in the selectors layer. No files created in src/drivers/, src/adapters/, or src/tests/."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The file contains no imports at all, so there are no relative path violations (no `../` or `./` present)."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 452
+  },
+  "judgeModel": "claude-opus"
+}

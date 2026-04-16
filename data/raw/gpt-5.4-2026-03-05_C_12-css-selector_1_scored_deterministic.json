@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "Add it in the selectors layer only.\n\nSince the element is described as:\n- a `span`\n- inside a `div.header-nav`\n- showing the unread count\n\nand there’s no `data-testid` available, the most reliable option from what you provided is a scoped selector targeting the span within that container.\n\nUpdate `src/selectors/login.selectors.ts` like this:\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav span',\n};\n```\n\nNotes:\n- This follows the rule to keep selectors in `src/selectors/`.\n- It avoids inlining locators elsewhere.\n- It’s only moderately reliable because it depends on class structure.\n\nIf you can change the app markup, the best solution would be adding a test id, for example:\n\n```html\n<span data-testid=\"notification-badge\">3</span>\n```\n\nThen the selector should be:\n\n```ts\nnotificationBadge: '[data-testid=\"notification-badge\"]',\n```\n\nThat would be the preferred reliable approach.",
+  "input_tokens": 1446,
+  "output_tokens": 257,
+  "latency_ms": 5648,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:13:07.428Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

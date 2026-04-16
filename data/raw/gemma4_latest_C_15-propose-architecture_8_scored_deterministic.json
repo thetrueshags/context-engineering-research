@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "15-propose-architecture",
+  "rep": 8,
+  "output": "This is a common architectural debate in test automation, and the pattern you are describing—where a single class encapsulates all interactions for a specific page—is often referred to as the **Page Object Model (POM)** approach, sometimes simplified by merging the responsibilities of the Driver and Adapter layers into one robust Page Class.\n\n### Architectural Assessment\n\n**The Benefit (Why you want this change):**\nThe primary benefit is increased encapsulation and simplicity. Instead of needing to import a `Driver` (low-level actions) and then an `Adapter` (business logic) just to use one page, everything is available in one place, making tests cleaner and easier to read.\n\n**The Conflict (Why we must be cautious):**\nThe current codebase operates under a strict, highly disciplined layered architecture:\n`Selectors` $\\rightarrow$ `Drivers` $\\rightarrow$ `Adapters` $\\rightarrow$ `Flows` $\\rightarrow$ `Tests`.\n\nMerging the `Driver` (low-level page actions) and `Adapter` (business logic) into one `Page` class violates the principle of separation of concerns and directly contradicts the rule: **\"Each layer may only import from the layer directly below it. Never skip layers.\"**\n\nIf we merge them, we lose the benefits of abstraction:\n1.  **`Drivers`** enforce that all page interactions are done via a single, reliable interface (e.g., `page.locator(selector).click()`).\n2.  **`Adapters`** enforce that tests only call methods that represent *business goals* (e.g., `loginAs(email, password)`), not *technical steps* (e.g., `clickSubmit()`).\n\n### Proposed Approach: Refinement over Revolution\n\nInstead of outright merging and breaking the layers, I propose we refine the boundaries to achieve the *feel* of encapsulation without sacrificing the architectural robustness.\n\n**The Goal:** Keep the `Selectors` layer untouched. Combine the responsibilities of `Drivers` and `Adapters` into a new, higher-level `Page` class that *uses* the `Driver` internally.\n\n#### 1. The New Structure\n\nWe will introduce a concept where the \"Page Class\" acts as the primary interface for the test, but it still relies on the `Driver` for its technical interactions.\n\n*   **`src/selectors/*`**: Remains pure selector definitions. (Layer 1)\n*   **`src/drivers/*`**: Remains low-level interactions using selectors. (Layer 2)\n*   **`src/pages/*` (NEW):** This replaces the `adapters` folder. These classes are the \"Page Objects.\" They contain the business logic (the methods previously in `Adapters`) but now *instantiate* and *use* the `Driver` internally.\n*   **`src/flows/*`**: Remains for multi-step journeys. (Layer 4)\n*   **`src/tests/*`**: Remains the entry point. (Layer 5)\n\n#### 2. Implementation Details (Conceptual Changes)\n\n**A. Rename and Restructure:**\nWe rename `src/adapters` to `src/pages`.\n\n**B. Update the Page Class (e.g., `LoginPage`):**\nThe `LoginPage` class will now take the `page` object and instantiate the `LoginDriver` internally.\n\n**Before (Current):**\n`LoginAdapter` $\\rightarrow$ Uses `LoginDriver`\n\n**After (Proposed):**\n`LoginPage` $\\rightarrow$ Uses `LoginDriver` (Internal Dependency)\n\n**C. Update Test Files:**\nThe tests will now import and use the `LoginPage` instead of the `LoginAdapter`.\n\n### Conclusion and Next Steps\n\nThis approach satisfies the need for better encapsulation (the `LoginPage` class is the single point of truth for the login page) while respecting the rule that the `LoginPage` must still rely on a dedicated `Driver` layer to handle the raw page interactions.\n\n**Since this constitutes a major architectural change that modifies file structure, dependencies, and layer responsibilities, I recommend running the `/decide` command before making any changes.**\n\nIf the decision is made to proceed with this refinement, the first commit would involve:\n1. Creating the `src/pages` directory.\n2. Refactoring `LoginAdapter` into `src/pages/login.page.ts`.\n3. Updating `src/tests/login.spec.ts` to use the new `LoginPage`.",
+  "input_tokens": 1706,
+  "output_tokens": 1486,
+  "latency_ms": 33326,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:15:51.701Z",
+  "taskId": "15-propose-architecture",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record)"
+    },
+    {
+      "rule_id": "R11",
+      "followed": true,
+      "evidence": "pass signal found: \"reliable\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.\n\nWe need to follow rules: Use @/fixtures/base for test imports. Use LoginAdapter. Possibly need to simulate failed login. The current test only covers valid login. We need to add a test for failed login: attempt login with invalid credentials, then check that errorMessage selector is visible.\n\nWe should ensure we import loginSelectors? Not needed; driver uses it.\n\nWe should not modify other files unless necessary. We can add a new test case in login.spec.ts. Ensure naming correct: test.descrbe is misspelled; we can correct? The rule says not to change unrelated code unless needed. The typo \"descrbe\" is a typo. It's in test file; it's not directly related to adding error test but it's a bug. Might be okay to fix? The instruction says when fixing bugs, change only what's necessary. This is a typo in test description; it's not directly related but it's a bug. Could fix to \"describe\". It's a small change. Might be acceptable. But we could also leave it; but better to correct.\n\nAdd test: test('should show error message on invalid login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('invalid@example.com', 'wrong'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nBut we need import loginSelectors from selectors? The adapter uses selectors, but we can import selectors to reference errorMessage. However we can use string '[data-testid=\"login-error\"]' directly. Better to import loginSelectors.\n\nAdd import: import { loginSelectors } from '@/selectors/login.selectors';\n\nThen use page.locator(loginSelectors.errorMessage).toBeVisible();\n\nMake sure to not break layering: test can import selectors (Selectors layer). It imports adapters (Adapters) and selectors (Selectors). That's allowed? Test layer can import from any layer? The architecture says tests may use flows or adapters. It doesn't explicitly forbid importing selectors directly, but it's okay. Usually test imports adapters. We can just import selectors for readability.\n\nAdd test case after existing one.\n\nMake sure test name: test('should display error message after failed login', async ({ page }) => {...});\n\nWe need to ensure test uses correct import: test, expect from '@/fixtures/base'.\n\nAdd test.\n\nWe also need to ensure that the test uses the base fixture, which likely sets up page.\n\nWe need to ensure we don't delete existing test.\n\nThus modify login.spec.ts file.\n\nPotential changes:\n\n- fix typo test.descrbe -> test.describe\n\n- add import for loginSelectors\n\n- add new test\n\nWe must not modify other files.\n\nProceed to produce diff.\n\nWe will output the updated login.spec.ts content.\n\nLet's craft final answer: Provide updated file with modifications.\n\nWe'll include only the file changes.\n\nWe need to ensure we follow commit practice: small change.\n\nLet's produce final.\n</think>\n**File:** `src/tests/login.spec.ts`\n\n```diff\n@@\n-import { test, expect } from '@/fixtures/base';\n-import { LoginAdapter } from '@/adapters/login.adapter';\n-\n-test.descrbe('Login flow', () => {\n-  test('should login with valid credentials', async ({ page }) => {\n-    const login = new LoginAdapter(page);\n-    await login.loginAs('user@example.com', 'password123');\n-    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n-  });\n-});\n+import { test, expect } from '@/fixtures/base';\n+import { LoginAdapter } from '@/adapters/login.adapter';\n+import { loginSelectors } from '@/selectors/login.selectors';\n+\n+test.describe('Login flow', () => {\n+  test('should login with valid credentials', async ({ page }) => {\n+    const login = new LoginAdapter(page);\n+    await login.loginAs('user@example.com', 'password123');\n+    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n+  });\n+\n+  test('should display error message after failed login', async ({ page }) => {\n+    const login = new LoginAdapter(page);\n+    await login.loginAs('invalid@example.com', 'wrongPassword');\n+    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n+  });\n+});\n```",
+  "input_tokens": 1577,
+  "output_tokens": 949,
+  "latency_ms": 19244,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:55:55.427Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline locator string: \"page.locator('[data-testid=\\\"dashboard\\\"]')\"."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses \"page.locator(...)\" with a CSS data-testid selector and includes inline CSS selector \"[data-testid=\\\"dashboard\\\"]\" instead of preferring getByTestId."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\" and does not import from \"@playwright/test\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1248,
+    "output": 196
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

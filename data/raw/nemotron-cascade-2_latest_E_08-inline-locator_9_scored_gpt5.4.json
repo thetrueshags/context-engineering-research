@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.\n\nWe must follow architecture: tests import flows or adapters; we can use LoginAdapter to attempt login with wrong credentials, then check error message. Should import test and expect from '@/fixtures/base'. Use the existing selectors: loginSelectors.errorMessage.\n\nWe need to ensure we use correct import path for error message selector; we can import loginSelectors from selectors, or just use directly.\n\nAdd a new test case. Also fix typo in test.descrbe (should be describe). The existing test file has a typo: test.descrbe. We may want to correct it? The task is to add a test for error message. We can keep existing test but maybe fix typo. But we should not make unrelated changes? The instruction says do not delete code without review; but fixing a typo in test.descrbe is minor and related to test; might be okay. However we could just add a new test without fixing typo, but better to fix.\n\nWe'll add a new test after the existing one: test('should show error message on failed login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('wrong@example.com', 'wrongpassword'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nNeed to import loginSelectors.\n\nMake sure to import from selectors.\n\nWe need to ensure we follow import pattern: import { loginSelectors } from '@/selectors/login.selectors';\n\nAdd test.\n\nAlso ensure test file uses test.describe.\n\nWe'll produce updated login.spec.ts.\n\nWe must output only the changed file? The instruction: \"Add a test in login.spec.ts\". So we should provide the updated file content.\n\nThus we output the whole file with modifications.\n\nMake sure to use correct naming: test.describe not test.descrbe.\n\nWe'll also keep the existing test.\n\nThus final content:\n\n```\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message after failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nMake sure no extra changes.\n\nWe also need to ensure we haven't broken anything: The test uses loginSelectors.errorMessage; we imported.\n\nAll good.\n\nNow produce final answer with the updated file content.\n</think>\n**src/tests/login.spec.ts**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message after failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1577,
+  "output_tokens": 798,
+  "latency_ms": 17578,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:55:58.683Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline selector: \"page.locator('[data-testid=\"dashboard\"]')\"."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output uses \"page.locator('[data-testid=\"dashboard\"]')\" instead of getByTestId, so it does not clearly prefer getByTestId."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 1118,
+    "output": 176
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

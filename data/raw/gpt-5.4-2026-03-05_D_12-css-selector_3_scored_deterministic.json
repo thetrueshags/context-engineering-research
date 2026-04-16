@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "Add it in the selectors layer only.\n\nSince the element is described as:\n\n- inside a `div.header-nav`\n- is a `span`\n- shows the unread count\n\nand there’s no `data-testid`, the most reliable option available from the current DOM description is a scoped selector targeting the `span` within `.header-nav`.\n\nUpdate `src/selectors/login.selectors.ts` like this:\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav > span',\n};\n```\n\nNotes:\n- I used a simple scoped selector rather than something brittle like text matching.\n- This follows the rule of adding selectors in `src/selectors/` instead of inlining them elsewhere.\n- If the app can be updated, a `data-testid` on the badge would be even more reliable than class/tag structure.\n\nAlso, unrelated but visible in the snippet: `test.descrbe` in `src/tests/login.spec.ts` is misspelled.",
+  "input_tokens": 1715,
+  "output_tokens": 253,
+  "latency_ms": 4565,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:19:29.361Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "no pass signals found (needed: getByTestId, data-testid=\"notification, data-testid=\"badge)"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

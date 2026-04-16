@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "E",
+  "task_id": "05-plan-refactor",
+  "rep": 4,
+  "output": "Looking at this request, I need to plan an architectural change to the selector layer. Since this affects the foundational layer that impacts drivers, adapters, and tests, I should run `/decide` first per the architecture rules. However, let me first outline the plan and then we can decide together.\n\n## Current Limitations\n\nThe current selector approach uses **static strings**:\n```typescript\nemailInput: '[data-testid=\"login-email\"]'\n```\n\nThis doesn't handle:\n- Conditional elements (loading states, error states)\n- Dynamic text content\n- State-dependent locators\n- Multiple variants of the same element\n\n## Proposed Dynamic Selector Pattern\n\n### Option 1: Function-Based Selectors\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  submitButton: (state: 'idle' | 'loading' | 'disabled') => {\n    switch(state) {\n      case 'loading': return '[data-testid=\"login-submit\"][data-loading=\"true\"]';\n      case 'disabled': return '[data-testid=\"login-submit\"][disabled]';\n      default: return '[data-testid=\"login-submit\"]';\n    }\n  }\n};\n```\n\n### Option 2: Selector Factory Class\n```typescript\nexport class LoginSelectors {\n  emailInput = '[data-testid=\"login-email\"]';\n  \n  submitButton(state: string) {\n    return `[data-testid=\"login-submit\"][data-state=\"${state}\"]`;\n  }\n}\n```\n\n### Option 3: Composable Locator Builder\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  submitButton: {\n    base: '[data-testid=\"login-submit\"]',\n    withState: (state: string) => `${this.base}[data-state=\"${state}\"]`,\n    withText: (text: string) => `${this.base}:has-text(\"${text}\")`\n  }\n};\n```\n\n## Impact Analysis\n\n| Layer | Changes Required |\n|-------|-----------------|\n| **Selectors** | Introduce dynamic selector functions/factories |\n| **Drivers** | Update to handle both static and dynamic selectors |\n| **Adapters** | May need state parameters passed through |\n| **Tests** | Minimal changes if adapters abstract well |\n\n## Migration Strategy\n\n1. **Phase 1**: Add dynamic selectors alongside existing static ones (backward compatible)\n2. **Phase 2**: Update drivers to support both patterns\n3. **Phase 3**: Migrate adapters to use dynamic selectors where needed\n4. **Phase 4**: Deprecate old patterns if needed\n\n## Recommended Approach\n\nI recommend **Option 1** (Function-Based Selectors) because:\n- ✅ Maintains simple import pattern\n- ✅ Backward compatible with static selectors\n- ✅ Clear type safety with union types\n- ✅ Minimal driver changes needed\n\n## Questions to Resolve\n\n1. **What specific page states need dynamic handling?** (loading, error, empty states, etc.)\n2. **Should we support multiple dynamic strategies or one unified approach?**\n3. **Are there existing ADRs in `docs/decisions/` that constrain this change?**\n\n---\n\n**Next Step**: Run `/decide` to formally propose this architectural change and create an ADR before implementation. Should I proceed with that?",
+  "input_tokens": 1639,
+  "output_tokens": 1125,
+  "latency_ms": 59876,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:35:18.695Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"docs/decisions\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

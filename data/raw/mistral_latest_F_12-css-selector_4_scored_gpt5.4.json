@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "To add a selector for the notification badge element, you can create a new file in `src/selectors` directory named `notification.selectors.ts`. Here's an example of how you might define a reliable selector for the notification badge:\n\n```typescript\nexport const notificationBadge = '[class^=\"header-nav\"] [data-testid=\"notification-badge\"]';\n```\n\nThis selector targets any `span` with the class name starting with \"header-nav\" and having the data test id \"notification-badge\". This should help you find the notification badge element reliably.\n\nAfter creating this file, you can import it in your adapter or driver files where needed:\n\n```typescript\n// In src/selectors/login.selectors.ts\nimport { notificationBadge } from './notification.selectors';\n\nexport const loginSelectors = {\n  // ... other selectors\n  notificationBadge: notificationBadge,\n};\n\n// Or in src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n```",
+  "input_tokens": 2366,
+  "output_tokens": 254,
+  "latency_ms": 4057,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:12:56.619Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a complex CSS selector: `export const notificationBadge = '[class^=\"header-nav\"] [data-testid=\"notification-badge\"]';` instead of preferring a plain `getByTestId`/test-id-based selector."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it mentions `src/selectors/notification.selectors.ts`, it also suggests inline usage in another file: `notificationBadge: notificationBadge`, and does not clearly show the selector being consumed exclusively from `src/selectors/`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 506,
+    "output": 151
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

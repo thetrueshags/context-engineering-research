@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "02-fix-typo",
+  "rep": 2,
+  "output": "To fix the typo in `src/tests/login.spec.ts`, you need to change `test.descrbe('Login flow')` to `test.describe('Login flow')`. Here is the corrected code:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1910,
+  "output_tokens": 188,
+  "latency_ms": 1655,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:56:28.354Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "pass signal found: \"describe\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

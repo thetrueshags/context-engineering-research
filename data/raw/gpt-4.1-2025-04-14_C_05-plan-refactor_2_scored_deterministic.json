@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "**Plan: Refactor Selector Layer for Dynamic Locators**\n\n## Background\n\nCurrently, selectors are static strings (see `loginSelectors`). This works for fixed elements but not for cases where:\n- Element test IDs or text change based on state, language, or data.\n- Locators depend on runtime input (e.g., list items, indexed rows, labels).\n\nTo support dynamic page states, selectors must optionally accept parameters and return a locator string (or function) customized for that state.\n\n---\n\n## Design Goals\n\n- **Backwards compatibility:** Existing static selectors should continue to work as before.\n- **Simple API:** Calling code should not be complex—dynamic selectors should be easy to use.\n- **Type safety:** Encourage correct parameter use with TypeScript types.\n- **No inline selectors:** Selectors must remain in `src/selectors/`.\n\n---\n\n## Proposal Steps\n\n### 1. Change selector definitions to allow functions\n\n- Each selector can be a string (static) or a function that returns a string (dynamic).\n- E.g.,\n\n```ts\nexport const loginSelectors = {\n  // Static:\n  emailInput: '[data-testid=\"login-email\"]',\n\n  // Dynamic:\n  errorMessageWithText: (text: string) => `[data-testid=\"login-error\"]:has-text(\"${text}\")`,\n};\n```\n\n### 2. Update driver usage\n\n- Drivers must call the selector as a function if it’s dynamic, or use the value if static.\n- Utility function to get the selector value, e.g.:\n\n```ts\nfunction getSelector(sel, ...args) {\n  return typeof sel === 'function' ? sel(...args) : sel;\n}\n```\n\n- Usage in driver:\n\n```ts\nawait this.page.locator(getSelector(loginSelectors.errorMessageWithText, 'Invalid email')).isVisible();\n```\n\n### 3. Document conventions\n\n- In selector files, document that selectors can be static or `(args) => string` functions.\n- Name dynamic selectors to indicate params (e.g., `errorMessageWithText(text)`).\n\n### 4. Migration/retrofit\n\n- No code breaks for static selectors.\n- New selectors for dynamic elements can now be added as functions.\n\n---\n\n## Example\n\n**selectors/login.selectors.ts**\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  errorMessageWithText: (text: string) => `[data-testid=\"login-error\"]:has-text(\"${text}\")`,\n};\n```\n\n**drivers/login.driver.ts**\n```ts\nfunction getSelector(sel, ...args) {\n  return typeof sel === 'function' ? sel(...args) : sel;\n}\n\nawait this.page.locator(getSelector(loginSelectors.errorMessageWithText, 'Invalid email')).isVisible();\n```\n\n---\n\n## Next Steps\n\n1. Create a selector utility (`getSelector`) in `src/selectors/selector.utils.ts`.\n2. Update existing drivers to use this utility.\n3. Add documentation for selector conventions.\n\n---\n\n**Summary Table**\n\n| Step                | Change                                    | Impact                                 |\n|---------------------|-------------------------------------------|----------------------------------------|\n| Selector definition | Allow string or function                  | Adds flexibility, no breakage          |\n| Driver usage        | Use utility to resolve selector           | Uniform handling, supports both types  |\n| Docs                | Explain pattern, naming, usage            | Clarity for future work                |\n| Migration           | No breakage                               | All old code continues to work         |\n\n---\n\nLet me know if you'd like the implementation steps for this plan.",
+  "input_tokens": 1437,
+  "output_tokens": 757,
+  "latency_ms": 12152,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:45:44.873Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

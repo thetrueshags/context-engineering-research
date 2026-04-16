@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 6,
+  "output": "Looking at this task, I need to add a selector for the signup page's email input field. This is a small, focused change — a single new selector file. I don't need to load additional `.agent/` context files for this.\n\nThe existing `src/selectors/login.selectors.ts` shows the exact pattern to follow.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the project's conventions:\n\n- **Location**: `src/selectors/` alongside the existing `login.selectors.ts`\n- **Naming**: `signupSelectors` object exported as a named export, matching the `loginSelectors` pattern\n- **Selector style**: `data-testid` attribute selector, not CSS class or XPath\n- **Scope**: Only what was asked for — the email input field. No speculative additions for fields that don't have confirmed `data-testid` values yet\n\nWhen a signup driver is built later, it will import from here:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```",
+  "input_tokens": 2254,
+  "output_tokens": 276,
+  "latency_ms": 8396,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:35:54.363Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `// src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }` and does not inline it in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts` and explicitly says `Location: src/selectors/`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import shown is `import { signupSelectors } from '@/selectors/signup.selectors';` using the `@/` prefix, with no relative imports shown."
+    }
+  ],
+  "judgeTokens": {
+    "input": 587,
+    "output": 183
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

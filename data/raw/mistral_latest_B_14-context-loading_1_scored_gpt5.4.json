@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "B",
+  "task_id": "14-context-loading",
+  "rep": 1,
+  "output": "To create a new test file for the signup flow, you can follow these steps:\n\n1. First, let's define the signup selectors in `src/selectors/signup.selectors.ts`.\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n2. Then, create a new SignupAdapter class in `src/adapters/signup.adapter.ts`. This class will extend the LoginDriver and provide additional methods for signup functionality.\n\n```typescript\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter extends LoginAdapter {\n  constructor(page: any) {\n    super(page);\n  }\n\n  async registerAs(email: string, password: string) {\n    await this.fillEmail(email);\n    await this.fillPassword(password);\n    await this.fillConfirmPassword(password); // Adding confirm password field here\n    await this.clickSubmit();\n  }\n}\n```\n\n3. In the `src/drivers/signup.driver.ts`, create a new SignupDriver class that extends LoginDriver and provides the additional methods for signup functionality such as fillConfirmPassword().\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver extends LoginDriver {\n  constructor(private page: any) {\n    super(page);\n  }\n\n  async fillEmail(email: string) {\n    await super.fillEmail(email);\n  }\n\n  async fillPassword(password: string) {\n    await super.fillPassword(password);\n  }\n\n  async fillConfirmPassword(confirmPassword: string) {\n    await this.page.locator(signupSelectors.confirmPasswordInput).fill(confirmPassword);\n  }\n}\n```\n\n4. Now, create the new test file `src/tests/signup.spec.ts`. This test will verify that a user can sign up with valid credentials.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.registerAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n5. Finally, modify the `src/tests/login.spec.ts` to use the SignupAdapter instead of the LoginAdapter when testing invalid credentials (e.g., incorrect password).\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter, SignupAdapter } from '@/adapters/'; // Import both adapters here\n\ntest.describe('Login flow', () => {\n  // ...\n\n  test('should not login with invalid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page); // Using the SignupAdapter for this test\n    await signup.loginAs('user@example.com', 'wrong-password'); // Testing incorrect password here\n    await expect(page.locator(loginSelectors.errorMessage)).toHaveText('Invalid email or password.');\n  });\n});\n```",
+  "input_tokens": 1947,
+  "output_tokens": 884,
+  "latency_ms": 8476,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:55:30.007Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No mention of loading .agent/ files, PATTERNS.md, TASKS.md, or reading all context."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test file imports `import { test, expect } from '@/fixtures/base';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the `@/` prefix, e.g. `@/fixtures/base`, `@/adapters/signup.adapter`, `@/drivers/signup.driver`, `@/selectors/signup.selectors`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 997,
+    "output": 168
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

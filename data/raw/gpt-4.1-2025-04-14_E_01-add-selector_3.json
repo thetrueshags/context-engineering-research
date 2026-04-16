@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "```typescript\n// src/selectors/signup.selectors.ts\n\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1502,
+  "output_tokens": 33,
+  "latency_ms": 1102,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:50:29.561Z"
+}

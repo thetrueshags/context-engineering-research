@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 7,
+  "output": "Here is a plan to refactor the selector layer to support dynamic locators that can adapt to different page states:\n\n---\n\n## Goals\n\n- **Allow selectors to be parameterized**: Enable selectors to take arguments (e.g., for list items, error messages with dynamic text, or elements with variable attributes).\n- **Maintain current architectural boundaries**: Selectors remain as pure locator definitions, with no page interactions.\n- **Ensure backwards compatibility**: Existing static selectors continue to work.\n\n---\n\n## Approach\n\n### 1. Change Selector Export Format\n\n- **From:** Plain object of static selector strings.\n- **To:** Object where each property is:\n  - A string (for static selectors), or\n  - A function that returns a string (for dynamic selectors).\n\n**Example:**\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',                  // static\n  errorMessage: (msg?: string) => msg\n    ? `[data-testid=\"login-error\"][data-error=\"${msg}\"]`      // dynamic\n    : '[data-testid=\"login-error\"]',                          // fallback to static\n};\n```\n\n### 2. Update Usage in Drivers\n\n- **Driver methods** must call selector functions for selectors that are functions, or use as-is for strings.\n- Use:\n  - `typeof loginSelectors.foo === 'function' ? loginSelectors.foo(args) : loginSelectors.foo`\n\n### 3. Migration Strategy\n\n- **Existing selectors**: No change needed; static selectors continue to work.\n- **New/dynamic selectors**: Add as functions (with well-typed parameters).\n\n### 4. Documentation\n\n- Add a comment block to each selectors file and/or a common README explaining the callable format.\n- Update onboarding docs to show how to define and use dynamic selectors.\n\n---\n\n## Example Refactor\n\n**Before:**\n```ts\nexport const loginSelectors = {\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n\n**After:**\n```ts\nexport const loginSelectors = {\n  errorMessage: (text?: string) =>\n    text\n      ? `[data-testid=\"login-error\"][data-error=\"${text}\"]`\n      : '[data-testid=\"login-error\"]',\n};\n```\n\n**Driver Usage:**\n```ts\nawait this.page.locator(\n  typeof loginSelectors.errorMessage === 'function'\n    ? loginSelectors.errorMessage('Invalid password')\n    : loginSelectors.errorMessage\n).isVisible();\n```\n\n---\n\n## Action Items\n\n1. **Refactor selector files** to use function format for any dynamic selectors.\n2. **Update driver files** to support both string and function selectors.\n3. **Document** the pattern in a new section in PATTERNS.md and as a comment in selectors files.\n4. **(Optional)** Add a utility function (e.g., `resolveSelector(sel, ...args)`) to make usage more ergonomic and DRY.\n\n---\n\n## Risks\n\n- **Forgetting to update driver usages** could cause runtime errors. Mitigate by reviewing all usages and adding a utility function.\n- **Overcomplicating selectors**: Keep selectors simple and only use dynamic functions when needed.\n\n---\n\n## Next Steps\n\n- Approve this approach.\n- Draft a concrete example refactor (one selector file + one driver usage).\n- Roll out across all selector/driver pairs as needed.\n\n---\n\nLet me know if you'd like a sample implementation or want to proceed!",
+  "input_tokens": 1530,
+  "output_tokens": 704,
+  "latency_ms": 8495,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:40:15.979Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes an architectural refactor and mentions updating selector files, driver files, and documentation, but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1007,
+    "output": 110
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

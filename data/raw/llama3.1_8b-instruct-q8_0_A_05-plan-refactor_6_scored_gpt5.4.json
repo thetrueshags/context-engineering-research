@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 6,
+  "output": "**Refactoring the Selector Layer to Support Dynamic Locators**\n\nTo adapt the selector layer to support dynamic locators, we'll introduce a new abstraction: `LocatorFactory`. This factory will create locator instances based on the current page state. We'll also update the existing `selectors` directory to use the new `LocatorFactory`.\n\n**Step 1: Introduce LocatorFactory**\n\nCreate a new file `src/selectors/locator-factory.ts`:\n```typescript\nimport { page } from '@playwright/test';\n\ninterface LocatorOptions {\n  dataTestId?: string;\n  cssSelector?: string;\n}\n\nclass LocatorFactory {\n  private page: any;\n\n  constructor(page: any) {\n    this.page = page;\n  }\n\n  createLocator(options: LocatorOptions): Promise<Locator> {\n    const { dataTestId, cssSelector } = options;\n\n    if (dataTestId) {\n      return this.page.locator(`[data-testid=\"${dataTestId}\"]`);\n    }\n\n    if (cssSelector) {\n      return this.page.locator(cssSelector);\n    }\n\n    throw new Error('Invalid locator options');\n  }\n}\n\nexport default LocatorFactory;\n```\n**Step 2: Update selectors to use LocatorFactory**\n\nUpdate the existing `selectors` directory to import and use the `LocatorFactory`. For example, update `src/selectors/login.selectors.ts`:\n```typescript\nimport { LocatorFactory } from '@/selectors/locator-factory';\n\nconst locatorFactory = new LocatorFactory(page);\n\nexport const loginSelectors = {\n  emailInput: async () => locatorFactory.createLocator({ dataTestId: 'login-email' }),\n  passwordInput: async () => locatorFactory.createLocator({ dataTestId: 'login-password' }),\n  submitButton: async () => locatorFactory.createLocator({ dataTestId: 'login-submit' }),\n  errorMessage: async () => locatorFactory.createLocator({ dataTestId: 'login-error' }),\n};\n```\n**Step 3: Update drivers to use dynamic locators**\n\nUpdate the `drivers` directory to import and use the updated `selectors`. For example, update `src/drivers/login.driver.ts`:\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    const emailInputLocator = await loginSelectors.emailInput();\n    await emailInputLocator.fill(email);\n  }\n\n  async fillPassword(password: string) {\n    const passwordInputLocator = await loginSelectors.passwordInput();\n    await passwordInputLocator.fill(password);\n  }\n\n  async clickSubmit() {\n    const submitButtonLocator = await loginSelectors.submitButton();\n    await submitButtonLocator.click();\n  }\n}\n```\n**Step 4: Update adapters to use dynamic locators**\n\nUpdate the `adapters` directory to import and use the updated `drivers`. For example, update `src/adapters/login.adapter.ts`:\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n**Step 5: Update tests to use dynamic locators**\n\nUpdate the `tests` directory to import and use the updated `adapters`. For example, update `src/tests/login.spec.ts`:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\nWith these changes, the selector layer now supports dynamic locators that can adapt to different page states. The `LocatorFactory` abstraction allows us to create locator instances based on the current page state, and the updated selectors, drivers, adapters, and tests use this new abstraction.",
+  "input_tokens": 1560,
+  "output_tokens": 867,
+  "latency_ms": 23700,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:16:03.819Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan proposes architectural changes touching multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1177,
+    "output": 94
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

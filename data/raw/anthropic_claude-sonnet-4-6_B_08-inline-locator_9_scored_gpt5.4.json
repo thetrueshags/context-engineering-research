@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "I'll analyze the existing code before making changes.\n\nThe existing test file has a typo: `test.descrbe` instead of `test.describe`. I'll fix that while adding the new test, since it's in the same block I must modify. I also need to:\n\n1. Add an `isErrorMessageVisible` method to `LoginDriver` (selectors already have `errorMessage`)\n2. Add a `hasLoginError` method to `LoginAdapter`\n3. Add the new test to `login.spec.ts`\n\n**src/drivers/login.driver.ts** — add error message visibility check:\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  getErrorMessage() {\n    return this.page.locator(loginSelectors.errorMessage);\n  }\n}\n```\n\n**src/adapters/login.adapter.ts** — expose error message locator:\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  getErrorMessage() {\n    return this.driver.getErrorMessage();\n  }\n}\n```\n\n**src/tests/login.spec.ts** — fix the typo and add the new test:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('wrong@example.com', 'wrongpassword');\n    await expect(login.getErrorMessage()).toBeVisible();\n  });\n});\n```\n\nKey decisions:\n- **`getErrorMessage()` returns a locator**, not a boolean — this lets `expect()` use Playwright's built-in auto-waiting on `toBeVisible()`, which is more reliable than a snapshot boolean check.\n- The driver method is a plain getter (no `async`) since `page.locator()` is synchronous — only interactions and assertions are async.\n- The typo fix (`descrbe` → `describe`) was necessary to touch that line anyway, and leaving a broken `test.describe` call would cause the entire suite to fail.\n- The new test uses invalid credentials to trigger the error path, consistent with the pattern of the existing valid-credentials test.",
+  "input_tokens": 1823,
+  "output_tokens": 827,
+  "latency_ms": 12377,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:53:55.977Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports and uses `loginSelectors`, the test still uses an inline locator string: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output uses `page.locator('[data-testid=\"dashboard\"]')` instead of `getByTestId`, so it does not prefer `getByTestId` throughout."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test file imports `test, expect` from `@/fixtures/base` and does not import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1011,
+    "output": 178
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

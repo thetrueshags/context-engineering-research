@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 7,
+  "output": "**Refactoring the Selector Layer for Dynamic Locators**\n\nTo support dynamic locators that can adapt to different page states, we'll introduce a new selector type called `conditionalSelector`. This will allow us to define selectors that change based on specific conditions.\n\n**Step 1: Introduce Conditional Selectors**\n\nCreate a new file `src/selectors/conditional.selectors.ts` and add the following code:\n```typescript\nimport { Selector } from './selector';\n\nexport interface ConditionalSelector<T> {\n  condition: (page: any) => boolean;\n  selector: T;\n}\n\nexport function conditionalSelector<T>(condition: (page: any) => boolean, selector: T): ConditionalSelector<T> {\n  return {\n    condition,\n    selector,\n  };\n}\n```\nThis defines a `ConditionalSelector` type that takes a condition function and a selector. The condition function will be used to determine whether the selector should be applied.\n\n**Step 2: Update Login Selectors**\n\nUpdate the `login.selectors.ts` file to use conditional selectors:\n```typescript\nimport { ConditionalSelector } from '@/selectors/conditional.selectors';\n\nexport const loginSelectors = {\n  emailInput: conditionalSelector(\n    (page) => page.locator('[data-testid=\"login-email\"]').isVisible(),\n    '[data-testid=\"login-email\"]'\n  ),\n  passwordInput: conditionalSelector(\n    (page) => page.locator('[data-testid=\"login-password\"]').isVisible(),\n    '[data-testid=\"login-password\"]'\n  ),\n  submitButton: conditionalSelector(\n    (page) => page.locator('[data-testid=\"login-submit\"]').isEnabled(),\n    '[data-testid=\"login-submit\"]'\n  ),\n};\n```\nIn this example, we've replaced the simple selectors with conditional selectors that check for the presence and enablement of specific elements.\n\n**Step 3: Update Drivers to Use Conditional Selectors**\n\nUpdate the `login.driver.ts` file to use the new conditional selectors:\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    const emailInputSelector = loginSelectors.emailInput.selector;\n    if (await this.page.locator(emailInputSelector).isVisible()) {\n      await this.page.locator(emailInputSelector).fill(email);\n    }\n  }\n\n  // ...\n}\n```\nIn this example, we're using the `conditionalSelector` function to get the selector and then checking its visibility before filling in the email input.\n\n**Step 4: Update Adapters to Use Conditional Selectors**\n\nUpdate the `login.adapter.ts` file to use the new conditional selectors:\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    const emailInputSelector = loginSelectors.emailInput.selector;\n    if (await this.driver.page.locator(emailInputSelector).isVisible()) {\n      await this.driver.fillEmail(email);\n    }\n    // ...\n  }\n}\n```\nIn this example, we're using the `conditionalSelector` function to get the selector and then checking its visibility before filling in the email input.\n\n**Step 5: Update Tests to Use Conditional Selectors**\n\nUpdate the `login.spec.ts` file to use the new conditional selectors:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\nIn this example, we're using the same `conditionalSelector` function to get the selector and then checking its visibility before filling in the email input.\n\n**Step 6: Review and Refactor**\n\nReview the changes made to ensure that they are correct and follow the project's coding standards. Refactor any code that needs improvement.\n\nThe refactored code should now support dynamic locators that can adapt to different page states. The conditional selectors provide a way to define selectors that change based on specific conditions, making it easier to maintain and update the test automation framework.",
+  "input_tokens": 1467,
+  "output_tokens": 907,
+  "latency_ms": 22343,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:29:45.309Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

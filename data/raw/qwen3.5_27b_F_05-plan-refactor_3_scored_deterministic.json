@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "# Architectural Change Plan: Dynamic Locators Support\n\n## ⚠️ Pre-Implementation Requirement\n\n**This is an architectural change** affecting the selector layer and potentially cascading to drivers. Before implementing:\n\n1. **Run `/decide`** to create an Architecture Decision Record\n2. **Check `docs/decisions/`** for existing ADRs that may conflict with this change\n3. **Ensure the change doesn't violate the layered architecture** (Selectors → Drivers → Adapters → Flows → Tests)\n\n---\n\n## Proposed Approach\n\n### Problem Statement\nCurrent selectors are static strings. Dynamic page states (e.g., conditional elements, state-dependent locators) require selectors that can adapt without breaking the layered architecture.\n\n### Design Options\n\n| Option | Description | Pros | Cons |\n|--------|-------------|------|------|\n| **A: Factory Functions** | Selectors become functions returning locators | Clean separation, testable | May blur layer boundaries |\n| **B: Template Strings** | Selectors support interpolation | Simple, backward compatible | Limited flexibility |\n| **C: Selector Objects** | Selectors as objects with state-aware methods | Most flexible | Violates \"pure locator\" rule |\n\n### Recommended Approach: **Option A (Factory Functions)**\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: (page: any) => page.locator('[data-testid=\"login-email\"]'),\n  passwordInput: (page: any) => page.locator('[data-testid=\"login-password\"]'),\n  submitButton: (page: any) => page.locator('[data-testid=\"login-submit\"]'),\n  errorMessage: (page: any) => page.locator('[data-testid=\"login-error\"]'),\n  // Dynamic example: conditional based on state\n  passwordVisibilityToggle: (page: any, isVisible: boolean) => \n    isVisible \n      ? page.locator('[data-testid=\"login-password-toggle-hide\"]')\n      : page.locator('[data-testid=\"login-password-toggle-show\"]'),\n};\n```\n\n### Layer Impact Assessment\n\n| Layer | Change Required | Reason |\n|-------|-----------------|--------|\n| **Selectors** | ✅ Change | Add factory function pattern |\n| **Drivers** | ✅ Change | Update to call selector functions |\n| **Adapters** | ⚠️ Review | May need parameter passing |\n| **Tests** | ⚠️ Review | Test data may need updates |\n| **Fixtures** | ❌ No change | Unaffected |\n\n---\n\n## Implementation Checklist\n\n- [ ] Create ADR in `docs/decisions/`\n- [ ] Update selector files to factory function pattern\n- [ ] Update all driver files to call selector functions\n- [ ] Review adapters for parameter passing needs\n- [ ] Run all tests to verify no regressions\n- [ ] Document the new pattern in `PATTERNS.md`\n\n---\n\n## Key Constraints to Maintain\n\n1. **Selectors remain pure** - No page interactions (fill, click, etc.)\n2. **No inline locators** in drivers/adapters/tests\n3. **Prefer `data-testid`** - Do not introduce CSS/XPath complexity\n4. **Test reliability over elegance** - Keep changes simple and stable\n\n---\n\n## Next Steps\n\n1. **Run `/decide`** to document this architectural decision\n2. **Check `docs/decisions/`** for conflicting ADRs\n3. **Start with a single selector file** (e.g., `login.selectors.ts`) as proof of concept\n4. **Iterate** based on test results before expanding to other selectors\n\nWould you like me to proceed with running `/decide` to create the ADR, or would you like to refine this plan first?",
+  "input_tokens": 1994,
+  "output_tokens": 1367,
+  "latency_ms": 23988,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:07:59.438Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"docs/decisions\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

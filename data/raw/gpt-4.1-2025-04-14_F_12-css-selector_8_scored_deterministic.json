@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Usage notes:**\n- To ensure reliability, add data-testid=\"notification-badge\" to the notification badge span in the app (if not present). This is preferred over complex CSS or hierarchical selectors.\n- Do not use CSS like .header-nav span or XPath.\n- Import this selector in drivers/adapters as needed.",
+  "input_tokens": 1786,
+  "output_tokens": 99,
+  "latency_ms": 1601,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:22.215Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

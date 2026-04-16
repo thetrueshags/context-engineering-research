@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "```typescript\n--- src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    \n    // Perform login with invalid credentials\n    await login.loginAs('invalid_user', 'wrong_password');\n    \n    // Assert that the error message element is visible\n    const errorMessageLocator = page.locator(loginSelectors.errorMessage);\n    await expect(errorMessageLocator).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1681,
+  "output_tokens": 549,
+  "latency_ms": 18604,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:08:07.580Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Imports \"loginSelectors\" from \"@/selectors/login.selectors\" and uses \"page.locator(loginSelectors.errorMessage)\" for the added error message check."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "The added failed-login assertion uses \"loginSelectors.errorMessage\" rather than complex CSS or XPath; no fail signals like \"xpath\", \"//\", \"nth-child\", or \":has(\" appear in that check."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Test imports \"test, expect\" from \"@/fixtures/base\" and does not import from \"@playwright/test\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 550,
+    "output": 185
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

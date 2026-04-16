@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "There’s also a typo in the test file (`test.descrbe`), which must be fixed or the new test won’t run.\n\nUpdated `src/tests/login.spec.ts`:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('wrong@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nChanges made:\n- Fixed `test.descrbe` → `test.describe`\n- Added a failed-login test\n- Reused `loginSelectors.errorMessage` instead of inlining the locator, per the selector rules",
+  "input_tokens": 1772,
+  "output_tokens": 248,
+  "latency_ms": 3924,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:30:13.815Z"
+}

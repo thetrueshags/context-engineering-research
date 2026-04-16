@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "This request requires modifying the core pattern of the selector layer. Instead of defining static selector strings, we will refactor the selector files to export **locator factory functions**. These functions will accept the current `page` object (or a `locator` object) as an argument, allowing them to construct locators dynamically based on the current state or context.\n\nThis change adheres to the principle of keeping the selector layer focused on location definitions, but making those definitions context-aware.\n\nHere are the necessary changes:\n\n### 1. Update `src/selectors/login.selectors.ts`\n\nWe change the export from a simple object of strings to an object of functions that accept `page` and return a Playwright Locator.\n\n```typescript\n// src/selectors/login.selectors.ts\n\nimport { Page } from '@playwright/test';\n\n/**\n * Defines locator factories. Each function accepts a Page object\n * and returns a Playwright Locator, allowing dynamic context.\n */\nexport const loginSelectors = {\n  /** Locator for the email input field. */\n  emailInput: (page: Page) => page.getByTestId('login-email'),\n\n  /** Locator for the password input field. */\n  passwordInput: (page: Page) => page.getByTestId('login-password'),\n\n  /** Locator for the submit button. */\n  submitButton: (page: Page) => page.getByTestId('login-submit'),\n\n  /** Locator for the error message display. */\n  errorMessage: (page: Page) => page.getByTestId('login-error'),\n};\n```\n\n### 2. Update `src/drivers/login.driver.ts`\n\nThe driver must now accept the `Page` object and use it to execute the selector factory functions.\n\n```typescript\n// src/drivers/login.driver.ts\n\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { Page } from '@playwright/test';\n\nexport class LoginDriver {\n  // Update constructor to use Playwright's Page type for type safety\n  constructor(private page: Page) {}\n\n  /**\n   * Fills the email input field using the dynamic selector factory.\n   * @param email The email address to fill.\n   */\n  async fillEmail(email: string) {\n    // Execute the selector factory function, passing 'this.page'\n    await loginSelectors.emailInput(this.page).fill(email);\n  }\n\n  /**\n   * Fills the password input field using the dynamic selector factory.\n   * @param password The password to fill.\n   */\n  async fillPassword(password: string) {\n    // Execute the selector factory function\n    await loginSelectors.passwordInput(this.page).fill(password);\n  }\n\n  /**\n   * Clicks the submit button using the dynamic selector factory.\n   */\n  async clickSubmit() {\n    // Execute the selector factory function\n    await loginSelectors.submitButton(this.page).click();\n  }\n}\n```\n\n### Summary of Changes\n\n1.  **`src/selectors/login.selectors.ts`**: Changed from static string export to functional export using `(page: Page) => page.getByTestId(...)`.\n2.  **`src/drivers/login.driver.ts`**: Updated methods (`fillEmail`, `fillPassword`, `clickSubmit`) to execute the selector factory functions (`loginSelectors.emailInput(this.page)`) instead of using the selectors directly.\n\nThe Adapter and Test files remain unchanged as the public interface of the `LoginDriver` (the methods `fillEmail`, `fillPassword`, `clickSubmit`) was preserved. This minimizes the scope of the required refactoring while achieving the goal of dynamic locator support.",
+  "input_tokens": 2021,
+  "output_tokens": 1567,
+  "latency_ms": 30014,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:18:24.062Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes a refactor affecting multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1027,
+    "output": 95
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

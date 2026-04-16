@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "I will add a new file, `src/selectors/signup.selectors.ts`, to define the new selector, following the `src/selectors/` layer pattern.\n\n### Changes\n\n**File: `src/selectors/signup.selectors.ts`**\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  // Add other signup selectors here as they become available\n};\n```\n\n### Explanation\n\nA new dedicated selector file (`signup.selectors.ts`) was created to house the selectors for the signup page. This adheres to the `src/selectors/` pattern and ensures that locators are centralized, keeping the `src/drivers/` and `src/adapters/` layers clean of raw CSS/test-id strings.\n\nWhen the corresponding driver and adapter are implemented, they will import from this new file.",
+  "input_tokens": 2028,
+  "output_tokens": 441,
+  "latency_ms": 8585,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:16:33.134Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/drivers/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

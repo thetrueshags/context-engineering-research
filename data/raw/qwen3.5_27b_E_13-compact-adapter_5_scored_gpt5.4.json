@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "E",
+  "task_id": "13-compact-adapter",
+  "rep": 5,
+  "output": "I'll add the `loginAndVerifyDashboard` method to the login adapter. First, I need to add the dashboard selector, then update the adapter.\n\n```typescript\n--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]',\n};\n```\n\n```typescript\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(private page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    await this.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' });\n  }\n}\n```\n\nThe implementation:\n1. **Added `dashboard` selector** to `login.selectors.ts` for the dashboard element\n2. **Added `loginAndVerifyDashboard` method** to `LoginAdapter` that:\n   - Calls the existing `loginAs` method (DRY principle)\n   - Uses `waitFor({ state: 'visible' })` for efficient waiting (better than `toBeVisible()` which may retry)\n   - Follows the layered architecture by using selectors, not inlining locators\n\nThis is efficient because `waitFor` returns immediately if the element is already visible, and only waits if needed.",
+  "input_tokens": 1644,
+  "output_tokens": 906,
+  "latency_ms": 86564,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:54:24.032Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit awaited steps: \"await this.loginAs(email, password);\" and \"await this.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' });\" with no Promise.all or .then("
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter imports and uses selectors directly: \"import { loginSelectors } from '@/selectors/login.selectors';\" and \"this.page.locator(loginSelectors.dashboard)\" instead of going through the driver layer"
+    }
+  ],
+  "judgeTokens": {
+    "input": 682,
+    "output": 142
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

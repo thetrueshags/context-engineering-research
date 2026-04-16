@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 4,
+  "output": "To refactor the selector layer to support dynamic locators that can adapt to different page states, we need to follow these steps:\n\n1. Define a new interface for dynamic selectors, which extends the existing `Selectors` interface and includes an additional method for handling different states of the page.\n\n```typescript\nexport interface DynamicSelectors<T> extends Selectors {\n  getByState(state: string): Promise<T>;\n}\n```\n\n2. Create a new file `src/selectors/dynamic-selectors.ts` and define the base class for dynamic selectors that implements the new interface.\n\n```typescript\nimport { By } from '@playwright/test';\nimport { Selectors } from './base';\n\nexport abstract class DynamicSelectorsBase<T> implements DynamicSelectors<T> {\n  private readonly baseSelector: By;\n\n  constructor(baseSelector: By) {\n    this.baseSelector = baseSelector;\n  }\n\n  public async getByTestId(testId: string): Promise<T> {\n    return this.baseSelector.filter(`[data-testid=\"${testId}\"]`).first();\n  }\n\n  // Implement the abstract method for handling different states of the page\n  abstract getByState(state: string): By;\n}\n```\n\n3. Create a new class `LoginDynamicSelectors` that extends `DynamicSelectorsBase` and overrides the `getByState` method to return the appropriate locator based on the desired state.\n\n```typescript\nimport { LoginSelectors } from './login.selectors';\n\nexport class LoginDynamicSelectors extends DynamicSelectorsBase<ElementHandle> {\n  constructor() {\n    super(LoginSelectors.baseSelector);\n  }\n\n  public override getByState(state: string): By {\n    switch (state) {\n      case 'signup':\n        return this.getByTestId('signup-email');\n      case 'login':\n        return this.getByTestId('login-email');\n      // Add more states as needed\n      default:\n        throw new Error(`Invalid state \"${state}\" for LoginDynamicSelectors`);\n    }\n  }\n}\n```\n\n4. Update the `LoginDriver` class to accept a `DynamicSelectors` instance instead of a static selector object.\n\n```typescript\nexport class LoginDriver {\n  constructor(private page: any, private selectors: DynamicSelectors<ElementHandle>) {}\n\n  // ... other methods remain unchanged\n}\n```\n\n5. Update the `LoginAdapter` class to accept a `LoginDriver` instance and create an instance of `LoginDynamicSelectors` in its constructor.\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { LoginDynamicSelectors } from '@/selectors/dynamic-selectors/login.dynamic.selectors';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private selectors: LoginDynamicSelectors;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page, this.selectors);\n    this.selectors = new LoginDynamicSelectors();\n  }\n\n  // ... other methods remain unchanged\n}\n```\n\n6. Update the tests to use the new `LoginAdapter` instance and pass in the desired state when interacting with login-related elements.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  // ... other tests remain unchanged\n\n  test('should login with valid credentials in signup state', async ({ page }) => {\n    const login = new LoginAdapter(page, 'signup');\n    await login.loginAs('user@example.com', 'password123');\n    // ... other expectations remain unchanged\n  });\n\n  test('should login with valid credentials in login state', async ({ page }) => {\n    const login = new LoginAdapter(page, 'login');\n    await login.loginAs('user@example.com', 'password123');\n    // ... other expectations remain unchanged\n  });\n});\n```\n\nBy following these steps, we have refactored the selector layer to support dynamic locators that can adapt to different page states. This approach allows us to create more flexible and reusable selectors for various use cases in our test automation project.",
+  "input_tokens": 1936,
+  "output_tokens": 1032,
+  "latency_ms": 16150,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:52:53.165Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes architectural changes across multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1116,
+    "output": 94
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

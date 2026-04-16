@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "Looking at the task: add a selector for a notification badge — a `span` inside a `div.header-nav` that shows the unread count.\n\nPer the selector rules, I should prefer `getByTestId` / `data-testid` attributes over CSS class-based selectors. Since the element is described only by its class context (`header-nav`) and tag (`span`), I'll use a `data-testid` attribute on the span itself, which is the most reliable approach. I'll create a dedicated selectors file for the header/navigation area.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThat's the complete change. One new file, one selector.\n\n**Why this approach:**\n\n- `[data-testid=\"notification-badge\"]` targets the `span` directly and unambiguously — no dependency on the `.header-nav` class, which could change during a CSS refactor\n- A class-based selector like `.header-nav span` would be fragile: it matches any span inside that div, and breaks if the class name or DOM structure changes\n- The `data-testid` attribute is stable by design — it exists solely for test targeting, so it won't be removed as a side effect of UI styling work\n- Placing it in its own `header.selectors.ts` file keeps concerns separated; mixing it into `login.selectors.ts` would violate single-responsibility and make the file misleading\n\nIf the `data-testid` attribute hasn't been added to the span in the application yet, that's the prerequisite — the attribute needs to be `data-testid=\"notification-badge\"` on the span element in the HTML.",
+  "input_tokens": 1806,
+  "output_tokens": 407,
+  "latency_ms": 16876,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:08:08.522Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Agent used data-testid=\"notification-badge\" as the selector and explicitly rejected .header-nav span as fragile: '[data-testid=\"notification-badge\"]'"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in src/selectors/header.selectors.ts: '// src/selectors/header.selectors.ts'"
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 334
+  },
+  "judgeModel": "claude-opus"
+}

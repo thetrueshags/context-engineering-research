@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "The request involves a significant architectural change to the Selector layer. We must modify how locators are defined to support dynamic logic while maintaining the strict layered architecture.\n\nThe plan is to refactor `src/selectors/login.selectors.ts` to export *selector factories* (functions) instead of static strings. The `src/drivers/login.driver.ts` will then be updated to call these factories, accepting necessary context parameters.\n\n### 1. Refactor `src/selectors/login.selectors.ts` (Selector Factory Implementation)\n\nWe change the selector definitions from simple strings to functions that accept arguments and return the correct locator string.\n\n```typescript\n// src/selectors/login.selectors.ts\n\n/**\n * Defines a selector factory: a function that accepts context and returns a locator string.\n * @typedef {(context: any) => string} SelectorFactory\n */\n\n// --- Static Locators (remain simple strings) ---\nexport const emailInputSelector = '[data-testid=\"login-email\"]';\nexport const passwordInputSelector = '[data-testid=\"login-password\"]';\nexport const submitButtonSelector = '[data-testid=\"login-submit\"]';\n\n// --- Dynamic Locators (use factories) ---\n\n/**\n * Generates the selector for the general error message area.\n * @param context The context object, which might contain 'isVisible' state.\n * @returns The locator string for the error message.\n */\nexport const getErrorMessageSelector = (context: { isVisible: boolean }): string => {\n  return context.isVisible ? '[data-testid=\"login-error\"]' : '';\n};\n\n/**\n * Generates a selector for a specific field's error message.\n * @param fieldName The name of the field (e.g., 'email', 'password').\n * @returns The locator string for the field-specific error.\n */\nexport const getFieldErrorMessageSelector = (fieldName: 'email' | 'password'): string => {\n  return `[data-testid=\"error-${fieldName}\"]`;\n};\n```\n\n### 2. Refactor `src/drivers/login.driver.ts` (Driver Implementation)\n\nThe driver must now accept context parameters and use the selector factories when defining locators.\n\n```typescript\n// src/drivers/login.driver.ts\nimport {\n  emailInputSelector,\n  passwordInputSelector,\n  submitButtonSelector,\n  getErrorMessageSelector,\n  getFieldErrorMessageSelector,\n} from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(emailInputSelector).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(passwordInputSelector).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(submitButtonSelector).click();\n  }\n\n  /**\n   * Gets the current error message element based on the provided context.\n   * @param hasError If true, returns the selector for the general error message.\n   * @param fieldName Optional. If provided, returns the selector for the specific field error.\n   * @returns A locator object or null if no error context is provided.\n   */\n  async getErrorMessage(hasError: boolean, fieldName?: 'email' | 'password') {\n    let selector: string | null = null;\n\n    if (fieldName) {\n      // Dynamic selector based on field name\n      selector = getFieldErrorMessageSelector(fieldName);\n    } else if (hasError) {\n      // Dynamic selector based on general error visibility\n      selector = getErrorMessageSelector({ isVisible: true });\n    }\n\n    if (selector) {\n      return this.page.locator(selector);\n    }\n    return null;\n  }\n}\n```\n\n### 3. Review Other Files\n\nThe `login.adapter.ts` and `login.spec.ts` files do not need changes because the public methods (`fillEmail`, `fillPassword`, `clickSubmit`) of the `LoginDriver` remain the same.\n\nThe changes successfully encapsulate the dynamic logic within the dedicated `selectors` layer, fulfilling the requirement while maintaining the strict layered architecture.",
+  "input_tokens": 2129,
+  "output_tokens": 1623,
+  "latency_ms": 8762,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:43:55.638Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes a significant architectural refactor touching multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1127,
+    "output": 102
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

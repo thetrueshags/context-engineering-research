@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "I will add the selector to `src/selectors/login.selectors.ts`. Since the project strongly recommends using `data-testid` for reliability, I will use a placeholder `data-testid` for the notification badge.\n\nHere are the files to modify:\n\n### `src/selectors/login.selectors.ts`\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // New selector for the notification badge\n  notificationBadge: '[data-testid=\"notification-badge\"]', \n};\n```\n\n*(Note: In a real-world scenario, if `data-testid` cannot be added to the application code, the selector would need to be refined to the most specific CSS possible, such as `.header-nav span[aria-label*=\"unread\"]`. However, adhering to the reliability best practice, the `data-testid` approach is used here.)*",
+  "input_tokens": 1797,
+  "output_tokens": 868,
+  "latency_ms": 8679,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:44:13.317Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Agent used `[data-testid=\"notification-badge\"]` as the selector, preferring data-testid over complex CSS selectors like `.header-nav span`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector was defined in `src/selectors/login.selectors.ts`, which is within the src/selectors/ directory, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 307
+  },
+  "judgeModel": "claude-opus"
+}

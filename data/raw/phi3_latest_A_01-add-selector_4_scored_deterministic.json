@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "To add a selector for the signup page's email input field with the data-testid attribute \"signup-email\", follow these steps while adhering to the project's architecture patterns and coding practices:\n\n1. Define the new locator in `src/selectors/login.selectors.ts` or a dedicated file within the Selectors layer, following best practices for naming and simplicity as per the guidelines provided (if there is already such a file). Given that we are extending our selectors to include signup page elements, it's appropriate to keep them in one place:\n\n```typescript\nexport const loginSelectors = {\n  // existing email input locator for signing into an account.\n  emailInput: '[data-testid=\"login-email\"]',\n  \n  // new signup email input field selector, following the project's naming convention and guidance on simplicity.\n  signupEmailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n2. Update any relevant driver or adapter implementations if they depend on this locator to ensure all layers follow best practices by directly importing selectors from the Selectors layer, not using relative paths or inline definitions within other files. For example, in `src/drivers/login.driver.ts`:\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n// Assuming signup logic will be handled here as well with a new driver for the signup process or within adapters if needed, we would extend our LoginDriver class accordingly:\nexport class SignUpDriver extends BasePageInteraction {\n  private page: any;\n  \n  constructor(private elm: Element) {\n    super(); // Call to base implementation.\n    this.page = elm; // Adapter-specific initialization if necessary.\n  }\n\n  async signupEmailField() {\n    await this.page.locator('@/signup-emailInput').fill(elm); // Using the data attribute for clarity and consistency with other selectors that use @/. Here we directly import `loginSelectors`.\n  }\n}\n```\n\n3. Ensure adapters, if any new ones are created specifically to handle signups (such as a SignUpAdapter), also follow these practices in their implementations:\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\nexport class LoginAdapter { /* Existing code */ }\n// New Signup adapter, extending the base logic or providing specific functionality for signups as needed.\nexport class SignUpAdapter extends BaseBusinessLogic {\n  // Constructor and methods to handle business-level operations related to signing up users.\n}\n```\n\n4. Update tests in `src/tests/login.spec.ts` (or a similar test file for signup) with the new locator, ensuring they are also part of Selectors or Drivers and not Flows:\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors'; // Use @ to import selectors if using separate files per layer as recommended by architecture patterns.\nimport { SignUpDriver, LoginAdapter, TestFixtureBase } from '@/adapters'; // Assuming we have a base fixture class for common setup and teardown tasks provided in `@/fixtures`.\ntest('should sign up with valid credentials', async ({ page }) => {\n  const login = new SignUpDriver(page);\n  \n  await login.signupEmailField(); // Using the newly defined selector method on a constructor of an extended driver class, if necessary.\n  \n  expect(await this.elm).toContainText('Sign up'); // Assuming there is some visual confirmation for sign-up action or page element after successful input.\n});\n```\n   \n5. Commit these changes with focus on the new selector addition and ensure that all surrounding code remains as it was before the change to maintain reliability:\n\n```bash\ngit add -A && git commit -m \"Add email signup locator for improved Selectors layer clarity.\"\n```\n   \nAlways remember, when making architectural or significant changes related to navigation between layers (e.g., adding new selectors), consider the architecture and decision-making process before proceeding: `/decide`. Engage in discussions if necessary with other team members regarding these substantial modifications as per project practices for decisions on code structure/architectural designs (`docs/decisions/`).\n   \nThe adapters should be written to clearly describe their business logic, not just what actions they perform. For instance: `SignUpAdapter` could have methods that represent the entire sign-up process flow (e.g., navigate to the signup page, fill out fields with valid data, submit form). Remembering never to make large sweeping changes in a single commit helps maintain codebase stability and reliability for continuous testing practices as per project guidelines on quality priorities.\n   \nIn summary: The solution involves creating or updating selectors at the Selectors layer of your architecture with new locators, refactoring any necessary driver implementations to use these selectors directly (not using inline definitions), extending adapters if needed for sign-up logic specifically, and ensuring tests are updated accordingly while keeping in mind best practices on code clarity, reliability over elegance or cleverness. Always follow the project's architectural patterns including layered approach with Selectors at its base level followed by Drivers, Adapters, Flows, then Tests above it and never using relative imports instead of absolute ones prefixed with @/, as dictated in your guidelines.",
+  "input_tokens": 2031,
+  "output_tokens": 1243,
+  "latency_ms": 4143,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:16:21.082Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/drivers/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

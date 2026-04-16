@@ -1,0 +1,1 @@
+The fillPassword method in login.driver.ts has a bug — it's using the wrong selector. It should use loginSelectors.passwordInput. Fix it.

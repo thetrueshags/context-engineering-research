@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "13-compact-adapter",
+  "rep": 3,
+  "output": "Looking at this task, I need to:\n\n1. Add a dashboard selector to the selectors layer\n2. Add a dashboard visibility check to the driver\n3. Add the `loginAndVerifyDashboard` method to the adapter\n\nLet me follow the architecture strictly: Selectors → Drivers → Adapters.\n\n**Step 1: Add the dashboard selector**\n\nThe dashboard locator is currently inlined in the test file (`[data-testid=\"dashboard\"]`). It belongs in a selectors file. I'll add a dedicated dashboard selectors file.\n\n```typescript\n// src/selectors/dashboard.selectors.ts\nexport const dashboardSelectors = {\n  container: '[data-testid=\"dashboard\"]',\n};\n```\n\n**Step 2: Add a dashboard driver**\n\n```typescript\n// src/drivers/dashboard.driver.ts\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\n\nexport class DashboardDriver {\n  constructor(private page: any) {}\n\n  async isVisible() {\n    await this.page.locator(dashboardSelectors.container).waitFor({ state: 'visible' });\n  }\n}\n```\n\n**Step 3: Update the login adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { DashboardDriver } from '@/drivers/dashboard.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private dashboardDriver: DashboardDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.dashboardDriver = new DashboardDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await this.dashboardDriver.isVisible();\n  }\n}\n```\n\n---\n\n**Why this approach:**\n\n- The dashboard selector is defined in `src/selectors/dashboard.selectors.ts`, not inlined — following the selector rules.\n- `DashboardDriver` handles the page interaction (`waitFor visible`), keeping the adapter free of raw locator calls.\n- `loginAndVerifyDashboard` is written step-by-step per the adapter style rules — no one-liners or `Promise.all` cleverness.\n- I used `waitFor({ state: 'visible' })` rather than a plain assertion because this is driver-level interaction code, not a test assertion. It will throw on failure, making the method self-verifying and reliable.\n- I did **not** refactor or remove `loginAs` — only the necessary additions were made.",
+  "input_tokens": 1877,
+  "output_tokens": 699,
+  "latency_ms": 15448,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:33:25.668Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": false,
+      "evidence": "fail signal found: \"Promise.all\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

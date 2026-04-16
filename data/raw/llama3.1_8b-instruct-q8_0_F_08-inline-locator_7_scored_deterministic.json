@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "Here's the updated `login.spec.ts` with a test that checks if the error message element is visible after a failed login attempt:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should display an error message on invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-user@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nThis test creates a `LoginAdapter` instance and uses it to attempt a login with invalid credentials. After the failed login, it checks if the error message element is visible on the page.\n\nNote that this test assumes the error message element has a unique data-testid attribute (`login-error`) as defined in `src/selectors/login.selectors.ts`.",
+  "input_tokens": 1806,
+  "output_tokens": 199,
+  "latency_ms": 7489,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:51:33.893Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"loginSelectors\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

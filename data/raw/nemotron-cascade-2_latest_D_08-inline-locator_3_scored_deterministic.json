@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt. Need to follow rules: use @/fixtures/base, use selectors via adapters or drivers? Should check error message element visibility. Likely using LoginAdapter to attempt login with invalid credentials, then expect errorMessage selector visible.\n\nWe need to modify login.spec.ts: add a new test case. Ensure test name, proper import of selectors? The adapter currently uses loginSelectors for email, password, submit. It doesn't expose error message. We can directly use page.locator(loginSelectors.errorMessage). Or maybe add method to adapter to get error? But simplest: in test, we can use page.locator(loginSelectors.errorMessage). Should import loginSelectors from selectors.\n\nWe must follow layering: Test (layer) can import from adapters, drivers, selectors? Tests can import from any lower layer (Selectors, Drivers, Adapters). It can import selectors directly. It's okay.\n\nAdd test: test('should show error message on failed login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('invalid@example.com', 'wrongpassword'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nBut need to import loginSelectors. Use import { loginSelectors } from '@/selectors/login.selectors';\n\nAlso ensure test description: test.descrbe currently misspelled; should be test.describe? There's a typo \"test.descrbe\". We might fix? The instruction only says add a test. Could also fix typo, but may be out of scope. Might correct to test.describe to group tests. Let's correct.\n\nThus new test file:\n\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n\nMake sure we use correct selector: loginSelectors.errorMessage.\n\nWe need to ensure we use data-testid=\"login-error\". That's fine.\n\nNow produce final answer with updated file content.\n\nWe should also note we added test. Provide diff.\n\nLet's output updated login.spec.ts content.\n</think>\n**Updated `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  /** Successful login */\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  /** Failed login – verify the error message is shown */\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt to log in with invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n\n    // The error message selector lives in the selectors layer and is\n    // imported directly into the test (allowed: Test → Selectors).\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n### What changed\n1. **Added import for the selector** – `loginSelectors` is imported so the test can reference the `errorMessage` locator without hard‑coding a selector.\n2. **Added a new test case** – `should display error message on failed login`:\n   * Uses the existing `LoginAdapter` to submit invalid credentials.\n   * After the login attempt, asserts that the element identified by `loginSelectors.errorMessage` (`[data-testid=\"login-error\"]`) is visible, confirming the failure UI is rendered.\n3. Fixed a typo in the original file (`test.descrbe` → `test.describe`), keeping the test suite grouping consistent.\n\nThe new test follows the project’s layered architecture:\n- **Test layer** imports from **Selectors** and **Adapters** (lower layers).\n- It uses the **Adapter** (`LoginAdapter`) for the login action and the **Selector** for the verification, respecting the “Selectors → Drivers → Adapters → Flows → Tests” order.",
+  "input_tokens": 1802,
+  "output_tokens": 1043,
+  "latency_ms": 4357,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:42:10.564Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

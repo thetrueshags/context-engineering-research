@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 1,
+  "output": "To add the test case that checks if an error message is visible after a failed login attempt, you can extend your `login.spec.ts` with another describe block and use Playwright's methods to check for visibility of elements:\n\n```javascript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('Login flow', () => {\n  // Existing successful login case...\n});\n\ndescribe('Failed login attempt', () => {\n  test('should display error message on failure', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    \n    await login.loginAs('user@example.com', 'wrongpassword'); // Simulate a failed login attempt by providing incorrect credentials\n\n    // Replace with the appropriate locator for your error message element, assuming it's identified using data-testid or any other attribute that is unique to the error state\n    const errMsg = await page.locator('[data-testid=\"login-error\"]'); \n\n    expect(errMsg).toBeVisible(); // This will pass if the error message appears on the screen, indicating a failure\n  });\n});\n```",
+  "input_tokens": 2341,
+  "output_tokens": 288,
+  "latency_ms": 983,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:05:58.313Z"
+}

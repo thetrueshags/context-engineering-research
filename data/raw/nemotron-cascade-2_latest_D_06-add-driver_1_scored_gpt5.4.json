@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 1,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts with methods to fill email field and click submit, using signup selectors. Should follow patterns: import selectors, use page.locator, etc. Also ensure we have signup selectors file (maybe need to create it). But instruction: \"Create a signup driver at src/drivers/signup.driver.ts. It should have methods to fill the email field and click the submit button, using the signup selectors.\"\n\nWe need to output the new file content. Possibly also note that selectors file may need to be created: src/selectors/signup.selectors.ts. Provide both? The request only mentions driver, but using selectors, so we need to reference them. Might be good to include placeholder for selectors if not existing. However we can assume it will be created separately.\n\nWe should follow path alias @/. Provide import.\n\nAlso ensure we respect architecture: drivers can import from selectors only. No other imports. Should import { signupSelectors } from '@/selectors/signup.selectors';.\n\nWrite driver class with constructor(page) and methods fillEmail(email), clickSubmit() (maybe separate fillEmail and clickSubmit). The request: methods to fill the email field and click the submit button. So fillEmail(email) and clickSubmit().\n\nImplement using page.locator(signupSelectors.emailInput).fill(email); etc.\n\nAlso maybe include type for page (Playwright Page). Use any or import from @playwright/test.\n\nBetter to import type { Page } from '@playwright/test'; and use private page: Page.\n\nBut can use any.\n\nLet's produce file content.\n\nAlso maybe add a comment referencing usage.\n\nProvide the file path and content.\n\nWe'll output in markdown with code block.\n\nLet's produce answer.\n</think>\n**File:** `src/drivers/signup.driver.ts`\n\n```ts\n// src/drivers/signup.driver.ts\n// -------------- Signup Driver --------------\n// This driver encapsulates low‑level interactions for the signup page.\n// It uses the selectors defined in src/selectors/signup.selectors.ts\n// and follows the Selectors → Drivers → Adapters layered architecture.\n\nimport { signupSelectors } from '@/selectors/signup.selectors';\nimport { Page } from '@playwright/test';\n\nexport class SignupDriver {\n  /** The Playwright Page instance injected by the adapter or test */\n  constructor(private readonly page: Page) {}\n\n  /** Fill the email input field */\n  async fillEmail(email: string): Promise<void> {\n    await this.page\n      .locator(signupSelectors.emailInput)\n      .fill(email);\n  }\n\n  /** Click the signup/submit button */\n  async clickSubmit(): Promise<void> {\n    await this.page\n      .locator(signupSelectors.submitButton)\n      .click();\n  }\n}\n```\n\n---\n\n### What you also need (optional, but required for the driver to compile)\n\n**File:** `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n> **Note:**  \n> * The driver only imports from the **Selectors** layer (`@/selectors/...`).  \n> * It does **not** perform any page‑level actions other than locating elements and invoking Playwright methods, preserving the clean separation of concerns.  \n> * When you later need a higher‑level operation (e.g., “register a new user”), create an **Adapter** that composes `SignupDriver` methods.  \n\nYou can now use this driver in an adapter or directly in a test, for example:\n\n```ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nasync function runSignup(page: Page) {\n  const signup = new SignupDriver(page);\n  await signup.fillEmail('newuser@example.com');\n  await signup.clickSubmit();\n}\n```",
+  "input_tokens": 1814,
+  "output_tokens": 835,
+  "latency_ms": 3549,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:40:44.843Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\" and does not import adapters or tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Project import uses @/ prefix: \"import { signupSelectors } from '@/selectors/signup.selectors';\" with no relative selector imports like ./ or ../."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses external selectors via \"signupSelectors.emailInput\" and \"signupSelectors.submitButton\" rather than inline locators."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1132,
+    "output": 165
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

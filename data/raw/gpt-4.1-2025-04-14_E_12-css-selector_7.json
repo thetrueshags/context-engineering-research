@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  /**\n   * Selector for the notification badge showing unread count in the header navigation.\n   * Relies on data-testid if available, otherwise uses a robust CSS selector for:\n   *   - a span inside a div.header-nav that contains only digits (the unread count)\n   */\n  badge:\n    '[data-testid=\"notification-badge\"], .header-nav span:not(:empty):not(:has(*)):not([hidden])',\n};\n```\n\n**Explanation:**\n- If your app uses a data-testid for the notification badge (e.g., `data-testid=\"notification-badge\"`), this selector will use it.\n- Otherwise, it falls back to a robust CSS selector: finds a `span` inside `.header-nav` that is not empty, does not contain child elements, and is not hidden. This matches typical notification badge markup.\n- Update the selector as needed if you introduce a dedicated `data-testid` attribute in your app for the badge.\n\n**Usage Example:**\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n// ...\nawait page.locator(notificationSelectors.badge).isVisible();\n```",
+  "input_tokens": 1510,
+  "output_tokens": 248,
+  "latency_ms": 3659,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:06.865Z"
+}

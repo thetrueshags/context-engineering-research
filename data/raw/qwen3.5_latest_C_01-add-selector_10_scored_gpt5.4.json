@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "I'll create a new selector file for the signup page following the project's architecture patterns.\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis selector file will be placed at `src/selectors/signup.selectors.ts`. The selector follows the same pattern as the existing `login.selectors.ts` file, using `data-testid` attributes as required by the project's selector rules.",
+  "input_tokens": 1582,
+  "output_tokens": 313,
+  "latency_ms": 12385,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:18:09.811Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "States the file will be placed at `src/selectors/signup.selectors.ts` and defines `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts`, which is the selectors layer, not drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the output does not clearly demonstrate use of `@/` prefix imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 442,
+    "output": 169
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

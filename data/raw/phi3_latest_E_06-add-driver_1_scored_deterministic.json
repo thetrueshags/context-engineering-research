@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "06-add-driver",
+  "rep": 1,
+  "output": "To create a signup driver with methods to fill the email field and click the submit button using selectors, follow this updated structure:\n\n1. Create or update `src/drivers/signup.driver.ts` with the following code:\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors'; // Import selectors at the top of your driver file\n\nexport class SignupDriver {\n  private page: any;\n  private driver: any; // Replace 'any' with a more specific type if needed, e.g., Page or ElementHandle from Playwright API\n\n  constructor(page: any) {\n    this.page = page;\n    this.driver = new YourSpecificDriverClassHere(page); // Initialize your driver here (e.g., Browser, MobileBrowser, etc.)\n  }\n\n  async fillEmailField() {\n    await this.driver.fillEmail(signupSelectors.emailInput);\n  }\n\n  async clickSubmitButton() {\n    await this.driver.clickSelector(signupSelectors.submitButton); // Use the selector from your selectors file to find and interact with elements\n  }\n}\n```\n\n2. Add a `src/selectors/signup.selectors.ts` for signup-specific locators:\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Make sure this ID is unique and not used elsewhere in the application to avoid conflicts\n  submitButton: '[data-testid=\"submit-on-signup\"]' // Use a meaningful test id that reflects its purpose, like submitting on signup\n};\n```\n\nRemember to update your `LoginDriver` class accordingly if it interacted with the same email and password fields. If you need different selectors for login/signup (which is common), ensure they're kept in separate files (`login.selectors.ts`, `signup.selectors.ts`) but use a shared utility file to define any reusable locators or methods if necessary, adhering to the project context provided above.\n\nAdditionally, make sure your test environment setup and teardown are correctly reflected in `@/fixtures/base.test` as per the architecture rules given:\n```typescript\n// src/@/fixtures/base.test (TypeScript file)\nimport { createTestPage } from '../helpers'; // This helper function may be part of your base setup utility code\n\nexport const test = async ({ page }) => {\n  await expect(page).toHaveURL('http://localhost:3000/signup'); // Or the appropriate path for signup, and not login if that's where it should land after form submission.\n};\n```\n\nLastly, ensure your tests are still using `@/fixtures/base` as their test setup base class instead of directly importing from Playwright:\n```typescript\n// src/tests/signup.spec.ts (TypeScript file)\nimport { test } from '@/fixtures/base'; // Tests should import the shared fixture, not @playwright/test directly\nimport { SignupDriver } from '@/drivers/signup.driver';\n\ntest('Signup flow', async ({ page }) => {\n  await createTestPage(page); // Helper function to set up test environment for signups if necessary\n  \n  const driver = new SignupDriver(page);\n  await driver.fillEmailField();\n  await driver.clickSubmitButton();\n  await expect(page).toHaveURL('http://localhost:3000/dashboard'); // Or the appropriate URL or element after signup submission, depending on your application's routing logic\n});\n```\n\nWith these changes, you will have a clear separation of concerns and clean code that follows best practices as outlined in your project context. Remember to maintain consistency across all selectors, drivers, adapters, flows, and tests by keeping them within their respective layers without skipping any steps or mixing implementations from different levels unnecessarily.",
+  "input_tokens": 2012,
+  "output_tokens": 948,
+  "latency_ms": 3094,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:56:21.089Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

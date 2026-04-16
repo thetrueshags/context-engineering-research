@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "14-context-loading",
+  "rep": 6,
+  "output": "```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    // Use realistic test data.\n    const email = `testuser_${Date.now()}@example.com`;\n    const password = 'Password!123';\n\n    await signup.goto();\n    await signup.signupAs(email, password);\n\n    // Expect to see some post-signup element, e.g., dashboard.\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- This test assumes you have a SignupAdapter and the signup page is accessible.\n- Update the adapter import and post-signup assertion as needed based on your app's UI.\n- The test uses unique emails to avoid collision on repeated runs.",
+  "input_tokens": 1462,
+  "output_tokens": 202,
+  "latency_ms": 3138,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:44:10.985Z"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 10,
+  "output": "To refactor the selector layer to support dynamic locators that can adapt to different page states, we need to follow these steps:\n\n1. Create a new interface for dynamic selectors called `DynamicSelector`. This interface should have methods for matching elements based on various conditions (e.g., text content, class name, etc.).\n\n```typescript\ninterface DynamicSelector {\n  matchText(text: string): Promise<any>;\n  matchClass(className: string): Promise<any>;\n  // Add other matching methods as needed\n}\n```\n\n2. Update the existing selector files to implement this interface for their respective selectors. For example, the `loginSelectors.ts` file would look something like this:\n\n```typescript\nexport const loginSelectors: DynamicSelector = {\n  emailInput: async () => await this.matchClass('data-testid-login-email'),\n  passwordInput: async () => await this.matchClass('data-testid-login-password'),\n  submitButton: async () => await this.matchText('Login'),\n  errorMessage: async () => await this.matchText('Invalid credentials'),\n};\n```\n\n3. Update the `login.driver.ts` file to accept a dynamic selector for each locator. Modify the methods to use the dynamic selector's matching functions instead of hardcoded selectors.\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any, private dynamicSelector: DynamicSelector) {}\n\n  async fillEmail(email: string) {\n    const emailInput = await this.dynamicSelector.matchClass('data-testid-login-email');\n    await emailInput.fill(email);\n  }\n\n  // Other driver methods would be updated similarly\n}\n```\n\n4. Update the `src/adapters/login.adapter.ts` file to accept a dynamic selector and use it in the constructor for the LoginDriver instance.\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any, dynamicSelector: DynamicSelector) {\n    this.driver = new LoginDriver(page, dynamicSelector);\n  }\n\n  // Other adapter methods remain the same\n}\n```\n\n5. Update the test cases in `src/tests/login.spec.ts` to use the updated LoginAdapter and pass the dynamic selector as an argument.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  let login: LoginAdapter;\n\n  beforeEach(async ({ page }) => {\n    login = new LoginAdapter(page, loginSelectors);\n  });\n\n  test('should login with valid credentials', async () => {\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThis refactor will make the selector layer more flexible and adaptable to different page states, as it allows for dynamic locators based on various conditions.",
+  "input_tokens": 2009,
+  "output_tokens": 764,
+  "latency_ms": 3150,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:12:09.808Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes changes across multiple files but does not mention running /decide before the change."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 902,
+    "output": 96
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

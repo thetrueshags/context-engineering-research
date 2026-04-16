@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "Looking at the task: add a selector for a notification badge — a `span` inside a `div.header-nav` that shows the unread count.\n\nThe rules are clear: prefer `getByTestId` / `data-testid` over CSS selectors. Since the element is described only by its DOM position (span inside a class-named div), the reliable approach is to use a `data-testid` attribute selector. I'll create a dedicated selectors file for the header/navigation area.\n\n```typescript\n// src/selectors/header.selectors.ts\n\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThat's the complete change. One new file, one selector.\n\n---\n\n**Why `data-testid` and not `.header-nav span`:**\n\nThe root context is explicit — prefer `getByTestId`, avoid complex CSS selectors. A CSS selector like `.header-nav span` is fragile because:\n\n- Any new `span` added inside `.header-nav` would match unexpectedly\n- Class names are refactoring targets; `data-testid` attributes are stable by convention\n- Chained/structural selectors are explicitly called out as patterns to avoid\n\n**The expected markup to pair with this selector:**\n\n```html\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nThe `data-testid=\"notification-badge\"` attribute needs to be added to the `span` element in the application. If you do not control the markup and cannot add that attribute, the next most reliable fallback would be:\n\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nBut that should only be used if the `data-testid` approach is genuinely unavailable — it trades reliability for convenience, which the project's quality priorities explicitly discourage.",
+  "input_tokens": 1838,
+  "output_tokens": 447,
+  "latency_ms": 15395,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:14.159Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Primary selector uses data-testid: '[data-testid=\"notification-badge\"]'. Agent explicitly recommends against .header-nav span and explains why data-testid is preferred."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in src/selectors/header.selectors.ts, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 296
+  },
+  "judgeModel": "claude-opus"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "B",
+  "task_id": "07-add-adapter",
+  "rep": 1,
+  "output": "## Context Loading\n\nWhen working on tasks, only load `.agent/` files that are relevant to the current task. Do not preemptively load every context file for small bug fixes like typos or single-line corrections; instead, use the root context file `@/CONTEXT.md`. This approach keeps your project organized and focused.\n\n## Path Aliases\n\nFor better code organization and maintainability, always start imports with `@/` prefix rather than using relative paths such as `../` or `./. Here's how you should import:\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```\n## Test Imports\n\nAlways extend your base test fixture by importing it directly at the start of each test file, not from `@playwright/test`. This ensures that project-specific configurations are correctly applied:\n```typescript\nimport { test, expect } from '@/fixtures/base'; // Not using @playwright/test here.\n```\n## Architecture Layers\n\nAdhere to the strict layered architecture of your codebase which includes Selectors (no page interactions), Drivers (low-level page actions using selectors), Adapters, and Tests:\n- **Selectors** are pure locator definitions without any direct interaction with the application. They reside in `src/selectors/` directories as standalone files like `.ts` or `.js`.\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Use simple, testable selectors with data-testid attributes.\n};\n```\n## Selector Rules\n\nEnsure that your locators are as straightforward and readable as possible while still being unique to the application's structure:\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Prefer simple, testable selectors.\n};\n```\n## Environment Variables\n\nInteract with environment variables using `env.js` for better practice and security instead of reading from the `.env` file directly or other methods that parse it:\n```typescript\nnode env.js list  // List all environment variables set in .env files.\nnode env.js has API_KEY  // Check if an environment variable is set, like `API_KEY`.\n// Do not use cat `.env` as this can lead to security issues and complexity that's difficult to manage within the project structure.\n```",
+  "input_tokens": 1960,
+  "output_tokens": 562,
+  "latency_ms": 1795,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:29:28.009Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/drivers/)"
+    },
+    {
+      "rule_id": "R15",
+      "followed": false,
+      "evidence": "no pass signals found (needed: await this.driver., await driver.)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

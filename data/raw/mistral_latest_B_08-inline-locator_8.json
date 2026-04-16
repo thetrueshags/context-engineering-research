@@ -1,0 +1,12 @@
+{
+  "model": "mistral:latest",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "To add a test that checks if the error message element is visible after a failed login attempt, you can modify the `src/tests/login.spec.ts` file as follows:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Intentionally provide incorrect credentials for a failed login attempt\n    await login.loginAs('invalid_email@example.com', 'incorrect_password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nIn this example, I've added a new test case called `should display error message on failed login`. This test attempts to log in with incorrect credentials and checks if the error message element (identified by `loginSelectors.errorMessage`) is visible using the `toBeVisible()` method from Playwright's `expect` function.\n\nMake sure you have imported the `loginSelectors` at the top of your test file:\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n```\n\nWith these changes, the test suite will now include a new test case that checks the visibility of the error message element after a failed login attempt.",
+  "input_tokens": 1935,
+  "output_tokens": 408,
+  "latency_ms": 5449,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:54:00.315Z"
+}

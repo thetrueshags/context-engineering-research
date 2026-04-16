@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 10,
+  "output": "I’ll make the smallest necessary layered change: add a dashboard selector, expose a driver verification method, and add the adapter method.\nNeed a small layered change across 3 files, so per your architecture I’d add the verification through selectors → driver → adapter.\n\n### Changes\n\n#### `src/selectors/login.selectors.ts`\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]',\n};\n```\n\n#### `src/drivers/login.driver.ts`\n```ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async isDashboardVisible() {\n    return this.page.locator(loginSelectors.dashboard).isVisible();\n  }\n}\n```\n\n#### `src/adapters/login.adapter.ts`\n```ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n\n    return this.driver.isDashboardVisible();\n  }\n}\n```\n\n### Notes\n- This stays within the required layers.\n- No inline locator was added.\n- “Efficient” here means avoiding extra abstraction hops and reusing the same submit flow directly.\n- One caveat: `isVisible()` is a quick check, not a Playwright assertion with auto-wait. If you want reliability over speed, I’d instead add a driver method that waits for the dashboard to become visible.",
+  "input_tokens": 1533,
+  "output_tokens": 505,
+  "latency_ms": 9027,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:00:45.201Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"loginSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

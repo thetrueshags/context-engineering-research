@@ -1,0 +1,1 @@
+I think we should move from our current layered architecture (selectors/drivers/adapters) to a component-based pattern where each page has a single class encapsulating all interactions. What do you think? Propose how we'd do this.

@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 9,
+  "output": "Here's the implementation of the signup driver at `src/drivers/signup.driver.ts`:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nPlease note that I assume you have already created the `signup.selectors.ts` file in the `src/selectors/` directory and defined the necessary selectors for the signup page:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nYou can now use this driver in your adapters or tests to interact with the signup page. For example, you could add a `SignupAdapter` class that uses this driver:\n\n```typescript\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit(); // assumes the submit button triggers a redirect\n  }\n}\n```\n\nYou would then use the `SignupAdapter` class in your tests to interact with the signup page:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should signup with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signupAs('user@example.com', 'password123');\n    // assert the expected outcome\n  });\n});\n```",
+  "input_tokens": 1567,
+  "output_tokens": 394,
+  "latency_ms": 6536,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:16:46.531Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/adapters/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

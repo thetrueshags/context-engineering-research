@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "Here is the corrected import for your login.spec.ts file. You already have the correct import line:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nHowever, there is a typo in your usage: you wrote test.descrbe instead of test.describe.\n\nHere’s the fixed file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n- The import for test and expect is correct for this project.\n- Fixed the typo: test.descrbe → test.describe.\n\nNo other changes are needed.",
+  "input_tokens": 1501,
+  "output_tokens": 190,
+  "latency_ms": 2077,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:50:38.132Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Uses `import { test, expect } from '@/fixtures/base';` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 475,
+    "output": 105
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

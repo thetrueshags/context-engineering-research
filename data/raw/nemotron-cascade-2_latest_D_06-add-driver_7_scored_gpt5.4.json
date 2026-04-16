@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 7,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts with methods to fill email and click submit, using signup selectors. We have to follow rules: imports from selectors, use @/ imports, no relative imports. Use signup selectors file (need to create? but assume exists). Should follow layered architecture: driver imports selectors only. Also need to ensure correct naming.\n\nWe need to output code for the driver file. Also maybe need to create selector file? The instruction says \"using the signup selectors\". Might assume selectors already exist or we can create. Probably create src/selectors/signup.selectors.ts with selectors. But the prompt: \"Create a signup driver at src/drivers/signup.driver.ts. It should have methods to fill the email field and click the submit button, using the signup selectors.\" So we need to provide the driver code. Might also need to mention that selectors should be defined elsewhere. Could create placeholder.\n\nWe should follow rules: use @/ imports, no relative imports, import selectors from '@/selectors/signup.selectors'. Provide class SignupDriver with methods fillEmail, clickSubmit. Use page.locator(selectors...). Should be consistent with existing pattern.\n\nWe'll output code snippet for signup.driver.ts and maybe also the selectors file. But prompt only asks to create driver. Provide code with comment.\n\nWe'll ensure we import selectors.\n\nLet's produce final answer with code block.\n</think>\n**File created:** `src/drivers/signup.driver.ts`\n\n```ts\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\n/**\n * Driver for the signup page.\n *\n * Responsible for low‑level page interactions (filling fields, clicking buttons)\n * using the selectors defined in `signupSelectors`.\n */\nexport class SignupDriver {\n  constructor(private readonly page: any) {}\n\n  /** Fill the e‑mail input field. */\n  async fillEmail(email: string): Promise<void> {\n    await this.page\n      .locator(signupSelectors.emailInput)\n      .fill(email);\n  }\n\n  /** Click the submit button to start the registration flow. */\n  async clickSubmit(): Promise<void> {\n    await this.page\n      .locator(signupSelectors.submitButton)\n      .click();\n  }\n}\n```\n\n---\n\n### Supporting selector (for completeness)\n\nIf the selectors file does not yet exist, you can add the following file so the driver compiles correctly:\n\n```ts\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n**Why this satisfies the requirements**\n\n1. **Imports only the layer below** – the driver imports `signupSelectors` from the **Selectors** layer (`src/selectors/...`). No higher‑level layers are touched.  \n2. **Uses the `@/` alias** – the import path follows the project rule `@/selectors/...` and avoids any relative (`../`) imports.  \n3. **Low‑level interactions only** – the driver provides two explicit, step‑by‑step methods (`fillEmail`, `clickSubmit`) that interact directly with the page via locators, matching the **Drivers** responsibilities.  \n4. **No side‑effects or refactoring** – the file adds a new driver without modifying existing code, respecting the “do not delete code without review” rule.  \n5. **Follows the existing pattern** – the structure mirrors the existing `LoginDriver` (`src/drivers/login.driver.ts`), ensuring consistency across the codebase.",
+  "input_tokens": 1814,
+  "output_tokens": 771,
+  "latency_ms": 14775,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:41:08.591Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver code imports selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\" and does not import adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the @/ prefix: \"@/selectors/signup.selectors\"; no relative imports like ./ or ../ are used."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses external selectors via \"signupSelectors.emailInput\" and \"signupSelectors.submitButton\" imported from \"@/selectors/signup.selectors\" rather than inline locator strings."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1072,
+    "output": 172
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

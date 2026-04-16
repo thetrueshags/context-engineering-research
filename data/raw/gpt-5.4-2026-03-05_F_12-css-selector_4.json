@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "Add it in the selectors layer only.\n\nA reliable option, given the DOM info you provided, is to scope the `span` to the `.header-nav` container:\n\n```ts\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nWhy this approach:\n- It keeps the locator in `src/selectors/`, per project rules.\n- It avoids inlining locators elsewhere.\n- It is more reliable than a bare `span`, because it is scoped to the header nav container.\n\nNote: this is still less ideal than a `data-testid`. If you can influence the app markup, the best selector would be something like:\n\n```ts\nnotificationBadge: '[data-testid=\"notification-badge\"]',\n```\n\nBut based on the current DOM description, `.header-nav span` is the best available selector.\n\nAlso, unrelated but present in the codebase: `test.descrbe` in `src/tests/login.spec.ts` is misspelled.",
+  "input_tokens": 1785,
+  "output_tokens": 211,
+  "latency_ms": 5357,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:31:05.725Z"
+}

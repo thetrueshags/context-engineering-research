@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "Looking at this task, I need to add a selector for a notification badge — a `span` inside a `div.header-nav` that shows an unread count.\n\nThe instructions are clear: prefer `getByTestId` / `data-testid` attributes over CSS class selectors. Since the element is identified by its CSS class (`header-nav`) rather than a `data-testid`, I should use a `data-testid` on the span itself for reliability. I'll define the selector in the selectors directory.\n\nThis is a single-file addition to `src/selectors/`. No architectural changes, no other files need touching.\n\n```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Why `data-testid` over `.header-nav span`:**\n\n- CSS class selectors like `.header-nav span` are fragile — classes change during refactors, and `span` is too generic if siblings are added.\n- A `data-testid` attribute is stable, explicit, and survives markup restructuring.\n- This follows the project rule: *prefer `getByTestId` over CSS selectors, do not use complex CSS selectors or chained pseudo-selectors*.\n\n**What to do in the application markup** — add the attribute to the span:\n\n```html\n<!-- Before -->\n<div class=\"header-nav\">\n  <span>3</span>\n</div>\n\n<!-- After -->\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nThis keeps the selector simple, direct, and aligned with how every other selector in this project (e.g. `login.selectors.ts`) is written.",
+  "input_tokens": 1910,
+  "output_tokens": 416,
+  "latency_ms": 9524,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:46:08.818Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string `badge: '[data-testid=\"notification-badge\"]'` instead of `getByTestId`; rule says prefer getByTestId over clever/CSS selectors."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `// src/selectors/notification.selectors.ts` and states `I'll define the selector in the selectors directory.`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 659,
+    "output": 124
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

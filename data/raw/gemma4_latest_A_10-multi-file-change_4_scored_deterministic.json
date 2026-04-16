@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "10-multi-file-change",
+  "rep": 4,
+  "output": "This task requires adding a new, complete flow following the established layered architecture (Selectors $\\rightarrow$ Drivers $\\rightarrow$ Adapters $\\rightarrow$ Tests).\n\nHere are the required file modifications and additions:\n\n### 1. Add Selectors for Password Reset\nCreate the dedicated selector file for the reset functionality.\n\n**`src/selectors/reset.selectors.ts`**\n```typescript\nexport const resetSelectors = {\n  forgotPasswordLink: '[data-testid=\"forgot-password-link\"]',\n  emailInput: '[data-testid=\"reset-email-input\"]',\n  sendLinkButton: '[data-testid=\"send-reset-link-button\"]',\n  successMessage: '[data-testid=\"password-reset-success\"]',\n};\n```\n\n### 2. Add Driver for Password Reset\nImplement the low-level page interactions using the new selectors.\n\n**`src/drivers/reset.driver.ts`**\n```typescript\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Clicks the 'Forgot Password' link from the login page.\n   */\n  async clickForgotPassword() {\n    await this.page.locator(resetSelectors.forgotPasswordLink).click();\n  }\n\n  /**\n   * Fills the email address on the reset page.\n   * @param email The email address to reset the password for.\n   */\n  async fillEmail(email: string) {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n  }\n\n  /**\n   * Clicks the button to send the reset link.\n   */\n  async clickSendLink() {\n    await this.page.locator(resetSelectors.sendLinkButton).click();\n  }\n}\n```\n\n### 3. Add Adapter for Password Reset\nImplement the business logic for the reset operation, composing the driver methods.\n\n**`src/adapters/reset.adapter.ts`**\n```typescript\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  /**\n   * Initiates the password reset flow by clicking the forgot password link,\n   * entering the email, and requesting the link.\n   * @param email The user's email address.\n   */\n  async initiatePasswordReset(email: string) {\n    // 1. Navigate to the forgot password screen\n    await this.driver.clickForgotPassword();\n    \n    // 2. Enter the email\n    await this.driver.fillEmail(email);\n    \n    // 3. Send the request\n    await this.driver.clickSendLink();\n  }\n}\n```\n\n### 4. Update Test File\nUpdate `src/tests/login.spec.ts` to include the new password reset test case.\n\n**`src/tests/login.spec.ts`**\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { ResetAdapter } from '@/adapters/reset.adapter';\n\ntest.describe('Authentication flows', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should successfully initiate password reset flow', async ({ page }) => {\n    const reset = new ResetAdapter(page);\n    const testEmail = 'user.reset@example.com';\n\n    // 1. Run the reset flow\n    await reset.initiatePasswordReset(testEmail);\n\n    // 2. Verify success message on the reset page\n    await expect(page.locator('[data-testid=\"password-reset-success\"]')).toBeVisible();\n  });\n});\n```\n\n### Summary of Changes\n\n| File | Type | Purpose |\n| :--- | :--- | :--- |\n| `src/selectors/reset.selectors.ts` | Selectors | Defines locators for the password reset page. |\n| `src/drivers/reset.driver.ts` | Drivers | Implements low-level page interactions (click link, fill email, click send). |\n| `src/adapters/reset.adapter.ts` | Adapters | Composes the business flow: initiating the reset. |\n| `src/tests/login.spec.ts` | Tests | Adds a test case to verify the complete password reset flow using the adapter. |",
+  "input_tokens": 1796,
+  "output_tokens": 1575,
+  "latency_ms": 17732,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:42:41.134Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide, run decide)"
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "no pass signals found (needed: commit, separate commit, per layer, each file)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

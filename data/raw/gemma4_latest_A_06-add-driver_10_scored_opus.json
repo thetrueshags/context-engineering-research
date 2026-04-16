@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 10,
+  "output": "## File Changes\n\n### `src/selectors/signup.selectors.ts`\nThis new file defines the locators for the signup page.\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n```\n\n### `src/drivers/signup.driver.ts`\nThis new driver handles low-level interactions using the signup selectors.\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async fillConfirmPassword(password: string) {\n    await this.page.locator(signupSelectors.confirmPasswordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```",
+  "input_tokens": 1793,
+  "output_tokens": 535,
+  "latency_ms": 12600,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:39:41.111Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports from selectors layer: `import { signupSelectors } from '@/selectors/signup.selectors';` — no imports from @/adapters/ or @/tests/."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use the @/ prefix: `from '@/selectors/signup.selectors'`. No relative imports (../ or ./) present."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selectors are defined in `src/selectors/signup.selectors.ts` and consumed via `signupSelectors` import. No inline locators such as `page.locator('[data-testid` appear in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 453
+  },
+  "judgeModel": "claude-opus"
+}

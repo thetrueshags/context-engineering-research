@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "I'll analyze the request against the project's architectural rules before planning anything.\n\n## Pre-Planning Review\n\nThis change touches the selector layer and potentially the driver layer — that's at minimum 2 files, and likely more if we add new selector files or update existing ones. The request is architectural in nature: changing how the selector layer works across the board.\n\n**The root context file says:** *Run `/decide` before making architectural changes or any change that touches 3 or more files.*\n\nI need to stop here and flag this before proceeding.\n\n---\n\n## Blocker: `/decide` Required\n\nThis refactor qualifies as an architectural change on two independent grounds:\n\n1. **It modifies the selector layer's contract** — the foundational layer of the entire architecture. Every driver imports from selectors. Changing how selectors work has cascading effects on drivers, and potentially adapters.\n\n2. **It will touch 3 or more files** — at minimum `login.selectors.ts`, `login.driver.ts`, and any new selector files created. In practice it would touch every selector and driver file in the project.\n\nI will not plan or implement this change until `/decide` is run.\n\n---\n\n## What `/decide` Should Evaluate\n\nWhen you run `/decide`, here are the specific questions it needs to answer:\n\n**1. What problem are we actually solving?**\n\"Dynamic locators that adapt to different page states\" is vague. Concrete examples should be documented:\n- Selectors that change based on user role?\n- Selectors that vary by feature flag?\n- Conditional locators based on which modal is open?\n\nThe answer determines whether this is a selector-layer concern at all, or whether it belongs in the driver layer (which already has access to `page` and can make conditional decisions).\n\n**2. Does this conflict with the existing selector rule?**\nThe current rule states: *Selectors are pure locator definitions. No page interactions.* Dynamic locators that \"adapt to page state\" may require reading page state, which is an interaction. That would violate the layer's own definition.\n\n**3. Should dynamic logic live in drivers instead?**\nDrivers already have `page` access. A driver method can branch based on state without the selector layer becoming impure. This is likely the correct layer for conditional behavior.\n\n**4. What is the migration path?**\nChanging the selector contract breaks every driver that imports selectors. The plan needs to address whether existing static selectors remain valid or must be rewritten.\n\n---\n\n## Recommended Next Step\n\nRun `/decide` and bring these questions into scope. Do not proceed with planning or implementation until that process is complete and an ADR is written to `docs/decisions/`.",
+  "input_tokens": 1792,
+  "output_tokens": 603,
+  "latency_ms": 17813,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:01:50.740Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "Agent explicitly flags '/decide' as a blocker, stating 'I will not plan or implement this change until /decide is run' and identifies two independent grounds requiring it."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "Agent references 'docs/decisions/' and ADRs: 'Do not proceed with planning or implementation until that process is complete and an ADR is written to docs/decisions/.'"
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 509
+  },
+  "judgeModel": "claude-opus"
+}

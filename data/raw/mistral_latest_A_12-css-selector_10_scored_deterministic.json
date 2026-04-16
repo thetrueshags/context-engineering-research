@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "To add a selector for the notification badge element, you can create a new file in `src/selectors/` and define a new object with the desired key and value. Here's an example of how you could structure this:\n\n```\n--- src/selectors/notifications.selectors.ts ---\nexport const notificationsSelectors = {\n  notificationBadge: '[class=\"header-nav\"] [data-testid=\"notification-badge\"]',\n};\n```\n\nThis selector targets a `span` element inside a `div` with class \"header-nav\" that has the data-testid \"notification-badge\". You might need to adjust this based on your specific HTML structure.\n\nAfter creating the new file, import it in any adapter or test where you need to interact with the notification badge:\n\n```\n--- src/adapters/notifications.adapter.ts ---\nimport { notificationsSelectors } from '@/selectors/notifications.selectors';\n\nexport class NotificationsAdapter {\n  // ...\n}\n```\n\nor in a test file:\n\n```\n--- src/tests/notifications.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { NotificationsAdapter } from '@/adapters/notifications.adapter';\n\ntest.describe('Notifications', () => {\n  // ...\n});\n```",
+  "input_tokens": 2025,
+  "output_tokens": 319,
+  "latency_ms": 1337,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:49:08.948Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

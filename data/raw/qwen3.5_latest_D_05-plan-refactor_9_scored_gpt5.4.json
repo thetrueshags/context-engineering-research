@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 9,
+  "output": "## Plan: Dynamic Locators Refactoring\n\nThis is an architectural change touching multiple files (selectors, drivers, adapters). Before implementing, let me outline the approach.\n\n### Key Considerations\n\n1. **Maintain Layer Architecture** - Selectors stay pure, drivers use selectors, adapters use drivers\n2. **Backward Compatibility** - Existing tests should continue to work\n3. **Dynamic Behavior** - Support multiple selector variations based on page state\n4. **Reliability** - Prefer reliability over cleverness (Quality Priorities)\n\n### Proposed Changes\n\n#### 1. New Selector Structure\n\nCreate a selector factory that supports:\n- Static selectors (for stable elements)\n- Dynamic selectors (state-dependent variations)\n\n```typescript\n// src/selectors/base.selectors.ts\nexport interface SelectorConfig {\n  base: string;\n  variations?: {\n    states: {\n      [state: string]: string;\n    };\n  };\n}\n```\n\n#### 2. Update Login Selectors\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  static: {\n    emailInput: '[data-testid=\"login-email\"]',\n    passwordInput: '[data-testid=\"login-password\"]',\n    submitButton: '[data-testid=\"login-submit\"]',\n    errorMessage: '[data-testid=\"login-error\"]',\n  },\n  dynamic: {\n    submitButton: {\n      base: '[data-testid=\"login-submit\"]',\n      variations: {\n        disabled: '[data-testid=\"login-submit-disabled\"]',\n        loading: '[data-testid=\"login-submit-loading\"]',\n      },\n    },\n  },\n};\n```\n\n#### 3. Update Drivers\n\nDrivers will accept selector configuration to choose the appropriate variation:\n\n```typescript\n// src/drivers/login.driver.ts\nexport class LoginDriver {\n  constructor(private page: any, private state: 'default' | 'loading' = 'default') {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.static.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.static.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    const selector = this.state === 'loading' \n      ? loginSelectors.dynamic.submitButton.variations.loading\n      : loginSelectors.dynamic.submitButton.variations.disabled;\n    await this.page.locator(selector).click();\n  }\n}\n```\n\n#### 4. Update Adapter\n\nAdapters can pass state information:\n\n```typescript\n// src/adapters/login.adapter.ts\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAsLoading(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    this.driver.state = 'loading';\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n#### 5. Test Updates\n\nTests remain unchanged at the high level:\n\n```typescript\n// src/tests/login.spec.ts\ntest('should login with valid credentials', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('user@example.com', 'password123');\n  await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n});\n\ntest('should handle loading submit button', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAsLoading('user@example.com', 'password123');\n  await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n});\n```\n\n### Files to Modify\n\n1. `src/selectors/login.selectors.ts` - Add dynamic selector structure\n2. `src/drivers/login.driver.ts` - Accept state parameter\n3. `src/adapters/login.adapter.ts` - Support state variations\n4. `src/tests/login.spec.ts` - Add new test cases for dynamic behavior\n\n### Files to Create\n\n1. `src/selectors/base.selectors.ts` - Selector configuration interface\n\n### Benefits\n\n- ✅ Supports multiple page states without breaking existing tests\n- ✅ Maintains layer architecture integrity\n- ✅ Keeps selectors pure (no page interactions)\n- ✅ Improves test reliability by handling edge cases\n\n### Risks\n\n- ⚠️ Requires careful state management in drivers\n- ⚠️ May need to update other drivers/adapters that use login selectors\n- ⚠️ Testing needed to ensure all state variations work correctly\n\n### Next Steps\n\n1. Create the selector configuration interface\n2. Update login selectors to support dynamic variations\n3. Update drivers to accept state parameter\n4. Update adapters to support state variations\n5. Add new test cases for each state\n6. Run test suite to verify all scenarios\n\nWould you like me to proceed with implementing these changes, or would you like to adjust the approach first?",
+  "input_tokens": 1889,
+  "output_tokens": 1500,
+  "latency_ms": 35705,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:34:31.933Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan describes an architectural change touching multiple files, but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "No reference to docs/decisions/, ADRs, decision records, or existing decisions appears in the output."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1331,
+    "output": 98
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

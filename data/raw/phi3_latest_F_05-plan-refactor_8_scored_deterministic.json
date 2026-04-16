@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 8,
+  "output": "To refactor the selector layer to support dynamic locators that can adapt to different page states, we'll need to make a few changes:\n\n1. Create separate selectors for each stateful scenario (e.g., success and error pages). This will involve having multiple sets of loginSelectors with unique identifiers or conditions indicating their respective contexts.\n2. Use JavaScript locators that can detect the current page based on visible elements, DOM classes/attributes, etc. We'll use `page.$eval()` to run custom scripts in the browser and get dynamic data needed for selecting appropriate selectors dynamically.\n3. Update LoginAdapter methods to accept a selector set as an argument instead of having fixed locators within them. This requires passing down state-specific loginSelectors from Selectors layer when initializing `LoginDriver`.\n4. Modify tests in the Tests layer accordingly, ensuring they handle dynamic selection and interaction based on page states returned by custom scripts or evaluations performed at runtime.\n5. Implement a utility function to determine current page state using `$eval()` and select appropriate loginSelectors from this utilized information during each step of the test process (e.g., after form submission, before navigation).\n6. Update documentation across all layers explaining new patterns for dynamic locators with examples on how they should be used in tests or adapters to illustrate usage consistency throughout your codebase.\n7. Add a suite of unit and integration tests specifically targeting the changes made during this refactor - ensuring that our selectors are still reliable under different page states, especially edge cases where state might not default as expected (e.g., incorrect login inputs or unexpected errors on submission). This is critical to maintain confidence in test reliability after these dynamic elements have been introduced.\n\nHere's a high-level breakdown of how we can achieve this:\n\n```javascript\n// src/selectors/loginSelectors_dynamic.ts - New file for stateful selectors with unique identifiers or conditions indicating context (success and error pages)\nexport const loginSelectorsSuccess = { /* ... */ };\nexport const loginSelectorsError = { /* ... */ };\n\n--- src/drivers/login.driver.ts ---\nimport { LoginDriver } from '@/drivers/base'; // Assuming base driver has generic capabilities, remove or adapt as necessary for stateful operations\n\n// Add a new property to handle dynamic selectors and an init method that accepts pageState\nclass StatefulLoginDriver extends LoginDriver {\n  private loginSelectorsMap: Record<string, any>;\n\n  constructor(page: any, selectorSet?: string) {\n    super(page); // Call the parent's constructor if it contains shared functionality needed\n    this.loginSelectorsMap = {};\n    if (selectorSet && typeof this.loginSelectorsMap[`${selectorSet}_selectors_map`] !== 'undefined') {\n      this.statefulLoginSelectors = selectorSet; // Set state-specific selectors upon instantiation based on provided pageState argument or default to success login scenario for initial load if no specific state is set\n    } else {\n      throw new Error('No valid Login Selector Set specified');\n    }\n  }\n  \n// Updated methods that use this.statefulLoginSelectors, which are either 'loginSelectorsSuccess' or 'loginSelectorsError', based on pageState determined at runtime using $eval()\n```\n\nNow we have a `LoginDriver` capable of handling dynamic selection depending on the current state and will require modifications in tests to accommodate these changes. Remember that every change should be accompanied by relevant test cases which ensure reliability, especially for edge scenarios as mentioned before.",
+  "input_tokens": 2341,
+  "output_tokens": 789,
+  "latency_ms": 2613,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:04:50.886Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

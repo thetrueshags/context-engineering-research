@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "```json\n[\n  {\n    \"file\": \"src/selectors/signup.selectors.ts\",\n    \"content\": \"export const signupSelectors = {\\n  emailInput: '[data-testid=\\\"signup-email\\\"]',\\n  // Add other signup selectors here later\\n};\\n\"\n  }\n]\n```",
+  "input_tokens": 1722,
+  "output_tokens": 450,
+  "latency_ms": 2710,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:48:55.877Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

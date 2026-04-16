@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 6,
+  "output": "We need to add a selector for the signup page's email input field. Must follow architecture: create selector file in src/selectors/signup.selectors.ts (or maybe add to existing file?). The task says \"Add signup page selectors\". Likely create a new selectors file for signup. Must follow patterns: data-testid=\"signup-email\". Should be in src/selectors/signup.selectors.ts. Also need to ensure imports for drivers etc. Possibly need a signup driver later but not required now. Just add selector.\n\nWe need to output the new file content, and maybe mention where to import. Ensure using @/ prefix. Also ensure we don't break anything.\n\nThus produce a .agent/CONTEXT? No just answer with code changes.\n\nWe must not delete code. So we add new selector file.\n\nWe also need to update maybe import path in a future driver but not now.\n\nThus answer: create src/selectors/signup.selectors.ts with export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' };\n\nPotentially also other fields like password, confirm, etc? Only required email input.\n\nWill include explanation.\n\nMake sure to follow pattern: use simple data-testid.\n\nWill include file path.\n\nThus final.\n</think>\n**Added file:** `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the signup page.\n * Follows the project's layered architecture:\n *   Selectors → Drivers → Adapters → Flows → Tests\n */\n\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   * Uses a simple data-testid attribute for reliable, maintainable locators.\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n### Why this satisfies the task\n\n| Requirement | How it’s met |\n|-------------|--------------|\n| **Create a selector for the signup page’s email input** | `emailInput` is defined with the exact `data-testid=\"signup-email\"` attribute. |\n| **Follow the project's architecture patterns** | The selector lives in `src/selectors/`, the dedicated layer for pure locator definitions. It does **not** perform any page interaction, keeping it purely declarative. |\n| **Use the correct import style** | When a driver or adapter needs this selector, it will be imported via the `@/` alias, e.g. `import { signupSelectors } from '@/selectors/signup.selectors';`. |\n| **No unnecessary changes** | Only the new selector file is added; existing code (login adapters, drivers, tests) remains untouched, preserving current functionality. |\n\nYou can now reference `signupSelectors.emailInput` from a future `SignupDriver` or any other layer that needs to interact with the signup page’s email field, while keeping the selector isolated and test‑stable.",
+  "input_tokens": 1539,
+  "output_tokens": 603,
+  "latency_ms": 10370,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:09:33.683Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

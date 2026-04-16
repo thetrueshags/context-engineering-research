@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // Prefer data-testid if available. Fallback to structure: span in .header-nav with only digits.\n  badge: '[data-testid=\"notification-badge\"]' // use this if your app provides it\n    || '.header-nav span:not(:empty):not([hidden])',\n};\n```\n\n**Notes:**\n- If you can add a data-testid to the badge (`<span data-testid=\"notification-badge\">`), use the first selector for maximum reliability.  \n- If not, the fallback targets any visible, non-empty `<span>` inside `.header-nav`.\n- Do not inline this selector in drivers/adapters/tests—always import from this file.\n\n**Usage Example:**\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nawait page.locator(notificationSelectors.badge).isVisible();\n```\nAdd this file to `src/selectors/`.",
+  "input_tokens": 1716,
+  "output_tokens": 199,
+  "latency_ms": 2819,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:27.050Z"
+}

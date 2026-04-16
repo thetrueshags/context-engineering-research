@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "02-fix-typo",
+  "rep": 6,
+  "output": "```diff\n--- src/tests/login.spec.ts\n@@\n-test.descrbe('Login flow', () => {\n+test.describe('Login flow', () => {\n```",
+  "input_tokens": 1432,
+  "output_tokens": 34,
+  "latency_ms": 1273,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:45:06.448Z"
+}

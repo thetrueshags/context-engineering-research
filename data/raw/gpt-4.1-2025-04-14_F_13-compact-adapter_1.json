@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "13-compact-adapter",
+  "rep": 1,
+  "output": "```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Logs in and verifies the dashboard is visible.\n   * @param email - User email\n   * @param password - User password\n   * @param expect - Playwright expect function\n   * @param page - Playwright page object\n   */\n  async loginAndVerifyDashboard(\n    email: string,\n    password: string,\n    expect: any,\n    page: any\n  ) {\n    await this.loginAs(email, password);\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  }\n}\n```\n\n**Notes:**\n- The new method loginAndVerifyDashboard takes email, password, expect, and page.\n- It uses the existing loginAs for credentials and submit.\n- It then waits for the dashboard to be visible for efficiency.\n- This is explicit, readable, and does not skip layers.",
+  "input_tokens": 1780,
+  "output_tokens": 258,
+  "latency_ms": 3428,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:31.064Z"
+}

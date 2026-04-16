@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 7,
+  "output": "To create a signup driver at `src/drivers/signup.driver.ts`, follow these steps:\n\n1. Create a new file named `signup.driver.ts` in the `src/drivers/` directory.\n\n2. Import the signup selectors at the beginning of the file:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```\n\n3. Define a new class called `SignupDriver`, which extends the base driver class (if one is defined in your project). If not, you can create an empty constructor that initializes the page object:\n\n```typescript\nexport class SignupDriver {\n  constructor(private page: any) {}\n}\n```\n\n4. Add methods to fill the email field and click the submit button using the `signupSelectors`:\n\n```typescript\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n5. Now you can use the SignupDriver in your adapter and tests when needed:\n\n```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signUpAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest('Sign up flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signUpAs('user@example.com', 'password123');\n    // Assert that the user is signed up successfully\n  });\n});\n```",
+  "input_tokens": 2366,
+  "output_tokens": 577,
+  "latency_ms": 7237,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:10:44.133Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/adapters/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

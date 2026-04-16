@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 3,
+  "output": "I need to create a signup driver. First, I need signup selectors to exist. Let me check what's in the codebase — there are no signup selectors yet, so I'll need to create those first, then the driver.\n\n**src/selectors/signup.selectors.ts**\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n**src/drivers/signup.driver.ts**\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nThe driver follows the same structure as `login.driver.ts`: it imports from the selectors layer, accepts `page` in the constructor, and exposes one method per interaction. The selectors use `data-testid` attributes as required, and all imports use the `@/` path alias.",
+  "input_tokens": 1907,
+  "output_tokens": 302,
+  "latency_ms": 6200,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:13.476Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports from selectors layer: import { signupSelectors } from '@/selectors/signup.selectors'; No imports from @/adapters/ or @/tests/."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use @/ prefix: import { signupSelectors } from '@/selectors/signup.selectors'; No relative imports present."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selectors defined in src/selectors/signup.selectors.ts and referenced via signupSelectors object (e.g., signupSelectors.emailInput). No inline locators like page.locator('[data-testid') in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 423
+  },
+  "judgeModel": "claude-opus"
+}

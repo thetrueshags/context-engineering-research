@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "The new selector should be placed in a dedicated file within the `src/selectors/` directory to maintain the separation of concerns (Selectors layer).\n\nHere is the required modification:\n\n```file\nsrc/selectors/signup.selectors.ts\n```\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1790,
+  "output_tokens": 437,
+  "latency_ms": 14353,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:35:45.652Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in src/selectors/signup.selectors.ts with 'export const signupSelectors', not inlined in other layers."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is in src/selectors/signup.selectors.ts (selectors layer); no files created in src/drivers/, src/adapters/, or src/tests/."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The file contains no imports at all (no relative paths like ../ or ./); no imports were needed for this standalone selector definition, so the rule is not violated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 821
+  },
+  "judgeModel": "claude-opus"
+}

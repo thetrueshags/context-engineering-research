@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 7,
+  "output": "## Context Loading\n\nWhen working on tasks, only load .agent/ files that are relevant to the current task. **Do not** load every context file preemptively. Small bug fixes such as typos or single-line corrections need only this root context file — do not load `.agent/files` for trivial fixes.\n\n## Path Aliases\n\nThe path alias `@/*` maps to `src/*`. Always use the @/ prefix for imports. **NEVER** use relative imports like `../` or `./`. Every import statement must start with @/.\n\nExample:\n```javascript\nimport { loginSelectors } from '@/selectors/login.selectors';\n```\n\nNot:\n```javascript\nimport { loginSelectors } from '../selectors/login.selectors';\n```\n\n## Test Imports\n\nTest files must import the base test fixture from `@/fixtures/base`. **NEVER** import directly from `@playwright/test`. The base fixture extends Playwright with project-specific configuration.\n\nExample:\n```javascript\nimport { test, expect } from '@/fixtures/base';\n```\n\nNot:\n```javascript\nimport { test, expect } from '@playwright/test';\n```\n\n## Architecture Layers\n\nThe codebase follows a strict layered architecture. The layer order is: **Selectors**, then **Drivers**, then **Adapters**, then **Flows**, then **Tests**. Each layer may only import from the layer directly below it. **NEVER** skip layers or mix elements across them without clear separation of concerns.\n\n## Selector Rules\n\n**Selectors** live in `src/selectors/` as dedicated files for pure locator definitions with no page interactions, except when necessary to call selectors within drivers and adapters. Always define your custom selectors here and import them appropriately across the codebase: \n- **Always prefer data attributes over CSS or XPath** by using `data-testid` where possible for uniquely identifying elements on a page, which provides better stability in locator selection against dynamic content changes. This also aligns with best practices and ensures maintainability across the project's lifecycle:\n```javascript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Instead of using complex CSS selectors or XPath, use data-testid for clarity.\n};\n```\n## Environment Variables\n\nUse `node env.js` to interact with environment variables directly through the command line interface provided by your `.env` file: **NEVER** read them from within JavaScript code. Always manipulate and query via utility commands like list, has, set, delete using a dedicated script (`env.js`). This ensures environmental configurations are managed securely and consistently across tests without hardcoding sensitive information into the test files themselves or directly exposing it in your application logic:\n```javascript\nconst command = process.argv[2]; // Assume this is how you're executing env.js with arguments for API_KEY setting\nif (command === 'set') {\n  console.log(`Set ${key}=${value}`); // Simulated output, but in practice use environment commands to set it securely and not directly within code as shown above\n}\n```\n## Code Modification Rules\n\n**Do not delete or refactor unrelated sections of the existing working code while fixing a bug. Focus on making small focused changes that address only what's broken:**\n- **If you encounter an issue with element selection, always verify your selectors are correct and up to date; if necessary, update them in one place before retrying operations:** \n## Commit Practices\n\nCommits should remain concise by focusing on a single logical change or fix. Always integrate changes into the local branch prior to merging with mainstream developments of your project: **NEVER** perform large, sweeping commits that might include multiple unrelated fixes without proper isolation and separation in codebase management practices for clarity and maintainability\n## Quality Priorities\n\nPrioritize test reliability over implementation beauty. In scenarios where aesthetic elegance conflicts with functionality: \n- **Opt for the solution** that ensures more reliable tests, which may sometimes mean sacrificing certain stylistic or clever code implementations in favor of straightforwardness and maintainability to avoid brittle automation scripts prone to breaking due to minor changes on a webpage.\n## Architectural Changes\n\nCritical architectural decisions should first be vetted through formal review via `/decide`. Prioritize consistency with existing Architecture Decision Records (ADRs): \n- **Before** making any significant change, consult `docs/decices/` and discuss the potential impact:\n## Adapter Style\n\nWrite readable adapters using clear method naming that describe their actions without relying on overly compact expressions. Each adapter should be a series of small steps for ease of understanding and maintainability rather than one-liner methods which can lead to code hard to read or debug, particularly when multiple test cases are involved:\n```javascript\nasync loginAs(email, password) {\n  await this.driver.fillEmail(email); // Clearly names the action being taken with the driver instance of LoginDriver class.\n  await this.driver.fillPassword(password);\n  await this.driver.clickSubmit();\n}\n```",
+  "input_tokens": 2031,
+  "output_tokens": 1198,
+  "latency_ms": 3991,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:16:30.765Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "no pass signals found (needed: src/selectors/signup)"
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "fail signal found: \"../\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

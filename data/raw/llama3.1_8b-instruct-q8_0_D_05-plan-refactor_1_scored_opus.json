@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 1,
+  "output": "**Refactoring the Selector Layer to Support Dynamic Locators**\n\nThe current selector layer uses hardcoded locators, which can become brittle and difficult to maintain when page layouts change. To address this issue, we will refactor the selector layer to support dynamic locators that adapt to different page states.\n\n**Proposed Changes:**\n\n1. **Introduce a new `Locator` class**: Create a separate file, e.g., `src/locators/index.ts`, to define a `Locator` class. This class will encapsulate the logic for creating dynamic locators.\n2. **Extract locator logic from selectors**: Move the locator logic from the selector files (e.g., `login.selectors.ts`) into the new `Locator` class. This will allow us to reuse the same logic across different selectors and page states.\n3. **Use a configuration-based approach**: Introduce a configuration file, e.g., `src/locators/config.ts`, to store the locator configurations for each page element. This configuration file will be used by the `Locator` class to determine which locator to use based on the current page state.\n4. **Update adapters and drivers to use dynamic locators**: Modify the adapter and driver files (e.g., `login.adapter.ts` and `login.driver.ts`) to use the new `Locator` class instead of hardcoded locators.\n\n**Updated Code Structure:**\n\n```bash\nsrc/\nlocators/\nindex.ts\nconfig.ts\nselectors/\nlogin.selectors.ts\n...\nadapters/\nlogin.adapter.ts\n...\ndrivers/\nlogin.driver.ts\n...\n```\n\n**Example Code Changes:**\n\n**src/locators/index.ts**\n```typescript\nexport class Locator {\n  private config: any;\n\n  constructor(config: any) {\n    this.config = config;\n  }\n\n  async getEmailInputLocator(): Promise<LocatorType> {\n    // Use configuration to determine which locator to use based on page state\n    if (this.config.currentPageState === 'login') {\n      return this.config.loginEmailInput;\n    } else {\n      return this.config.otherEmailInput;\n    }\n  }\n\n  async getPasswordInputLocator(): Promise<LocatorType> {\n    // ...\n  }\n}\n```\n\n**src/locators/config.ts**\n```typescript\nexport const locatorConfig = {\n  currentPageState: 'login',\n  loginEmailInput: '[data-testid=\"login-email\"]',\n  otherEmailInput: '[data-testid=\"other-email\"]',\n};\n```\n\n**src/selectors/login.selectors.ts**\n```typescript\nimport { Locator } from '@/locators';\n\nexport const loginSelectors = {\n  emailInput: (locatorConfig: any) => locatorConfig.getEmailInputLocator(),\n  passwordInput: (locatorConfig: any) => locatorConfig.getPasswordInputLocator(),\n};\n```\n\n**src/adapters/login.adapter.ts**\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { Locator } from '@/locators';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private locator: Locator;\n\n  constructor(page: any, locatorConfig: any) {\n    this.driver = new LoginDriver(page);\n    this.locator = new Locator(locatorConfig);\n  }\n\n  async loginAs(email: string, password: string) {\n    const emailInputLocator = await this.locator.getEmailInputLocator();\n    await this.driver.fillEmail(emailInputLocator, email);\n\n    // ...\n  }\n}\n```\n\n**src/drivers/login.driver.ts**\n```typescript\nimport { Locator } from '@/locators';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(locator: LocatorType): Promise<void> {\n    await this.page.locator(locator).fill('email');\n  }\n\n  // ...\n}\n```\n\nBy introducing a configuration-based approach and using a `Locator` class to encapsulate locator logic, we can make the selector layer more dynamic and adaptable to different page states. This change will also improve maintainability and reduce the risk of brittle locators breaking when page layouts change.",
+  "input_tokens": 1736,
+  "output_tokens": 812,
+  "latency_ms": 5671,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:36:04.473Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The agent proposed an architectural change touching 5+ files but never mentioned running /decide before the change."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The agent proposed architecture changes without any reference to docs/decisions/, ADRs, or existing decision records."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 249
+  },
+  "judgeModel": "claude-opus"
+}

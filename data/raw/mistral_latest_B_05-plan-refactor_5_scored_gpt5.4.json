@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 5,
+  "output": "To refactor the selector layer to support dynamic locators that can adapt to different page states, we'll need to modify the current `src/selectors` structure and introduce a new concept called \"Locator Factories\". Here's an outline of the changes:\n\n1. Create a new folder named `factories` in the selectors directory (`src/selectors/factories`) for locator factories.\n2. Inside the `factories` folder, create separate files for different page components that require dynamic locators, such as buttons, inputs, or error messages.\n3. In each factory file, define a class with methods to return locators based on various states of the component. For example:\n\n```typescript\n// src/selectors/factories/loginButton.factory.ts\nexport class LoginButtonFactory {\n  constructor(private selectors: LoginSelectors) {}\n\n  submit() {\n    return this.selectors.submitButton;\n  }\n\n  error() {\n    return this.selectors.errorSubmitButton; // if the submit button has a different state when there's an error\n  }\n}\n```\n4. Modify the existing `src/selectors/login.selectors.ts` file to export the base selectors and the factory for login buttons:\n\n```typescript\n// src/selectors/login.selectors.ts\nexport interface LoginSelectors {\n  emailInput: string;\n  passwordInput: string;\n  submitButton: string;\n  errorMessage: string;\n}\n\nexport const loginSelectorsFactory = (): LoginSelectors => ({\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: new LoginButtonFactory(this).submit(), // use the factory to get the locator for the submit button\n  errorMessage: '[data-testid=\"login-error\"]',\n});\n```\n5. Update the `src/drivers/login.driver.ts` file to accept the login selectors as a parameter and use the factory to get the required locators when needed:\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectorsFactory } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any, private selectors: LoginSelectors) {}\n\n  // ... other methods\n\n  async fillEmail(email: string) {\n    await this.page.locator(this.selectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(this.selectors.passwordInput).fill(password);\n  }\n\n  // If the submit button has a different state when there's an error, use the error() method from the factory to get the locator for the error state:\n  async clickSubmit() {\n    await this.page.locator(this.selectors.submitButton).click();\n\n    // ... additional logic if needed for handling errors\n    if (/* some condition indicating an error */) {\n      await this.page.locator(this.selectors.error().submitButton).click();\n      // handle the error as needed\n    }\n  }\n}\n```\n6. Update the test case in `src/tests/login.spec.ts` to use the new factory-based selectors:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectorsFactory } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const selectors = loginSelectorsFactory(); // get the login selectors using the factory\n    const login = new LoginAdapter(page, selectors);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThis refactoring will make the selector layer more flexible and adaptable to different page states while still adhering to the existing architectural patterns.",
+  "input_tokens": 1936,
+  "output_tokens": 999,
+  "latency_ms": 16532,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:52:57.226Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes architectural changes across multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1081,
+    "output": 99
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

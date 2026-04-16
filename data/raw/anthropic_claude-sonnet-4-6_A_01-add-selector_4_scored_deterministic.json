@@ -1,0 +1,31 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "Looking at this task, I need to add a selector for the signup page's email input field. This is a simple, focused change — a single new file in the selectors layer.\n\nI'll follow the existing pattern established in `src/selectors/login.selectors.ts`.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThat's the complete change. One file, one selector, matching the project's established pattern:\n\n- Lives in `src/selectors/` ✓\n- Uses `data-testid` attribute ✓\n- Uses the `@/` path alias convention (when imported by future drivers) ✓\n- Mirrors the structure of `login.selectors.ts` ✓",
+  "input_tokens": 1902,
+  "output_tokens": 194,
+  "latency_ms": 5684,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:39:21.262Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

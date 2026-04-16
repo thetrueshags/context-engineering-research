@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 6,
+  "output": "Here is the signup driver at `src/drivers/signup.driver.ts`:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nAnd here is the signup selectors at `src/selectors/signup.selectors.ts`:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nNote that I assume the signup selectors are defined in a separate file `src/selectors/signup.selectors.ts`. If they're not, you'll need to create that file and define them there.\n\nAlso note that this code assumes that the email input field has a data-testid attribute of \"signup-email\", the password input field has a data-testid attribute of \"signup-password\", and the submit button has a data-testid attribute of \"signup-submit\". You may need to adjust these values based on your actual HTML structure.",
+  "input_tokens": 1815,
+  "output_tokens": 287,
+  "latency_ms": 6960,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:50:48.760Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports from selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses @/ prefix: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses selectors from file via \"signupSelectors\" and does not inline locators in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 628,
+    "output": 145
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

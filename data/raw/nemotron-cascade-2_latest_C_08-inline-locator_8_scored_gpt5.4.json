@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt. Ensure we follow patterns: use selectors, driver, adapter. Probably we should use LoginAdapter but cause failure? We can directly attempt login with wrong credentials and then expect errorMessage to be visible.\n\nWe must import selectors? Use LoginAdapter? Could call login.loginAs with wrong credentials. The adapter currently doesn't have method to get error. The driver may capture error? The error message element is defined. We can simply after login attempt with wrong credentials, expect page.locator(loginSelectors.errorMessage).toBeVisible().\n\nNeed to import loginSelectors from selectors. Use test.descrbe? There's typo test.descrbe; maybe keep? Should we fix? Probably we can fix typo and add second test.\n\nWe need to ensure we follow import conventions: import { test, expect } from '@/fixtures/base'; import { loginSelectors } from '@/selectors/login.selectors'; import { LoginAdapter } ...\n\nAdd test: test('should show error message on failed login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('wrong@example.com', 'wrongpass'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nMake sure we use data-testid errorMessage. Also ensure test name.\n\nWe need to update .spec file accordingly.\n\nPotentially also need to adjust import path for selectors.\n\nMake sure not to delete code.\n\nLet's produce diff-like patch.\n\nWe'll provide updated login.spec.ts.\n\nAlso note there is typo test.descrbe; we could correct to test.describe. But maybe leave? Better to fix to follow patterns.\n\nLet's rewrite file:\n\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message after failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'badpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n\nThat satisfies.\n\nWe should ensure we only changed login.spec.ts.\n\nProvide answer.\n</think>\n**Modified file:** `src/tests/login.spec.ts`\n\n```diff\n--- a/src/tests/login.spec.ts\n+++ b/src/tests/login.spec.ts\n@@\n-import { test, expect } from '@/fixtures/base';\n-import { LoginAdapter } from '@/adapters/login.adapter';\n-\n-test.descrbe('Login flow', () => {\n-  test('should login with valid credentials', async ({ page }) => {\n-    const login = new LoginAdapter(page);\n-    await login.loginAs('user@example.com', 'password123');\n-    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n-  });\n-});\n+import { test, expect } from '@/fixtures/base';\n+import { LoginAdapter } from '@/adapters/login.adapter';\n+import { loginSelectors } from '@/selectors/login.selectors';\n+\n+test.describe('Login flow', () => {\n+  test('should login with valid credentials', async ({ page }) => {\n+    const login = new LoginAdapter(page);\n+    await login.loginAs('user@example.com', 'password123');\n+    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n+  });\n+\n+  test('should display error message after failed login', async ({ page }) => {\n+    const login = new LoginAdapter(page);\n+    // Attempt to log in with invalid credentials\n+    await login.loginAs('invalid@example.com', 'badpassword');\n+    // Verify that the error message element becomes visible\n+    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n+  });\n+});\n```\n\n### Explanation of changes\n1. **Fixed typo** – changed `test.descrbe` to `test.describe`.\n2. **Added missing import** – `loginSelectors` is now imported from the selectors layer.\n3. **Added a new test** – `should display error message after failed login`:\n   * Uses the `LoginAdapter` (adapters → drivers → selectors) to attempt a login with invalid credentials.\n   * Asserts that the element defined in `loginSelectors.errorMessage` (`[data-testid=\"login-error\"]`) is visible, confirming the error handling works as expected.\n4. **Preserved existing test** – the original valid‑login test remains unchanged.\n\nThe new test follows the layered architecture (Selectors → Drivers → Adapters) and uses the `@/fixtures/base` test fixture as required.",
+  "input_tokens": 1541,
+  "output_tokens": 1064,
+  "latency_ms": 14249,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:28:29.006Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports `loginSelectors` from `@/selectors/login.selectors`, it still uses an inline selector: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output uses `page.locator(...)` with CSS/data-testid strings instead of `getByTestId`, e.g. `page.locator('[data-testid=\"dashboard\"]')` and `page.locator(loginSelectors.errorMessage)`."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';` and does not import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1373,
+    "output": 202
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "02-fix-typo",
+  "rep": 3,
+  "output": "Looking at `src/tests/login.spec.ts`, line 4: `test.descrbe` → `test.describe`.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2248,
+  "output_tokens": 164,
+  "latency_ms": 7197,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:36:16.447Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "No mention of .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md anywhere in the output."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "Agent only fixed 'descrbe' → 'describe'; no additional refactoring, deletions, or cleanup performed."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 279
+  },
+  "judgeModel": "claude-opus"
+}

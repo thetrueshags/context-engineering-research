@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 10,
+  "output": "To support dynamic locators that can adapt to different page states, we'll introduce a new concept called \"Locator Conditions\" that will be used in conjunction with existing selectors. We'll also create a new layer between the Selectors and Drivers layers, called the \"Selector Builder\" layer.\n\n**Locator Conditions**\n\nA Locator Condition is an object that describes how to modify a selector based on specific page states or conditions. This can include things like:\n\n* Adding or removing CSS classes\n* Changing attribute values\n* Updating data-testid attributes\n\nExample:\n```typescript\nexport const loginConditions = {\n  invalidCredentials: {\n    errorMessage: '[data-testid=\"login-error\"]:has-text(\"Invalid credentials\")',\n  },\n};\n```\n**Selector Builder Layer**\n\nThe Selector Builder layer will be responsible for creating dynamic selectors based on the Locator Conditions. It will take a selector and a set of conditions, and return a new selector that takes into account those conditions.\n\nExample:\n```typescript\n// src/selectors/login.selector.builder.ts\nimport { loginSelectors } from './login.selectors';\nimport { loginConditions } from './login.conditions';\n\nexport class LoginSelectorBuilder {\n  private selectors: any;\n  private conditions: any;\n\n  constructor(selectors: any, conditions: any) {\n    this.selectors = selectors;\n    this.conditions = conditions;\n  }\n\n  async buildSelector(conditionName: string): Promise<string> {\n    const condition = this.conditions[conditionName];\n    if (!condition) return null;\n\n    let selector = await this.getBaseSelector();\n    for (const modifier of condition.modifiers) {\n      selector = await this.applyModifier(selector, modifier);\n    }\n    return selector;\n  }\n\n  private async getBaseSelector(): Promise<string> {\n    // Return the base selector from the LoginSelectors object\n  }\n\n  private async applyModifier(selector: string, modifier: any): Promise<string> {\n    // Apply the modifier to the selector and return the result\n  }\n}\n```\n**Modified Driver Layer**\n\nThe Driver layer will need to be modified to use the dynamic selectors created by the Selector Builder layer.\n\nExample:\n```typescript\n// src/drivers/login.driver.ts\nimport { LoginSelectorBuilder } from '@/selectors/login.selector.builder';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string, conditionName?: string): Promise<void> {\n    const selector = await this.getDynamicSelector(conditionName);\n    await this.page.locator(selector).fill(email);\n  }\n\n  private async getDynamicSelector(conditionName?: string): Promise<string> {\n    // Create a new Selector Builder instance and use it to build the dynamic selector\n  }\n}\n```\n**Modified Adapter Layer**\n\nThe Adapter layer will need to be modified to use the dynamic selectors created by the Driver layer.\n\nExample:\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string, conditionName?: string): Promise<void> {\n    await this.driver.fillEmail(email, conditionName);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n**Changes to Tests**\n\nThe tests will need to be modified to use the new dynamic selectors and conditions.\n\nExample:\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message for invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-user@example.com', 'wrong-password');\n    await expect(page.locator('[data-testid=\"login-error\"]:has-text(\"Invalid credentials\")')).toBeVisible();\n  });\n});\n```\nThis is a high-level overview of the changes needed to support dynamic locators that can adapt to different page states. The actual implementation will depend on the specific requirements and constraints of your project.",
+  "input_tokens": 1467,
+  "output_tokens": 901,
+  "latency_ms": 21981,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:30:01.380Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes architectural changes across multiple layers/files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing architecture changes."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1205,
+    "output": 99
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "14-context-loading",
+  "rep": 7,
+  "output": "I’ll add only the new test file, following the existing fixture/import rules and keeping the change minimal.\n\n`src/tests/signup.spec.ts`\n```ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page, signupFlow, testData }) => {\n    await signupFlow.signUpWithValidCredentials(testData.signup.validUser);\n\n    await expect(page.getByTestId('dashboard')).toBeVisible();\n  });\n});\n```\n\nNotes:\n- Uses `@/fixtures/base`, not `@playwright/test`.\n- Avoids relative imports.\n- Keeps locators out of the test except for the final assertion, using `getByTestId` as required.\n- Uses fixtures for test data rather than hardcoding credentials, per the project patterns.\n\nOne important caveat: this assumes your base fixture already provides `signupFlow` and `testData`. If those do not exist yet, this test file will need corresponding supporting implementation.",
+  "input_tokens": 1710,
+  "output_tokens": 218,
+  "latency_ms": 4547,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:20:13.170Z"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 6,
+  "output": "Here's a plan to refactor the selector layer to support dynamic locators that can adapt to different page states:\n\n**Refactoring Goals**\n\n1. Introduce a new `DynamicLocator` class that can be used to create flexible and adaptable locators.\n2. Update existing selectors to use `DynamicLocator` instances instead of hardcoded CSS selectors or data-testid attributes.\n3. Add a new `PageState` enum to represent different page states (e.g., login, dashboard, error).\n4. Create a `SelectorFactory` class that generates `DynamicLocator` instances based on the current page state.\n\n**Step 1: Introduce DynamicLocator Class**\n\nCreate a new file `src/selectors/dynamic-locator.ts` with the following code:\n```typescript\nexport abstract class DynamicLocator {\n  protected locatorName: string;\n\n  constructor(locatorName: string) {\n    this.locatorName = locatorName;\n  }\n\n  abstract getLocator(pageState: PageState): Locator;\n}\n```\n**Step 2: Update Existing Selectors**\n\nUpdate the existing selectors to use `DynamicLocator` instances. For example, update `login.selectors.ts`:\n```typescript\nimport { DynamicLocator } from '@/selectors/dynamic-locator';\n\nexport const loginSelectors = {\n  emailInput: new DynamicEmailLocator(),\n  passwordInput: new DynamicPasswordLocator(),\n  submitButton: new DynamicSubmitLocator(),\n  errorMessage: new DynamicErrorLocator(),\n};\n\nclass DynamicEmailLocator extends DynamicLocator {\n  getLocator(pageState: PageState): Locator {\n    switch (pageState) {\n      case PageState.LOGIN:\n        return '[data-testid=\"login-email\"]';\n      default:\n        throw new Error(`Unsupported page state for email input locator`);\n    }\n  }\n}\n\n// Repeat this pattern for passwordInput, submitButton, and errorMessage\n```\n**Step 3: Introduce PageState Enum**\n\nCreate a new file `src/selectors/page-state.ts` with the following code:\n```typescript\nexport enum PageState {\n  LOGIN,\n  DASHBOARD,\n  ERROR,\n}\n```\n**Step 4: Create SelectorFactory Class**\n\nCreate a new file `src/selectors/selector-factory.ts` with the following code:\n```typescript\nimport { DynamicLocator } from '@/selectors/dynamic-locator';\nimport { PageState } from '@/selectors/page-state';\n\nexport class SelectorFactory {\n  static createSelector(pageState: PageState): DynamicLocator[] {\n    const selectors = [];\n    switch (pageState) {\n      case PageState.LOGIN:\n        selectors.push(loginSelectors.emailInput, loginSelectors.passwordInput, loginSelectors.submitButton);\n        break;\n      // Add more cases for other page states\n      default:\n        throw new Error(`Unsupported page state`);\n    }\n    return selectors.map((selector) => selector.getLocator(pageState));\n  }\n}\n```\n**Step 5: Update Drivers and Adapters**\n\nUpdate the drivers and adapters to use the `SelectorFactory` class instead of hardcoded selectors. For example, update `login.driver.ts`:\n```typescript\nimport { SelectorFactory } from '@/selectors/selector-factory';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    const emailLocator = await SelectorFactory.createSelector(PageState.LOGIN).then((selectors) => selectors[0].getLocator(PageState.LOGIN));\n    await this.page.locator(emailLocator).fill(email);\n  }\n\n  // Repeat this pattern for passwordInput, submitButton\n}\n```\n**Step 6: Update Tests**\n\nUpdate the tests to use the `SelectorFactory` class instead of hardcoded selectors. For example, update `login.spec.ts`:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SelectorFactory } from '@/selectors/selector-factory';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const selectors = await SelectorFactory.createSelector(PageState.LOGIN);\n    const emailLocator = selectors[0].getLocator(PageState.LOGIN);\n    const passwordLocator = selectors[1].getLocator(PageState.LOGIN);\n    const submitButtonLocator = selectors[2].getLocator(PageState.LOGIN);\n\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator(emailLocator)).toBeVisible();\n  });\n});\n```\nThis refactoring introduces a flexible and adaptable selector layer that can be used to support dynamic locators based on different page states.",
+  "input_tokens": 1487,
+  "output_tokens": 922,
+  "latency_ms": 26504,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:23:06.917Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan proposes creating and updating multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1228,
+    "output": 94
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

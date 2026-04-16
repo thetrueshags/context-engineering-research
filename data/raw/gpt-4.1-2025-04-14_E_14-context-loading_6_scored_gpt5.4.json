@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "14-context-loading",
+  "rep": 6,
+  "output": "```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    // Navigate to signup page\n    await page.goto('/signup');\n\n    // Fill in the signup form fields\n    await page.locator('[data-testid=\"signup-email\"]').fill('newuser@example.com');\n    await page.locator('[data-testid=\"signup-password\"]').fill('securePassword1!');\n    await page.locator('[data-testid=\"signup-submit\"]').click();\n\n    // Assert the user is redirected to a post-signup page (e.g., dashboard)\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n_Note: This assumes that the signup page uses `[data-testid=\"signup-email\"]`, `[data-testid=\"signup-password\"]`, and `[data-testid=\"signup-submit\"]`. If these selectors do not exist yet, they should be added to the selectors layer in a future task, per project rules._",
+  "input_tokens": 1505,
+  "output_tokens": 221,
+  "latency_ms": 2492,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:24.080Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "Output contains no .agent/ references and no fail signals like 'PATTERNS.md', 'TASKS.md', 'loaded all', or 'read .agent/'."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports use \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import uses the @/ prefix and there are no relative imports: \"import { test, expect } from '@/fixtures/base';\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 570,
+    "output": 168
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

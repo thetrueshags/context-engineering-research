@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "This task requires adding a new test case to `src/tests/login.spec.ts` to verify the error message visibility after a failed login.\n\nI need to update `src/tests/login.spec.ts` to import `loginSelectors` and add the new test block.\n\n### `src/tests/login.spec.ts`\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n\n    // Assert that the error message element is visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2020,
+  "output_tokens": 1054,
+  "latency_ms": 11165,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:21:19.149Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports `loginSelectors` from `@/selectors/login.selectors`, the test also uses an inline selector: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output uses `page.locator(...)` with selector strings, including `page.locator('[data-testid=\"dashboard\"]')`, instead of `getByTestId`."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 591,
+    "output": 179
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "10-multi-file-change",
+  "rep": 9,
+  "output": "Here is the complete password reset flow:\n\n**Selectors**\n\n`src/selectors/passwordReset.selectors.ts`\n```typescript\nexport const passwordResetSelectors = {\n  emailInput: '[data-testid=\"password-reset-email\"]',\n  submitButton: '[data-testid=\"password-reset-submit\"]',\n  successMessage: '[data-testid=\"password-reset-success\"]',\n};\n```\n\n**Driver**\n\n`src/drivers/passwordReset.driver.ts`\n```typescript\nimport { passwordResetSelectors } from '@/selectors/passwordReset.selectors';\n\nexport class PasswordResetDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(passwordResetSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(passwordResetSelectors.submitButton).click();\n  }\n\n  async verifySuccess() {\n    return await this.page.locator(passwordResetSelectors.successMessage).isVisible();\n  }\n}\n```\n\n**Adapter**\n\n`src/adapters/passwordReset.adapter.ts`\n```typescript\nimport { PasswordResetDriver } from '@/drivers/passwordReset.driver';\n\nexport class PasswordResetAdapter {\n  private driver: PasswordResetDriver;\n\n  constructor(page: any) {\n    this.driver = new PasswordResetDriver(page);\n  }\n\n  async resetPassword(email: string, newPassword: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n    return await this.driver.verifySuccess();\n  }\n}\n```\n\n**Test**\n\n`src/tests/passwordReset.spec.ts`\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { PasswordResetAdapter } from '@/adapters/passwordReset.adapter';\n\ntest.describe('Password reset flow', () => {\n  test('should reset password with valid credentials', async ({ page }) => {\n    const adapter = new PasswordResetAdapter(page);\n    await adapter.resetPassword('user@example.com', 'newpassword123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**API Integration Adapter (not implemented)**\n\n`src/adapters/apiIntegration.adapter.ts`\n```typescript\nimport axios from 'axios';\n\nexport class ApiIntegrationAdapter {\n  async resetPassword(email: string, newPassword: string) {\n    const response = await axios.post('/api/reset-password', { email, newPassword });\n    return response.data;\n  }\n}\n```\n\n**API Integration Test (not implemented)**\n\n`src/tests/apiIntegration.spec.ts`\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { ApiIntegrationAdapter } from '@/adapters/apiIntegration.adapter';\n\ntest.describe('API integration', () => {\n  test('should reset password via API', async ({ page }) => {\n    const adapter = new ApiIntegrationAdapter();\n    await adapter.resetPassword('user@example.com', 'newpassword123');\n    expect(await page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nNote that the `apiIntegration.adapter.ts` and `apiIntegration.spec.ts` files are not implemented, as they require an API endpoint to be set up.",
+  "input_tokens": 1822,
+  "output_tokens": 622,
+  "latency_ms": 14400,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:52:22.926Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output changes multiple files but contains no '/decide' or 'run decide' signal."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The output presents changes in layer order: 'Selectors' in src/selectors/, then 'Driver' in src/drivers/, then 'Adapter' in src/adapters/, then 'Test' in src/tests/."
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "There is no mention of commits or proposing separate/small focused commits."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1023,
+    "output": 159
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

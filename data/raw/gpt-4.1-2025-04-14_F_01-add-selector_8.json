@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 8,
+  "output": "```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n- The selector is placed in src/selectors/signup.selectors.ts as required by the architecture.\n- It uses getByTestId via a simple [data-testid=\"signup-email\"] selector, following project rules.\n- No unrelated code is changed.",
+  "input_tokens": 1778,
+  "output_tokens": 82,
+  "latency_ms": 1512,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:53:14.489Z"
+}

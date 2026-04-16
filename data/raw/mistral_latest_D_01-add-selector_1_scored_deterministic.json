@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 1,
+  "output": "To add a selector for the signup page's email input field, you should follow the project's architecture patterns and place the selector in `src/selectors/`. Here is how you can modify the existing codebase:\n\n```diff\n--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nNow you can import and use the new `signupSelectors` in your adapters, drivers, or tests when interacting with the signup page.",
+  "input_tokens": 2280,
+  "output_tokens": 223,
+  "latency_ms": 2762,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:00:20.849Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

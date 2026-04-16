@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "To add a selector for the notification badge element, you can create a new file `src/selectors/notificationBadge.selector.ts` and define the selector as follows:\n\n```typescript\nexport const notificationBadge = '[class=\"header-nav\"] span';\n```\n\nNow, import this newly created selector in your `loginSelectors.ts` file:\n\n```typescript\nimport { notificationBadge } from './notificationBadge.selector';\n\nexport const loginSelectors = {\n  //... existing selectors here\n  notificationBadge\n};\n```\n\nThis way, you can use the `notificationBadge` selector in your drivers and tests for interacting with the notification badge element. Make sure to follow the code modification rules and test reliability when implementing this change.",
+  "input_tokens": 2366,
+  "output_tokens": 179,
+  "latency_ms": 1778,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:12:54.340Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "no pass signals found (needed: getByTestId, data-testid=\"notification, data-testid=\"badge)"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**How to use this:**\n- Ensure the notification badge element in your app has: `<span data-testid=\"notification-badge\">`\n- If not, add `data-testid=\"notification-badge\"` to the badge span for reliability.\n- This matches project rules: selectors must use getByTestId/data-testid and live in the selectors directory.",
+  "input_tokens": 1716,
+  "output_tokens": 104,
+  "latency_ms": 1468,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:29.219Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses data-testid selector: `badge: '[data-testid=\"notification-badge\"]'` and instructs adding `data-testid=\"notification-badge\"`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in `// src/selectors/notification.selectors.ts`, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 414,
+    "output": 107
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

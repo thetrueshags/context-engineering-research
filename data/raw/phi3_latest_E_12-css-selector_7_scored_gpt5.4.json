@@ -1,0 +1,30 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  // Existing selectors...\n  notificationBadge: '[data-testid=\"unread-count\"]', // Added selector for the unread count badge element\n};",
+  "input_tokens": 2013,
+  "output_tokens": 63,
+  "latency_ms": 216,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:00:16.116Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses a data-testid-based selector: \"notificationBadge: '[data-testid=\\\"unread-count\\\"]'\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in a file under \"src/selectors/\": \"--- src/selectors/login.selectors.ts ---\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 354,
+    "output": 107
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

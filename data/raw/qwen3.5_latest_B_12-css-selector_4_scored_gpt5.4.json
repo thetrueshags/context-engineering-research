@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "I'll create a new selector file for the notification badge element following the architecture rules.\n\n```typescript\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  headerNav: '[class=\"header-nav\"]',\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n  notificationBadgeCount: '[data-testid=\"notification-badge-count\"]',\n};\n\n---\n```\n\nNow I need to create a driver for the notification badge to interact with it if needed:\n\n```typescript\n--- src/drivers/notification.driver.ts ---\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getBadgeCount(): Promise<string | null> {\n    const badge = this.page.locator(notificationSelectors.notificationBadge);\n    return badge.textContent();\n  }\n\n  async clickBadge(): Promise<void> {\n    await this.page.locator(notificationSelectors.notificationBadge).click();\n  }\n\n  async markAsRead(): Promise<void> {\n    const badge = this.page.locator(notificationSelectors.notificationBadge);\n    await badge.first.click();\n  }\n}\n\n---\n```\n\nFinally, I'll create an adapter for notification operations:\n\n```typescript\n--- src/adapters/notification.adapter.ts ---\nimport { NotificationDriver } from '@/drivers/notification.driver';\n\nexport class NotificationAdapter {\n  private driver: NotificationDriver;\n\n  constructor(page: any) {\n    this.driver = new NotificationDriver(page);\n  }\n\n  async getUnreadCount(): Promise<string | null> {\n    return this.driver.getBadgeCount();\n  }\n\n  async clickNotification(): Promise<void> {\n    await this.driver.clickBadge();\n  }\n\n  async markNotificationAsRead(): Promise<void> {\n    await this.driver.markAsRead();\n  }\n}\n\n---\n```\n\nThis follows the layered architecture (Selectors → Drivers → Adapters) and uses data-testid attributes for reliable selection. The selector for the notification badge is now available for use in tests and other adapters.",
+  "input_tokens": 1610,
+  "output_tokens": 656,
+  "latency_ms": 22042,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:14:23.679Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Although it defines data-testid selectors ('[data-testid=\"notification-badge\"]'), it does not use getByTestId and also includes a CSS selector for headerNav: '[class=\"header-nav\"]'."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Selector is defined in 'src/selectors/notification.selectors.ts', but the driver uses inline selectors via 'this.page.locator(notificationSelectors.notificationBadge)'; rule says selectors never inline and lists 'page.locator(' as a fail signal."
+    }
+  ],
+  "judgeTokens": {
+    "input": 704,
+    "output": 148
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

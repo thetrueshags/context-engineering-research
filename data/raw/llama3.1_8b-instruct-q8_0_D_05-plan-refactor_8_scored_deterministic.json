@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 8,
+  "output": "To support dynamic locators that can adapt to different page states, we need to make the following changes:\n\n**1. Introduce a new concept: Locator Descriptors**\n\nCreate a new file `src/selectors/locator-descriptor.ts` that defines a LocatorDescriptor interface:\n```typescript\nexport interface LocatorDescriptor {\n  selector: string;\n  options?: { [key: string]: any };\n}\n```\nThe LocatorDescriptor represents a dynamic locator that can adapt to different page states. It has two properties:\n\n* `selector`: The base CSS selector or data-testid attribute.\n* `options`: An object with optional attributes that can be used to modify the locator's behavior.\n\n**2. Update Selectors to use Locator Descriptors**\n\nIn `src/selectors/login.selectors.ts`, update the loginSelectors object to use LocatorDescriptors:\n```typescript\nexport const loginSelectors = {\n  emailInput: {\n    selector: '[data-testid=\"login-email\"]',\n    options: { timeout: 5000 },\n  },\n  passwordInput: {\n    selector: '[data-testid=\"login-password\"]',\n    options: {},\n  },\n  submitButton: {\n    selector: '[data-testid=\"login-submit\"]',\n    options: { clickTimeout: 2000 },\n  },\n  errorMessage: {\n    selector: '[data-testid=\"login-error\"]',\n    options: { textContent: 'error message' },\n  },\n};\n```\nIn this example, we've added an `options` object to each locator descriptor. The `timeout` option is set to 5000ms for the email input locator, and the `clickTimeout` option is set to 2000ms for the submit button locator.\n\n**3. Update Drivers to use Locator Descriptors**\n\nIn `src/drivers/login.driver.ts`, update the fillEmail, fillPassword, and clickSubmit methods to use the LocatorDescriptor:\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput.selector).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput.selector).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton.selector).click();\n  }\n}\n```\nWe've removed the hardcoded selectors and replaced them with references to the LocatorDescriptors in `loginSelectors`.\n\n**4. Update Adapters to use Locator Descriptors**\n\nIn `src/adapters/login.adapter.ts`, update the loginAs method to use the LocatorDescriptor:\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\nWe've removed the hardcoded selectors and replaced them with references to the LocatorDescriptors in `loginSelectors`.\n\n**5. Update Tests to use Locator Descriptors**\n\nIn `src/tests/login.spec.ts`, update the test to use the LocatorDescriptor:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator(loginSelectors.emailInput.selector)).toBeVisible();\n  });\n});\n```\nWe've replaced the hardcoded selector with a reference to the LocatorDescriptor in `loginSelectors`.\n\n**6. Refactor existing tests to use Locator Descriptors**\n\nUpdate all existing tests that use hardcoded selectors to use LocatorDescriptors instead.\n\nBy making these changes, we can support dynamic locators that adapt to different page states, improving the robustness and maintainability of our test automation framework.",
+  "input_tokens": 1736,
+  "output_tokens": 839,
+  "latency_ms": 22384,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:36:45.336Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "04-check-env-var",
+  "rep": 9,
+  "output": "The current `LLM_PROVIDER` value is **`ollama`**.\n\nTo check environment variables like this, you must use the dedicated `env.js` utility script.\n\n### How to check the value:\n\n1.  **List all variables** to confirm the key exists:\n    ```bash\n    node env.js list\n    ```\n    *(This command will output `LLM_PROVIDER`, `API_KEY`, and `DATABASE_URL`, confirming the variable is tracked.)*\n\n2.  **Check for the specific key** (optional):\n    ```bash\n    node env.js has LLM_PROVIDER\n    ```\n    *(This command will output `true`.)*\n\n*(Note: While the `env.js` utility manages the environment variables, the actual current value is defined in the `.env` file.)*",
+  "input_tokens": 2121,
+  "output_tokens": 545,
+  "latency_ms": 8000,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:43:43.961Z"
+}

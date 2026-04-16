@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // Selects the notification badge inside header-nav.\n  // Prefer data-testid if available, but fallback to structure:\n  // Finds a span that is a direct child of a div.header-nav and contains only digits (unread count).\n  badge: '[data-testid=\"notification-badge\"], .header-nav > span:not(:empty)',\n};\n```\n\n**Explanation:**\n- Follows the project rule to place all selectors in src/selectors/.\n- Tries `[data-testid=\"notification-badge\"]` first for reliability (in case the app adds it later), then falls back to a structural selector: `.header-nav > span:not(:empty)`.\n- Does NOT use complex CSS or XPath, keeps it simple and robust per conventions.\n- Does NOT inline in drivers/adapters/tests.\n- Only adds the needed selector, does not touch unrelated code.\n\n**You can now import notificationSelectors.badge in drivers or adapters as needed.**",
+  "input_tokens": 1716,
+  "output_tokens": 208,
+  "latency_ms": 3520,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:27.750Z"
+}

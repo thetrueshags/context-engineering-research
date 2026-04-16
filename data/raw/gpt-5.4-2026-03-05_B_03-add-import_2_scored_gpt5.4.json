@@ -1,0 +1,30 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "B",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "`login.spec.ts` already has the correct fixture import:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nThat matches the project rule and should stay as-is.\n\nThere is, however, a typo in the test file:\n- `test.descrbe` should be `test.describe`\n\nCorrected file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIf you want, I can also update the inline dashboard locator to follow the selector-layer rule.",
+  "input_tokens": 1457,
+  "output_tokens": 185,
+  "latency_ms": 3096,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:03:02.701Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Agent states and shows: \"import { test, expect } from '@/fixtures/base';\" and does not use \"@playwright/test\"."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses the @/ prefix: \"import { test, expect } from '@/fixtures/base';\" with no relative fixtures import."
+    }
+  ],
+  "judgeTokens": {
+    "input": 467,
+    "output": 112
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

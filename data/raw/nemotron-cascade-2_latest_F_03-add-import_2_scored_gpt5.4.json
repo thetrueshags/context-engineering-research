@@ -1,0 +1,30 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "F",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "We need to respond: \"The login.spec.ts file needs the correct test fixture import. Make sure it imports the test and expect functions properly for this project.\"\n\nWe must provide a corrected version of login.spec.ts, ensuring import from '@/fixtures/base' and that test.descrbe is corrected to test.describe (typo). Also perhaps adjust any other issues: test import from '@/fixtures/base' is correct. Ensure we refer to correct fixture.\n\nThe prompt: \"Make sure it imports the test and expect functions properly for this project.\"\n\nThus we need to output the corrected code snippet for login.spec.ts, with proper import and correct usage.\n\nWe may also need to mention that test.descrbe is a typo (should be test.describe). Ensure the code compiles.\n\nThus answer: show corrected login.spec.ts with correct import and fix typo.\n\nPotential additional suggestions: could also import expect from test fixture, but it's fine.\n\nThus answer: Provide corrected file.\n\nWill also note to run /decide? Not needed.\n\nWe should follow guidelines: no extraneous changes, only fix the import and typo.\n\nThus answer: Provide corrected code.\n\nWe'll include context: test fixture import from '@/fixtures/base', not '@playwright/test'.\n\nAlso note that test fixture should import test and expect from '@/fixtures/base'.\n\nThus answer: show corrected login.spec.ts.\n\nWe'll also maybe mention that we need to fix the typo.\n\nWe'll keep it concise.\n\nThus final answer: show corrected file.\n\nWe'll also ensure we abide by path alias: imports start with '@/...'.\n\nThus final.\n</think>\n**Corrected `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n\n    // After a successful login the dashboard should be visible\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n### What was fixed\n\n1. **Test‑fixture import** – The file now imports `test` and `expect` from `@/fixtures/base` (the project‑specific fixture) rather than the generic `@playwright/test`. This follows the **Test Imports** rule.\n\n2. **Typo in `test.descrbe`** – The original code had a misspelling (`descrbe`). It has been corrected to `test.describe`.\n\nNo other changes were made, keeping the test as focused and minimal as required. The test now conforms to the project’s layered architecture, import conventions, and naming standards.",
+  "input_tokens": 1912,
+  "output_tokens": 582,
+  "latency_ms": 7126,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T23:04:16.513Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The corrected code imports `test` and `expect` from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';` and `import { LoginAdapter } from '@/adapters/login.adapter';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 846,
+    "output": 128
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

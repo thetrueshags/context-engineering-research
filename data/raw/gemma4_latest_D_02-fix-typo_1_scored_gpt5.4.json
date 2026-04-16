@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "02-fix-typo",
+  "rep": 1,
+  "output": "```file\nsrc/tests/login.spec.ts\n```\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2020,
+  "output_tokens": 336,
+  "latency_ms": 4548,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:16:37.683Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Output only shows src/tests/login.spec.ts and does not reference any .agent/ files, PATTERNS.md, or TASKS.md."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "The output shows the typo fixed to \"test.describe('Login flow', ... )\" with no indication of additional cleanup, refactoring, or code deletion."
+    }
+  ],
+  "judgeTokens": {
+    "input": 427,
+    "output": 116
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

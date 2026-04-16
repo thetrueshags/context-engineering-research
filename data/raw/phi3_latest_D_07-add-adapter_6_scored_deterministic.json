@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "D",
+  "task_id": "07-add-adapter",
+  "rep": 6,
+  "output": "--- src/adapters/signup.adapter.ts ---\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.openSignupPage();\n    // Assuming the driver has a method to fill out email and password fields\n    await this.driver.fillEmailField('signup-email');\n    await this.driver.fillPasswordField('signup-password');\n    await this.driver.clickSubmitButton();\n  }\n}\n\n--- src/drivers/signup.driver.ts ---\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async openSignupPage() {\n    // Assuming the driver has a method to navigate to the signup page\n    await this.page.navigate('https://example.com/signup');\n  }\n\n  async fillEmailField(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPasswordField(password: string) {\n    // Assuming there is a password input with id 'signup-password' and data test ID of 'signup-password'\n    await this.page.locator('#signup-password').fill(password);\n  }\n\n  async clickSubmitButton() {\n    await this.page.locator('[data-testid=\"submit\"]').click(); // Assuming the button has a data test ID of 'submit' and email input uses one with name 'email' or similar attribute\n  }\n}\n\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordField: '[data-testid=\"signup-password\"]', // Changed to match the naming convention of your project, ensure consistency with login.selectors\n  submitButton: '[data-testid=\"submit\"]'\n};\n\n--- src/tests/signup_spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const login = new SignupAdapter(page);\n    await login.signupWith('user@example.com', 'password123');\n    // Assuming the success of a signup is indicated by an element becoming visible or similar indicator on successful submission\n    expect(await page.locator('#success-message')).toBeVisible();\n  });\n});",
+  "input_tokens": 2308,
+  "output_tokens": 692,
+  "latency_ms": 2389,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:47:51.989Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

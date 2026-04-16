@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "I will add the selector to a new file, `src/selectors/header.selectors.ts`, as this selector pertains to global UI elements (the header) and should not clutter existing feature-specific selector files like `login.selectors.ts`.\n\nFollowing best practices, I recommend ensuring the element has a `data-testid` attribute for maximum reliability.\n\n### Changes\n\n**Create `src/selectors/header.selectors.ts`**\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  /**\n   * Selector for the notification badge element (unread count).\n   * It is highly recommended to add data-testid=\"notification-badge\" to this element\n   * in the application's markup for maximum test reliability.\n   */\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n*(Note: If adding a `data-testid` is impossible, a less reliable fallback selector like `.header-nav span[role=\"status\"]` could be used, but the `data-testid` approach is superior.)*",
+  "input_tokens": 1696,
+  "output_tokens": 1135,
+  "latency_ms": 20874,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:11:27.700Z"
+}

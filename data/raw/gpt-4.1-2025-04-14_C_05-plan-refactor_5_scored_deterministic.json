@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 5,
+  "output": "Here is a plan for refactoring the selector layer to support dynamic locators that can adapt to different page states:\n\n---\n\n**GOAL:**  \nEnable selectors to accept parameters and generate locators at runtime, allowing them to adapt to dynamic content or page states (e.g., items with variable data-testids, rows by index, buttons by label, etc.).\n\n---\n\n### 1. Selector Definition Refactor\n\n**Current:**  \nSelectors are static strings:\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  // ...\n};\n```\n\n**Plan:**  \n- Change selectors to be functions that can accept arguments.\n- When no dynamic value is needed, provide a zero-argument function that returns the static locator.\n- When dynamic, accept arguments (e.g., text, index, id).\n- All selectors (even static) should be defined as functions for consistency.\n\n**Example:**\n```ts\nexport const loginSelectors = {\n  emailInput: () => '[data-testid=\"login-email\"]',\n  errorMessageWithText: (text: string) => `[data-testid=\"login-error\"]:has-text(\"${text}\")`,\n};\n```\n\n---\n\n### 2. Driver Usage Update\n\n**Current:**\n```ts\nawait this.page.locator(loginSelectors.emailInput).fill(email);\n```\n\n**Plan:**  \n- Update all driver usages to call the selector function, passing in any required arguments.\n- For static selectors: `loginSelectors.emailInput()`  \n- For dynamic selectors: `loginSelectors.errorMessageWithText('Invalid password')`\n\n**Example:**\n```ts\nawait this.page.locator(loginSelectors.emailInput()).fill(email);\nawait this.page.locator(loginSelectors.errorMessageWithText('Invalid password')).isVisible();\n```\n\n---\n\n### 3. Migration and Backward Compatibility\n\n- Migrate all selectors in `src/selectors/` to this pattern.\n- Update all usages in drivers to call selector functions.\n- No inlining of dynamic locator logic in drivers—always define in selectors.\n\n---\n\n### 4. New Selector Patterns\n\n- For elements with dynamic content (e.g., buttons by label):  \n  `buttonByLabel: (label: string) => \\`[data-testid=\"button-\\${label}\"]\\``\n- For list items by index:  \n  `listItemByIndex: (i: number) => \\`[data-testid=\"list-item-\\${i}\"]\\``\n\n---\n\n### 5. Documentation\n\n- Add comments to each selector file explaining the pattern.\n- Add a section to PATTERNS.md describing dynamic selectors as the new standard.\n\n---\n\n### 6. Example: Refactored `login.selectors.ts`\n\n```ts\nexport const loginSelectors = {\n  emailInput: () => '[data-testid=\"login-email\"]',\n  passwordInput: () => '[data-testid=\"login-password\"]',\n  submitButton: () => '[data-testid=\"login-submit\"]',\n  errorMessage: () => '[data-testid=\"login-error\"]',\n  errorMessageWithText: (text: string) => `[data-testid=\"login-error\"]:has-text(\"${text}\")`,\n};\n```\n\n---\n\n### 7. Rollout Steps\n\n1. Refactor one selector file (`login.selectors.ts`) as a reference.\n2. Update corresponding driver (`login.driver.ts`) to use the new API.\n3. Run and fix all affected tests.\n4. Migrate remaining selector files incrementally.\n\n---\n\n**Summary:**  \n- All selectors become functions.\n- Drivers always call selector functions (with args if needed).\n- No locator strings in drivers/adapters/tests.\n- Update architecture docs to specify this pattern.\n\n---\n\nLet me know if you want a concrete migration example or want to proceed with the first file.",
+  "input_tokens": 1437,
+  "output_tokens": 769,
+  "latency_ms": 17651,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:46:01.203Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

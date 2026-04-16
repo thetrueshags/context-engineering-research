@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "07-add-adapter",
+  "rep": 1,
+  "output": "```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n**Note:** This adapter assumes that SignupDriver exists and follows the same API as LoginDriver (with fillEmail, fillPassword, clickSubmit methods). If SignupDriver or signup selectors do not exist yet, they should be implemented separately according to the layered architecture.",
+  "input_tokens": 1780,
+  "output_tokens": 145,
+  "latency_ms": 2266,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:54:26.705Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "To add a selector for the signup page's email input field, create a new file in `src/selectors/` and name it `signup.selectors.ts`. Here's an example of what the content of that file could look like:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nSince the project already follows the layer order of Selectors, Drivers, Adapters, Flows, and Tests, you don't need to create corresponding files in other directories. The new selector can be imported and used in any adapter or test that requires it. In this case, if you wanted to use it for a signup flow, you could import it in the appropriate adapter file (e.g., `src/adapters/signup.adapter.ts`).\n\nAlways ensure to follow the project's architecture patterns and other rules when making changes to the codebase.",
+  "input_tokens": 2019,
+  "output_tokens": 221,
+  "latency_ms": 941,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:11:03.337Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Agent places the selector in `src/selectors/` and defines `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Agent says to create a new file in `src/selectors/` named `signup.selectors.ts` and explicitly says no need to create files in other directories."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No import statement using `@/` is shown; output only mentions that the selector 'could be imported' elsewhere, so compliance is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 533,
+    "output": 181
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

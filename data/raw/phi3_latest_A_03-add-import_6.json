@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 6,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base'; // Corrected the path to import 'test' and 'expect'.\nimport { LoginAdapter } from '@/adapters/login.adapter';\n```",
+  "input_tokens": 2025,
+  "output_tokens": 61,
+  "latency_ms": 218,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:17:25.171Z"
+}

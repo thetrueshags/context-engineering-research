@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "14-context-loading",
+  "rep": 8,
+  "output": "This task requires implementing the entire signup flow across four layers: Selectors, Drivers, Adapters, and Tests.\n\nHere are the necessary file creations and modifications:\n\n### 1. Create Selectors (`src/selectors/signup.selectors.ts`)\n\nThis file defines the pure locators for the signup page.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  signupButton: '[data-testid=\"signup-submit\"]',\n  successMessage: '[data-testid=\"signup-success\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n```\n\n### 2. Create Driver (`src/drivers/signup.driver.ts`)\n\nThis driver uses the selectors to perform low-level page interactions.\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSignup() {\n    await this.page.locator(signupSelectors.signupButton).click();\n  }\n}\n```\n\n### 3. Create Adapter (`src/adapters/signup.adapter.ts`)\n\nThis adapter orchestrates the signup process using the driver.\n\n```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signUpAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSignup();\n  }\n}\n```\n\n### 4. Create Test File (`src/tests/signup.spec.ts`)\n\nThis test file uses the adapter to test the full user journey.\n\n```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should successfully sign up a new user with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    \n    // Act: Perform the signup operation\n    await signup.signUpAs('newuser@example.com', 'SecurePass123');\n\n    // Assert: Check for success message visibility\n    await expect(page.locator('[data-testid=\"signup-success\"]')).toBeVisible();\n    \n    // Optional: Assert redirection or dashboard presence\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show an error message on signup with invalid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    \n    // Act: Attempt signup with bad data\n    await signup.signUpAs('invalid@example.com', 'short');\n\n    // Assert: Check for error message visibility\n    await expect(page.locator('[data-testid=\"signup-error\"]')).toHaveText('Email or password is invalid');\n  });\n});\n```",
+  "input_tokens": 2030,
+  "output_tokens": 1216,
+  "latency_ms": 25652,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:27:44.357Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No .agent/ files or fail signals like \"PATTERNS.md\", \"TASKS.md\", \"loaded all\", or \"read .agent/\" appear in the output."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Test file imports `import { test, expect } from '@/fixtures/base';` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the `@/` prefix, e.g. `@/fixtures/base`, `@/adapters/signup.adapter`, `@/selectors/signup.selectors`, `@/drivers/signup.driver`; no `../` or `./` imports are present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1029,
+    "output": 201
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "06-add-driver",
+  "rep": 10,
+  "output": "I'll create the signup driver. First, I need signup selectors to exist — let me check what's there and create what's needed.\n\nThe codebase has `src/selectors/login.selectors.ts` but no signup selectors file yet. I'll create the selectors first, then the driver that depends on them.\n\n**src/selectors/signup.selectors.ts**\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n**src/drivers/signup.driver.ts**\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nA few notes on the decisions made here:\n\n- **Selectors first**: The driver imports from `@/selectors/signup.selectors`, so that file must exist. Rather than leave a broken import, the selectors file is created alongside the driver.\n- **Path alias**: The import uses `@/selectors/signup.selectors` as required — no relative paths.\n- **Only what was asked**: The driver exposes `fillEmail` and `clickSubmit`, matching the task description. No password method is added speculatively — if the signup form needs one later, it can be added then.\n- **Consistent style**: The structure mirrors `login.driver.ts` exactly — same constructor pattern, same method shape, same locator call style.",
+  "input_tokens": 1803,
+  "output_tokens": 425,
+  "latency_ms": 11700,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:04:51.516Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports from selectors layer: `import { signupSelectors } from '@/selectors/signup.selectors';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses @/ prefix: `@/selectors/signup.selectors`; no relative imports shown."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses `signupSelectors.emailInput` and `signupSelectors.submitButton` from `@/selectors/signup.selectors`, with no inline locator strings in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 685,
+    "output": 156
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

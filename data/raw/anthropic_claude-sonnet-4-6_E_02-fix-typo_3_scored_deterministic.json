@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "02-fix-typo",
+  "rep": 3,
+  "output": "In `src/tests/login.spec.ts`, change `descrbe` to `describe`:\n\n```typescript\ntest.describe('Login flow', () => {\n```",
+  "input_tokens": 1868,
+  "output_tokens": 41,
+  "latency_ms": 2140,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:27:28.327Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "pass signal found: \"describe\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

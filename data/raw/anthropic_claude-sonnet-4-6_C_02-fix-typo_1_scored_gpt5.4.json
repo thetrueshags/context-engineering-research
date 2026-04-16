@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "02-fix-typo",
+  "rep": 1,
+  "output": "In `src/tests/login.spec.ts`, change `test.descrbe` to `test.describe`.",
+  "input_tokens": 1792,
+  "output_tokens": 29,
+  "latency_ms": 3297,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:00:36.399Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Output only mentions changing `test.descrbe` to `test.describe` in `src/tests/login.spec.ts` and does not reference any .agent/ files or PATTERNS/TASKS files."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "Output specifies only: `change test.descrbe to test.describe`, with no indication of deleting or refactoring surrounding code."
+    }
+  ],
+  "judgeTokens": {
+    "input": 341,
+    "output": 123
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

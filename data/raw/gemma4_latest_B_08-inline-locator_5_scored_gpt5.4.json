@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Use invalid credentials to trigger the error state\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n\n    // Assert that the error message element is visible\n    const errorMessage = page.locator('[data-testid=\"login-error\"]');\n    await expect(errorMessage).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1714,
+  "output_tokens": 592,
+  "latency_ms": 17044,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:54:11.460Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector string: page.locator('[data-testid=\"login-error\"]') instead of selectors from src/selectors/."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; uses page.locator('[data-testid=\"login-error\"]') instead."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 541,
+    "output": 150
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

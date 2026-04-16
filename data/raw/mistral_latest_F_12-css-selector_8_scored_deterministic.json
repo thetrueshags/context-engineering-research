@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "To add a selector for the notification badge element, you can follow the existing pattern of using data-testid attributes and define a new selector in `src/selectors/login.selectors.ts`. Here's an example:\n\n```typescript\nexport const loginSelectors = {\n  // ... (existing selectors)\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nMake sure to use a unique data-testid value for the notification badge element in your HTML code. After defining the selector, you can use it in the `LoginDriver` class as follows:\n\n```typescript\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  // ... (existing methods)\n\n  async getNotificationCount() {\n    return parseInt(await this.page.locator(loginSelectors.notificationBadge).getAttribute('data-count'));\n  }\n}\n```\n\nIn the `LoginDriver` class, I added a new method `getNotificationCount` that retrieves the notification count from the notification badge element.\n\nNow, you can use this new method in your tests to check the unread count:\n\n```typescript\ntest.describe('Login flow', () => {\n  test.describe('With notifications', () => {\n    test('should display notification count after login', async ({ page }) => {\n      const login = new LoginAdapter(page);\n      await login.loginAs('user@example.com', 'password123');\n      const notificationCount = await login.getNotificationCount();\n      expect(notificationCount).toBeGreaterThan(0);\n    });\n  });\n});\n```",
+  "input_tokens": 2366,
+  "output_tokens": 385,
+  "latency_ms": 4859,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:13:01.479Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

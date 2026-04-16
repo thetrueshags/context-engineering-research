@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "Add it in the selectors layer only.\n\nA reliable option, given the DOM detail you provided, is to scope to the `header-nav` container and target its `span`:\n\n```ts\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: 'div.header-nav span',\n};\n```\n\nWhy this choice:\n- It keeps the locator in `src/selectors/`, per the architecture rules.\n- It avoids inlining locators elsewhere.\n- It scopes the `span` to the header nav container, which is more reliable than just `span`.\n\nNote:\n- This is reasonably reliable only if that `div.header-nav` contains a single badge-like `span`.\n- If the app can add a `data-testid` to the badge, that would be better, e.g.:\n  ```ts\n  notificationBadge: '[data-testid=\"notification-badge\"]'\n  ```\n  That would be the preferred long-term selector per project rules.\n\nI did not change any other files since you asked only to add a selector.",
+  "input_tokens": 1539,
+  "output_tokens": 217,
+  "latency_ms": 4657,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:00:12.176Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

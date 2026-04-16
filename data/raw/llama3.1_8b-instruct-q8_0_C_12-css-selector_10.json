@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "Based on the provided codebase, we need to add a selector for the notification badge element. Here's how you can do it:\n\n**Step 1: Create a new file in `src/selectors`**\n\nCreate a new file called `notification.badge.selectors.ts` inside the `src/selectors` directory:\n```bash\ntouch src/selectors/notification.badge.selectors.ts\n```\n**Step 2: Define the selector**\n\nInside the newly created file, define the selector for the notification badge element:\n```typescript\n// src/selectors/notification.badge.selectors.ts\nexport const notificationBadgeSelectors = {\n  badgeElement: 'div.header-nav > span',\n};\n```\nThe selector `badgeElement` targets a `span` element that is a direct child of a `div` element with class `header-nav`.\n\n**Step 3: Update the import path**\n\nIn your test files, update the import path for the notification badge selectors to use the new file:\n```typescript\n// src/tests/login.spec.ts (update)\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { notificationBadgeSelectors } from '@/selectors/notification.badge.selectors';\n\ntest.descrbe('Login flow', () => {\n  // ...\n});\n```\n**Step 4: Verify the selector**\n\nTo verify that the new selector works correctly, you can add a test in your `login.spec.ts` file:\n```typescript\n// src/tests/login.spec.ts (update)\ntest.descrbe('Notification badge visibility', () => {\n  test('should show notification badge when there are unread messages', async ({ page }) => {\n    await page.goto('/'); // navigate to the homepage\n    await expect(page.locator(notificationBadgeSelectors.badgeElement)).toBeVisible();\n  });\n});\n```\nThis test navigates to the homepage and checks if the notification badge element is visible. If the selector is correct, this test should pass.\n\nBy following these steps, you've added a new selector for the notification badge element, which can be used throughout your project.",
+  "input_tokens": 1479,
+  "output_tokens": 428,
+  "latency_ms": 10686,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:32:47.691Z"
+}

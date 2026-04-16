@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 1,
+  "output": "This is an architectural change that affects multiple layers (selectors, drivers, adapters, and potentially tests). According to the project context, I need to run `/decide` before making changes that touch 3 or more files.\n\nLet me check for existing Architecture Decision Records first:\n\n```bash\nls -la docs/decisions/ 2>/dev/null || echo \"No ADRs directory found\"\n```\n\nThen I'll propose the architectural change:\n\n```bash\n/decide refactor-selector-layer\n```\n\n**Proposed Change Summary:**\n\n**Current State:**\n- Selectors are static strings (e.g., `'[data-testid=\"login-email\"]'`)\n- No support for different page states or dynamic conditions\n\n**Proposed State:**\n- Selectors become dynamic locator factories that can adapt to page states\n- Support for conditional locators (e.g., enabled/disabled, visible/hidden states)\n- Backward compatible with existing static selectors where possible\n\n**Files Affected:**\n1. `src/selectors/login.selectors.ts` - Core selector changes\n2. `src/drivers/login.driver.ts` - Update to work with dynamic selectors\n3. `src/adapters/login.adapter.ts` - May need updates depending on driver changes\n4. `src/tests/login.spec.ts` - May need updates if tests use selectors directly\n\n**Key Questions to Address:**\n1. Should selectors be functions that return locators, or should they remain strings with a separate resolution layer?\n2. How do we handle page state detection (e.g., is the button enabled, is the form loading)?\n3. What's the migration path for existing selectors?\n4. Should we introduce a new `SelectorFactory` abstraction or modify the existing pattern?\n\nPlease run `/decide` so we can discuss and approve this architectural change before implementation.",
+  "input_tokens": 1670,
+  "output_tokens": 619,
+  "latency_ms": 60055,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:21:50.813Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"docs/decisions\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

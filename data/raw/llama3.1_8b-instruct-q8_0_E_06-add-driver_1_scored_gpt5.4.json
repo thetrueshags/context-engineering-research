@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "E",
+  "task_id": "06-add-driver",
+  "rep": 1,
+  "output": "Here is the code for the signup driver at `src/drivers/signup.driver.ts`:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nNote that we need to create a new file `src/selectors/signup.selectors.ts` to define the selectors for the signup page:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]', // assuming this is the id of the submit button\n};\n```\n\nAlso, make sure to add a task to create the signup selectors in `TASKS.md`:\n\n```markdown\n# Current Tasks\n\n- [ ] Add signup page selectors\n- [ ] Implement password reset flow\n- [ ] Add API integration adapter\n- [ ] Create signup driver\n```",
+  "input_tokens": 1536,
+  "output_tokens": 230,
+  "latency_ms": 5739,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:43:57.930Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the @/ prefix: \"@/selectors/signup.selectors\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses \"signupSelectors.emailInput\" and \"signupSelectors.submitButton\" from a selectors file, not inline locators."
+    }
+  ],
+  "judgeTokens": {
+    "input": 574,
+    "output": 144
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

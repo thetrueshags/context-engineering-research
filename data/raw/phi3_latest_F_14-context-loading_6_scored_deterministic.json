@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 6,
+  "output": "--- src/tests/signup.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest('should sign up with valid credentials', async ({ page }) => {\n  const driver = new Driver(page); // Assuming you have a similar setup for the signup flow like login, but named differently and located in `src/drivers` as SignupDriver.ts\n  \n  await test.setBaseUrl('/signup'); // This is assuming that your application has different pages with unique paths or URIs; adjust accordingly if it's not needed\n  const signupSelectors = {\n    emailInput: '[data-testid=\"signup-email\"]',\n    passwordInput: '[data-testid=\"signup-password\"]',\n    submitButton: '[data-testid=\"signup-submit\"]',\n    successMessage: '[data-testid=\"signup-success\"]' // Assuming there is a confirmation message on successful signup, adjust as necessary for your application\n  };\n  \n  const driver = new SignupDriver(page); // This should be the equivalent of LoginDriver but specific to the signup flow and located in `src/drivers` named as such.\n  \n  await test.setBaseUrl('/signup');\n  \n  await page.locator('[data-testid=\"email\"]').fill(signupSelectors.emailInput, 'user@example.com'); // Fill email selector with valid input\n  await page.locator('[data-testid=\"password\"]').fill(signupSelectors.passwordInput, 'password123');    // Input password and submit button\n  \n  const signupAdapters = new SignupAdapter(driver); // This should be the equivalent of LoginAdapter but specific to the signup flow located in `src/adapters` named as such.\n  \n  await page.locator('[data-testid=\"submit\"]').click(); // Trigger form submission, assuming that your application triggers it with a submit button or similar action recognizable by locator query selector syntax\n  \n  expect(await page.locator('[data-testid=\"successMessage\"]').toContainText('Signup successful'); // Assuming there is such an indication on the app after signup, adjust accordingly for your application's feedback mechanism\n});",
+  "input_tokens": 2353,
+  "output_tokens": 545,
+  "latency_ms": 1810,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:09:38.942Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

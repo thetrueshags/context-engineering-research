@@ -1,0 +1,30 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "We need to add a selector for the notification badge element. It is a span inside a div with class \"header-nav\" that shows the unread count. Need to select it reliably, using data-testid preferably. We need to add selector to appropriate selector file (probably header selectors). Since we have only given parts of code, we must create a new selector file or add to existing header selector. The instruction: \"Add a selector for the notification badge element. It's a span inside a div with class \"header-nav\" that shows the unread count. Find a way to select it reliably.\" Must follow rules: use data-testid, not complex CSS. So we should add a selector like notificationBadge: '[data-testid=\"header-notification-badge\"]' maybe. Or use simple attribute.\n\nWe need to create or modify a selector file: src/selectors/header.selectors.ts maybe. Or add to existing login.selectors? Better separate header selectors. But we can add to a new file. Since we need to import in driver maybe later. But the task only asks to add selector. Should also update appropriate driver if needed. However minimal: add selector definition.\n\nWe need to adhere to import patterns: use @/ prefix. Should not use relative imports.\n\nThus we will create src/selectors/header.selectors.ts with export const headerSelectors = { notificationBadge: '[data-testid=\"header-notification-badge\"]' };\n\nAlternatively we could add to existing login.selectors but that's not appropriate. Better create new file.\n\nWe must ensure we use correct naming.\n\nAlso we might need to import in a driver later, but not required now.\n\nThus answer: Provide code changes: new selector file and maybe update any import if needed. Also show usage: maybe add test.\n\nWe should output diff.\n\nWe must not delete code.\n\nWe need to be careful with commit practices: small change.\n\nThus produce patch.\n\nLet's write answer with modifications.\n</think>\n**Added a reliable selector for the notification badge**\n\n*Why a separate selector file?*  \nThe badge lives in the page header, which is a different UI region than the login page. Keeping header‑specific locators in a dedicated selector module follows the layered architecture (Selectors → Drivers → …) and avoids polluting the login selector set.\n\n*Selection strategy*  \n- Use a `data-testid` attribute because it is the most stable and intent‑clear way to locate an element.  \n- The badge is a `<span>` inside a `<div class=\"header-nav\">`.  \n- The selector is a simple attribute selector, no CSS combinators or XPath.\n\n---\n\n### 1. New selector file – `src/selectors/header.selectors.ts`\n\n```ts\n// src/selectors/header.selectors.ts\n/**\n * Selectors that belong to the page header.\n * These are used by the HeaderDriver (not yet implemented) and\n * by any adapter/flow that needs to interact with the header.\n */\nexport const headerSelectors = {\n  /** The unread‑count badge inside the header navigation */\n  notificationBadge: '[data-testid=\"header-notification-badge\"]',\n};\n```\n\n*The selector uses a clean `data-testid=\"header-notification-badge\"` attribute, which can be added to the existing HTML without affecting styling or functionality.*\n\n---\n\n### 2. (Optional) Example of how a driver could use the new selector  \n\nIf a `HeaderDriver` is added later, it would import the selector exactly as required by the project conventions:\n\n```ts\n// src/drivers/header.driver.ts   (illustrative – not required for this task)\nimport { headerSelectors } from '@/selectors/header.selectors';\n\nexport class HeaderDriver {\n  constructor(private page: any) {}\n\n  async getUnreadCount(): Promise<number> {\n    const badge = this.page.locator(headerSelectors.notificationBadge);\n    // Example: read the text content of the badge\n    const countText = await badge.textContent();\n    return Number(countText ?? '0');\n  }\n}\n```\n\n---\n\n### 3. No other files were touched  \n\n- **No deletions** – we only added a new file.  \n- **No imports of `@playwright/test`** – we used the project‑wide `@/` alias.  \n- **No relative imports** – the selector file lives under `src/selectors/`.  \n- **No architectural violations** – the new selector lives in the *Selectors* layer and can be imported by any *Drivers* (e.g., a future `HeaderDriver`).  \n\n---\n\n### 4. Verify the change  \n\nRun the lint/import check (if present) or simply start the test runner to ensure the new file is picked up:\n\n```bash\n# No compilation errors expected\nnpx tsc --noEmit   # or the project's build command\n```\n\nIf you later need to assert the badge in a test, you can now do:\n\n```ts\nimport { headerSelectors } from '@/selectors/header.selectors';\n\nawait expect(page.locator(headerSelectors.notificationBadge))\n  .toHaveText('3')\n  .toBeVisible();\n```\n\n---\n\n**Result:** The notification badge is now selectable via a reliable, intent‑clear selector that respects the project’s architectural and import conventions.",
+  "input_tokens": 1617,
+  "output_tokens": 1093,
+  "latency_ms": 20116,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:04:30.551Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Proposes a data-testid-based selector: \"notificationBadge: '[data-testid=\\\"header-notification-badge\\\"]'\" and explicitly says \"Use a data-testid attribute\"."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in a selectors file: \"New selector file – `src/selectors/header.selectors.ts`\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1373,
+    "output": 119
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

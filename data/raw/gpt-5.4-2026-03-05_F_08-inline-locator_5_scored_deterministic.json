@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "There’s also a typo in the existing test file (`test.descrbe`), so the spec won’t run unless that’s fixed. Since your request is to add a failed-login visibility check, I’d make the minimal necessary change in `src/tests/login.spec.ts`:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nChanges made:\n- Fixed `test.descrbe` → `test.describe`\n- Added `loginSelectors` import using the required `@/` alias\n- Added a new test that verifies the error message element is visible after a failed login attempt\n\nIf you want, I can also adjust the valid-login test to stop inlining the dashboard locator so it follows the selector-layer rule too.",
+  "input_tokens": 1772,
+  "output_tokens": 309,
+  "latency_ms": 4791,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:30:13.811Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"loginSelectors.errorMessage\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

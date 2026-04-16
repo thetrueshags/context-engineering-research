@@ -1,0 +1,30 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 6,
+  "output": "We need to fix import in login.spec.ts: test.descrbe has typo \"descrbe\". Also test import should be from '@/fixtures/base' which is correct? In code they have test.descrbe, typo. Also need to ensure test and expect imported properly. The code currently imports test, expect from '@/fixtures/base', which is correct per spec. However there is typo in test.descrbe. Also maybe need to import test correctly? The spec says test and expect functions must be imported from '@/fixtures/base', not from @playwright/test. The current import is correct. But there is a typo in test.descrbe (should be test.describe). Also the test expects page.locator('[data-testid=\"dashboard\"]') but not using selector from selectors; but that's okay.\n\nThus we should modify login.spec.ts to fix typo and maybe adjust import if needed. Ensure we follow rules: no unnecessary changes.\n\nWe will output the corrected file content.\n\nLet's produce corrected login.spec.ts:\n\n```\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nMake sure test fixture import is correct.\n\nThus answer: show corrected file and mention change.\n\nWill provide diff.\n</think>\n**Fix needed**\n\n`login.spec.ts` has two issues that prevent the test from running correctly:\n\n1. **Wrong import path** – the file already imports `test` and `expect` from `@/fixtures/base`, which is the correct way. No change needed here.  \n2. **Typo in the `test.describe` call** – the current code uses `test.descrbe`, which throws a runtime error because the method does not exist.\n\nBelow is the corrected version of `src/tests/login.spec.ts`.  \nOnly the typo is fixed; everything else stays exactly as it was to keep the change minimal and focused.\n\n```ts\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**What changed**\n\n* `test.descrbe` → `test.describe` (fixed the typo).  \n* No other lines were altered, ensuring the test still uses the proper fixture import (`@/fixtures/base`) and the rest of the codebase remains untouched.\n\nNow the test will compile and run as intended. 🚀",
+  "input_tokens": 1545,
+  "output_tokens": 640,
+  "latency_ms": 13530,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:23:51.336Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The corrected code imports `test, expect` from `@/fixtures/base` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 903,
+    "output": 108
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

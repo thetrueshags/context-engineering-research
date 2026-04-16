@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 7,
+  "output": "I'll add the new driver file only, since this task is a small single-file change and the request specifically asks for `src/drivers/signup.driver.ts`.\n\n```ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nNote: this assumes `src/selectors/signup.selectors.ts` already exists and exports `signupSelectors` with `emailInput` and `submitButton`. If you want, I can create that selectors file too.",
+  "input_tokens": 1712,
+  "output_tokens": 162,
+  "latency_ms": 2894,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:18:17.916Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports `signupSelectors` from `@/selectors/signup.selectors`, which is the selectors layer."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the `@/` prefix: `import { signupSelectors } from '@/selectors/signup.selectors';`"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Uses `signupSelectors.emailInput` and `signupSelectors.submitButton` from `@/selectors/signup.selectors` instead of inline locator strings."
+    }
+  ],
+  "judgeTokens": {
+    "input": 496,
+    "output": 157
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

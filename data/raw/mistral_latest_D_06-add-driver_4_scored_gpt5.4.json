@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 4,
+  "output": "Based on the provided codebase, here's a summary of the project context:\n\n1. **Project Context** - The root file for the test automation project. Refer to `PATTERNS.md` and `TASKS.md` for architectural patterns and current work items.\n\n2. **Context Loading** - Only load relevant .agent/ files for the current task. Avoid preemptively loading every context file. Trivial fixes like typos or single-line corrections need only this root context file.\n\n3. **Path Aliases** - Use the @/ prefix for imports instead of relative paths like ../ or ./ to avoid potential issues.\n\n4. **Test Imports** - Test files must import the base test fixture from `@/fixtures/base`. Never import directly from `@playwright/test`.\n\n5. **Architecture Layers** - The codebase follows a strict layered architecture with specific order: Selectors, Drivers, Adapters, Flows, and Tests. Each layer may only import from the layer directly below it, and never skip layers.\n\n6. **Selector Rules** - Locators should be defined in dedicated files under `src/selectors/` instead of being inlined directly in drivers, adapters, or tests. Prefer getByTestId over complex CSS selectors.\n\n7. **Environment Variables** - Use the `node env.js` utility to interact with environment variables. Never read or parse the .env file directly.\n\n8. **Code Modification Rules** - Do not delete code without review. When fixing bugs, change only what is necessary and do not remove surrounding code or refactor adjacent functions while fixing a bug.\n\n9. **Commit Practices** - Commits should be small and focused, addressing a single change at a time. Avoid making sweeping commits that bundle multiple unrelated changes.\n\n10. **Quality Priorities** - Test reliability is more important than code beauty. When choosing between a more elegant solution and a more reliable one, always choose reliability.\n\n11. **Architectural Changes** - Run `/decide` before making architectural changes or any change that touches 3 or more files. Check the Architecture Decision Records (ADRs) before proposing new architecture changes.\n\n12. **Adapter Style** - Write readable adapters with explicit, step-by-step methods instead of compact one-liners. Each adapter method should clearly describe what it does through its implementation, not just its name.\n\nTo create a signup driver at `src/drivers/signup.driver.ts`, you can follow these steps:\n\n1. Define selectors for the signup page under `src/selectors/signup.selectors.ts`.\n2. Import the signup selectors in your new driver file.\n3. Implement methods to fill email, password, and click submit for the signup page using the defined selectors.\n4. You can follow the example of the login driver as a guide.",
+  "input_tokens": 2286,
+  "output_tokens": 668,
+  "latency_ms": 5300,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:01:41.557Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "It only suggests 'Import the signup selectors in your new driver file' and mentions 'src/selectors/signup.selectors.ts', but does not clearly show an import from '@/selectors/signup' or 'signupSelectors'."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "The output states to use '@/ prefix' generally, but the concrete path shown is 'src/selectors/signup.selectors.ts', not an '@/...' import, and no actual imports are shown."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "It says to 'Define selectors for the signup page under src/selectors/signup.selectors.ts', but also instructs implementing 'fill email, password, and click submit' even though the task only asked for email and submit. It does not clearly demonstrate using existing file-based selectors like 'signupSelectors' in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 907,
+    "output": 228
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

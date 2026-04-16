@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "Here’s a plan to refactor the selector layer to support dynamic locators that adapt to different page states, while aligning with your architectural constraints:\n\n---\n\n# Plan: Dynamic Selector Support in Selector Layer\n\n## 1. **Objectives**\n- Allow selectors to be parameterized for dynamic values (e.g., list items, error messages, buttons with variable labels).\n- Maintain separation of concerns: selectors remain pure and contain no interaction logic.\n- Preserve the rule: **NO** inlining of locators in drivers/adapters/tests.\n- Ensure backward compatibility for current static selectors.\n\n---\n\n## 2. **Proposed Approach**\n\n### a. **Selector Factory Functions**\n- Replace static string selectors with functions that return selector strings.\n- Functions may accept parameters to construct the proper locator for the current page state.\n\n**Example:**\n```ts\n// login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: (type: 'generic' | 'network' = 'generic') =>\n    `[data-testid=\"login-error-${type}\"]`,\n};\n```\n\n### b. **Selector Typing**\n- Use TypeScript types to distinguish between selectors that are strings and those that are functions.\n- For static selectors, keep string; for dynamic, use functions.\n\n### c. **Driver Usage**\n- Update drivers to support calling these selector functions with appropriate arguments when needed.\n- Drivers should **never** construct selectors themselves; always use the selector layer.\n\n**Example:**\n```ts\n// login.driver.ts\nawait this.page.locator(loginSelectors.errorMessage('network')).isVisible();\n```\n\n### d. **Backward Compatibility**\n- Existing selectors that do not need parameters remain as strings.\n- Existing driver code that uses static selectors will continue to work.\n\n---\n\n## 3. **Implementation Steps**\n\n1. **Refactor Selectors**  \n   - Identify selectors that require dynamic adaptation.\n   - Convert them from string to function as needed.\n\n2. **Update Drivers**  \n   - Update usages in drivers to invoke selector functions with arguments where relevant.\n\n3. **Document Selector Usage**  \n   - Add comments/examples in each selector file to indicate how to use dynamic selectors.\n\n4. **Testing**  \n   - Add/adjust tests to cover both static and dynamic selector usage, ensuring nothing breaks.\n\n---\n\n## 4. **Open Questions**\n- What types of \"dynamic\" states are common (e.g., list items by index, buttons by label, error messages by type)?\n- Are there selectors that need to be dynamic but currently are static?\n\n---\n\n## 5. **Example Change**\n\n**Before:**\n```ts\nexport const loginSelectors = {\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n\n**After:**\n```ts\nexport const loginSelectors = {\n  errorMessage: (type: string = 'generic') =>\n    `[data-testid=\"login-error-${type}\"]`,\n};\n```\nUsage:\n```ts\nawait page.locator(loginSelectors.errorMessage('network')).isVisible();\n```\n\n---\n\n## 6. **Next Steps**\n- Inventory selectors that need to be dynamic.\n- Refactor a representative selector and its driver usage as a proof of concept.\n- Review with team, then apply across the selector layer.\n\n---\n\n**Summary:**  \nThis plan enables adaptive selectors while retaining architectural clarity, backward compatibility, and test reliability. The migration is incremental and minimizes disruption to existing code.",
+  "input_tokens": 1500,
+  "output_tokens": 728,
+  "latency_ms": 7223,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:51:02.163Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan describes an architectural refactor touching selectors, drivers, docs, and tests, but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1031,
+    "output": 103
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

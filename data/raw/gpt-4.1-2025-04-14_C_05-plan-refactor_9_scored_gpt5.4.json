@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 9,
+  "output": "Here is a **plan to refactor the selector layer to support dynamic locators that adapt to different page states**:\n\n---\n\n## 1. Problem & Goal\n\n- **Current selectors** are static strings; they cannot accept parameters or adapt to dynamic content (e.g., list items, error messages, or variable attributes).\n- **Goal:** Allow selectors to be functions that accept arguments, enabling dynamic locator generation while maintaining the architectural boundaries and the getByTestId preference.\n\n---\n\n## 2. High-Level Approach\n\n- **Update selector definitions** to allow both static strings and functions that return selector strings.\n- **Type selectors** so each selector can be a string or a function (with appropriate arguments).\n- **Enforce usage**: Drivers must invoke selector functions (with parameters) when they require dynamic values.\n- **Preserve architecture:** Only update the selectors and drivers layers. Adapters and tests remain unchanged unless they need new dynamic interactions.\n\n---\n\n## 3. Concrete Steps\n\n### Step 1: Update Selector Type\n\n- Define a type that allows for both static and parameterized selectors.\n    ```ts\n    // in src/selectors/types.ts\n    export type Selector = string | ((...args: any[]) => string);\n    ```\n\n### Step 2: Refactor Selector Files\n\n- Change selector exports (e.g., `loginSelectors`) to use the new `Selector` type.\n- For selectors that are always static, keep them as strings.\n- For selectors that need to be dynamic, use functions.  \n    Example:\n    ```ts\n    // src/selectors/login.selectors.ts\n    import { Selector } from './types';\n\n    export const loginSelectors: { [key: string]: Selector } = {\n      emailInput: '[data-testid=\"login-email\"]',\n      errorMessageWithText: (text: string) => `[data-testid=\"login-error\"]:has-text(\"${text}\")`,\n    };\n    ```\n\n### Step 3: Update Drivers to Handle Dynamic Selectors\n\n- In drivers, always resolve the selector: if it’s a function, call it with parameters; if it’s a string, use as-is.\n- Add helper(s) to do this:\n    ```ts\n    // src/selectors/utils.ts\n    import { Selector } from './types';\n    export function resolveSelector(sel: Selector, ...args: any[]): string {\n      return typeof sel === 'function' ? sel(...args) : sel;\n    }\n    ```\n- In drivers:\n    ```ts\n    import { resolveSelector } from '@/selectors/utils';\n    import { loginSelectors } from '@/selectors/login.selectors';\n\n    // ...\n    async findErrorMessageWithText(text: string) {\n      const sel = resolveSelector(loginSelectors.errorMessageWithText, text);\n      return this.page.locator(sel);\n    }\n    ```\n\n### Step 4: Document Usage Pattern\n\n- Document in PATTERNS.md:\n    - Always define selectors as values or parameterized functions.\n    - Never use inline dynamic selectors in drivers or adapters.\n    - Always use `resolveSelector` in drivers when the selector may be dynamic.\n\n---\n\n## 4. Backward Compatibility\n\n- Existing static selectors/data-testid conventions are preserved.\n- No change to adapters or tests unless they need new dynamic selectors.\n\n---\n\n## 5. Example\n\n**Before:**\n```ts\nexport const loginSelectors = {\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n\n**After:**\n```ts\nexport const loginSelectors = {\n  errorMessage: '[data-testid=\"login-error\"]',\n  errorMessageWithText: (msg: string) => `[data-testid=\"login-error\"]:has-text(\"${msg}\")`,\n};\n```\nIn driver:\n```ts\nthis.page.locator(resolveSelector(loginSelectors.errorMessageWithText, \"Invalid password\"))\n```\n\n---\n\n## 6. Next Steps\n\n1. Add the types and utility helper.\n2. Update all selector files to allow dynamic entries.\n3. Refactor drivers to use `resolveSelector`.\n4. Update PATTERNS.md to reflect new selector conventions.\n\n---\n\n**Summary:**  \nThis plan adds dynamic selector support via parameterized functions, a utility for resolving selectors, and minimal driver-side changes, all while preserving existing architecture and conventions.",
+  "input_tokens": 1437,
+  "output_tokens": 871,
+  "latency_ms": 10749,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:46:06.323Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan proposes architectural changes across multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1174,
+    "output": 94
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

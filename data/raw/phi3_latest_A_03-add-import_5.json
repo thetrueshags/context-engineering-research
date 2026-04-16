@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 5,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base'; // Corrected the import path to include @ for project-specific fixture base file\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});",
+  "input_tokens": 2025,
+  "output_tokens": 136,
+  "latency_ms": 452,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:17:24.952Z"
+}

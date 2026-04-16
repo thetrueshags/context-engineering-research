@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "The new selector should be placed in a dedicated file within the `src/selectors/` directory to maintain the separation of concerns (Selectors layer).\n\nHere is the required modification:\n\n```file\nsrc/selectors/signup.selectors.ts\n```\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1790,
+  "output_tokens": 437,
+  "latency_ms": 14353,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:35:45.652Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `export const signupSelectors` in `src/selectors/signup.selectors.ts`, not inline in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts`, which is the selectors layer."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the output does not clearly demonstrate use of `@/` prefix imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 427,
+    "output": 147
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

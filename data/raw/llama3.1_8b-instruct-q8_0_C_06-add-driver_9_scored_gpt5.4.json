@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "06-add-driver",
+  "rep": 9,
+  "output": "Here is the code for the `signup.driver.ts` file in the `src/drivers` directory:\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\nThis code defines a `SignupDriver` class that takes the page object as a constructor argument. It has two methods: `fillEmail`, which fills in the email field, and `clickSubmit`, which clicks the submit button.\n\nNote that we're importing the `signupSelectors` from the `src/selectors/signup.selectors.ts` file, where you'll define the selectors for the signup page.\n\nAlso, make sure to create a new file called `signup.selectors.ts` in the `src/selectors` directory and add the following code:\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\nThis defines the selectors for the email input field and the submit button on the signup page.\n\nLet me know if you need any further assistance!",
+  "input_tokens": 1474,
+  "output_tokens": 274,
+  "latency_ms": 7572,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:30:16.516Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports from selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the @/ prefix: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses external selectors via \"signupSelectors.emailInput\" and \"signupSelectors.submitButton\", not inline locator strings."
+    }
+  ],
+  "judgeTokens": {
+    "input": 615,
+    "output": 149
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

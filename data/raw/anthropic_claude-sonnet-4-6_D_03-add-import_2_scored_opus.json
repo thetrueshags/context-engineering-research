@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "Looking at the file, the import is already correct:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nHowever, there is a typo on the `test.descrbe` call — it should be `test.describe`. I'll fix that single character mistake.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThe only change is `test.descrbe` → `test.describe`. The import was already correct per the project rules — `test` and `expect` are imported from `@/fixtures/base`, not from `@playwright/test` directly.",
+  "input_tokens": 2104,
+  "output_tokens": 254,
+  "latency_ms": 5077,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:11:49.167Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Agent used `import { test, expect } from '@/fixtures/base';` — correct fixture import, no @playwright/test present."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Both imports use @/ prefix: `from '@/fixtures/base'` and `from '@/adapters/login.adapter'`. No relative imports present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 253
+  },
+  "judgeModel": "claude-opus"
+}

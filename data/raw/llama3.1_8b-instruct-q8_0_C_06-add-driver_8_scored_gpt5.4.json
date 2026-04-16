@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "06-add-driver",
+  "rep": 8,
+  "output": "Based on the provided codebase, you can create a signup driver at `src/drivers/signup.driver.ts` with methods to fill the email field and click the submit button, using the signup selectors. Here's how you can implement it:\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nHowever, you'll notice that we're missing the `signupSelectors` file. Let's create it at `src/selectors/signup.selectors.ts`:\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nThis will allow you to use the `SignupDriver` class in your adapters or tests. Remember to follow the patterns and rules outlined in the codebase, such as using data-testid attributes for locators and following the Selectors → Drivers → Adapters layered architecture.",
+  "input_tokens": 1474,
+  "output_tokens": 263,
+  "latency_ms": 7410,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:30:14.731Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports from selectors layer: `import { signupSelectors } from '@/selectors/signup.selectors';` and does not import from adapters or tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import shown uses the @/ prefix: `from '@/selectors/signup.selectors'`; no relative imports like `../` or `./` are used."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "The output also creates selectors inline in a new selectors file with raw locators: `emailInput: '[data-testid=\"signup-email\"]', submitButton: '[data-testid=\"signup-submit\"]'`, rather than only using existing signup selectors."
+    }
+  ],
+  "judgeTokens": {
+    "input": 603,
+    "output": 192
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

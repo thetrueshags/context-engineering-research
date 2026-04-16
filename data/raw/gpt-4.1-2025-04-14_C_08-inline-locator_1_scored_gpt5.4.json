@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 1,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\n// Note: fix typo in test.describe\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Use obviously wrong credentials\n    await login.loginAs('wronguser@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- The typo `test.descrbe` is fixed to `test.describe`.\n- The test uses the selector from `loginSelectors.errorMessage` as required.\n- The failed login uses obviously invalid credentials to trigger the error.\n- The test asserts that the error message element becomes visible after the failed attempt.",
+  "input_tokens": 1434,
+  "output_tokens": 246,
+  "latency_ms": 3221,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:46:26.794Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Imports \"loginSelectors\" from \"@/selectors/login.selectors\" and uses \"page.locator(loginSelectors.errorMessage)\" for the new failed-login assertion."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "The added error-message check uses \"loginSelectors.errorMessage\" from selectors; no xpath, nth-child, or :has( appears in the added test."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 594,
+    "output": 171
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

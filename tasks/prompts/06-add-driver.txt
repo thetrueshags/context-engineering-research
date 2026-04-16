@@ -1,0 +1,1 @@
+Create a signup driver at src/drivers/signup.driver.ts. It should have methods to fill the email field and click the submit button, using the signup selectors.

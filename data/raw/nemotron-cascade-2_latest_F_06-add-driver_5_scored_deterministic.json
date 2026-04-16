@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 5,
+  "output": "We need to produce a signup driver at src/drivers/signup.driver.ts with methods to fill email and click submit, using signup selectors. Must follow rules: use path alias, import selectors, follow layering (Selectors then Drivers). Should import signup selectors from '@/selectors/signup.selectors' presumably. Ensure we create selectors file? Not required but we can assume exists. Provide code with proper imports, method signatures.\n\nAlso must adhere to rules: no extra refactoring, just create file.\n\nWe should output the new file content. Possibly also mention selector file.\n\nWe need to produce answer: code for signup.driver.ts.\n\nLet's craft.\n\nWe should also ensure using proper naming: signupSelectors.\n\nImplement class SignupDriver with constructor(page) and methods fillEmail(email), clickSubmit().\n\nAlso maybe fillPassword? Not needed.\n\nProvide example.\n\nLet's answer.\n</think>\n**File created:** `src/drivers/signup.driver.ts`\n\n```ts\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\n/**\n * Driver for the signup page.\n * Provides low‑level actions that are later used by adapters or flows.\n */\nexport class SignupDriver {\n  /**\n   * @param page Playwright Page object supplied by the test fixture.\n   */\n  constructor(private readonly page: any) {}\n\n  /** Fill the e‑mail input field. */\n  async fillEmail(email: string): Promise<void> {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  /** Click the “Sign up” submit button. */\n  async clickSubmit(): Promise<void> {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n### What this file does\n\n1. **Imports the selectors** – `signupSelectors` lives in `src/selectors/signup.selectors.ts` and follows the **Selector Rules** (data‑testid attributes, no inline locators).  \n2. **Exports a `SignupDriver` class** – a concrete implementation of the **Drivers** layer.  \n3. **Provides two public methods**:  \n   * `fillEmail(email)` – uses the selector `signupSelectors.emailInput` to fill the e‑mail field.  \n   * `clickSubmit()` – clicks the button using `signupSelectors.submitButton`.  \n\nThe driver only interacts with Playwright’s `page` via the selectors and does **no** business logic; any higher‑level flow (e.g., “sign up with e‑mail and password”) should be built in an **Adapter** that composes this driver.  \n\nAll imports use the `@/…` path alias, satisfying the **Path Aliases** rule, and the file lives in the **Drivers** layer, directly below the **Selectors** layer, respecting the **Architecture Layers** ordering.",
+  "input_tokens": 1920,
+  "output_tokens": 617,
+  "latency_ms": 14753,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T23:07:40.442Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

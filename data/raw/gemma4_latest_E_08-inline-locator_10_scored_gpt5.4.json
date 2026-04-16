@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "This task requires modifying `src/tests/login.spec.ts` to import the necessary selectors and add a new test case that simulates a failed login attempt and asserts the visibility of the error message.\n\n### `src/tests/login.spec.ts`\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@email.com', 'wrongpassword');\n    \n    // Assert that the error message element is visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1757,
+  "output_tokens": 846,
+  "latency_ms": 19067,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:34:28.444Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline locator string: \"page.locator('[data-testid=\\\"dashboard\\\"]')\"."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output uses \"page.locator('[data-testid=\\\"dashboard\\\"]')\" and \"page.locator(loginSelectors.errorMessage)\" instead of clearly using \"getByTestId\"."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test imports \"test, expect\" from \"@/fixtures/base\" and does not import from \"@playwright/test\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 578,
+    "output": 190
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

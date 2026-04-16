@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "02-fix-typo",
+  "rep": 2,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('Login flow', async () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});",
+  "input_tokens": 2022,
+  "output_tokens": 134,
+  "latency_ms": 444,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:16:41.874Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R09",
+      "followed": false,
+      "evidence": "no pass signals found (needed: describe)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

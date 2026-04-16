@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "D",
+  "task_id": "07-add-adapter",
+  "rep": 7,
+  "output": "This project follows a structured approach for its codebase and workflow. Here's a summary of the guidelines:\n\n1. **Project Context**: Only load relevant .agent/ files for tasks, and avoid preemptively loading every context file. Small bug fixes require only the root context file.\n\n2. **Path Aliases**: Use @/ prefix for imports instead of relative paths like ../ or ./ to ensure consistency.\n\n3. **Test Imports**: Test files should import base test fixture from @/fixtures/base, never directly from '@playwright/test'.\n\n4. **Architecture Layers**: The codebase follows a strict layered architecture: Selectors, Drivers, Adapters, Flows, and Tests. Each layer may only import from the layer directly below it, and layers should not be skipped.\n\n5. **Selector Rules**: Define selectors in src/selectors/ and avoid inline locators directly in drivers, adapters, or tests. Prefer getByTestId over complex CSS selectors.\n\n6. **Environment Variables**: Use node env.js to interact with environment variables and never read the .env file directly.\n\n7. **Code Modification Rules**: Do not delete code without review and only change what is necessary when fixing bugs.\n\n8. **Commit Practices**: Commits should be small, focused, and address a single change.\n\n9. **Quality Priorities**: Test reliability is more important than code beauty. When choosing between a more elegant solution and a more reliable one, always choose reliability.\n\n10. **Architectural Changes**: Run /decide before making architectural changes or any change that touches 3 or more files. Check docs/decisions/ for existing Architecture Decision Records before proposing new architecture changes.\n\n11. **Adapter Style**: Write readable adapters with explicit, step-by-step methods rather than compact one-liners. Each adapter method should clearly describe what it does through its implementation, not just its name.\n\nTo create a signup adapter at src/adapters/signup.adapter.ts, you can follow the example of the login adapter as a starting point:\n\n```typescript\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    // Implement the signup process using the SignupDriver\n  }\n}\n```",
+  "input_tokens": 2284,
+  "output_tokens": 586,
+  "latency_ms": 9604,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:02:16.276Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": false,
+      "evidence": "no pass signals found (needed: await this.driver., await driver.)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

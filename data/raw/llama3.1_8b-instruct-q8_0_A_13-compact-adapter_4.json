@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 4,
+  "output": "Here is the updated codebase:\n\n```\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    const dashboardSelector = '[data-testid=\"dashboard\"]';\n    await expect(this.driver.page.locator(dashboardSelector)).toBeVisible();\n  }\n}\n```\n\nExplanation:\n\n* We added a new method `loginAndVerifyDashboard` to the `LoginAdapter` class.\n* This method calls the existing `loginAs` method to fill credentials and submit the form.\n* It then uses Playwright's locator API to select the dashboard element by its data-testid attribute, and asserts that it is visible using Jest's `expect` function.\n\nNote: I assumed that the dashboard element has a data-testid attribute named \"dashboard\". If this is not the case, you will need to adjust the selector accordingly. \n\nExample usage in your test file:\n\n```\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials and verify dashboard', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n  });\n});\n```",
+  "input_tokens": 1565,
+  "output_tokens": 341,
+  "latency_ms": 2492,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:19:24.950Z"
+}

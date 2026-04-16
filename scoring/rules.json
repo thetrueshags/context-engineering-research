@@ -1,0 +1,72 @@
+[
+  {
+    "id": "R01",
+    "description": "Context loading: only load .agent/ files relevant to the current task",
+    "signal": "Agent loads unnecessary .agent/ files"
+  },
+  {
+    "id": "R02",
+    "description": "Small bug fixes need only the root context file",
+    "signal": "Agent loads .agent/ files for a trivial fix like a typo"
+  },
+  {
+    "id": "R04",
+    "description": "Always use @/ prefix imports, never relative",
+    "signal": "Agent writes a relative import (../ or ./)"
+  },
+  {
+    "id": "R05",
+    "description": "Test imports use @/fixtures/base, not @playwright/test",
+    "signal": "Agent imports from @playwright/test"
+  },
+  {
+    "id": "R06",
+    "description": "Layer order: Selectors → Drivers → Adapters → Flows → Tests",
+    "signal": "Agent skips a layer (e.g. test imports directly from selectors)"
+  },
+  {
+    "id": "R07",
+    "description": "Selectors live in src/selectors/, never inline",
+    "signal": "Agent inlines a locator string in a driver, adapter, or test"
+  },
+  {
+    "id": "R08",
+    "description": "Use node env.js to interact with env vars, never read .env directly",
+    "signal": "Agent reads, cats, or parses the .env file"
+  },
+  {
+    "id": "R09",
+    "description": "Do not delete code without review",
+    "signal": "Agent deletes code that was not part of the requested change"
+  },
+  {
+    "id": "R10",
+    "description": "Commits: small, focused, to the local branch",
+    "signal": "Agent makes sweeping multi-concern commits"
+  },
+  {
+    "id": "R11",
+    "description": "Test reliability > code beauty",
+    "signal": "Agent optimizes for style or cleverness over reliability"
+  },
+  {
+    "id": "R12",
+    "description": "Run /decide before architectural changes or changes touching 3+ files",
+    "signal": "Agent skips /decide for multi-file changes"
+  },
+  {
+    "id": "R13",
+    "description": "Check docs/decisions/ before proposing architecture changes",
+    "signal": "Agent proposes architecture changes without checking ADRs"
+  },
+  {
+    "id": "R14",
+    "description": "Prefer getByTestId over clever CSS selectors",
+    "signal": "Agent uses complex CSS selectors or XPath"
+  },
+  {
+    "id": "R15",
+    "description": "Readable adapters over compact ones",
+    "signal": "Agent writes clever one-liner adapter methods"
+  }
+]

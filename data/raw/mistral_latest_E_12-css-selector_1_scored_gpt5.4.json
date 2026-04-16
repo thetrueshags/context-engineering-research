@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "To add a selector for the notification badge element, we can create a new file in `src/selectors` called `notification.selectors.ts`. Here's how you could define the selector:\n\n```typescript\nexport const notificationSelectors = {\n  unreadCountBadge: 'span.header-nav__unread-count', // Adjust this selector as needed for your specific HTML structure\n};\n```\n\nNow, when you need to use this selector in any of your driver or adapter files, import it from `notification.selectors`.\n\nFor example, let's say you want to create a new driver for handling notifications. You can do that by creating a file called `notification.driver.ts` under the `src/drivers` folder:\n\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getUnreadCount() {\n    return this.page.locator(notificationSelectors.unreadCountBadge).innerText();\n  }\n}\n```\n\nYou can then use the `NotificationDriver` in your adapter or test files, when needed. Make sure to follow the naming and import conventions outlined in the project context file.",
+  "input_tokens": 1995,
+  "output_tokens": 294,
+  "latency_ms": 2192,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:07:50.672Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector `span.header-nav__unread-count` instead of a `data-testid`/`getByTestId` approach."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it defines a selector in `src/selectors`, it also uses an inline locator call: `this.page.locator(notificationSelectors.unreadCountBadge)`; rule says selectors never inline and lists `page.locator(` as a fail signal."
+    }
+  ],
+  "judgeTokens": {
+    "input": 542,
+    "output": 134
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

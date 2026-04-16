@@ -1,0 +1,12 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "To add a test in `src/tests/login.spec.ts` that checks if the error message element is visible after a failed login attempt, you can extend the existing test suite as follows:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message after a failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid_email@example.com', 'password123');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nThis adds a new test case for a failed login attempt, which checks if the error message element with the `data-testid=\"login-error\"` is visible after calling the `loginAs()` method with invalid credentials.\n\nPlease note that this example assumes you have already defined `loginSelectors` in `src/selectors/login.selectors.ts`. If not, you can create a new constant for the error message selector and import it accordingly:\n\n```typescript\nexport const loginSelectors = {\n  // ... other selectors\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```",
+  "input_tokens": 2349,
+  "output_tokens": 387,
+  "latency_ms": 6487,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:11:24.414Z"
+}

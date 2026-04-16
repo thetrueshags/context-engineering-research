@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Use clearly invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- Fixed typo: changed `test.descrbe` to `test.describe`.\n- Used the selector from `loginSelectors` for the error message, as required by the selector rules.\n- Added a new test for the failed login, asserting the error message is visible after an invalid attempt.",
+  "input_tokens": 1773,
+  "output_tokens": 233,
+  "latency_ms": 2445,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:54:38.653Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

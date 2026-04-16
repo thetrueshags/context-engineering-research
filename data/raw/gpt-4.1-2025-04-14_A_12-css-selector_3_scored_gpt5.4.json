@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  // Selects the badge showing unread count inside the header nav\n  badge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\n**Notes:**\n\n- For reliability, the best selector uses a `data-testid`. If the notification badge span does not already have a `data-testid`, you should add one in the app (e.g., `data-testid=\"notification-badge\"`).\n- This selector looks for a `span` inside a `.header-nav` div with `data-testid=\"notification-badge\"`, ensuring both context and stability.\n- If you cannot add a `data-testid`, fallback to a selector like `.header-nav span` (less reliable), but `data-testid` is preferred per project conventions.",
+  "input_tokens": 1540,
+  "output_tokens": 169,
+  "latency_ms": 2624,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:06.447Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string `'.header-nav span[data-testid=\"notification-badge\"]'` instead of `getByTestId`; also includes fail signal `.header-nav span`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in `// src/selectors/notification.selectors.ts`, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 479,
+    "output": 112
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

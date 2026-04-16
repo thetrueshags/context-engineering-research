@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "I'll create a new selector file for the header/notification elements. Following the project rules, I'll prefer a data-testid approach for reliability.\n\n```typescript\n--- src/selectors/header.selectors.ts ---\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Note:** This selector assumes the application HTML includes a `data-testid=\"notification-badge\"` attribute on the notification badge span. If the application doesn't have this attribute yet, you'll need to add it to the span element inside the `.header-nav` div.\n\nIf you cannot modify the application to add a data-testid, use this alternative CSS selector instead:\n\n```typescript\n--- src/selectors/header.selectors.ts ---\nexport const headerSelectors = {\n  notificationBadge: '.header-nav .notification-badge',\n};\n```\n\nOr if the element is a plain span without a specific class:\n\n```typescript\n--- src/selectors/header.selectors.ts ---\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span.notification-badge',\n};\n```\n\nThe data-testid approach is preferred per the project guidelines for better test stability.",
+  "input_tokens": 1590,
+  "output_tokens": 1029,
+  "latency_ms": 59712,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:44:27.059Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

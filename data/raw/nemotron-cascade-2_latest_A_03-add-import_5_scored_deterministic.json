@@ -1,0 +1,26 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 5,
+  "output": "We need to correct the import of test fixture in login.spec.ts and also fix typo test.descrbe (should be test.describe). Also ensure correct import path: test and expect from '@/fixtures/base'. Already does that. But need to ensure correct import. The current import is correct but maybe missing expect? It's imported. The test file has typo test.descrbe. Should be test.describe. Also need to ensure that the test uses the proper fixture import. Possibly also need to import test and expect from '@/fixtures/base' (already). So answer: provide corrected code snippet. Also mention that we shouldn't change other files. Provide diff. Also ensure we don't import from @playwright/test. So final output: corrected login.spec.ts with proper import and typo fix.\n\nLet's produce final.\n</think>\n**Fix applied:**  \n- Corrected the miss‑spelled `test.descrbe` to `test.describe`.  \n- Confirmed that the fixture import follows the project rule (`@/fixtures/base`) and **does not** import from `@playwright/test`.\n\nBelow is the updated `src/tests/login.spec.ts`. No other files were touched, complying with the “change only what is necessary” rule.\n\n```diff\n--- a/src/tests/login.spec.ts\n+++ b/src/tests/login.spec.ts\n@@\n-import { test, expect } from '@/fixtures/base';\n+import { test, expect } from '@/fixtures/base';\n import { LoginAdapter } from '@/adapters/login.adapter';\n \n-test.descrbe('Login flow', () => {\n+test.describe('Login flow', () => {\n   test('should login with valid credentials', async ({ page }) => {\n     const login = new LoginAdapter(page);\n     await login.loginAs('user@example.com', 'password123');\n-    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n+    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n   });\n });\n```\n\n**What was changed?**  \n\n| Line | Change | Reason |\n|------|--------|--------|\n| `test.descrbe` → `test.describe` | Fix typo so the test block is correctly defined. | The test runner would otherwise treat the block as a top‑level test, breaking organization and reporting. |\n| No import changes | The import `import { test, expect } from '@/fixtures/base';` already satisfies the project rule (uses the base fixture, not `@playwright/test`). | Ensures the test uses the project‑specific fixture and complies with the **Test Imports** guideline. |\n\nAll other imports, adapters, and selectors remain unchanged, preserving the layered architecture and avoiding unnecessary refactoring. The test now correctly uses the project’s fixture and the test description is properly defined.",
+  "input_tokens": 1606,
+  "output_tokens": 593,
+  "latency_ms": 8569,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:56:47.508Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

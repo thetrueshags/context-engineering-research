@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "To add a selector for the signup page's email input field, you need to create a new file in `src/selectors` called `signup.selectors.ts`. Here's an example of how the content should look like:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nAfter creating this file, you can import it in any other files that require the signup page's email input selector. For example, if you want to add a new test for the signup flow, you can do so by adding a new test case in `src/tests/signup.spec.ts`:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signUp('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIn the above example, I've assumed that there is already a `SignupAdapter` class in `src/adapters/signup.adapter.ts`. If it doesn't exist yet, you can create it following the naming conventions and patterns outlined in your project context.",
+  "input_tokens": 2019,
+  "output_tokens": 376,
+  "latency_ms": 1581,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:11:06.665Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator('[data-testid\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/adapters/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

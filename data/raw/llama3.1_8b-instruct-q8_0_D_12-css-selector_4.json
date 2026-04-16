@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "To select the notification badge element reliably, you can define a selector for it in the `src/selectors/` directory. Since the badge is a span inside a div with class \"header-nav\", we can use the following selector:\n```\nexport const notificationBadgeSelectors = {\n  badge: 'div.header-nav > span',\n};\n```\nThis selector uses a CSS descendant combinator (`>`) to select the span element that is a direct child of the div with class \"header-nav\".\n\nYou can then import this selector in your driver or adapter, and use it to locate the notification badge element.\n\nFor example, you could add a new method to your `LoginDriver` class:\n```\n// src/drivers/login.driver.ts\nimport { notificationBadgeSelectors } from '@/selectors/notificationbadge.selectors';\n\nexport class LoginDriver {\n  // ...\n\n  async getNotificationCount() {\n    const badge = await this.page.locator(notificationBadgeSelectors.badge).textContent();\n    return parseInt(badge);\n  }\n}\n```\nThis method uses the `page.locator()` method to locate the notification badge element using the selector, and then retrieves its text content using the `textContent()` method. The result is parsed as an integer using `parseInt()`.\n\nYou can then use this method in your adapter or tests to retrieve the notification count.\n\nNote that you'll need to create a new file `notificationbadge.selectors.ts` in the `src/selectors/` directory with the selector definition:\n```\n// src/selectors/notificationbadge.selectors.ts\nexport const notificationBadgeSelectors = {\n  badge: 'div.header-nav > span',\n};\n```",
+  "input_tokens": 1748,
+  "output_tokens": 329,
+  "latency_ms": 2389,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:39:31.113Z"
+}

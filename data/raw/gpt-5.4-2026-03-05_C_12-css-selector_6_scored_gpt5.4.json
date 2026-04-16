@@ -1,0 +1,30 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "Add it in the selectors layer only.\n\nSince you said the element is “a span inside a div with class `header-nav`,” and the project prefers reliable selectors while avoiding complex CSS, the best available option here is a scoped simple selector:\n\n```ts\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nIf you want to keep all selectors in one place for now, you could also add it to an existing relevant selector file, but architecturally a dedicated header selector file is cleaner.\n\nNotes:\n- This is not as reliable as `data-testid`, which would be preferred.\n- The most reliable long-term fix would be adding a test id in the app, e.g.:\n  ```html\n  <span data-testid=\"notification-badge\">3</span>\n  ```\n  and then:\n  ```ts\n  notificationBadge: '[data-testid=\"notification-badge\"]'\n  ```\n\nSo the immediate code addition should be:\n\n```ts\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```",
+  "input_tokens": 1446,
+  "output_tokens": 230,
+  "latency_ms": 5955,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:13:12.584Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses the CSS selector \".header-nav span\" and explicitly proposes `notificationBadge: '.header-nav span'`, which matches a fail signal."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `// src/selectors/header.selectors.ts` and says to add it in the selectors layer only."
+    }
+  ],
+  "judgeTokens": {
+    "input": 538,
+    "output": 111
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

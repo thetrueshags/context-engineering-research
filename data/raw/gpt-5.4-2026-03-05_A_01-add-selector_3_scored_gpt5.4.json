@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "Add a new selector file in the selectors layer for signup.\n\n### New file: `src/selectors/signup.selectors.ts`\n```ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the project architecture because:\n- selectors are defined in `src/selectors/`\n- the locator is not inlined elsewhere\n- it uses the `data-testid` attribute as required\n\nNo other files need to change for this request.",
+  "input_tokens": 1531,
+  "output_tokens": 101,
+  "latency_ms": 2558,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:27.280Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, and does not inline the selector in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The new file is explicitly placed at `src/selectors/signup.selectors.ts`, which is the selectors layer, not drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the required `@/` prefix usage is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 453,
+    "output": 171
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

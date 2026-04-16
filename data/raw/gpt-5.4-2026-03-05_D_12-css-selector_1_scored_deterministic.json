@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "Add it in the selectors layer only.\n\nSince the element is described as:\n\n- inside `div.header-nav`\n- a `span`\n- shows the unread count\n\nand there’s no `data-testid`, the most reliable option available from the current markup is a scoped selector from the stable container:\n\n```ts\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav > span',\n};\n```\n\nNotes:\n- I did not use XPath or a complex chained selector.\n- This keeps the locator in `src/selectors/`, per project rules.\n- If the app can be updated, a `data-testid` like `notification-badge` would be more reliable than class/tag structure.\n\nIf you want, I can also add a dedicated `header.selectors.ts` file instead, which would be cleaner if this badge is not related to login.",
+  "input_tokens": 1715,
+  "output_tokens": 238,
+  "latency_ms": 4198,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:19:28.993Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"xpath\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

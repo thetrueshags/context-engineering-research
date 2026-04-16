@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "--- src/selectors/signup.selectors.ts ---\n// Add the following selector definitions for signup page elements with appropriate data-testid attributes:\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // This is your requested locator definition using a simple and explicit attribute selector.\n};\n```",
+  "input_tokens": 2007,
+  "output_tokens": 82,
+  "latency_ms": 278,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:53:14.929Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

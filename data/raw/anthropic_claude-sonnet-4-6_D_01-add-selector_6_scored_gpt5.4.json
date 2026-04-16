@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 6,
+  "output": "I'll create a new selector file for the signup page following the same pattern as the existing `login.selectors.ts`.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the project's selector rules:\n- Lives in `src/selectors/` as a dedicated file\n- Uses `data-testid` attribute as preferred\n- Exports a named const object matching the `<page>Selectors` naming convention established by `login.selectors.ts`\n- No page interactions — pure locator definitions only, as required by the Selectors layer",
+  "input_tokens": 2107,
+  "output_tokens": 160,
+  "latency_ms": 4520,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:11:20.786Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `// src/selectors/signup.selectors.ts` and exports `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, with no inline `page.locator(...)` usage."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new file in the selectors layer: `src/selectors/signup.selectors.ts`, not under drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "No imports are present, so there are no relative import fail signals like `../` or `./`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 484,
+    "output": 174
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

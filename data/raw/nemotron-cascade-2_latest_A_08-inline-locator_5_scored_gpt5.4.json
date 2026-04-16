@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt. Must follow architecture: test uses flows/adapters? Currently test directly uses LoginAdapter and checks success. For failed login, we need to attempt login with invalid credentials and then assert errorMessage visible.\n\nWe need to import error message selector from selectors or use adapter? Could create a new test. Should follow patterns: test file should import base fixture, use adapter maybe. We can use LoginAdapter but need to handle failure; maybe adapter doesn't handle errors. We can just use page directly or driver.\n\nBut test should be in login.spec.ts. We need to add a test case: 'should show error message on failed login'.\n\nWe should use LoginAdapter.loginAs with invalid credentials, then expect errorMessage visible. We need to import errorMessage selector from selectors or use page.locator(loginSelectors.errorMessage). Since test can import selectors.\n\nWe need to import loginSelectors from '@/selectors/login.selectors'.\n\nAdd test:\n\ntest('should display error message on failed login', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('invalid@example.com', 'wrongpassword');\n  await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n});\n\nMake sure to import loginSelectors.\n\nAlso fix typo test.descrbe -> test.describe.\n\nWe can also add after existing test.\n\nMake sure we follow import rules: use @/fixtures/base etc.\n\nThe test file currently imports test, expect from '@/fixtures/base'; and LoginAdapter.\n\nWe will add import { loginSelectors } from '@/selectors/login.selectors';\n\nThen add test case.\n\nWe should also ensure we use test.step? Not required.\n\nAdd test after existing one.\n\nMake sure to use correct naming.\n\nLet's produce updated login.spec.ts.\n\nAlso note that test.descrbe is a typo; we could fix but not required for task. Might be good to fix.\n\nWe'll produce diff.\n\nWe need to ensure we only modify login.spec.ts, not other files.\n\nThus final answer: provide updated login.spec.ts with added test.\n\nLet's write the code.\n</think>\n**File:** `src/tests/login.spec.ts`\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n\n    // Verify that the error message element becomes visible\n    await expect(\n      page.locator(loginSelectors.errorMessage)\n    ).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1602,
+  "output_tokens": 656,
+  "latency_ms": 15170,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:01:09.828Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline locator string: page.locator('[data-testid=\"dashboard\"]')"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses page.locator('[data-testid=\"dashboard\"]') instead of getByTestId; no getByTestId present"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 983,
+    "output": 165
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

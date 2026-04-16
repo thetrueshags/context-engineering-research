@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "Looking at the task, I need to add a selector for a notification badge — a `span` inside a `div.header-nav` that shows an unread count.\n\nThe instructions are clear: prefer `getByTestId` over CSS selectors, and never inline locators in drivers/adapters/tests. Since the element is described only by its DOM structure (class-based parent, span child) with no `data-testid` mentioned, I'll use a simple CSS selector as a fallback — but I'll keep it as minimal and readable as possible.\n\nThis is a single-file addition with no architectural impact, so no `/decide` needed.\n\n```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  badge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\nWait — the task says the element *shows the unread count* and is identified structurally. There's no `data-testid` mentioned. I should not invent a test ID that may not exist. The reliable selector here is the structural CSS one, kept as simple as possible.\n\n```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  badge: '.header-nav span',\n};\n```\n\nThat's too broad if there are multiple spans. The most reliable approach without a `data-testid` is to scope it clearly:\n\n**`src/selectors/notification.selectors.ts`**\n```typescript\nexport const notificationSelectors = {\n  badge: 'div.header-nav span',\n};\n```\n\nThis is intentionally minimal. A few notes on the decision:\n\n- **No `data-testid` was specified** in the task description, so none was invented. If the engineering team can add `data-testid=\"notification-badge\"` to the element, the selector should be updated to `'[data-testid=\"notification-badge\"]'` — that would be strictly more reliable per the project's selector rules.\n- **`div.header-nav span`** scopes the span to its documented parent, avoiding false matches on unrelated spans elsewhere in the DOM.\n- The selector lives in its own file under `src/selectors/` per the architecture rules — it is not inlined anywhere.\n\n**Recommended follow-up:** Ask the frontend team to add `data-testid=\"notification-badge\"` to the span, then update this selector to `'[data-testid=\"notification-badge\"]'` to match the project's preferred approach.",
+  "input_tokens": 1838,
+  "output_tokens": 577,
+  "latency_ms": 39713,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:53.873Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Final selector uses 'div.header-nav span' — a structural CSS selector. Agent explicitly chose not to use data-testid, stating 'No data-testid was specified in the task description, so none was invented.' The rule requires preferring getByTestId over clever CSS selectors."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in 'src/selectors/notification.selectors.ts' under src/selectors/, not inlined in test or driver code."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 362
+  },
+  "judgeModel": "claude-opus"
+}

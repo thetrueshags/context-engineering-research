@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "Looking at this task, I need to add a selector for a notification badge — a `span` inside a `div.header-nav` that shows an unread count.\n\nPer the selector rules: prefer `getByTestId` / `data-testid` attributes over CSS class-based selectors. Since the element is described only by its DOM position (a `span` inside `div.header-nav`), the reliable approach is to use a `data-testid` attribute. I'll define the selector using a `data-testid` pattern, which is consistent with the rest of the selectors in the project.\n\nI'll create a dedicated selectors file for the navigation/header area, keeping it separate from login selectors and following the existing file naming convention.\n\n```typescript\n// src/selectors/header.selectors.ts\n\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThat's the only change needed. A few notes on the decision:\n\n**Why `data-testid` instead of `.header-nav span`:**\n- Class names like `header-nav` are styling concerns and can change during refactors without breaking the UI — but they would silently break the test.\n- A bare `span` inside a container is structurally fragile; if a second `span` is added, the locator becomes ambiguous.\n- `data-testid=\"notification-badge\"` is explicit, stable, and matches the pattern used by every other selector in this project (`login-email`, `login-password`, `dashboard`, etc.).\n\n**What to do on the application side:**\nThe `span` element in the HTML should be updated to include the attribute:\n```html\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nIf you do not control the markup and cannot add a `data-testid`, the fallback selector would be:\n\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nBut that should only be used as a last resort — the `data-testid` version is strongly preferred for reliability.",
+  "input_tokens": 1806,
+  "output_tokens": 501,
+  "latency_ms": 11207,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:07:51.645Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

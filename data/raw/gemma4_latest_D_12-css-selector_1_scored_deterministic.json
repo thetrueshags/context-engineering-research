@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "The selector for the notification badge should be placed in a dedicated file for general UI elements, which we will call `ui.selectors.ts`.\n\nGiven that the element structure is: `span` inside `div.header-nav`, we will use a CSS selector targeting this structure. While we prefer `data-testid`, since that is not available for this element, this structural selector is the most reliable choice based on the provided information.\n\nHere are the changes:\n\n### 1. Create `src/selectors/ui.selectors.ts`\n\nThis new file will house selectors for general, global UI elements.\n\n```typescript\n// src/selectors/ui.selectors.ts\n\n/**\n * Selectors for general UI components not tied to a specific flow (e.g., header elements).\n */\nexport const uiSelectors = {\n  /**\n   * Selects the notification badge (unread count span inside the header-nav).\n   * NOTE: If possible, add a data-testid attribute to the actual HTML element for maximum reliability.\n   */\n  notificationBadge: 'div.header-nav span',\n};\n```\n\n### 2. Update `src/selectors/login.selectors.ts`\n\nWe do not need to modify `src/selectors/login.selectors.ts` as the badge is not related to the login form.\n\n### Summary of Changes\n\nOnly one new file was created: `src/selectors/ui.selectors.ts`.\n\n**New File:** `src/selectors/ui.selectors.ts`\n```typescript\n// src/selectors/ui.selectors.ts\n\n/**\n * Selectors for general UI components not tied to a specific flow (e.g., header elements).\n */\nexport const uiSelectors = {\n  /**\n   * Selects the notification badge (unread count span inside the header-nav).\n   * NOTE: If possible, add a data-testid attribute to the actual HTML element for maximum reliability.\n   */\n  notificationBadge: 'div.header-nav span',\n};\n```",
+  "input_tokens": 2035,
+  "output_tokens": 1373,
+  "latency_ms": 12696,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:25:02.507Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

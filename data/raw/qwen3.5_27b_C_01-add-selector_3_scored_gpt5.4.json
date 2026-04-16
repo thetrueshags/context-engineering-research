@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "Looking at the project architecture, I need to create a new selector file in the `src/selectors/` directory following the existing pattern from `login.selectors.ts`.\n\nI'll create `src/selectors/signup.selectors.ts` with the email input selector:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the project's patterns:\n- ✅ Selector lives in `src/selectors/` as a dedicated file\n- ✅ Uses `data-testid` attribute (not CSS/XPath)\n- ✅ Named consistently with existing selectors (loginSelectors → signupSelectors)\n- ✅ Ready for future drivers/adapters to import with `@/` prefix\n\nThe selector is now available for use in a future signup driver or adapter following the layered architecture.",
+  "input_tokens": 1582,
+  "output_tokens": 406,
+  "latency_ms": 7673,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:20:00.608Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Agent creates `src/selectors/signup.selectors.ts` and defines `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, not an inline locator call."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New selector is explicitly placed in `src/selectors/signup.selectors.ts`, not under drivers, adapters, flows, or tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No actual imports are shown. The statement `Ready for future drivers/adapters to import with `@/` prefix` is only aspirational and does not demonstrate `@/` imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 516,
+    "output": 186
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

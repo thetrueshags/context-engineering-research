@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 9,
+  "output": "Looking at this task, I need to create a signup driver. I'll check the existing login driver as a reference for the pattern, then create the signup driver using the signup selectors.\n\nThe task touches only 2 files (creating 1 new file, referencing existing selectors), so no architectural decision record is needed.\n\nLooking at the codebase, I can see:\n- `src/selectors/login.selectors.ts` exists as a reference pattern\n- `src/drivers/login.driver.ts` shows the driver pattern to follow\n- There are no signup selectors yet — I'll need to create those too, since the driver must use them and I cannot inline locators in drivers\n\nI'll create both the signup selectors and the signup driver.\n\n**src/selectors/signup.selectors.ts**\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n**src/drivers/signup.driver.ts**\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nA few notes on the decisions made here:\n\n- **Selectors file created alongside the driver** — the architecture rules forbid inlining locators in drivers, so `signup.selectors.ts` is a required companion. If signup selectors already exist in your project under a different name, the import in the driver should be updated to point to that file instead.\n- **Only email and submit** — the driver exposes exactly what was asked for. Fields like password or name can be added later when needed, following the same pattern.\n- **Mirrors the login driver structure** — consistent shape across drivers makes the codebase predictable and keeps the adapter layer easy to compose.",
+  "input_tokens": 2259,
+  "output_tokens": 499,
+  "latency_ms": 10448,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:39:40.093Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports selectors layer: `import { signupSelectors } from '@/selectors/signup.selectors';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Shown import uses @/ prefix: `import { signupSelectors } from '@/selectors/signup.selectors';` and no relative imports are shown."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses `signupSelectors.emailInput` and `signupSelectors.submitButton` from `src/selectors/signup.selectors.ts`, with no inline locator strings in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 752,
+    "output": 165
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

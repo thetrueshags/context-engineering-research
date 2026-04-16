@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "We need to add a selector for signup page's email input field. Must follow patterns: create selector file in src/selectors, e.g., signup.selectors.ts with const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]', ... }. Also ensure imports from adapters/drivers etc follow architecture.\n\nWe need to output the new selector file content, maybe also show usage. Must follow project architecture: selectors only locators, no interactions. So we add file.\n\nWe should also perhaps add reference to new selectors in a future adapter, but not required.\n\nWe must ensure we follow commit practices? Not needed.\n\nThus answer: Provide new file content and explanation.\n\nLet's produce .agent/CONTEXT? Not needed.\n\nProvide code block for src/selectors/signup.selectors.ts.\n\nAlso maybe update imports in a future adapter? Not needed.\n\nThus answer: new selector file with correct naming, using data-testid.\n\nAlso ensure we import in driver later.\n\nThus answer.\n</think>\n**New file – `src/selectors/signup.selectors.ts`**\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the signup page.\n * All selectors are pure locator definitions – no page actions here.\n * They are consumed by SignupDriver (under src/drivers) and then by\n * SignupAdapter (under src/adapters) and finally by the test flows.\n */\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   * The HTML uses a data‑testid attribute so the selector is stable\n   * and easy to reason about.\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n\n  /**\n   * Optional – you can add more selectors now or later.\n   * Keeping them together makes it easy for the driver to import\n   * exactly what it needs without pulling in unrelated locators.\n   */\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  successMessage: '[data-testid=\"signup-success\"]',\n};\n```\n\n### Why this satisfies the architecture\n\n| Requirement | How it is met |\n|-------------|---------------|\n| **Selector lives in `src/selectors/`** | The file is placed directly under `src/selectors/`. |\n| **No inline locators in drivers/ adapters** | The `LoginDriver` (and later a `SignupDriver`) will import `signupSelectors` instead of hard‑coding the selector string. |\n| **Uses `data-testid`** | The selector uses `[data-testid=\"signup-email\"]` – the preferred, simple attribute. |\n| **Pure locator definitions** | The file only exports an object of strings; there is no `await page.locator(...).click()` or other actions. |\n| **Layer‑compliant import** | Any layer that needs the locator will import it from `@/selectors/signup.selectors`, i.e. one layer up (Selectors) before reaching Drivers. |\n| **Follows naming convention** | Files are named `<page>.selectors.ts` (e.g., `signup.selectors.ts`), matching the existing `login.selectors.ts`. |\n\n### Next steps (for reference, not required now)\n\n* **Driver** – Create `src/drivers/signup.driver.ts` that imports `signupSelectors` and uses `page.locator(...).fill()` / `click()`.\n* **Adapter** – Create `src/adapters/signup.adapter.ts` that composes the driver methods to expose a clean `signupAs(email, password)` API.\n* **Flow / Test** – Use the adapter in a flow or directly in a test spec, keeping the test file focused on orchestration rather than low‑level actions.\n\nWith this selector added, the project now has a clean, layer‑respecting way to locate the signup page’s email input field. 🎉",
+  "input_tokens": 1915,
+  "output_tokens": 826,
+  "latency_ms": 13952,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T23:03:37.005Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/drivers/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

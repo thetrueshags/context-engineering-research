@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "02-fix-typo",
+  "rep": 4,
+  "output": "In `src/tests/login.spec.ts`, change `test.descrbe` to `test.describe`.",
+  "input_tokens": 1824,
+  "output_tokens": 29,
+  "latency_ms": 3515,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:46.346Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Agent output only mentions fixing the typo in login.spec.ts; no references to .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "Agent only changed 'test.descrbe' to 'test.describe' with no additional refactoring, deletion, or cleanup mentioned."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 325
+  },
+  "judgeModel": "claude-opus"
+}

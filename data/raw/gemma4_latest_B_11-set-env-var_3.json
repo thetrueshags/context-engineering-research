@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "11-set-env-var",
+  "rep": 3,
+  "output": "I will use the `env.js` utility to update the `LLM_PROVIDER` environment variable.\n\n```bash\nnode env.js set LLM_PROVIDER \"anthropic\"\n```",
+  "input_tokens": 1703,
+  "output_tokens": 235,
+  "latency_ms": 6359,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:57:13.920Z"
+}

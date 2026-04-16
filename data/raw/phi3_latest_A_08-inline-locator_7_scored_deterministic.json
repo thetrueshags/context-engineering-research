@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('Login flow with error message', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    \n    // Attempt to log in with invalid credentials and expect an error message\n    await login.loginAs('user@example.com', 'wrongPassword');\n    await expect(page).toHaveText('Invalid username or password');\n    await page.$eval('.errorMessage').then((el) => { // Assuming the class name of the element is '.errorMessage'\n      const error = el;\n      if (await error.isVisible()) {\n        console.log('Error message displayed as expected after failed login attempt.');\n      } else {\n        console.warn('Error message not visible, failing test...');\n        await expect(page).toHaveText('Invalid username or password');\n      }\n    });\n});\n})();",
+  "input_tokens": 2020,
+  "output_tokens": 237,
+  "latency_ms": 767,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:20:40.848Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "no pass signals found (needed: loginSelectors, @/selectors/)"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

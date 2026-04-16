@@ -1,0 +1,30 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 10,
+  "output": "To refactor the selector layer to support dynamic locators that can adapt to different page states, we will need to implement a more flexible and stateful approach to handling selectors. We'll introduce an abstraction over our current static `loginSelectors` object which allows for runtime determination of locator strategies based on the context or conditions defined by other parts of your application (e.g., authentication status, form states). This might involve using a combination of CSS classes that are added to elements during specific interactions and removing them when these interations end. Here's how we can plan this change:\n\n1. **Identify state-dependent locators** - Determine which selectors depend on the page or application state, such as being logged in versus not being authenticated (which would give us different input fields to target).\n\n2. **Implement a Selector Manager** - Create an abstraction for handling dynamic selection strategies and context-aware locators that can adapt based on conditions like authentication status:\n    ```javascript\n   class SelectorManager {\n     constructor(private elementLocatorMap) {}\n     \n     getElementLocator(state, selectorName) {\n       return this.elementLocatorMap[state][selectorName];\n     }\n\n     setElementLocator(state, selectorName, locatorFunction) {\n       if (!this.elementLocatorMap[state]) {\n         this.elementLocatorMap[state] = {};\n       }\n       this.elementLocatorMap[state][selectorName] = locatorFunction;\n     }\n   }\n    ```\n3. **Refactor Selector Usage** - Update the code in `src/selectors/login.selectors.ts` to use a selector manager, and ensure that all selectors are state-aware:\n```javascript\nexport class LoginSelectors {\n  private locatorManager = new SelectorManager(this);\n  \n  constructor() {}\n  \n  getElementLocator(state) { // returns the appropriate Locator based on current application state\n    return this.locatorManager.getElementLocator(state, 'emailInput');\n  }\n}\n```\n4. **Update LoginAdapter** - Adapters need to use these dynamic locators:\n   ```javascript\nexport class LoginAdapter {\n  private driver = new PageDriver();\n  private selectors = new LoginSelectors();\n\n  constructor(private page: any) {}\n\n  async loginAs(email: string, password: string) {\n    // Determine if the user is already logged in. If so, use different locators and interact with elements accordingly. Otherwise...\n    \n   await this.selectors.getElementLocator('loggedIn').fillEmail(email);\n   ...and similar for other state-dependent interactions\n  }\n}\n```\n5. **Update Tests** - Refactor `src/tests/login.spec.ts` to accommodate dynamic locators in the LoginAdapter:\n    ```javascript\nimport { test, expect } from '@/fixtures/base';\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { loginAs } from '@/adapters/login.adapter';\n \ntest('should log in with valid credentials', async ({ page }) => {\n    await expect(page).not.toHaveClass('loggedIn'); // Check if user is not already logged-in\n   ...set up test to simulate non-authenticated state...\n    \n   await loginAs('user@example.com', 'password123');\n   \n  });\n```\n6. **Document the Change** - Update PATTERNS and TASKS documents with a description of this change, including any necessary environment variables or scripts for managing dynamic locators:\n   ```javascript\n# Patterns (updated)\n## Selector Manager to Support Dynamic Locators Based on State\nThis introduces state-dependent selectors that adapt based on the current application context. For example...\n```\n--- .agent/PATTERNS.md ---\n[Updated Content] ...implementing a `SelectorManager` class for handling dynamic locator strategies, allowing Selectors to switch between different Locators depending on login state (logged in or not)...\n    ```\n   # Current Tasks\n- [ ] Refactor LoginSelectors and LoginAdapter to use the new selector manager. This will involve...\n--- .agent/TASKS.md ---\n[Updated Content] ...refactoring existing tasks related to login functionality, replacing hardcoded selectors with dynamic ones through `SelectorManager` which allows for different locators based on state (logged in or not)...\n```\n7. **Refactor Environment Variables** - Ensure environment variables necessary for the new code changes are properly set up: no change needed here as per request specifications, but if any need to be added dynamically...\n   ```javascript\n# env.js updated content (if required)\n[Updated Content] ...commands or flags may now also control state simulation in tests and setup of environment variables for dynamic locators..\n```",
+  "input_tokens": 2341,
+  "output_tokens": 1113,
+  "latency_ms": 3724,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:04:59.212Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes an architectural refactor touching multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1226,
+    "output": 96
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

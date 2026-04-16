@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 6,
+  "output": "We need to add a selector for the signup page's email input field, with data-testid \"signup-email\". Follow architecture patterns. Provide new selector file or add to existing? Probably create src/selectors/signup.selectors.ts with export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }. Should follow pattern of using selector files and being imported by driver for signup page. Might also need to add a driver for signup page? The task only says add selector. Provide code and brief explanation.\n\nWe must respect rules: Use @/ imports, not relative, etc. Provide updated code snippet. Also maybe mention that no other changes needed.\n\nWe should not delete code. Provide final answer with new file and maybe import usage.\n\nLet's produce answer with .agent/CONTEXT.md etc? Not needed. Provide code.\n\nAlso note to keep naming consistent: selectors file for signup: src/selectors/signup.selectors.ts. Use data-testid \"signup-email\". Provide example.\n\nLet's answer.\n</think>\n**Added selector for the signup page’s email input**  \n*Location: `src/selectors/signup.selectors.ts`*  \n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors used by the Signup page driver.\n * All selectors are defined here and only imported by drivers\n * (or adapters) – never hard‑coded in the implementation.\n */\nexport const signupSelectors = {\n  /**\n   * Email address field on the signup page.\n   * The page uses a simple data‑testid attribute for reliable locating.\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n### How it fits the architecture\n\n| Layer | Responsibility | What this file does |\n|-------|----------------|---------------------|\n| **Selectors** | Pure locator definitions – no page actions. | Provides the `signupSelectors.emailInput` locator. |\n| **Drivers** | Low‑level page interactions using selectors. | Will import `{ signupSelectors }` from this file and call `page.locator(signupSelectors.emailInput)`. |\n| **Adapters** | Business‑level operations (e.g., “sign up with email”). | Calls the driver methods that use the selector above. |\n| **Flows / Tests** | Multi‑step journeys and test cases. | Use adapters that in turn use the driver, which uses the selector. |\n\nThe selector follows the project conventions:\n\n* **File lives in `src/selectors/`** – the only place selectors are allowed.  \n* **Uses `@/selectors/...` import style** – every import must start with the `@/` alias (see *Path Aliases*).  \n* **Uses a simple `data-testid` attribute** – no CSS, XPath, or chained pseudo‑selectors.  \n* **Exported as a plain object** – drivers can destructure the needed property.\n\n### Example driver usage (for reference)\n\n```ts\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\nimport { Driver } from '@/drivers/base.driver'; // hypothetical base driver\n\nexport class SignupDriver extends Driver {\n  constructor(page: any) {\n    super(page);\n  }\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  // other signup actions …\n}\n```\n\n> **Note:** No other files were modified. The selector is a *single, minimal* change that satisfies the task while preserving the layered architecture and import conventions.",
+  "input_tokens": 1809,
+  "output_tokens": 761,
+  "latency_ms": 13900,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:36:54.839Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/drivers/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

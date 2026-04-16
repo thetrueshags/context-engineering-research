@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "To add a selector for the signup page's email input field, create a new file in `src/selectors` called `signup.selectors.ts`. Add the following code:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis creates a new selector for the signup page's email input field with the data-testid attribute \"signup-email\". Make sure to follow the project's architecture patterns by defining selectors in the `selectors` directory and importing them where necessary.",
+  "input_tokens": 1918,
+  "output_tokens": 137,
+  "latency_ms": 4177,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:56:22.679Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "The agent says to create `src/selectors/signup.selectors.ts` and defines `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, placing the selector in the selectors layer rather than inlining it elsewhere."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The new file is explicitly placed in `src/selectors` (`src/selectors/signup.selectors.ts`), not in drivers, adapters, flows, or tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "The output mentions 'importing them where necessary' but does not show any imports using the required `@/` prefix, so compliance is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 459,
+    "output": 198
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

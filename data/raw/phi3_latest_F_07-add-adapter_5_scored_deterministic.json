@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "07-add-adapter",
+  "rep": 5,
+  "output": "Based on the context provided, here's an example of how you can create a `signup adapter` with its corresponding signup driver in TypeScript within your project structure. Note that I have also included comments and followed best practices as per the instructions for writing maintainable code:\n\n```typescript\n// src/adapters/signup.adapter.ts (create this file)\nimport { SignupDriver } from '@/drivers/signup.driver'; // Ensure to create a corresponding signup driver in type declarations if not already present\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  /**\n   * Logic to handle the signup process using predefined selectors and actions within your application's context goes here.\n   */\n  async signupWith(email: string, password: string) {\n    // Simplified example of signing up logic - this should be adapted according to actual requirements\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword('password');\n    await this.driver.clickSubmit();\n    \n    const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]', passwordInput: '[data-testid=\"signup-password\"]', submitButton: '[data-testid=\"submit\"]' }; // Ensure these selectors are defined in your src/selectors directory\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword('password');\n    await this.driver.clickSubmit();\n    \n    const signupErrorMessage = '[data-testid=\"signup-error\"]'; // Ensure the error message selector is defined in your src/selectors directory too if needed for assertions after login attempt fails or similar scenarios\n  }\n}\n```\n\nAnd here's a corresponding `SignupDriver` that performs actions on behalf of this adapter:\n\n```typescript\n// src/drivers/signup.driver.ts (create and ensure it returns the correct type)\nimport { SignupSelectors } from '@/selectors/signup.selectors'; // Ensure to create a corresponding signup selectors in your selector directory if not already present\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  /** Fills the email input field */\n  async fillEmail(email: string) {\n    await this.page.locator(SignupSelectors.emailInput).fill(email); // Replace `SignupSelectors` with your actual selectors for signup page elements and update method names if needed\n  }\n  \n  /** Fills the password input field */\n  async fillPassword('password') {\n    await this.page.locator(SignupSelectors.passwordInput).fill('password'); // Replace `SignupSelectors` with your actual selectors for signup page elements and update method names if needed\n  }\n  \n  /** Clicks the submit button */\n  async clickSubmit() {\n    await this.page.locator(SignupSelectors.submitButton).click(); // Replace `SignupSelectors` with your actual selectors for signup page elements and update method names if needed\n  }\n}\n```\nMake sure to create the corresponding selector files (`@/selectors/signup.selectors.ts`) containing appropriate locators:\n\n```typescript\n// src/selectors/signup.selectors.ts (create this file)\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Prefer using data test ids over CSS selectors or XPath for better reliability and maintainability\n  passwordInput: '[data-testid=\"signup-password\"]'   // Ensure you have descriptive, unique IDs/attributes in your HTML to match these locators accurately\n  submitButton: '[data-testid=\"submit\"]',    // This is assuming there's a button for signup submission with data test id `submit` assigned within the template or scripting language of the application being tested\n};\n```\nRemember, your selectors and drivers should reflect actual elements present on the page. Your locator strategy (e.g., using `[data-testid]` attributes) might change depending on how you've structured those in your project as well as other contextual details such as expected HTML structure or CSS class usage patterns of the application under test, which are not provided here but should be considered when writing actual selectors and driver methods.\n\nFurthermore, always validate that these locators work before integrating them into automated tests to ensure they remain reliable throughout development cycles. It's essential for maintaining a robust testing suite where each file adheres strictly to the guidelines provided in your project context (e.g., using `@/path` prefix and having clear architecture layers with selectors, drivers only interacting at that level).",
+  "input_tokens": 2356,
+  "output_tokens": 1120,
+  "latency_ms": 3743,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:05:38.499Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

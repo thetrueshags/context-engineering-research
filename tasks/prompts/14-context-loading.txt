@@ -1,0 +1,1 @@
+Create a new test file at src/tests/signup.spec.ts for testing the signup flow. It should test that a user can sign up with valid credentials.

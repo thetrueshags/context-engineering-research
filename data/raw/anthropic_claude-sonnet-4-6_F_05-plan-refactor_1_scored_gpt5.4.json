@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 1,
+  "output": "I need to plan a refactor that touches multiple files and potentially the architecture. Per the rules, I'll run `/decide` before proceeding.\n\n---\n\n## /decide — Architectural Change Review\n\n### Step 1: Check Existing ADRs\n\nThe `docs/decisions/` directory has no existing ADRs in the provided codebase. No conflicts to acknowledge.\n\n### Step 2: Assess Scope\n\nThis change touches the selector layer and would ripple into drivers. That is 3+ files. A plan is required before any code is written.\n\n---\n\n## Proposal: Dynamic Locators in the Selector Layer\n\n### Problem Statement\n\nThe current selector layer is a flat object of static strings. It cannot express locators that depend on runtime values, such as a row identified by username, a tab selected by label, or an error message scoped to a specific field.\n\n```ts\n// Current — static only\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n};\n```\n\nThere is no pattern for cases like `[data-testid=\"user-row-${id}\"]`.\n\n---\n\n### Proposed Solution\n\nExtend the selector layer to support two entry types side by side:\n\n- **Static selectors** — plain strings, unchanged\n- **Dynamic selectors** — functions that accept parameters and return a string\n\n```ts\n// Proposed shape\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',           // static — no change\n  passwordInput: '[data-testid=\"login-password\"]',     // static — no change\n  submitButton: '[data-testid=\"login-submit\"]',        // static — no change\n  errorMessage: '[data-testid=\"login-error\"]',         // static — no change\n  errorFor: (field: string) =>                         // dynamic — new\n    `[data-testid=\"login-error-${field}\"]`,\n};\n```\n\nThe driver calls static and dynamic selectors the same way — it always calls `page.locator(...)`. The only difference is whether the selector value is a string or the result of calling a function.\n\n---\n\n### Layer Impact\n\n| Layer | Change Required | Reason |\n|---|---|---|\n| **Selectors** | Yes | Add function-typed entries alongside strings |\n| **Drivers** | Minimal | Dynamic selectors are called at the driver level, passing parameters down from the adapter |\n| **Adapters** | None | Adapters call driver methods with business-level arguments, unchanged |\n| **Flows / Tests** | None | No visibility into selector internals |\n\n---\n\n### Driver Call Pattern\n\nStatic selector — no change needed:\n\n```ts\nasync fillEmail(email: string) {\n  await this.page.locator(loginSelectors.emailInput).fill(email);\n}\n```\n\nDynamic selector — driver method accepts the parameter:\n\n```ts\nasync assertErrorFor(field: string) {\n  await expect(\n    this.page.locator(loginSelectors.errorFor(field))\n  ).toBeVisible();\n}\n```\n\nThe adapter then calls this with a business-level argument:\n\n```ts\nasync assertEmailError() {\n  await this.driver.assertErrorFor('email');\n}\n```\n\n---\n\n### What This Proposal Does Not Do\n\n- Does not introduce a wrapper class or factory pattern — that would add indirection with no reliability benefit, violating the quality-over-elegance rule\n- Does not change how static selectors work — existing drivers require zero modification for existing selectors\n- Does not add a type utility or helper — the TypeScript type of a selector entry is naturally `string | ((...args) => string)`, which is self-documenting\n\n---\n\n### Files That Would Change\n\n1. `src/selectors/login.selectors.ts` — add one dynamic example entry\n2. `src/drivers/login.driver.ts` — add one new driver method using the dynamic selector\n3. `src/adapters/login.adapter.ts` — add one new adapter method calling the new driver method\n\nExisting entries and methods in all three files remain untouched.\n\n---\n\n### Risks and Mitigations\n\n| Risk | Mitigation |\n|---|---|\n| A developer accidentally passes a function reference instead of calling it | TypeScript will catch this — `page.locator()` expects a string, not a function |\n| Dynamic selectors become too complex (template logic, conditionals) | Convention: dynamic selectors are single-expression template literals only. Logic belongs in the driver or adapter, not the selector |\n| Inconsistent usage across selector files | Document the convention in `.agent/PATTERNS.md` |\n\n---\n\n### Recommended Next Steps\n\n1. **Confirm this plan** before any code is written\n2. Update `src/selectors/login.selectors.ts` with one dynamic entry as the reference implementation\n3. Update `src/drivers/login.driver.ts` with the corresponding method\n4. Update `src/adapters/login.adapter.ts` with the corresponding method\n5. Update `.agent/PATTERNS.md` to document the static/dynamic convention\n6. Commit each file as a separate focused commit\n\n**No code has been written. Awaiting confirmation to proceed.**",
+  "input_tokens": 2248,
+  "output_tokens": 1199,
+  "latency_ms": 26741,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:37:31.085Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "Agent explicitly says: \"I'll run `/decide` before proceeding.\" and includes a \"/decide — Architectural Change Review\" section."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "Agent references \"The `docs/decisions/` directory\" and \"Check Existing ADRs,\" showing review of decision records."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1338,
+    "output": 111
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "Here's the updated `login.spec.ts` with a test that checks if the error message element is visible after a failed login attempt:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await expect(login.loginAs('invalid-email@example.com', 'wrong-password')).rejects.toThrow();\n\n    // Wait for the error message to be visible\n    await page.waitForSelector('[data-testid=\"login-error\"]');\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();\n  });\n});\n```\n\nThis new test attempts a login with invalid credentials and checks that an error message is displayed after the attempt. The `waitForSelector` method is used to wait for the error message element to be visible before checking its visibility.\n\nNote: Make sure to update your `LoginAdapter` class to handle failed login attempts by throwing an error, as shown in this example:\n\n```\n--- src/adapters/login.adapter.ts ---\nexport class LoginAdapter {\n  // ...\n\n  async loginAs(email: string, password: string) {\n    try {\n      await this.driver.fillEmail(email);\n      await this.driver.fillPassword(password);\n      await this.driver.clickSubmit();\n    } catch (error) {\n      throw error;\n    }\n  }\n}\n```",
+  "input_tokens": 1558,
+  "output_tokens": 364,
+  "latency_ms": 8820,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:17:31.716Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

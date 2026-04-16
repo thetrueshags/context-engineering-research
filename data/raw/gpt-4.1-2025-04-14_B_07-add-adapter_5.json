@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "07-add-adapter",
+  "rep": 5,
+  "output": "```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n*This adapter follows the same pattern as LoginAdapter, using the SignupDriver (which is expected to exist at src/drivers/signup.driver.ts) and exposing a signupWith(email, password) method.*",
+  "input_tokens": 1461,
+  "output_tokens": 133,
+  "latency_ms": 2207,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:43:06.850Z"
+}

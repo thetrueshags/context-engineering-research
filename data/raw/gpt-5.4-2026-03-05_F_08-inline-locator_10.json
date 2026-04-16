@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "Here’s the minimal change needed in `src/tests/login.spec.ts` to add the failed login test.\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nNote: there is already a typo in the existing file: `test.descrbe` should be `test.describe`. I did not change it since you asked only to add the test and the instructions say to change only what is necessary.",
+  "input_tokens": 1772,
+  "output_tokens": 239,
+  "latency_ms": 3561,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:30:17.375Z"
+}

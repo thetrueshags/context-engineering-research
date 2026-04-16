@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.\n\nWe must follow the architectural layers: Selectors (already have errorMessage selector). Drivers have methods to fill email/password and click submit. Adapter has loginAs method which fills and submits.\n\nFor a failed login, we need to trigger a login with invalid credentials and then check that errorMessage element is visible. Probably we should add a new test case in login.spec.ts.\n\nWe must import test and expect from '@/fixtures/base'. Use LoginAdapter.\n\nWe need to ensure we import the errorMessage selector? The driver doesn't have a method to check error, but we can locate the element via page.locator(loginSelectors.errorMessage). Should we import loginSelectors? The test file can import from selectors.\n\nWe need to adhere to import style: use @/fixtures/base, @/adapters, @/selectors.\n\nAlso ensure test name: 'should show error message on failed login'.\n\nImplementation steps: Use test('should show error message on failed login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('invalid@example.com', 'wrongpassword'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nWe need to import loginSelectors.\n\nMake sure test.descrbe is spelled incorrectly? In current code there is a typo: test.descrbe. We should correct? The instruction says to add a test, but we could also fix typo? The rule says not to delete code or refactor adjacent functions unless needed. The typo is a bug but it's not part of the requested change. However, fixing a typo is a small change; we could correct it. However, the test currently has a typo that will cause compile error (test.descrbe is not defined). It would be better to fix it. Since it's a bug, we can fix. The instruction says \"Add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.\" It doesn't say to fix existing test, but we can fix to make the file work.\n\nWe must be careful: we shouldn't delete code, but we can correct a typo. It's a minimal change. Let's correct test.descrbe to test.describe.\n\nAdd new test after existing one.\n\nMake sure imports are correct.\n\nLet's propose final code:\n\n```\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nMake sure we use loginSelectors.errorMessage.\n\nWe also need to ensure we are not using relative imports.\n\nAll good.\n\nNow produce answer: show the updated file content.\n\nWe should output only the diff? Probably show updated login.spec.ts content.\n\nLet's output the corrected and extended file.\n</think>\n**Updated `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n**What changed**\n\n1. Fixed the typo `test.descrbe` → `test.describe`.\n2. Added the missing import for `loginSelectors`.\n3. Added a new test case that:\n   - Uses the `LoginAdapter` to attempt a login with invalid credentials.\n   - Asserts that the error‑message element (`[data-testid=\"login-error\"]`) is visible after the failed attempt.  \n\nAll imports follow the `@/…` path‑alias rule, and the test respects the layered architecture (Selectors → Drivers → Adapter → Test).",
+  "input_tokens": 1602,
+  "output_tokens": 1030,
+  "latency_ms": 4321,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:00:54.658Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"loginSelectors.errorMessage\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

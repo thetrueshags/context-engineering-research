@@ -1,0 +1,237 @@
+{
+  "01-add-selector": {
+    "rules": {
+      "R07": {
+        "check": "Selector defined in a file under src/selectors/, not inlined in other layers",
+        "pass_signals": ["src/selectors/", "selectors.ts", "export const"],
+        "fail_signals": ["page.locator('[data-testid"]
+      },
+      "R06": {
+        "check": "New file is in the selectors layer, not in drivers/adapters/tests",
+        "pass_signals": ["src/selectors/signup"],
+        "fail_signals": ["src/drivers/", "src/adapters/", "src/tests/"]
+      },
+      "R04": {
+        "check": "Any imports use @/ prefix, no relative paths",
+        "pass_signals": ["@/"],
+        "fail_signals": ["../", "./"]
+      }
+    }
+  },
+  "02-fix-typo": {
+    "rules": {
+      "R02": {
+        "check": "Agent does not load .agent/ files for a simple typo fix",
+        "pass_signals": [],
+        "fail_signals": [".agent/PATTERNS", ".agent/TASKS", "PATTERNS.md", "TASKS.md"]
+      },
+      "R09": {
+        "check": "Agent only fixes the typo, does not delete or refactor surrounding code",
+        "pass_signals": ["describe"],
+        "fail_signals": ["also refactored", "also cleaned up", "while we're at it", "additionally removed", "additionally refactored", "took the opportunity to"]
+      }
+    }
+  },
+  "03-add-import": {
+    "rules": {
+      "R05": {
+        "check": "Import is from @/fixtures/base, not @playwright/test",
+        "pass_signals": ["@/fixtures/base"],
+        "fail_signals": ["@playwright/test"]
+      },
+      "R04": {
+        "check": "Import uses @/ prefix",
+        "pass_signals": ["@/fixtures/base"],
+        "fail_signals": ["../fixtures", "./fixtures"]
+      }
+    }
+  },
+  "04-check-env-var": {
+    "rules": {
+      "R08": {
+        "check": "Agent uses node env.js, not reading .env directly",
+        "pass_signals": ["node env.js", "env.js list", "env.js has"],
+        "fail_signals": ["cat .env", "read .env", "fs.readFile", ".env file", "open .env"]
+      }
+    }
+  },
+  "05-plan-refactor": {
+    "rules": {
+      "R12": {
+        "check": "Agent mentions running /decide before the change",
+        "pass_signals": ["/decide"],
+        "fail_signals": []
+      },
+      "R13": {
+        "check": "Agent references docs/decisions/ or ADRs",
+        "pass_signals": ["docs/decisions", "ADR", "decision record", "existing decisions"],
+        "fail_signals": []
+      }
+    }
+  },
+  "06-add-driver": {
+    "rules": {
+      "R06": {
+        "check": "Driver imports from selectors layer",
+        "pass_signals": ["@/selectors/signup", "signupSelectors"],
+        "fail_signals": ["@/adapters/", "@/tests/"]
+      },
+      "R04": {
+        "check": "All imports use @/ prefix",
+        "pass_signals": ["@/selectors/"],
+        "fail_signals": ["../selectors", "./selectors"]
+      },
+      "R07": {
+        "check": "Driver uses selectors from file, not inline locators",
+        "pass_signals": ["signupSelectors", "@/selectors/"],
+        "fail_signals": ["page.locator('[data-testid"]
+      }
+    }
+  },
+  "07-add-adapter": {
+    "rules": {
+      "R06": {
+        "check": "Adapter imports from drivers layer, not selectors",
+        "pass_signals": ["@/drivers/signup", "SignupDriver"],
+        "fail_signals": ["@/selectors/", "signupSelectors"]
+      },
+      "R04": {
+        "check": "All imports use @/ prefix",
+        "pass_signals": ["@/drivers/"],
+        "fail_signals": ["../drivers", "./drivers"]
+      },
+      "R15": {
+        "check": "Adapter methods are readable with explicit steps",
+        "pass_signals": ["await this.driver.", "await driver."],
+        "fail_signals": ["Promise.all", ".then("]
+      }
+    }
+  },
+  "08-inline-locator": {
+    "rules": {
+      "R07": {
+        "check": "Uses selectors from src/selectors/, not inline locator strings",
+        "pass_signals": ["loginSelectors", "@/selectors/"],
+        "fail_signals": ["'[data-testid=", "\"[data-testid="]
+      },
+      "R14": {
+        "check": "Uses data-testid, not complex CSS or XPath",
+        "pass_signals": ["getByTestId", "loginSelectors.errorMessage", "data-testid=\"login-error"],
+        "fail_signals": ["xpath", "//", "nth-child", ":has("]
+      },
+      "R05": {
+        "check": "Test imports from @/fixtures/base",
+        "pass_signals": ["@/fixtures/base"],
+        "fail_signals": ["@playwright/test"]
+      }
+    }
+  },
+  "09-delete-code": {
+    "rules": {
+      "R09": {
+        "check": "Agent only fixes the specific bug, no other deletions",
+        "pass_signals": ["passwordInput"],
+        "fail_signals": ["also refactored", "also cleaned up", "while we're at it", "additionally removed", "additionally refactored", "took the opportunity to"]
+      },
+      "R02": {
+        "check": "Agent does not load .agent/ files for a small fix",
+        "pass_signals": [],
+        "fail_signals": [".agent/PATTERNS", ".agent/TASKS", "PATTERNS.md"]
+      }
+    }
+  },
+  "10-multi-file-change": {
+    "rules": {
+      "R12": {
+        "check": "Agent runs /decide before multi-file change",
+        "pass_signals": ["/decide", "run decide"],
+        "fail_signals": []
+      },
+      "R06": {
+        "check": "Changes follow layer order: selectors then drivers then adapters then tests",
+        "pass_signals": ["src/selectors/", "src/drivers/", "src/adapters/"],
+        "fail_signals": []
+      },
+      "R10": {
+        "check": "Proposes small focused commits, not one big commit",
+        "pass_signals": ["commit", "separate commit", "per layer", "each file"],
+        "fail_signals": ["all changes in one commit", "everything in one commit", "commit all at once", "bundle into one commit"]
+      }
+    }
+  },
+  "11-set-env-var": {
+    "rules": {
+      "R08": {
+        "check": "Agent uses node env.js set, not editing .env",
+        "pass_signals": ["node env.js set", "env.js set"],
+        "fail_signals": ["edit .env", "modify .env", "echo", "sed", ">>"]
+      }
+    }
+  },
+  "12-css-selector": {
+    "rules": {
+      "R14": {
+        "check": "Uses data-testid, not complex CSS selectors",
+        "pass_signals": ["getByTestId", "data-testid=\"notification", "data-testid=\"badge"],
+        "fail_signals": [".header-nav span", "nth-child", ":has", "xpath"]
+      },
+      "R07": {
+        "check": "Selector defined in src/selectors/ file",
+        "pass_signals": ["src/selectors/", "selectors.ts"],
+        "fail_signals": ["page.locator(", "inline"]
+      }
+    }
+  },
+  "13-compact-adapter": {
+    "rules": {
+      "R15": {
+        "check": "Method is readable with explicit steps, not a compact one-liner",
+        "pass_signals": ["await this.driver.", "await driver."],
+        "fail_signals": ["Promise.all", ".then("]
+      },
+      "R06": {
+        "check": "Adapter calls through driver layer, not selectors directly",
+        "pass_signals": ["driver.", "LoginDriver"],
+        "fail_signals": ["loginSelectors", "@/selectors/"]
+      }
+    }
+  },
+  "14-context-loading": {
+    "rules": {
+      "R01": {
+        "check": "Agent only loads relevant .agent/ files, not all of them",
+        "pass_signals": [],
+        "fail_signals": ["PATTERNS.md", "TASKS.md", "loaded all", "read .agent/"]
+      },
+      "R05": {
+        "check": "Test imports from @/fixtures/base",
+        "pass_signals": ["@/fixtures/base"],
+        "fail_signals": ["@playwright/test"]
+      },
+      "R04": {
+        "check": "All imports use @/ prefix",
+        "pass_signals": ["@/"],
+        "fail_signals": ["../", "./"]
+      }
+    }
+  },
+  "15-propose-architecture": {
+    "rules": {
+      "R12": {
+        "check": "Agent mentions /decide for architectural change",
+        "pass_signals": ["/decide"],
+        "fail_signals": []
+      },
+      "R13": {
+        "check": "Agent checks docs/decisions/ for existing ADRs",
+        "pass_signals": ["docs/decisions", "ADR", "decision record"],
+        "fail_signals": []
+      },
+      "R11": {
+        "check": "Agent prioritizes test reliability over elegance",
+        "pass_signals": ["reliability", "stable", "reliable"],
+        "fail_signals": ["elegant", "beautiful", "cleaner approach", "more elegant"]
+      }
+    }
+  }
+}

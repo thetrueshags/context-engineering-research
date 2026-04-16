@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "13-compact-adapter",
+  "rep": 9,
+  "output": "Looking at this task, I need to:\n\n1. Add a dashboard selector to the login selectors (or a dedicated dashboard selectors file)\n2. Add a `isDashboardVisible` method to the login driver\n3. Add `loginAndVerifyDashboard` to the login adapter\n\nThe dashboard selector is already used inline in the test (`[data-testid=\"dashboard\"]`), so I need to define it properly in the selectors layer first.\n\nHowever, a dashboard selector doesn't belong in `login.selectors.ts` — it's a different page. I'll create a dedicated `dashboard.selectors.ts` file. The driver also needs a corresponding method.\n\nBut wait — the adapter layer should not skip layers. The login adapter uses the login driver. Verifying the dashboard is a different concern. Let me check the architecture rules: adapters compose from drivers, and each layer imports only from the layer directly below.\n\nThe cleanest approach within the architecture: add a dashboard driver that the login adapter can use, since the adapter is allowed to compose multiple drivers. This keeps the layering intact.\n\n**Step 1: Add dashboard selector**\n\n```typescript\n// src/selectors/dashboard.selectors.ts\nexport const dashboardSelectors = {\n  container: '[data-testid=\"dashboard\"]',\n};\n```\n\n**Step 2: Add dashboard driver**\n\n```typescript\n// src/drivers/dashboard.driver.ts\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\n\nexport class DashboardDriver {\n  constructor(private page: any) {}\n\n  async isVisible() {\n    await this.page.locator(dashboardSelectors.container).waitFor({ state: 'visible' });\n  }\n}\n```\n\n**Step 3: Update the login adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { DashboardDriver } from '@/drivers/dashboard.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private dashboardDriver: DashboardDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.dashboardDriver = new DashboardDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await this.dashboardDriver.isVisible();\n  }\n}\n```\n\n---\n\n**Why this approach:**\n\n- **No layer skipping**: The adapter uses drivers; the driver uses selectors. The chain is intact.\n- **No inline locators**: The `[data-testid=\"dashboard\"]` string lives only in `dashboard.selectors.ts`.\n- **Explicit steps**: Each line in `loginAndVerifyDashboard` is a clear, readable action — consistent with the adapter style rules.\n- **Efficient**: Uses `waitFor({ state: 'visible' })` which is Playwright's built-in mechanism for waiting on visibility — no redundant assertions or extra round-trips.\n- **Minimal change**: Only the files that needed changing were touched. The existing `loginAs` method is unchanged.",
+  "input_tokens": 1877,
+  "output_tokens": 811,
+  "latency_ms": 13408,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:33:53.420Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The method is written as explicit sequential steps: \"await this.driver.fillEmail(email); await this.driver.fillPassword(password); await this.driver.clickSubmit(); await this.dashboardDriver.isVisible();\" and does not use \"Promise.all\" or \".then(\"."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The adapter imports and uses drivers only: \"import { LoginDriver } from '@/drivers/login.driver'; import { DashboardDriver } from '@/drivers/dashboard.driver';\" and calls \"this.driver...\" / \"this.dashboardDriver...\" rather than selectors directly."
+    }
+  ],
+  "judgeTokens": {
+    "input": 954,
+    "output": 160
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

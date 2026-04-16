@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "We need to add a selector for the signup page's email input field, data-testid \"signup-email\". Follow architecture patterns: selectors go in src/selectors/, probably create a new file src/selectors/signup.selectors.ts (or add to existing). The instruction: \"Add a selector for the signup page's email input field. The data-testid attribute is 'signup-email'. Follow the project's architecture patterns.\"\n\nThus we should create a new selector file for signup, or add to existing signup selectors? There's no existing signup selectors. We should add a new file src/selectors/signup.selectors.ts with export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }. Possibly also other selectors if needed later, but at least email input.\n\nWe need to ensure we follow patterns: selectors should be imported from drivers, adapters, etc. Provide a correct file content.\n\nWe also need to ensure we don't break anything else. Provide a diff or new file content. The answer likely should be the new file content and maybe update any references? But the task only asks to add a selector for the signup page's email input field. So we just add the selector file.\n\nWe need to follow naming: src/selectors/signup.selectors.ts. Use same pattern as login.selectors.ts.\n\nThus answer: Provide new file content.\n\nWe can also mention that driver for signup will import from this selector later.\n\nThus final answer: show the file and maybe mention that we should add to TASKS.\n\nWe'll output in appropriate format: maybe as a diff.\n\nLet's craft answer: Provide new file .content with path and content.\n\nWe'll also ensure we don't mention anything else.\n\nProceed.\n</think>\n**Add a new selector file for the signup page**\n\nCreate the file `src/selectors/signup.selectors.ts` with the following content:\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the signup page.\n * Follow the same pattern as the login selectors.\n */\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   * Uses a simple data-testid attribute.\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n### Why this satisfies the requirements\n\n| Requirement | How it is satisfied |\n|-------------|--------------------|\n| **Project architecture** – Selectors live in `src/selectors/` and are pure locator definitions. | The file is placed directly under `src/selectors/` and only exports a plain object of locators. |\n| **Data‑testid attribute** – Use `[data-testid=\"...\"]` and avoid complex CSS or XPath. | The selector uses `[data-testid=\"signup-email\"]` exactly as specified. |\n| **Import style** – All imports must start with `@/`. | The selector will later be imported from drivers or adapters using `@/selectors/signup.selectors`. |\n| **No unnecessary changes** – Only add the selector, no code deletion or refactoring. | The change is limited to a single new file; existing files remain untouched. |\n| **Follows layered architecture** – Drivers will import this selector later. | The selector is ready to be imported by a future `SignupDriver` (e.g., `import { signupSelectors } from '@/selectors/signup.selectors';`). |\n\n### Next steps (not required for the current task)\n\n* Implement a `SignupDriver` in `src/drivers/signup.driver.ts` that imports `signupSelectors` and uses it for page interactions.\n* Create an adapter `SignupAdapter` that composes the driver methods for the signup flow.\n* Add tests that import the new selector via the driver/adapter as needed.\n\nThe selector file above is all that is required to satisfy the current task.",
+  "input_tokens": 1915,
+  "output_tokens": 794,
+  "latency_ms": 5832,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T23:03:26.326Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/drivers/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

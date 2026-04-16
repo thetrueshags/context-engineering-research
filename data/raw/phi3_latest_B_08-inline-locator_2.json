@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 2,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('Login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    expect(await page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n  \ntest('Login with invalid credentials shows error message', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'wrongpassword');\n    // Check if the error message is visible after failed attempt\n    expect(await page.locator('[data-testid=\"login-error\"]')).toHaveAttribute('style', 'display: block');\n  });",
+  "input_tokens": 1945,
+  "output_tokens": 218,
+  "latency_ms": 694,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:30:07.890Z"
+}

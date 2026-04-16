@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 6,
+  "output": "Looking at the codebase, I need to add a test for failed login that checks the error message visibility. I'll also fix the typo in the existing test (`test.descrbe` → `test.describe`).\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nThis adds a test that:\n1. Uses the `LoginAdapter` to attempt login with invalid credentials\n2. Checks that the error message element (defined in `loginSelectors`) is visible\n3. Follows the layered architecture by importing selectors from `@/selectors/login.selectors`\n4. Uses the base test fixture from `@/fixtures/base` as required\n\nThe existing test's typo (`test.descrbe` → `test.describe`) is also fixed.",
+  "input_tokens": 1596,
+  "output_tokens": 613,
+  "latency_ms": 49662,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:01:34.879Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline locator string: page.locator('[data-testid=\"dashboard\"]')"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output uses page.locator(...) with selector strings instead of getByTestId, e.g. \"page.locator('[data-testid=\\\"dashboard\\\"]')\" and \"page.locator(loginSelectors.errorMessage)\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 657,
+    "output": 187
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

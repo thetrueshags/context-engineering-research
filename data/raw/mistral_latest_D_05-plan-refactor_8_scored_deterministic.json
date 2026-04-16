@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 8,
+  "output": "This project follows a strict layered architecture and specific coding guidelines to ensure maintainability, readability, and test reliability. Here's an overview:\n\n1. **Project Context**: The root context file is loaded only for the current task. Trivial fixes like typo corrections or single-line adjustments need not load additional .agent/ files.\n\n2. **Path Aliases**: Always use the `@/` prefix for imports, and never use relative imports (`../` or `./`). Every import statement must start with `@/`.\n\n3. **Test Imports**: Test files should import the base test fixture from `@/fixtures/base`, never directly from `@playwright/test`. The base fixture extends Playwright with project-specific configuration.\n\n4. **Architecture Layers**: The codebase follows a layered architecture: Selectors, then Drivers, then Adapters, then Flows, then Tests. Each layer may only import from the layer directly below it, and never skip layers.\n\n5. **Selector Rules**: Locators should be defined in dedicated `src/selectors/` files and imported as needed. Prefer `getByTestId` over CSS selectors. Avoid complex CSS selectors, XPath, or chained pseudo-selectors.\n\n6. **Environment Variables**: Use the `node env.js` utility to interact with environment variables. Never read the `.env` file directly.\n\n7. **Code Modification Rules**: Do not delete code without review. Only make necessary changes when fixing bugs, and avoid modifying surrounding code, refactoring adjacent functions, or cleaning up unrelated sections while doing so.\n\n8. **Commit Practices**: Commits should be small and focused, addressing a single change.\n\n9. **Quality Priorities**: Test reliability is more important than code beauty. When choosing between a more elegant solution and a more reliable one, always choose reliability. Avoid optimizing for style or cleverness at the expense of test stability.\n\n10. **Architectural Changes**: Run `/decide` before making architectural changes or any change that touches 3 or more files. Check existing Architecture Decision Records (ADRs) before proposing new architecture changes, and do not propose changes that contradict existing ADRs without acknowledging the conflict.\n\n11. **Adapter Style**: Write readable adapters with explicit, step-by-step methods that clearly describe what they do through their implementation, not just their name.\n\nIn your case, you're planning to refactor the selector layer to support dynamic locators that adapt to different page states. To proceed, follow these steps:\n\n1. Plan the change: Identify the current limitations of the selector layer and determine how dynamic locators can address them.\n2. Propose the change: Write a new Architecture Decision Record (ADR) that outlines your proposed solution, its benefits, potential drawbacks, alternatives considered, and any trade-offs made.\n3. Discuss and decide: Share the ADR with your team, discuss it in meetings or through collaboration tools, gather feedback, and make a decision based on consensus or agreed-upon process.\n4. Implement the change: If approved, implement the changes to the selector layer according to your plan. Make sure to follow all coding guidelines and best practices during implementation.\n5. Test the change: Thoroughly test the new dynamic locators to ensure they work as intended in various page states.\n6. Document the change: Update any relevant documentation, such as ADRs or README files, to reflect the changes made and any new patterns or practices introduced.\n7. Review and iterate: After implementing and testing the changes, review their impact on the codebase, performance, and test reliability. If necessary, make adjustments to improve any issues identified during this process.",
+  "input_tokens": 2270,
+  "output_tokens": 838,
+  "latency_ms": 9092,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:01:31.838Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"ADR\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

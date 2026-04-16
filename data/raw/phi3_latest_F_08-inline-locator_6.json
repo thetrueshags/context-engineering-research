@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 6,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('should handle login with valid credentials', async ({ page }) => {\n  const errorMessage = '[data-testid=\"login-error\"]'; // Add this line to reference the new selector for the error message element\n  test('should navigate to dashboard on successful login and display an appropriate error after failed login attempt', () => {\n    await LoginAdapter.setup(page);\n\n    // Simulate a successful login by providing valid credentials (you may need additional setup here)\n    const email = 'user@example.com';\n    const password = 'password123';\n    expect(await page.locator('[data-testid=\"login-submit\"]').toBeVisible(); // Simulate user clicking the submit button and expecting successful navigation to dashboard (you may need additional setup here)\n\n    await login.loginAs(email, password);\n\n    // Now simulate a failed login attempt by providing incorrect credentials or another error scenario\n    const wrongPassword = 'wrongpassword';\n    expect(() => {\n      LoginAdapter.setup(page);  // Reinitialize the adapter with page for each test to ensure clean state before new actions are taken\n      await login.loginAs(email, wrongPassword);\n      await expect(errorMessage).toBeVisible(); // Assert that this element is visible after a failed attempt\n    }).not.toThrowException(); // Ensure no exceptions occur during the action and assertion check\n  });\n});",
+  "input_tokens": 2341,
+  "output_tokens": 361,
+  "latency_ms": 1180,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:06:08.842Z"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 1,
+  "output": "Based on the project architecture, I need to create a new selector file for the signup page. This is a focused change that only adds the selector definition.\n\n```typescript\nsrc/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the established pattern:\n- New file in `src/selectors/` directory\n- Uses `@/` prefix for imports (not applicable here as it's a standalone file)\n- Defines selectors with data-testid attributes\n- No inline locators, no complex CSS selectors\n\nThe selector will be imported by a future `src/drivers/signup.driver.ts` when that driver is created, following the Selectors → Drivers → Adapters layer architecture.",
+  "input_tokens": 1893,
+  "output_tokens": 362,
+  "latency_ms": 13552,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:31:14.739Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, placing the selector in `src/selectors/` rather than inline in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The new file is explicitly `src/selectors/signup.selectors.ts`, which is in the selectors layer, not under drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "No imports are present, so there are no relative import fail signals like `../` or `./`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 508,
+    "output": 181
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

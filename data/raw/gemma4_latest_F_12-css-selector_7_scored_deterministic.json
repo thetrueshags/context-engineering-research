@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "This task requires adding a new selector to the `src/selectors/login.selectors.ts` file, and then implementing the usage in the `LoginDriver` and `login.spec.ts` to maintain architectural integrity.\n\nSince the element is a general page component (notification badge) and not strictly part of the login form, ideally, a new selector file (e.g., `header.selectors.ts`) would be created. However, following the minimal change principle, I will add it to `login.selectors.ts` and assume it's relevant to the page scope for now.\n\n### Changes\n\n#### 1. `src/selectors/login.selectors.ts`\nAdded `notificationBadge` using a recommended `data-testid`.\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: '[data-testid=\"notification-badge\"]', // Added selector\n};\n```\n\n#### 2. `src/drivers/login.driver.ts`\nAdded a new method `getNotificationBadgeCount` to interact with the new selector.\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async getNotificationBadgeCount(): Promise<number> {\n    const badgeLocator = this.page.locator(loginSelectors.notificationBadge);\n    // Assuming the badge contains the count as text\n    const countText = await badgeLocator.innerText();\n    const count = parseInt(countText.trim());\n    return isNaN(count) ? 0 : count;\n  }\n}\n```\n\n#### 3. `src/tests/login.spec.ts`\nAdded a new test case to demonstrate the use of the new driver method.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should retrieve the current notification badge count', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Assuming the page is loaded and the badge is visible\n    const count = await login.getNotificationBadgeCount();\n    expect(count).toBeGreaterThanOrEqual(0);\n  });\n});\n```",
+  "input_tokens": 2143,
+  "output_tokens": 1700,
+  "latency_ms": 28426,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:51:19.052Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

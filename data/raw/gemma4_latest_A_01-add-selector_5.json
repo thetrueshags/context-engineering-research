@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "The selector should be added to a new file, `src/selectors/signup.selectors.ts`, following the established pattern.\n\n### `src/selectors/signup.selectors.ts`\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1790,
+  "output_tokens": 330,
+  "latency_ms": 9024,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:35:49.751Z"
+}

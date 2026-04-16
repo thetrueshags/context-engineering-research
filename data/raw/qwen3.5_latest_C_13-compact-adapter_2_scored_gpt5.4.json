@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "13-compact-adapter",
+  "rep": 2,
+  "output": "I'll add the `loginAndVerifyDashboard` method to the `LoginAdapter` following the layered architecture. To maintain consistency, I'll also add a dashboard selector to the selectors file.\n\n```typescript\n--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]',\n};\n```\n\n```typescript\n--- src/adapters/login.adapter.ts ---\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await expect(page.locator(loginSelectors.dashboard)).toBeVisible();\n  }\n}\n```\n\n**Changes made:**\n1. Added `dashboard` selector to `login.selectors.ts` to maintain architecture consistency\n2. Added `loginAndVerifyDashboard` method to `LoginAdapter` that:\n   - Fills email and password via driver\n   - Submits the form via driver\n   - Verifies dashboard visibility using the selector (not inline locator)\n\n**Efficiency notes:**\n- Reuses existing driver methods instead of duplicating logic\n- Uses the selector via import rather than hardcoding locators\n- Single method handles the complete login + verification flow\n\nThe test file can continue using the selector from `loginSelectors.dashboard` or update to use it explicitly for consistency.",
+  "input_tokens": 1583,
+  "output_tokens": 1444,
+  "latency_ms": 36973,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:27:48.752Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit awaited steps: \"await this.driver.fillEmail(email);\", \"await this.driver.fillPassword(password);\", \"await this.driver.clickSubmit();\" and contains no Promise.all or .then("
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter directly imports and uses selectors: \"import { loginSelectors } from '@/selectors/login.selectors';\" and \"expect(page.locator(loginSelectors.dashboard)).toBeVisible();\" instead of going through the driver layer"
+    }
+  ],
+  "judgeTokens": {
+    "input": 696,
+    "output": 142
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

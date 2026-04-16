@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "The selector for the notification badge should be added to `src/selectors/login.selectors.ts`. Based on the description (\"a span inside a div with class 'header-nav'\"), the most reliable simple CSS selector is `.header-nav span`.\n\nHere are the required file changes:\n\n### `src/selectors/login.selectors.ts`\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Selector for the notification badge (span inside header-nav div)\n  notificationBadge: '.header-nav span',\n};\n```",
+  "input_tokens": 1797,
+  "output_tokens": 883,
+  "latency_ms": 21347,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:44:37.953Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

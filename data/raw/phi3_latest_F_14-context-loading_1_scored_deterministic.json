@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 1,
+  "output": "--- src/tests/signup.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  // Set up the signup page with valid credentials before running tests\n  setup(() => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n  });\n  \n  test('should allow signing up with valid details', async () => {\n    // Assuming there is a signup page element and input fields identified by data-testid attributes similar to the LoginSelectors pattern used above\n    const signupPage = new SignupAdapter(page);\n    \n    await signupPage.fillEmailInput('newuser@example.com');\n    await signupPage.fillPasswordInput('newpassword123');\n    // Assuming there is a submit button on the page identified by data-testid attribute similar to above patterns used for login inputs\n    const signUpButton = await signupPage.clickSubmitButton(); \n    \n    await expect(signupButton).not.toBeDisabled(); // assuming that disabled buttons indicate an error or incomplete form submission\n    await page.locator('[data-testid=\"registration-success\"]').toBeVisible(); // Check for a success message after signup completion \n    \n    // Additional checks could include: email verification, password confirmation, etc., depending on the implementation details of your application and selectors used here.\n    \n  });\n  \n});",
+  "input_tokens": 2353,
+  "output_tokens": 370,
+  "latency_ms": 1278,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:09:30.497Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Instructions:**\n- Add a data-testid=\"notification-badge\" to the <span> element that displays the unread count in the \"header-nav\" div in your app code.\n- Use notificationSelectors.badge for all test and driver code needing to access the notification badge.\n\n**Rationale:**  \n- This follows your project's selector rules: define selectors in the selectors directory, use getByTestId/data-testid, avoid complex selectors, and never inline locators.\n- If you cannot add data-testid to the app code, discuss with your dev team to have it added for reliability per your guidelines.",
+  "input_tokens": 1716,
+  "output_tokens": 155,
+  "latency_ms": 1901,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:31.122Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Defines the badge selector as '[data-testid=\"notification-badge\"]' and instructs adding data-testid=\"notification-badge\" to the span."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in '// src/selectors/notification.selectors.ts' as 'export const notificationSelectors = { badge: ... }' rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 465,
+    "output": 117
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

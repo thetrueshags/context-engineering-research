@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "13-compact-adapter",
+  "rep": 3,
+  "output": "This task requires modifying three files to implement the new functionality while adhering to the layered architecture:\n1.  **`src/selectors/login.selectors.ts`**: Define the selector for the dashboard.\n2.  **`src/drivers/login.driver.ts`**: Implement a low-level method to wait for and verify the dashboard's visibility.\n3.  **`src/adapters/login.adapter.ts`**: Add the `loginAndVerifyDashboard` method, which composes the login action and the verification check.\n\n### `src/selectors/login.selectors.ts`\n\nI added the `dashboard` selector used for verification.\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]',\n};\n```\n\n### `src/drivers/login.driver.ts`\n\nI added `waitForDashboard` to handle the verification logic at the driver level.\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async waitForDashboard() {\n    // Waits for the dashboard element to become visible, acting as the verification step.\n    await this.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' });\n  }\n}\n```\n\n### `src/adapters/login.adapter.ts`\n\nI added `loginAndVerifyDashboard` which orchestrates the login and then calls the verification driver method.\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    // 1. Perform the login action\n    await this.loginAs(email, password);\n    // 2. Verify the dashboard visibility\n    await this.driver.waitForDashboard();\n  }\n}\n```\n\n### `src/tests/login.spec.ts`\n\nFinally, I updated the test file to use the new, combined method, making the test cleaner and more declarative.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login and verify dashboard visibility', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // The adapter now handles both the login and the verification check.\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n    // Removed the explicit assertion as the adapter already verified visibility.\n  });\n});\n```",
+  "input_tokens": 1686,
+  "output_tokens": 2251,
+  "latency_ms": 31653,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:12:26.223Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"loginSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

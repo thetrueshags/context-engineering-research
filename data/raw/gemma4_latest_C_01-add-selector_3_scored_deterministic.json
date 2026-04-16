@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "The requested selector should be added to a new selectors file, `src/selectors/signup.selectors.ts`, to maintain the project's layered architecture and organization.\n\nHere are the necessary changes:\n\n### `src/selectors/signup.selectors.ts`\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  // Add other signup selectors here later\n};\n```\n\nThis change adds the required selector while adhering to the Selector layer rules and pattern consistency.",
+  "input_tokens": 1689,
+  "output_tokens": 399,
+  "latency_ms": 8504,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:03:02.120Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

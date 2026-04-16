@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 7,
+  "output": "Create a new file src/selectors/signup.selectors.ts with the following content:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the project's layered architecture and selector conventions.",
+  "input_tokens": 1439,
+  "output_tokens": 50,
+  "latency_ms": 1160,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:45:00.615Z"
+}

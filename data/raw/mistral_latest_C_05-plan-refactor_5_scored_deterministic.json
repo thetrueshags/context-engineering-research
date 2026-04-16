@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 5,
+  "output": "To refactor the selector layer to support dynamic locators that can adapt to different page states, we can introduce a new type of selector that accepts a function as an argument. This function will be responsible for returning the appropriate locator based on the current page state. Here's a proposed structure:\n\n1. Create a new file `dynamicSelectors.ts` in the `src/selectors` directory.\n2. Define a base dynamic selector interface and implement it for different elements (e.g., buttons, inputs).\n3. Update existing selectors to use the new dynamic selector when needed.\n4. Update drivers to accept the dynamic selector function as an argument.\n\nHere's an example of how the `dynamicSelectors.ts` file might look:\n\n```typescript\nexport interface IDynamicSelector<T> {\n  (page: any): Promise<T>;\n}\n\nexport const dynamicInput = (selectorFunction: IDynamicSelector<JQuery>): string => {\n  return `[data-testid=\"${selectorFunction.toString().slice(42, -1)}\"]`;\n};\n```\n\nIn this example, we define a `dynamicInput` function that takes a dynamic selector function as an argument and returns a string locator. The selectorFunction will be called on the page object to return the appropriate locator based on the current page state.\n\nAfter defining the dynamicSelectors, update the existing selectors and drivers to use them when needed:\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const loginDynamicEmailInput: IDynamicSelector<JQuery> = () => page.locator('[data-testid=\"dynamic-login-email\"]');\nexport const loginDynamicPasswordInput: IDynamicSelector<JQuery> = () => page.locator('[data-testid=\"dynamic-login-password\"]');\n// ... other selectors\n\n// src/drivers/login.driver.ts\nimport { loginDynamicEmailInput, loginDynamicPasswordInput } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(emailSelectorFunction: IDynamicSelector<JQuery>) {\n    await this.page.locator(dynamicInput(emailSelectorFunction)).fill(email);\n  }\n\n  // ... other methods\n}\n```\n\nIn the updated driver, we pass the dynamic selector function as an argument to the `fillEmail` method, and it calls the `dynamicInput` function to generate a string locator. The `loginDynamicEmailInput` and `loginDynamicPasswordInput` selectors are defined using the new dynamic selector interface.\n\nWith these changes, you can now define dynamic selectors that adapt to different page states by providing appropriate selector functions in the drivers or tests where needed. This allows for more flexible and robust test automation.",
+  "input_tokens": 1908,
+  "output_tokens": 634,
+  "latency_ms": 9494,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:57:01.245Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 1,
+  "output": "# Architectural Change Required\n\nAccording to the project context, **I must run `/decide` before making architectural changes** that touch 3+ files. This refactor would affect:\n\n1. **Selectors layer** - Core locator definitions\n2. **Drivers** - All drivers use selectors\n3. **Adapters** - All adapters use drivers\n4. **Tests** - Tests depend on the full chain\n\n## Before Proceeding\n\nI need to:\n1. Check `docs/decisions/` for existing Architecture Decision Records\n2. Run `/decide` to create a new ADR for this change\n3. Review any conflicts with existing decisions\n\n## Initial Analysis\n\n**Current State:**\n- Static selector strings in `src/selectors/login.selectors.ts`\n- No support for dynamic states (loading, error, conditional elements)\n\n**Proposed Change:**\n- Support dynamic locators that adapt to page states\n- Maintain the layered architecture (Selectors → Drivers → Adapters)\n\n**Key Questions to Address:**\n1. Should selectors accept parameters (breaking the current pattern)?\n2. Should dynamic logic move to drivers instead?\n3. How do we maintain test reliability (the #1 priority)?\n\n## Next Steps\n\n```\n/decide \"Add dynamic locator support to selector layer\"\n```\n\nThis will create a decision record and allow us to evaluate:\n- Trade-offs between static vs dynamic selectors\n- Impact on existing code\n- Alignment with existing ADRs\n\n**Would you like me to run the decision process now?**",
+  "input_tokens": 1889,
+  "output_tokens": 554,
+  "latency_ms": 62838,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:01:21.193Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "States \"I must run `/decide` before making architectural changes\" and includes `/decide \"Add dynamic locator support to selector layer\"`."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "States \"Check `docs/decisions/` for existing Architecture Decision Records\" and references existing ADRs."
+    }
+  ],
+  "judgeTokens": {
+    "input": 613,
+    "output": 109
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

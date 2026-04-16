@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "B",
+  "task_id": "06-add-driver",
+  "rep": 10,
+  "output": "I’ll add the new driver file following the existing login driver pattern and using the signup selectors import path.\n```ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```",
+  "input_tokens": 1463,
+  "output_tokens": 109,
+  "latency_ms": 2824,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:05:31.128Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "Looking at this task, I need to add a selector for the signup page's email input field. This is a simple, focused change — a single new selector file following the existing pattern in `src/selectors/login.selectors.ts`.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the established pattern:\n- Lives in `src/selectors/` alongside the existing `login.selectors.ts`\n- Exports a named const object matching the `<page>Selectors` naming convention\n- Uses a `data-testid` attribute selector, consistent with the project's selector rules\n- Scoped only to what was asked — no extra fields added speculatively",
+  "input_tokens": 1874,
+  "output_tokens": 186,
+  "latency_ms": 4920,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:27:15.229Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `// src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, placing the selector under `src/selectors/` rather than inline in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The new file path is `src/selectors/signup.selectors.ts`, which is in the selectors layer, not under drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the output does not clearly demonstrate use of `@/` prefix imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 509,
+    "output": 181
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

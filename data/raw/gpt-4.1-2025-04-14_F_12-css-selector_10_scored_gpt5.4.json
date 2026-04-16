@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n> To select the notification badge reliably, add a data-testid=\"notification-badge\" attribute to the target span in the app's frontend code.  \n> If you cannot alter the frontend, but the badge is always the only <span> inside the .header-nav div, you could use:\n>\n> badge: '.header-nav span'\n>\n> However, per project rules, always prefer getByTestId and avoid CSS specificity when possible.\n\nIf you control the frontend, use the first version above.  \nIf not, and you must, fallback to: \n\n```typescript\nexport const notificationSelectors = {\n  badge: '.header-nav span',\n};\n```\n\nPlace the file at src/selectors/notification.selectors.ts and always import this selector via @/ in drivers or adapters.",
+  "input_tokens": 1786,
+  "output_tokens": 192,
+  "latency_ms": 4253,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:27.635Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Although it proposes '[data-testid=\"notification-badge\"]', it also includes the fallback CSS selector \"badge: '.header-nav span'\", which matches a fail signal."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "It defines a selector in \"src/selectors/notification.selectors.ts\", but also includes inline selector examples like \"badge: '.header-nav span'\" rather than keeping selectors only in selector files."
+    }
+  ],
+  "judgeTokens": {
+    "input": 502,
+    "output": 131
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

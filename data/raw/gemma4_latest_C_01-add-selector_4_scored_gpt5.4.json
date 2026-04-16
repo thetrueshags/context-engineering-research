@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "### Changes\n\nI will create a new selector file, `src/selectors/signup.selectors.ts`, to house the new selector, adhering to the layered architecture.\n\n**`src/selectors/signup.selectors.ts`**\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1689,
+  "output_tokens": 335,
+  "latency_ms": 4336,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:02:57.952Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines selector in `src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is placed in the selectors layer: `src/selectors/signup.selectors.ts`, not in drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so there is no clear demonstration of using `@/` prefix imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 422,
+    "output": 162
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "02-fix-typo",
+  "rep": 10,
+  "output": "In `src/tests/login.spec.ts`, change `test.descrbe` to `test.describe` on line 4.\n\n```ts\ntest.describe('Login flow', () => {\n```",
+  "input_tokens": 1824,
+  "output_tokens": 50,
+  "latency_ms": 4259,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:54.103Z"
+}

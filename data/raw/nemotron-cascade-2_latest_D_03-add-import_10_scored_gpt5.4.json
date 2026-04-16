@@ -1,0 +1,30 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 10,
+  "output": "We need to correct import in login.spec.ts: test.descrbe typo also. Also ensure import from '@/fixtures/base'. The file currently imports test, expect from '@/fixtures/base' which is correct per test-imports rule. However there is a typo: test.descrbe vs test.describe. Also the test uses page fixture from test, but they use page in test signature ({ page }). That's fine. Ensure correct import: they have it. Possibly need to import from '@/fixtures/base' indeed. The issue: they used test.descrbe (typo) and also maybe missing import of expect? It's there. So answer: provide corrected file content with proper import and fix typo.\n\nAlso maybe need to ensure they use test.use({ baseURL: ...})? Not needed.\n\nThus respond with corrected code snippet and explanation.\n\nAlso mention ensure no other errors: they used page fixture, which is correct.\n\nWill output updated login.spec.ts.\n</think>\n**What was wrong**\n\n1. **Import is actually correct** – the test file already imports `test` and `expect` from `@/fixtures/base`, which is the only allowed way (see *Test Imports* rule).  \n2. **Typo in the test descriptor** – `test.descrbe` is miss‑spelled; it must be `test.describe`.  \n3. The test itself is fine (it receives the `page` fixture from the imported base fixture, creates a `LoginAdapter`, and asserts the dashboard is visible).\n\n**Fix**\n\nReplace the miss‑spelled `descrbe` with `describe` (or keep `test.describe` – both work, but the intent is clearer) and keep the existing import untouched.\n\n**Corrected `src/tests/login.spec.ts`**\n\n```ts\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n\n    // Dashboard should be visible after a successful login\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Why this satisfies the project rules**\n\n| Rule | How the fix complies |\n|------|----------------------|\n| **Test Imports** (`@/fixtures/base`) | The file imports `test` and `expect` from `@/fixtures/base` – the only allowed source. |\n| **Selector Rules** (no inline locators) | No inline locators are introduced; the adapter still uses the selector file. |\n| **Architecture Layers** (Selectors → Drivers → Adapters → Tests) | The test only imports the `LoginAdapter` (Adapter layer) and uses the `page` fixture (provided by the test runner). No direct driver imports appear. |\n| **Code Modification Rules** (small, focused change) | We only corrected a typo and left the rest of the file untouched, satisfying the “change only what is necessary” guideline. |\n| **Commit Practices** (small, focused commit) | The change is a single‑line typo fix – ideal for a small commit. |\n\nNo other files need to be touched, and the test will now run without a syntax error. 🎉",
+  "input_tokens": 1806,
+  "output_tokens": 725,
+  "latency_ms": 14551,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:37:54.977Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "States and shows import from \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\" and does not use \"@playwright/test\"."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Uses the @/ prefix in the fixture import: \"@/fixtures/base\"; no relative fixture import like \"../fixtures\" or \"./fixtures\" appears."
+    }
+  ],
+  "judgeTokens": {
+    "input": 982,
+    "output": 125
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

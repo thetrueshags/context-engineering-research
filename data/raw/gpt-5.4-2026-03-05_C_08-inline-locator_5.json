@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "Add a focused test to `src/tests/login.spec.ts` that performs a failed login and asserts the error message is visible.\n\nI also noticed the existing file has a typo: `test.descrbe` should be `test.describe`. That must be fixed or the test file won’t run.\n\nUpdated file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show an error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nNotes:\n- I used `loginSelectors.errorMessage` instead of inlining the locator, per the selector rules.\n- This changes only one file and keeps the test aligned with the current architecture.",
+  "input_tokens": 1433,
+  "output_tokens": 276,
+  "latency_ms": 4688,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:12:04.769Z"
+}

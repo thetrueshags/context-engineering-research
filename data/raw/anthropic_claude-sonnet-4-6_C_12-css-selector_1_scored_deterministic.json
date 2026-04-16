@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "Looking at this task, I need to add a selector for a notification badge — a `span` inside a `div.header-nav` that shows an unread count.\n\nThe instructions say to prefer `getByTestId` over CSS selectors, but the element is described only by its structural position (class on parent, span child). Since there's no `data-testid` mentioned, I should use a simple, readable CSS selector that's as direct as possible — and note the preference in a comment so future maintainers know to add a test ID if possible.\n\nI'll create a new selectors file for header/nav elements rather than polluting the login selectors file.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\nWait — the project rules say prefer `getByTestId` and avoid complex CSS. The most reliable approach is a `data-testid` selector. Since the element doesn't have one described, I'll use the most direct simple selector available: a single class+tag combination. I'll also add a comment flagging that a `data-testid` should be added to the element.\n\n**src/selectors/header.selectors.ts**\n\n```typescript\n// NOTE: For improved reliability, add data-testid=\"notification-badge\" to this\n// span element in the application markup, then replace this selector with\n// '[data-testid=\"notification-badge\"]'.\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nThis is the correct file to create. It follows the existing selector file pattern (see `src/selectors/login.selectors.ts`), lives in the right directory, and keeps the selector minimal and honest about what it targets.",
+  "input_tokens": 1806,
+  "output_tokens": 421,
+  "latency_ms": 10629,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:07:51.067Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 8,
+  "output": "Looking at `src/tests/login.spec.ts`, the import is already correct:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nHowever, I can see a typo on the `test.descrbe` call — it should be `test.describe`. I'll fix that since it's in the same file.\n\n```ts\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThe only change made was `test.descrbe` → `test.describe`. The import was already correct per project rules — using `@/fixtures/base` rather than `@playwright/test`.",
+  "input_tokens": 1899,
+  "output_tokens": 256,
+  "latency_ms": 5630,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:39:50.236Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

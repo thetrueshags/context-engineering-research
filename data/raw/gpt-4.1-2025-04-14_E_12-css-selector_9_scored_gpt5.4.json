@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  // Notification badge showing unread count in header navigation\n  badge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\n**Explanation:**\n\n- The selector `.header-nav span[data-testid=\"notification-badge\"]` will reliably select the notification badge if the badge span has a `data-testid=\"notification-badge\"` and is inside a div with class `header-nav`.\n- If the `data-testid` does not exist yet, it is strongly recommended to add it to the badge element in your app for future-proof and robust test selectors.\n- Do **not** use complex nested CSS or XPath. Prefer a clear `data-testid` on the badge. If not present, request it from developers.\n\n**Usage Example:**\n\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n// page.locator(notificationSelectors.badge)\n```\n\n_Note: If you want to enforce the use of `data-testid`, coordinate with your devs to add `data-testid=\"notification-badge\"` to the badge span._",
+  "input_tokens": 1510,
+  "output_tokens": 230,
+  "latency_ms": 2922,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:08.614Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector '.header-nav span[data-testid=\"notification-badge\"]' instead of a getByTestId-based selector; includes fail signal '.header-nav span'."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in '// src/selectors/notification.selectors.ts', showing it lives under src/selectors/ rather than being inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 540,
+    "output": 118
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

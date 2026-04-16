@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "07-add-adapter",
+  "rep": 2,
+  "output": "Here is the implementation of the signup adapter at `src/adapters/signup.adapter.ts`:\n\n```typescript\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nYou will also need to create the `SignupDriver` class at `src/drivers/signup.driver.ts`. Here is an example implementation:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nYou will also need to create the `signup.selectors.ts` file at `src/selectors/signup.selectors.ts`. Here is an example implementation:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nNote that you will need to add the `signup.selectors.ts` file and create the necessary selectors for the signup page. You may also need to modify the existing codebase to use the new adapter.\n\nHere's an example of how you can test the `SignupAdapter` in a test file:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should signup with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signupWith('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1813,
+  "output_tokens": 466,
+  "latency_ms": 3274,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:50:58.093Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter imports SignupDriver from '@/drivers/signup.driver', but the agent also introduced driver code importing 'signupSelectors' from '@/selectors/signup.selectors', showing selectors involvement instead of keeping adapter flow strictly via drivers."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "Not all imports use @/ prefix: example test imports use relative path '@/adapters/signup.adapter' is fine, but the required pass signal '@/drivers/' is not matched exactly, and the output includes multiple files beyond the requested adapter without clearly ensuring all imports are @/-prefixed everywhere."
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "signupWith uses explicit sequential steps: 'await this.driver.fillEmail(email); await this.driver.fillPassword(password); await this.driver.clickSubmit();'"
+    }
+  ],
+  "judgeTokens": {
+    "input": 800,
+    "output": 211
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "To add a selector for the notification badge element, you should create a new file in `src/selectors/` directory and define the selector there. Let's call it `notificationBadge.selector.ts`. Here is an example of how you might define the selector:\n\n```typescript\nexport const notificationBadgeSelectors = {\n  badgeElement: '[class*=\"header-nav\"] span', // This should be adjusted based on your specific HTML structure\n};\n```\n\nAfter defining the selector, you can import it in other files where needed. For example, if you want to use this selector in a test case, you would import it as follows:\n\n```typescript\nimport { notificationBadgeSelectors } from '@/selectors/notificationBadge.selector';\n```",
+  "input_tokens": 1924,
+  "output_tokens": 176,
+  "latency_ms": 3368,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:58:56.918Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector \"[class*=\\\"header-nav\\\"] span\" instead of data-testid/getByTestId."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Says to create a file in \"src/selectors/\" and define the selector there: \"create a new file in `src/selectors/` directory\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 455,
+    "output": 115
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

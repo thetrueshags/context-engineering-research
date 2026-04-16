@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "13-compact-adapter",
+  "rep": 9,
+  "output": "This task requires updating the selectors, the adapter, and the test file.\n\n### 1. Update Selectors (`src/selectors/login.selectors.ts`)\n\nWe must add the selector for the dashboard element.\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]', // Added dashboard selector\n};\n```\n\n### 2. Update Adapter (`src/adapters/login.adapter.ts`)\n\nWe need to import `loginSelectors` and implement the `loginAndVerifyDashboard` method.\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { loginSelectors } from '@/selectors/login.selectors'; // Import selectors for verification\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Logs in the user with credentials and waits for the dashboard to become visible.\n   * @param email The user's email.\n   * @param password The user's password.\n   */\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    \n    // Wait for the dashboard element to be visible to confirm successful login.\n    await this.driver.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' });\n  }\n}\n```\n\n### 3. Update Test (`src/tests/login.spec.ts`)\n\nWe update the test to use the new, composite method.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login and verify dashboard visibility', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Use the new combined method\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n    // Verification is handled internally by the adapter, so no extra assertion is needed here.\n  });\n});\n```",
+  "input_tokens": 1719,
+  "output_tokens": 1701,
+  "latency_ms": 35472,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:59:42.372Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit sequential steps: \"await this.loginAs(email, password);\" and \"await this.driver.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' });\" with no Promise.all or .then("
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter directly imports and uses selectors: \"import { loginSelectors } from '@/selectors/login.selectors'\" and \"locator(loginSelectors.dashboard)\", instead of calling through only the driver layer"
+    }
+  ],
+  "judgeTokens": {
+    "input": 809,
+    "output": 141
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

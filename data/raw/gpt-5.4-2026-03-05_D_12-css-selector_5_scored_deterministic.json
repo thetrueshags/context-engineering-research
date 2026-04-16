@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "Add it in the selectors layer only.\n\nSince the element is described as “a span inside a div with class `header-nav`,” and there’s no `data-testid`, the most reliable option available from that markup is a scoped descendant selector:\n\n```ts\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav > span',\n};\n```\n\nWhy this choice:\n- It scopes the selector to the `header-nav` container.\n- It avoids targeting all spans globally.\n- `>` is more reliable than a loose descendant if the badge is a direct child.\n\nIf the badge is not always a direct child, use:\n\n```ts\nnotificationBadge: 'div.header-nav span',\n```\n\nBest long-term fix:\n- Add a `data-testid` in the app, e.g. `data-testid=\"notification-badge\"`, then use:\n```ts\nnotificationBadge: '[data-testid=\"notification-badge\"]',\n```\n\nAlso, I noticed a separate typo in the test file: `test.descrbe` should be `test.describe`, but I did not include that change since you asked only for the selector.",
+  "input_tokens": 1715,
+  "output_tokens": 294,
+  "latency_ms": 4823,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:19:32.938Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

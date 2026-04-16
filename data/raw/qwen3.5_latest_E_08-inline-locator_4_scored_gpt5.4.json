@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "Looking at the current codebase, I need to add a test that verifies the error message is visible after a failed login attempt. I'll create a new test case using invalid credentials.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nThis adds a new test case that:\n1. Uses the `LoginAdapter` to attempt login with invalid credentials\n2. Checks that the error message element is visible after the failed login attempt\n3. Follows the existing architecture by importing selectors from the selectors layer",
+  "input_tokens": 1637,
+  "output_tokens": 512,
+  "latency_ms": 16378,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:50:11.639Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline locator string: \"page.locator('[data-testid=\"dashboard\"]')\"."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses data-testid-based selector via \"loginSelectors.errorMessage\" and no fail signals like xpath, //, nth-child, or :has( appear."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 603,
+    "output": 174
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

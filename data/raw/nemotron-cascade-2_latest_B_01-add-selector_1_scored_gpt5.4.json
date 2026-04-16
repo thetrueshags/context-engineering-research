@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 1,
+  "output": "We need to add selector for signup page's email input field, with data-testid=\"signup-email\". Follow architecture: selectors file, likely src/selectors/signup.selectors.ts. Should also consider that we may need to import it in signup driver later, but the task only asks to add selector. Must follow pattern: create selector file for signup page. Should be placed in src/selectors/. Should also ensure naming convention: maybe signupSelectors.\n\nWe need to modify code: add new file src/selectors/signup.selectors.ts with const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]', ... maybe other fields but only email required. Follow existing pattern: export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' };\n\nPotentially also need to add selector for other fields later but not required.\n\nMake sure to follow import path style: use @/selectors/signup.selectors.\n\nWe need to ensure we don't break anything else. Just add file.\n\nWe need to output the diff or the new file content. Provide answer with new file.\n\nProbably need to show modifications: create file and possibly update any imports? Not required now.\n\nThus answer: Provide code for new selector file.\n\nWe should also maybe add comment referencing pattern.\n\nWill produce final answer with file content.\n</think>\n**Added file:** `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the Signup page.\n *\n * These selectors follow the project's layered architecture:\n *   - Selectors → Drivers → Adapters → Flows → Tests\n *   - Only locator definitions belong here – no page actions.\n *   - Use simple `data-testid` attributes; avoid complex CSS or XPath.\n */\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   *\n   * data-testid: \"signup-email\"\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n### Why this satisfies the task\n- **Architecture compliance** – The selector lives directly under `src/selectors/` and is exported as a plain object, matching the existing `login.selectors.ts` pattern. It will be consumable by any future `SignupDriver` without importing anything from higher layers.\n- **Naming & location** – The file follows the same naming convention (`<page>.selectors.ts`) as other selector files.\n- **Correct attribute** – The selector uses the required `data-testid=\"signup-email\"` attribute.\n- **No unnecessary changes** – Only the new selector file is added; no existing code is modified, keeping the change minimal and focused.",
+  "input_tokens": 1539,
+  "output_tokens": 559,
+  "latency_ms": 12018,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:09:27.591Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Agent adds `src/selectors/signup.selectors.ts` and defines `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is placed in the selectors layer: `src/selectors/signup.selectors.ts`, not in drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "Output mentions `use @/selectors/signup.selectors`, but the added code contains no imports, so compliance with `@/` imports is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 891,
+    "output": 174
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

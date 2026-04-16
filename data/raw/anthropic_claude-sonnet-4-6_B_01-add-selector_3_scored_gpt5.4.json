@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "Looking at this task, I need to add a selector for the signup page's email input field. This is a simple, focused change — a single new file in the selectors layer.\n\nI'll follow the existing pattern from `src/selectors/login.selectors.ts`.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the project's patterns:\n- **Single responsibility**: One focused selector file for the signup page\n- **Selector rules**: Uses `data-testid` attribute as required, no complex CSS or XPath\n- **Naming convention**: Matches the `loginSelectors` pattern — object named `signupSelectors` exported from a file named `signup.selectors.ts`\n- **Layer placement**: Lives in `src/selectors/` where pure locator definitions belong, with no page interactions",
+  "input_tokens": 1830,
+  "output_tokens": 217,
+  "latency_ms": 9632,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:16.990Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `// src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }` and does not inline it in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts` and explicitly states it 'Lives in `src/selectors/`'."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the required `@/` prefix usage is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 538,
+    "output": 172
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

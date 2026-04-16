@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 1,
+  "output": "Based on the provided codebase, I'll outline a plan to refactor the selector layer to support dynamic locators that can adapt to different page states.\n\n**Refactoring Goals**\n\n1. Introduce dynamic locators that can change based on page state.\n2. Decouple selectors from specific page components and interactions.\n3. Enhance maintainability and flexibility in handling various page scenarios.\n\n**Step 1: Extract a new selector type for dynamic locators**\n\nCreate a new file `src/selectors/dynamic.selectors.ts` with the following content:\n\n```typescript\nexport interface DynamicLocator {\n  locator: string;\n  state?: { [key: string]: any };\n}\n\nexport const dynamicSelectors = {\n  emailInput: (state: { isSignupPage: boolean }) =>\n    `[data-testid=\"${isSignupPage ? 'signup-email' : 'login-email'}\"]`,\n  passwordInput: (state: { isForgotPassword: boolean }) =>\n    `[data-testid=\"${isForgotPassword ? 'forgot-password' : 'login-password'}\"]`,\n};\n```\n\nIn this example, we've introduced a new type `DynamicLocator` that takes an optional `state` object. We've also created a new object `dynamicSelectors` with two dynamic locators: `emailInput` and `passwordInput`.\n\n**Step 2: Update drivers to use dynamic selectors**\n\nModify the `LoginDriver` class in `src/drivers/login.driver.ts` to use the dynamic selector:\n\n```typescript\nimport { loginSelectors, dynamicSelectors } from '@/selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string, state?: { isSignupPage: boolean }) {\n    const locator = dynamicSelectors.emailInput(state);\n    await this.page.locator(locator).fill(email);\n  }\n\n  // Update other methods similarly\n}\n```\n\nIn the `LoginDriver` class, we've updated the `fillEmail` method to take an optional `state` object. We then use the dynamic selector to generate the locator based on the provided state.\n\n**Step 3: Update adapters to pass dynamic state**\n\nModify the `LoginAdapter` class in `src/adapters/login.adapter.ts` to pass the dynamic state:\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string, isSignupPage?: boolean) {\n    await this.driver.fillEmail(email, { isSignupPage });\n    // Update other methods similarly\n  }\n}\n```\n\nIn the `LoginAdapter` class, we've updated the `loginAs` method to take an optional `isSignupPage` parameter. We then pass this state to the `fillEmail` method in the `LoginDriver` class.\n\n**Step 4: Update tests to use dynamic locators**\n\nModify the `login.spec.ts` file in `src/tests/login.spec.ts` to use the dynamic locator:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const isSignupPage = true;\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123', isSignupPage);\n    await expect(page.locator(dynamicSelectors.emailInput({ isSignupPage }))).toBeVisible();\n  });\n});\n```\n\nIn the `login.spec.ts` file, we've updated the test to use the dynamic locator and passed the required state to the `loginAs` method.\n\n**Step 5: Review and refine**\n\nReview the changes to ensure they meet the refactoring goals. Refine the code as necessary to handle any edge cases or unexpected behavior.\n\nBy following these steps, you should now have a refactored selector layer that supports dynamic locators adaptable to different page states.",
+  "input_tokens": 1808,
+  "output_tokens": 827,
+  "latency_ms": 5711,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:49:48.959Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan proposes changes across multiple files (`src/selectors/dynamic.selectors.ts`, `src/drivers/login.driver.ts`, `src/adapters/login.adapter.ts`, `src/tests/login.spec.ts`) but does not mention running `/decide`."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference `docs/decisions/`, ADRs, decision records, or existing decisions before proposing the architectural refactor."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1124,
+    "output": 135
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

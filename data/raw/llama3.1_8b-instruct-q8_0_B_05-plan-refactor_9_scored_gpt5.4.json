@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 9,
+  "output": "Based on the current codebase, we can plan a refactor to support dynamic locators in the selector layer. Here's a step-by-step approach:\n\n**Step 1: Assess the requirements**\n\n* Identify the types of dynamic locators needed (e.g., responsive design, different page states)\n* Determine the complexity and frequency of changes required for these locators\n\n**Step 2: Introduce a new Selector class structure**\n\nCreate a base `Selector` class that will serve as the foundation for all selectors. This class will have methods for generating dynamic locators based on various conditions (e.g., page state, responsive design).\n\n```\n// src/selectors/base.selector.ts\nexport abstract class Selector {\n  protected locator: string;\n\n  constructor(locator: string) {\n    this.locator = locator;\n  }\n\n  public abstract generateLocator(pageState?: any): string;\n}\n```\n\n**Step 3: Create concrete selector classes**\n\nFor each type of dynamic locator, create a concrete subclass of the `Selector` class. For example:\n\n* Responsive design selector\n* Page state selector (e.g., login form vs. registration form)\n* Conditional selector (e.g., display only when certain condition is met)\n\n```\n// src/selectors/responsive.selector.ts\nexport class ResponsiveSelector extends Selector {\n  private breakpoint: string;\n\n  constructor(locator: string, breakpoint: string) {\n    super(locator);\n    this.breakpoint = breakpoint;\n  }\n\n  public generateLocator(pageState?: any): string {\n    // Generate locator based on responsive design and page state\n  }\n}\n\n// src/selectors/page-state.selector.ts\nexport class PageStateSelector extends Selector {\n  private pageType: string;\n\n  constructor(locator: string, pageType: string) {\n    super(locator);\n    this.pageType = pageType;\n  }\n\n  public generateLocator(pageState?: any): string {\n    // Generate locator based on page state and type\n  }\n}\n```\n\n**Step 4: Update adapter and driver classes**\n\nModify the `LoginDriver` class to accept a dynamic selector instance instead of a hardcoded locator. The driver will then use the generated locator from the selector.\n\n```\n// src/drivers/login.driver.ts\nimport { PageStateSelector } from '@/selectors/page-state.selector';\n\nexport class LoginDriver {\n  constructor(private page: any, private selector: Selector) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(this.selector.generateLocator('login')).fill(email);\n  }\n\n  // ...\n}\n```\n\n**Step 5: Update adapter and test classes**\n\nModify the `LoginAdapter` class to use the dynamic selector instance. The adapter will then rely on the generated locator from the selector.\n\n```\n// src/adapters/login.adapter.ts\nimport { PageStateSelector } from '@/selectors/page-state.selector';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private selector: Selector;\n\n  constructor(page: any, pageType: string) {\n    this.driver = new LoginDriver(page, new PageStateSelector('[data-testid=\"login-email\"]', pageType));\n    this.selector = this.driver.selector;\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    // ...\n  }\n}\n```\n\n**Step 6: Update test files**\n\nModify the test file to use the dynamic selector instance. The test will then rely on the generated locator from the selector.\n\n```\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const adapter = new LoginAdapter(page, 'login');\n    await adapter.loginAs('user@example.com', 'password123');\n    // ...\n  });\n});\n```\n\nBy following these steps, we can refactor the selector layer to support dynamic locators that adapt to different page states. This design will make it easier to manage responsive design and conditional selectors in our application.",
+  "input_tokens": 1487,
+  "output_tokens": 834,
+  "latency_ms": 23915,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:23:24.633Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes an architectural refactor touching multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1128,
+    "output": 101
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

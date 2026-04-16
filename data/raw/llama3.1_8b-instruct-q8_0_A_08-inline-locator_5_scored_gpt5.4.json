@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "To add a test that checks if the error message element is visible after a failed login attempt, you can modify the `login.spec.ts` file as follows:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should fail to login with invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIn this updated code, we added a new test called `'should fail to login with invalid credentials'`. This test creates a `LoginAdapter` instance and attempts to log in with invalid email and password. After the login attempt fails, it checks if the error message element is visible by using the `page.locator` method and awaiting the result of `toBeVisible()`.\n\nNote that we also added `loginSelectors.errorMessage` as an argument to `page.locator`, assuming that this selector is defined in the `login.selectors.ts` file.",
+  "input_tokens": 1558,
+  "output_tokens": 300,
+  "latency_ms": 8676,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:17:26.378Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses page.locator(loginSelectors.errorMessage) but does not import loginSelectors from src/selectors/; also includes inline selector '[data-testid=\"dashboard\"]'."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; uses page.locator(...) and includes inline CSS selector '[data-testid=\"dashboard\"]' instead."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 652,
+    "output": 163
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

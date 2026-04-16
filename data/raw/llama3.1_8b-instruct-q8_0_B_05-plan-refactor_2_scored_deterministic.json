@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "**Refactoring the Selector Layer to Support Dynamic Locators**\n\n### Problem Statement\n\nThe current selector layer uses static locators that do not adapt to different page states. This makes it difficult to maintain and extend the selectors as the application evolves.\n\n### Proposed Solution\n\nTo support dynamic locators, we will introduce a new concept called \"Locator Functions\" (LFs). LFs are reusable functions that return dynamic locator strings based on specific conditions or contexts.\n\n**Step 1: Introduce Locator Functions**\n\nCreate a new file `src/selectors/locator-functions.ts` to define the LF. An LF is a function that takes an object with context information as an argument and returns a locator string.\n```typescript\n// src/selectors/locator-functions.ts\nexport const getDynamicEmailInputLocator = (context: { hasError?: boolean }) => {\n  if (context.hasError) {\n    return '[data-testid=\"login-email-error\"]';\n  }\n  return '[data-testid=\"login-email\"]';\n};\n```\n**Step 2: Update Selectors to use Locator Functions**\n\nUpdate the selectors file `src/selectors/login.selectors.ts` to use the LF instead of static locators.\n```typescript\n// src/selectors/login.selectors.ts\nimport { getDynamicEmailInputLocator } from '@/selectors/locator-functions';\n\nexport const loginSelectors = {\n  emailInput: (context: { hasError?: boolean }) => getDynamicEmailInputLocator(context),\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n**Step 3: Update Drivers to use Dynamic Locators**\n\nUpdate the drivers file `src/drivers/login.driver.ts` to use the dynamic locators returned by the selectors.\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string, context: { hasError?: boolean }) {\n    const locator = loginSelectors.emailInput(context);\n    await this.page.locator(locator).fill(email);\n  }\n\n  // ...\n}\n```\n**Step 4: Update Adapters to pass Context Information**\n\nUpdate the adapters file `src/adapters/login.adapter.ts` to pass context information when calling the drivers.\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string, context: { hasError?: boolean }) {\n    await this.driver.fillEmail(email, context);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n**Step 5: Update Tests to pass Context Information**\n\nUpdate the tests file `src/tests/login.spec.ts` to pass context information when calling the adapters.\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials and error', async ({ page }) => {\n    const context = { hasError: true };\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123', context);\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();\n  });\n});\n```\nBy following these steps, we have refactored the selector layer to support dynamic locators that adapt to different page states. This makes it easier to maintain and extend the selectors as the application evolves.",
+  "input_tokens": 1487,
+  "output_tokens": 777,
+  "latency_ms": 5381,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:22:35.247Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

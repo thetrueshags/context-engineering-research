@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "10-multi-file-change",
+  "rep": 4,
+  "output": "Here is the updated codebase with a complete password reset flow:\n\n```\n--- src/selectors/password.reset.selectors.ts ---\nexport const passwordResetSelectors = {\n  emailInput: '[data-testid=\"password-reset-email\"]',\n  submitButton: '[data-testid=\"password-reset-submit\"]',\n  successMessage: '[data-testid=\"password-reset-success\"]',\n};\n```\n\n\n```\n--- src/drivers/password.reset.driver.ts ---\nimport { passwordResetSelectors } from '@/selectors/password.reset.selectors';\n\nexport class PasswordResetDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(passwordResetSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(passwordResetSelectors.submitButton).click();\n  }\n}\n```\n\n\n```\n--- src/adapters/password.reset.adapter.ts ---\nimport { PasswordResetDriver } from '@/drivers/password.reset.driver';\n\nexport class PasswordResetAdapter {\n  private driver: PasswordResetDriver;\n\n  constructor(page: any) {\n    this.driver = new PasswordResetDriver(page);\n  }\n\n  async resetPassword(email: string, newPassword: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n    // Assuming a success message is displayed after submitting the password reset request\n    await expect(this.driver.page.locator(passwordResetSelectors.successMessage)).toBeVisible();\n  }\n}\n```\n\n\n```\n--- src/tests/password.reset.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { PasswordResetAdapter } from '@/adapters/password.reset.adapter';\n\ntest.describe('Password Reset flow', () => {\n  test('should reset password with valid email and new password', async ({ page }) => {\n    const passwordReset = new PasswordResetAdapter(page);\n    await passwordReset.resetPassword('user@example.com', 'newpassword123');\n    // Assuming a success message is displayed after resetting the password\n    await expect(page.locator('[data-testid=\"password-reset-success\"]')).toBeVisible();\n  });\n});\n```\n\nNote that I assumed the password reset flow involves submitting an email address to request a password reset, and then clicking a submit button. After submitting the password reset request, a success message is displayed indicating that the password has been successfully reset.\n\nIn this example, I used the same architecture as before:\n\n1. Selectors: Pure locator definitions for the password reset page.\n2. Driver: Interacts with the password reset page using the selectors.\n3. Adapter: Composes business-level operations from the driver to perform a password reset.\n4. Test: Verifies that the password reset flow works correctly.\n\nAlso, I followed the same rules as before:\n\n* Used the `@/` prefix for imports\n* Imported the base test fixture from `@/fixtures/base`\n* Followed the layered architecture (Selectors → Drivers → Adapters → Tests)\n* Defined selectors in a dedicated file and imported them into the driver\n* Used explicit, step-by-step methods in the adapter\n* Wrote a focused test that verifies a single change",
+  "input_tokens": 1481,
+  "output_tokens": 620,
+  "latency_ms": 12114,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:31:32.322Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide, run decide)"
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "no pass signals found (needed: commit, separate commit, per layer, each file)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

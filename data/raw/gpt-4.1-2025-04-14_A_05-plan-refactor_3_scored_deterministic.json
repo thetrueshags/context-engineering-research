@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "Here is a plan to refactor the selector layer to support dynamic locators that can adapt to different page states:\n\n---\n\n## 1. **Goals**\n\n- Allow selector definitions to accept parameters for dynamic values (e.g., row numbers, partial text, etc).\n- Keep selectors as pure locator definitions, but enable parameterization.\n- Maintain compatibility with current drivers/adapters/tests, minimizing required changes outside the selector layer.\n- Preserve architectural rules (no inline locators in drivers/adapters/tests).\n\n---\n\n## 2. **Selector Layer Refactor Approach**\n\n**Current:**  \nSelectors are static strings, e.g.:\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  // ...\n};\n```\n\n**Proposed:**\n- For static elements, continue exporting strings.\n- For dynamic elements, export functions that take parameters and return a selector string.\n\n**Example:**\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  roleTab: (role: string) => `[data-testid=\"login-tab-${role}\"]`,\n  nthError: (n: number) => `[data-testid=\"login-error\"]:nth-of-type(${n})`,\n};\n```\n\n---\n\n## 3. **Driver Layer Adaptation**\n\n- Drivers must call selector functions with arguments when dynamic values are needed.\n- For static selectors, usage is unchanged.\n- For dynamic selectors, usage becomes:\n  ```ts\n  this.page.locator(loginSelectors.roleTab('admin')).click();\n  ```\n\n---\n\n## 4. **Migration Steps**\n\n1. **Update selector files** to use functions for dynamic selectors.\n2. **Document** in code comments which selectors are static (string) and which are dynamic (function).\n3. **Update drivers** where dynamic selectors are needed (for now, only if/when required).\n4. **No change needed** for adapters or tests unless they need to use new dynamic selectors.\n\n---\n\n## 5. **Backward Compatibility**\n\n- Existing static selectors continue to work unchanged.\n- New dynamic selectors can be introduced incrementally.\n\n---\n\n## 6. **Example Migration**\n\n**Before:**\n```ts\nexport const loginSelectors = {\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n**After:**\n```ts\nexport const loginSelectors = {\n  errorMessage: '[data-testid=\"login-error\"]',\n  nthError: (n: number) => `[data-testid=\"login-error\"]:nth-of-type(${n})`,\n};\n```\n**In driver:**\n```ts\nawait this.page.locator(loginSelectors.nthError(2)).isVisible();\n```\n\n---\n\n## 7. **Testing**\n\n- Add/modify driver unit tests to confirm dynamic selectors work as expected.\n- Ensure no drivers/adapters/tests break due to this change.\n\n---\n\n## 8. **Documentation**\n\n- Update code comments in selector files explaining function vs. string usage.\n- Add a short note in the README or architecture docs about parameterized selector functions.\n\n---\n\n### **Summary Table**\n\n| Selector type     | Export as      | Access in driver                    |\n|-------------------|---------------|-------------------------------------|\n| Static            | string        | `loginSelectors.emailInput`         |\n| Dynamic           | function      | `loginSelectors.roleTab('admin')`   |\n\n---\n\n**Ready to proceed:**\n- Implement selector file changes first.\n- Update any drivers using dynamic selectors.\n- No changes required for adapters/tests unless interacting with new dynamic selectors.",
+  "input_tokens": 1530,
+  "output_tokens": 731,
+  "latency_ms": 8750,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:40:06.067Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

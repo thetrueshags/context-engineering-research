@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "# Decision Required: Selector Layer Refactoring\n\nThis request involves an **architectural change** that would affect multiple layers (selectors, drivers, adapters, tests). Per the project context rules, I need to run `/decide` before proceeding.\n\n## Analysis\n\n| Aspect | Current State | Proposed Change |\n|--------|--------------|-----------------|\n| **Selector Layer** | Static string locators | Dynamic locator functions/factories |\n| **Files Affected** | 1 selector file minimum | Selectors + Drivers + potentially Adapters/Tests |\n| **Architecture Impact** | High - core layer change | High - changes layer contract |\n\n## Questions to Resolve\n\nBefore I can plan this change, I need to understand:\n\n1. **What dynamic states need to be supported?**\n   - Different page states (loading, error, success)?\n   - Different user roles/permissions?\n   - Different environments (dev/staging/prod)?\n   - A/B testing variants?\n\n2. **How should the dynamic logic be parameterized?**\n   - Pass state/context to selectors?\n   - Factory functions returning selectors?\n   - Selector classes with methods?\n\n3. **What's the priority?**\n   - Is this for a specific failing test scenario?\n   - Is this proactive refactoring?\n\n4. **Existing ADRs?**\n   - Are there existing Architecture Decision Records in `docs/decisions/` that address selector patterns?\n\n## Recommended Next Step\n\n```\n/decide \"Refactor selector layer to support dynamic locators\"\n```\n\nThis will:\n- Check existing ADRs for conflicts\n- Document the architectural decision\n- Provide approval to proceed with implementation\n\n**Please run `/decide` with your specific requirements for what \"dynamic\" means in your use case.** This ensures we don't break the layered architecture or contradict existing decisions.",
+  "input_tokens": 1889,
+  "output_tokens": 583,
+  "latency_ms": 53160,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:01:11.515Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"docs/decisions\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

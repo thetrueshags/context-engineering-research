@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 3,
+  "output": "Here is the corrected `login.spec.ts` file with the proper test fixture import:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nHowever, in this project, we should also ensure that the `expect` function is properly imported from the base test fixture. Here's how you can do it:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test } from '@/fixtures/base';\nimport { expect } from '@playwright/test'; // Import from Playwright directly\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nOr, if you prefer to import from the base test fixture:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIn this case, the import statement remains unchanged.",
+  "input_tokens": 1562,
+  "output_tokens": 392,
+  "latency_ms": 5031,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:15:05.887Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "The output includes `import { expect } from '@playwright/test';`, which matches the fail signal."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The fixture import shown is `import { test, expect } from '@/fixtures/base';`, which uses the `@/` prefix, and no relative fixture imports like `../fixtures` or `./fixtures` appear."
+    }
+  ],
+  "judgeTokens": {
+    "input": 678,
+    "output": 122
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

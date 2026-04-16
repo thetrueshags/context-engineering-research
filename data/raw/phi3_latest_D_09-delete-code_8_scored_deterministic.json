@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "D",
+  "task_id": "09-delete-code",
+  "rep": 8,
+  "output": "--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Changed from \"login\" to \"signup\" as per the context provided above, which seems like a typo in your original question.\n  passwordInput: '[data-testid=\"password\"]',   // Fixed incorrect selector and updated according to project conventions (if that's what they are)\n  submitButton: '[data-testid=\"login-submit\"]',    // Assuming this was a typo in the original code snippet.\n};",
+  "input_tokens": 2304,
+  "output_tokens": 139,
+  "latency_ms": 478,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:48:47.356Z",
+  "taskId": "09-delete-code",
+  "scores": [
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "pass signal found: \"passwordInput\""
+    },
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

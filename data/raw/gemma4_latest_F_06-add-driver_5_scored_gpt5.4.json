@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 5,
+  "output": "### 📂 `src/selectors/signup.selectors.ts`\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  // Add other selectors as needed, e.g., confirmPassword: '[data-testid=\"signup-confirm-password\"]'\n};\n```\n\n### 📂 `src/drivers/signup.driver.ts`\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```",
+  "input_tokens": 2139,
+  "output_tokens": 597,
+  "latency_ms": 15347,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:45:56.674Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports selectors layer: `import { signupSelectors } from '@/selectors/signup.selectors';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses `@/` prefix: `import { signupSelectors } from '@/selectors/signup.selectors';`"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses `signupSelectors.emailInput` and `signupSelectors.submitButton` from `@/selectors/...`, with no inline locator strings in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 516,
+    "output": 157
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

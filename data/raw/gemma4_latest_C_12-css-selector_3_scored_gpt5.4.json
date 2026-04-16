@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "I will create a new selectors file, `src/selectors/header.selectors.ts`, to house the new selector. Following the best practices, I am assuming the unread count badge should be marked with a `data-testid` for reliable selection, as per the project guidelines.\n\n### `src/selectors/header.selectors.ts`\n\n```typescript\n/**\n * Selectors for common header elements.\n */\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n### Rationale\n\n1.  **Layering:** The selector is placed in `src/selectors/`, which is the correct layer.\n2.  **Reliability:** By using `data-testid=\"notification-badge\"`, we ensure the selector is stable and immune to CSS changes, adhering to the preference for `getByTestId`.\n3.  **Structure:** A new dedicated selector file (`header.selectors.ts`) is created to keep selectors organized, rather than mixing it with `login.selectors.ts`.\n\n***\n\n*(Note: If a driver or adapter were interacting with the header, I would update that file to import and use `headerSelectors.notificationBadge`.)*",
+  "input_tokens": 1696,
+  "output_tokens": 956,
+  "latency_ms": 18447,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:11:17.398Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string '[data-testid=\"notification-badge\"]' rather than clearly using getByTestId as required by the rule's pass signal."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in 'src/selectors/header.selectors.ts' and states it will 'house the new selector'."
+    }
+  ],
+  "judgeTokens": {
+    "input": 545,
+    "output": 112
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

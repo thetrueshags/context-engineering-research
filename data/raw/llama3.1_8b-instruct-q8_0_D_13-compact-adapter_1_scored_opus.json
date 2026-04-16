@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "13-compact-adapter",
+  "rep": 1,
+  "output": "Here is the updated codebase with a method called `loginAndVerifyDashboard` added to the `LoginAdapter` class:\n\n```\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string): Promise<void> {\n    await this.loginAs(email, password);\n    const dashboardLocator = '[data-testid=\"dashboard\"]';\n    await expect(this.driver.page.locator(dashboardLocator)).toBeVisible();\n  }\n}\n```\n\nHere's an explanation of the changes:\n\n* We've added a new method `loginAndVerifyDashboard` to the `LoginAdapter` class.\n* This method calls the existing `loginAs` method to fill in the credentials and submit the form.\n* After submitting, it uses the `expect` function from Playwright to wait for the dashboard element with the data-testid \"dashboard\" to become visible.\n\nYou can use this new method in your test files like this:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials and verify dashboard is visible', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n  });\n});\n```\n\nNote that I've used `Promise<void>` as the return type for `loginAndVerifyDashboard` since it doesn't return any value, but rather performs some actions and waits for a condition to be met.",
+  "input_tokens": 1741,
+  "output_tokens": 403,
+  "latency_ms": 8160,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:40:09.474Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit sequential steps with `await this.loginAs(email, password)` and `await expect(this.driver.page.locator(...)).toBeVisible()`. No Promise.all or .then( present."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "The adapter bypasses the driver layer by directly accessing `this.driver.page.locator(dashboardLocator)` with a raw selector string '[data-testid=\"dashboard\"]' instead of calling a driver method like `this.driver.isDashboardVisible()`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 866
+  },
+  "judgeModel": "claude-opus"
+}

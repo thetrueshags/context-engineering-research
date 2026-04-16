@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 8,
+  "output": "```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n**Notes:**  \n- This uses the prescribed path alias (`@/`) for importing selectors.\n- Selectors must be defined in `src/selectors/signup.selectors.ts` per architecture rules (ensure this exists).\n- Only the email field and submit button are handled, as requested.  \n- No locators are inlined; all are imported from selectors.",
+  "input_tokens": 1713,
+  "output_tokens": 151,
+  "latency_ms": 2141,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:48:44.886Z"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "To add a selector for the signup page's email input field, you should create a new file in the `src/selectors` directory. Name it `signup.selectors.ts`. Here is what the code would look like:\n\n```\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nRemember to follow the project's architecture patterns, so you should not directly import this selector in a test file or any other non-selector file. Instead, import it in your `login.driver.ts` file and use it there.\n\nHere is what the updated code would look like:\n\n```\n--- src/drivers/login.driver.ts ---\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async fillSignupEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n}\n```\n\nWith the new method `fillSignupEmail` in your driver, you can now use it to fill out the signup page's email input field.\n\nRemember to update your `login.adapter.ts` file as well to import and use the new method:\n\n```\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async signupAs(email: string) {\n    await this.driver.fillSignupEmail(email);\n  }\n}\n```\n\nNow you can use the `signupAs` method in your test files to sign up with a new email address.\n\nExample:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Signup flow', () => {\n  test('should signup with valid email', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.signupAs('newuser@example.com');\n    // Add more assertions here\n  });\n});\n```",
+  "input_tokens": 1491,
+  "output_tokens": 555,
+  "latency_ms": 9471,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:21:14.736Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/drivers/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

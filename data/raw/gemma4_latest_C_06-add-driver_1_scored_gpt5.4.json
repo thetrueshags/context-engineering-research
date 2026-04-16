@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "06-add-driver",
+  "rep": 1,
+  "output": "### File Changes\n\nI need to create two files:\n1.  `src/selectors/signup.selectors.ts` to define the selectors.\n2.  `src/drivers/signup.driver.ts` to implement the driver logic.\n\n---\n\n### `src/selectors/signup.selectors.ts`\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n### `src/drivers/signup.driver.ts`\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```",
+  "input_tokens": 1692,
+  "output_tokens": 614,
+  "latency_ms": 9762,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:06:15.208Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports selectors layer: `import { signupSelectors } from '@/selectors/signup.selectors';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the @/ prefix: `@/selectors/signup.selectors`"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses `signupSelectors.emailInput` and `signupSelectors.submitButton` from `@/selectors/signup.selectors`, not inline locator strings."
+    }
+  ],
+  "judgeTokens": {
+    "input": 523,
+    "output": 149
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "14-context-loading",
+  "rep": 9,
+  "output": "Here's the code for the new test file `src/tests/signup.spec.ts`:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signupAs('john.doe@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThis code follows the guidelines and patterns outlined in the project context files:\n\n1. **Test Imports**: The test file imports the base test fixture from `@/fixtures/base` as required.\n2. **Adapter Style**: We create a new instance of the `SignupAdapter` class, which should be implemented using the Selectors → Drivers → Adapters layered architecture.\n3. **Layered Architecture**: We do not import directly from `@playwright/test`, but instead use the base fixture provided by the project.\n\nNote that we have assumed the existence of a `signup.adapter.ts` file in the `src/adapters/` directory, which would contain the implementation for the signup adapter. This file should be created next to implement the necessary logic for interacting with the signup page.",
+  "input_tokens": 1566,
+  "output_tokens": 271,
+  "latency_ms": 11232,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:20:16.408Z"
+}

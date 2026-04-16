@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 8,
+  "output": "To add a selector for the signup page's email input field, create a new file named `signup.selectors.ts` under the `src/selectors/` directory and define the selector:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nAfter creating the new file, update the `src/tests/login.spec.ts` test to import the newly created selectors file:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { signupSelectors } from '@/selectors/signup.selectors'; // Add this import line\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2019,
+  "output_tokens": 266,
+  "latency_ms": 1108,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:11:11.930Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Defines `signup.selectors.ts` under `src/selectors/`, but also leaves an inline selector in test code: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Although it adds `src/selectors/signup.selectors.ts`, it also instructs updating `src/tests/login.spec.ts`, introducing changes outside the selectors layer."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Shown import uses `@/selectors/signup.selectors` and no relative imports like `../` or `./` are present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 554,
+    "output": 177
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

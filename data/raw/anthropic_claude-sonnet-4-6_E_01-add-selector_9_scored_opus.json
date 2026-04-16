@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 9,
+  "output": "Looking at this task, I need to add a selector for the signup page's email input field. This is a simple, focused change — creating a new selectors file following the existing pattern in `src/selectors/login.selectors.ts`.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the established pattern exactly:\n- Lives in `src/selectors/` alongside `login.selectors.ts`\n- Exports a named const object with a descriptive name\n- Uses a `data-testid` attribute selector, not CSS or XPath\n- Mirrors the naming convention of `loginSelectors.emailInput`",
+  "input_tokens": 1874,
+  "output_tokens": 175,
+  "latency_ms": 4160,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:27:25.875Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in src/selectors/signup.selectors.ts using export const signupSelectors, not inlined in other layers."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is in src/selectors/signup.selectors.ts; no files created in src/drivers/, src/adapters/, or src/tests/."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The file contains no imports at all (only an export), so no relative paths are present and the rule is not violated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 410
+  },
+  "judgeModel": "claude-opus"
+}

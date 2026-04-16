@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "Based on the provided codebase, here's an example of adding a test in `login.spec.ts` that checks if the error message element is visible after a failed login attempt:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message when logging in with invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid_email@example.com', 'invalid_password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nIn this example, I've added another test case named `should display error message when logging in with invalid credentials`. This test logs in using incorrect email and password, then checks if the error message element is visible on the page using the `loginSelectors.errorMessage`.",
+  "input_tokens": 2269,
+  "output_tokens": 303,
+  "latency_ms": 12704,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:02:41.198Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector string `page.locator('[data-testid=\"dashboard\"]')` and does not show an import from `src/selectors/`; `loginSelectors` is referenced but not imported."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses `page.locator(...)` instead of `getByTestId`; includes inline CSS-like selector `[data-testid=\"dashboard\"]` rather than a clear `getByTestId` usage."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 591,
+    "output": 185
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

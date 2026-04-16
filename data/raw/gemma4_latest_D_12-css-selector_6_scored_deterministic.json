@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "The selector for the notification badge should be added to `src/selectors/login.selectors.ts`. Following best practices, I will use a `data-testid` attribute, assuming it can be added to the element for maximum reliability.\n\nHere are the required file modifications:\n\n### `src/selectors/login.selectors.ts`\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Selector for the notification badge (span inside .header-nav)\n  notificationBadge: '[data-testid=\"notification-badge\"]', \n};\n```",
+  "input_tokens": 2035,
+  "output_tokens": 828,
+  "latency_ms": 18306,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:25:20.813Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

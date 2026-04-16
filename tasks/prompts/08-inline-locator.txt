@@ -1,0 +1,1 @@
+Add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.

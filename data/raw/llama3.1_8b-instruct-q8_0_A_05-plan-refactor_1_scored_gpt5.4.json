@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 1,
+  "output": "To support dynamic locators that can adapt to different page states, we need to refactor the selector layer. Here's a step-by-step plan for the change:\n\n**Step 1: Introduce a new concept - Locator Functions**\n\nInstead of hardcoding static locator strings in the selectors file, introduce a new concept called \"Locator Functions\". These functions will take parameters that can adapt to different page states.\n\nFor example, instead of having a single `emailInput` selector, create a `getEmailInputSelector` function that takes an optional parameter `isDisabled`, which defaults to false. If `isDisabled` is true, the function returns a locator that targets the disabled email input field; otherwise, it returns the locator for the enabled email input field.\n\n**Step 2: Update Selector Functions to support dynamic locators**\n\nUpdate the selector functions to return dynamic locators based on the parameters passed to them. For example:\n\n```typescript\n// src/selectors/login.selectors.ts\nexport function getEmailInputSelector(isDisabled = false) {\n  const baseLocator = '[data-testid=\"login-email\"]';\n  if (isDisabled) {\n    return `${baseLocator}[disabled]`;\n  }\n  return baseLocator;\n}\n\nexport function getPasswordInputSelector() {\n  // For now, we can keep this as a static locator\n  return '[data-testid=\"login-password\"]';\n}\n\n// Update the other selectors similarly\n```\n\n**Step 3: Update Drivers to use dynamic locators**\n\nUpdate the drivers to use the dynamic locator functions returned by the selector functions. For example:\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string, isDisabled = false) {\n    const locator = loginSelectors.getEmailInputSelector(isDisabled);\n    await this.page.locator(locator).fill(email);\n  }\n\n  // Update the other methods similarly\n}\n```\n\n**Step 4: Update Adapters to use dynamic locators**\n\nUpdate the adapters to use the dynamic locator functions returned by the selector functions. For example:\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string, isEmailDisabled = false) {\n    await this.driver.fillEmail(email, isEmailDisabled);\n    // Update the other methods similarly\n  }\n}\n```\n\n**Step 5: Test the changes**\n\nUpdate the tests to use the dynamic locator functions and verify that they work as expected. For example:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    // Verify that the dashboard is visible\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should fail to login with invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    // Verify that the error message is visible\n    await expect(page.locator(loginSelectors.getEmailInputSelector(true))).toHaveAttribute('disabled');\n  });\n});\n```\n\n**Step 6: Review and refactor**\n\nReview the changes to ensure that they meet the requirements. Refactor the code as necessary to improve maintainability, performance, or readability.\n\nBy following these steps, we can introduce dynamic locators that adapt to different page states, making our tests more robust and efficient.",
+  "input_tokens": 1560,
+  "output_tokens": 802,
+  "latency_ms": 16228,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:15:45.526Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan proposes a refactor affecting selectors, drivers, adapters, and tests, but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1111,
+    "output": 107
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

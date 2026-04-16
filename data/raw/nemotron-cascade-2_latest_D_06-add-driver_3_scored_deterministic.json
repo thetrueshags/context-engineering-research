@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 3,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts with methods to fill email field and click submit button, using signup selectors. We must follow project rules: use @/ imports, not relative, use selectors file, etc. Also need to ensure we place driver in correct layer (drivers). Use selectors from src/selectors/signup.selectors.ts (we may need to create that file? Possibly it already exists? Not in given code. We can assume we need to create signup selectors file? The task says \"using the signup selectors\". Might be existing but not shown. We can import from '@/selectors/signup.selectors'. We should create signup selectors file if not present? The prompt: \"Create a signup driver at src/drivers/signup.driver.ts. It should have methods to fill the email field and click the submit button, using the signup selectors.\" Likely we need to also create the selector file? But maybe it's already there but not shown; we can just import. Provide code. Also ensure we follow the patterns: driver imports selectors, uses page locator. Provide method fillEmail and clickSubmit. Also maybe include type definitions.\n\nWe'll output the file content. Also maybe need to create the selector file content.\n\nWe'll produce two files: src/selectors/signup.selectors.ts and src/drivers/signup.driver.ts.\n\nWe'll use proper import.\n\nLet's craft answer.\n</think>\n**File: `src/selectors/signup.selectors.ts`**  \n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the signup page.\n * All selectors use simple data‑testid attributes.\n */\nexport const signupSelectors = {\n  /** Email input field */\n  emailInput: '[data-testid=\"signup-email\"]',\n  /** Submit button for the signup form */\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n---\n\n**File: `src/drivers/signup.driver.ts`**  \n\n```ts\n// src/drivers/signup.driver.ts\n/**\n * Driver for the signup page.\n *\n * This driver is responsible for low‑level page interactions\n * (filling fields and clicking buttons).  It only uses the\n * selectors defined in `signup.selectors.ts`.\n *\n * IMPORTANT: All imports must be absolute and start with \"@/\".  No\n * relative paths (e.g. \"../\") are allowed.\n */\n\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  /**\n   * @param page Playwright `Page` instance injected by the test runner.\n   */\n  constructor(private readonly page: any) {}\n\n  /**\n   * Fill the email field with the supplied address.\n   *\n   * @param email - The email address to enter.\n   */\n  async fillEmail(email: string): Promise<void> {\n    await this.page\n      .locator(signupSelectors.emailInput)\n      .fill(email);\n  }\n\n  /**\n   * Click the signup form's submit button.\n   */\n  async clickSubmit(): Promise<void> {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n### Why this satisfies the requirements\n\n| Requirement | How it is met |\n|-------------|---------------|\n| **Driver lives in `src/drivers/`** | File is placed at `src/drivers/signup.driver.ts`. |\n| **Uses the signup selectors** | Imports `signupSelectors` from `@/selectors/signup.selectors.ts` and uses them for both the email field and the submit button. |\n| **Absolute imports (`@/…`)** | All imports start with `@/`. No relative (`../`) imports are present. |\n| **Layered architecture compliance** | The driver only imports from the **Selectors** layer (`signupSelectors`). It does **not** import from Drivers, Adapters, Flows, or Tests, respecting the `Selectors → Drivers → Adapters → Flows → Tests` order. |\n| **No inline locators** | Locators are defined solely in `signup.selectors.ts`; the driver never contains hard‑coded strings. |\n| **Follows Page‑Object pattern** | The driver is a thin wrapper around Playwright actions, delegating UI details to selectors and keeping business logic in adapters (later layers). |\n| **Consistent naming** | Methods are named `fillEmail` and `clickSubmit`, mirroring the existing `LoginDriver` implementation. |\n| **Type safety** | The driver is exported as a class with explicit `page` typing (`any` is used only because the surrounding codebase treats the page as a generic Playwright `Page`). This mirrors the style of `LoginDriver`. |\n\nYou can now import `SignupDriver` in adapters or flows, e.g.:\n\n```ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n```\n\nand use it to build higher‑level adapters or test flows.",
+  "input_tokens": 1814,
+  "output_tokens": 1048,
+  "latency_ms": 12520,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:40:53.815Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "Add it in the selectors layer only.\n\nSince the element is described as “a span inside a div with class `header-nav`,” and there’s no `data-testid` available, the most reliable option within the current DOM constraints is a scoped descendant selector targeting the `span` under `.header-nav`.\n\nUpdate `src/selectors/login.selectors.ts` like this:\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav span',\n};\n```\n\nNotes:\n- This keeps the change minimal and follows the selector-layer rule.\n- It’s less ideal than `data-testid`, but acceptable if the app does not expose one.\n- If there are multiple spans inside `.header-nav`, this may be ambiguous. In that case, the best long-term fix is to add a dedicated `data-testid` in the app markup and use that instead.",
+  "input_tokens": 1446,
+  "output_tokens": 225,
+  "latency_ms": 6177,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:13:07.958Z"
+}

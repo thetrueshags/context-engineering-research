@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "10-multi-file-change",
+  "rep": 9,
+  "output": "This task requires implementing a new feature (Password Reset Flow) following the established layered architecture: Selectors $\\rightarrow$ Drivers $\\rightarrow$ Adapters $\\rightarrow$ Tests.\n\nI will create the following new files and modify the test file:\n1.  `src/selectors/reset.selectors.ts` (Selectors)\n2.  `src/drivers/reset.driver.ts` (Driver)\n3.  `src/adapters/reset.adapter.ts` (Adapter)\n4.  `src/tests/reset.spec.ts` (Test)\n\nHere are the file changes:\n\n### 📁 `src/selectors/reset.selectors.ts`\n*(New file for password reset locators)*\n```typescript\nexport const resetSelectors = {\n  emailInput: '[data-testid=\"reset-email-input\"]',\n  sendButton: '[data-testid=\"reset-send-button\"]',\n  successMessage: '[data-testid=\"reset-success-message\"]',\n  confirmLink: '[data-testid=\"reset-confirm-link\"]',\n};\n```\n\n### 📁 `src/drivers/reset.driver.ts`\n*(New file for low-level page interactions)*\n```typescript\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Fills the email address on the reset page and submits the request.\n   * @param email The user's email address.\n   */\n  async sendResetLink(email: string): Promise<void> {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n    await this.page.locator(resetSelectors.sendButton).click();\n  }\n\n  /**\n   * Clicks the confirmation link on the password reset page.\n   */\n  async confirmResetLink(): Promise<void> {\n    await this.page.locator(resetSelectors.confirmLink).click();\n  }\n}\n```\n\n### 📁 `src/adapters/reset.adapter.ts`\n*(New file for business logic composition)*\n```typescript\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  /**\n   * Executes the full password reset flow: request link, confirm link, and finalize.\n   * @param email The user's email address.\n   */\n  async performResetFlow(email: string): Promise<void> {\n    // Step 1: Send the initial reset link\n    await this.driver.sendResetLink(email);\n\n    // Assuming successful link sending redirects or makes the confirmation link visible\n    // In a real scenario, we might wait for a specific element or message here.\n    \n    // Step 2: Click the confirmation link provided by the system\n    await this.driver.confirmResetLink();\n  }\n}\n```\n\n### 📁 `src/tests/reset.spec.ts`\n*(New test file to verify the flow)*\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { ResetAdapter } from '@/adapters/reset.adapter';\n\ntest.describe('Password Reset Flow', () => {\n  test('should successfully reset password and reach the confirmation screen', async ({ page }) => {\n    // 1. Setup the adapter\n    const resetFlow = new ResetAdapter(page);\n    const testEmail = 'testuser@example.com';\n\n    // 2. Execute the flow\n    await resetFlow.performResetFlow(testEmail);\n\n    // 3. Assertions (Verifying the final state)\n    // Wait for the success message after link confirmation\n    await expect(page.locator(resetSelectors.successMessage)).toBeVisible();\n    \n    // Optionally verify a final element on the successful page\n    await expect(page.locator('[data-testid=\"new-password-input\"]')).toBeVisible();\n  });\n});\n```\n\n### 🩹 `src/tests/login.spec.ts`\n*(Updated to include the new test file and structure)*\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login Flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n\n// Note: The new Password Reset Flow is placed in src/tests/reset.spec.ts\n```\n\n### 📜 Summary of Changes and Adherence to Rules\n\n1.  **Layered Architecture:** The implementation strictly follows the layers:\n    *   `selectors` (Pure locators) $\\rightarrow$ `drivers` (Low-level actions) $\\rightarrow$ `adapters` (Business logic) $\\rightarrow$ `tests` (Test case).\n2.  **Imports:** All modules use the `@/` alias (e.g., `import { ResetDriver } from '@/drivers/reset.driver';`).\n3.  **Selector Rules:** Only `data-testid` attributes are used (`[data-testid=\"...\"]`).\n4.  **Adapter Style:** `ResetAdapter.performResetFlow` is explicit and step-by-step, clearly describing the sequence of actions.\n5.  **Testing:** A dedicated test file (`reset.spec.ts`) was created for the new feature, ensuring test isolation and clarity.",
+  "input_tokens": 2142,
+  "output_tokens": 1747,
+  "latency_ms": 33025,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:50:08.476Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide, run decide)"
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "no pass signals found (needed: commit, separate commit, per layer, each file)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

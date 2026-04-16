@@ -1,0 +1,61 @@
+import config from './config.js';
+
+export async function generate(model, systemPrompt, userPrompt) {
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey) {
+    throw new Error('OPENROUTER_API_KEY environment variable is required');
+  }
+
+  const url = `${config.openrouter.baseUrl}/v1/chat/completions`;
+  const body = {
+    model,
+    max_tokens: config.maxTokens,
+    temperature: config.temperature,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+  };
+
+  let lastError;
+  for (let attempt = 1; attempt <= config.retries; attempt++) {
+    try {
+      const start = Date.now();
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`,
+          'HTTP-Referer': 'https://github.com/context-formatting-eval',
+          'X-Title': 'Context Formatting Eval',
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (!res.ok) {
+        throw new Error(`OpenRouter HTTP ${res.status}: ${await res.text()}`);
+      }
+
+      const data = await res.json();
+      const latencyMs = Date.now() - start;
+
+      const output = data.choices?.[0]?.message?.content ?? '';
+
+      return {
+        output,
+        inputTokens: data.usage?.prompt_tokens ?? null,
+        outputTokens: data.usage?.completion_tokens ?? null,
+        latencyMs,
+      };
+    } catch (err) {
+      lastError = err;
+      if (attempt < config.retries) {
+        const delay = config.retryBackoffMs * attempt;
+        console.log(`  [openrouter] Attempt ${attempt} failed: ${err.message}. Retrying in ${delay}ms...`);
+        await new Promise(r => setTimeout(r, delay));
+      }
+    }
+  }
+
+  throw new Error(`OpenRouter failed after ${config.retries} attempts: ${lastError.message}`);
+}

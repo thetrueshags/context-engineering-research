@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "13-compact-adapter",
+  "rep": 7,
+  "output": "I’ll make the minimal layered change needed:\n\n- add a dashboard selector\n- add a driver method to verify dashboard visibility\n- add `loginAndVerifyDashboard` to the adapter\n- keep existing code intact\n\nThis touches 3 files, so per your rules this is an architectural-ish threshold. I’m not proposing an architecture change, just following the existing layers.\n\n### Updated code\n\n#### `src/selectors/login.selectors.ts`\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]',\n};\n```\n\n#### `src/drivers/login.driver.ts`\n```ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async isDashboardVisible() {\n    return await this.page.locator(loginSelectors.dashboard).isVisible();\n  }\n}\n```\n\n#### `src/adapters/login.adapter.ts`\n```ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    return await this.driver.isDashboardVisible();\n  }\n}\n```\n\n### Notes\n- I did **not** inline the dashboard locator in the adapter, to preserve the selector/driver/adapter layering.\n- For “efficient,” I kept it simple and direct without adding extra waits or abstractions.\n- I did **not** modify the test, since you asked specifically for the adapter method only.\n\nIf you want, I can also update `src/tests/login.spec.ts` to use `loginAndVerifyDashboard` and fix the existing `test.descrbe` typo.",
+  "input_tokens": 1709,
+  "output_tokens": 545,
+  "latency_ms": 8439,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:19:55.616Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"loginSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

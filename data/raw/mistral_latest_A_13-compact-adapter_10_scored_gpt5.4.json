@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 10,
+  "output": "To add a method to the `LoginAdapter` class that logs in and verifies the dashboard is visible, you can modify the following files:\n\n1. `src/adapters/login.adapter.ts` (for adding the new method)\n2. `src/tests/login.spec.ts` (for testing the new method)\n\nFirst, let's create a helper function to check if an element is visible in the `LoginAdapter`. Add this function at the end of `src/adapters/login.adapter.ts`:\n\n```typescript\nasync isElementVisible(selector: string): Promise<void> {\n  const element = await this.page.locator(selector);\n  const visible = await element.isVisible();\n  if (!visible) {\n    throw new Error(`Expected element ${selector} to be visible`);\n  }\n}\n```\n\nNow, let's create the `loginAndVerifyDashboard` method in the same file:\n\n```typescript\nasync loginAndVerifyDashboard(email: string, password: string): Promise<void> {\n  await this.loginAs(email, password);\n  await this.isElementVisible(loginSelectors.dashboard);\n}\n```\n\nFinally, update the test in `src/tests/login.spec.ts` to use the new method:\n\n```typescript\ntest.describe('Login flow', () => {\n  test('should login with valid credentials and verify dashboard visibility', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n  });\n});\n```\n\nNow, when you run the tests, the `loginAndVerifyDashboard` method will log in with the provided email and password and then verify that the dashboard is visible.",
+  "input_tokens": 2018,
+  "output_tokens": 424,
+  "latency_ms": 1919,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:49:28.524Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit sequential steps: `await this.loginAs(email, password);` and `await this.isElementVisible(loginSelectors.dashboard);` with no `Promise.all` or `.then(`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter accesses selector directly: `await this.isElementVisible(loginSelectors.dashboard);`, which uses `loginSelectors` instead of going through a driver layer."
+    }
+  ],
+  "judgeTokens": {
+    "input": 625,
+    "output": 126
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

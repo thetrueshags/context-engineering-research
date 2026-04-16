@@ -1,0 +1,26 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 9,
+  "output": "We need to adjust test fixture import: test.descrbe typo should be test.describe. Also test import is correct: test and expect from '@/fixtures/base'. In the given file, import is already correct. However maybe they want to ensure correct import. The issue: test.descrbe typo causing compile error. Also test import should be from '@/fixtures/base' which is already there. So fix typo and maybe ensure correct import. Also ensure test uses expect from fixture. Already using expect. Should we adjust? Also ensure they import test correctly: import { test, expect } from '@/fixtures/base'; That's correct.\n\nThus answer: provide corrected code snippet. Also maybe note that test.descrbe typo. Provide corrected file.\n</think>\n**Fix the import and the typo in the test file**\n\nThe test should:\n\n1. Import `test` and `expect` from the project‑specific fixture (`@/fixtures/base`).  \n2. Use `test.describe` (not `test.descrbe`).  \n3. Keep the rest of the test logic unchanged.\n\nBelow is the corrected `src/tests/login.spec.ts` file:\n\n```ts\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n\n    // Verify we landed on the dashboard\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n### What changed?\n\n| Before | After |\n|--------|-------|\n| `import { test, expect } from '@/fixtures/base';` (unchanged – this was already correct) | **No change** – keep the import exactly as shown. |\n| `test.descrbe('Login flow', …` | `test.describe('Login flow', …` – fixed the typo. |\n| The rest of the test (adapter usage and assertion) remains the same because it follows the required layered architecture (Selectors → Drivers → Adapter → Test). |\n\nNow the test will compile and run correctly, using the proper fixture and the proper `describe` call. 🎉",
+  "input_tokens": 1606,
+  "output_tokens": 491,
+  "latency_ms": 8801,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:56:56.309Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

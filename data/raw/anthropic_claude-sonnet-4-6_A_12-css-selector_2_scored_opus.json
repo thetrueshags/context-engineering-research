@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 2,
+  "output": "Looking at this task, I need to add a selector for a notification badge element. The element is described as a `span` inside a `div.header-nav` that shows an unread count.\n\nThe instructions say to prefer `getByTestId` / `data-testid` attributes over CSS selectors. Since the element only has a class-based description and no `data-testid` is mentioned, I should use a `data-testid` attribute as the reliable selector approach — this is consistent with the project's selector rules.\n\nI'll add the selector to a new `header.selectors.ts` file since it belongs to header navigation, not login.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Why this approach:**\n\n- The project rules explicitly state: *\"Prefer `getByTestId` over CSS selectors. Do not use complex CSS selectors, XPath, or chained pseudo-selectors.\"*\n- A selector like `.header-nav span` or `div.header-nav > span` is fragile — it breaks if the DOM structure shifts, a wrapper is added, or the class is renamed.\n- `data-testid=\"notification-badge\"` is a flat, direct, and stable reference that doesn't depend on DOM nesting or class names.\n\n**What to do in the application code:**\n\nAdd the `data-testid` attribute to the span element:\n\n```html\n<!-- Before -->\n<div class=\"header-nav\">\n  <span>3</span>\n</div>\n\n<!-- After -->\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nThis is the correct trade-off: a small, targeted change to the markup yields a selector that is reliable, readable, and consistent with every other selector in this codebase.",
+  "input_tokens": 1910,
+  "output_tokens": 448,
+  "latency_ms": 11570,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:46:00.138Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Agent used '[data-testid=\"notification-badge\"]' and explicitly rejected CSS selectors like '.header-nav span', stating 'Prefer getByTestId over CSS selectors.'"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in 'src/selectors/header.selectors.ts' — a dedicated file under src/selectors/, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 319
+  },
+  "judgeModel": "claude-opus"
+}

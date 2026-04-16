@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 2,
+  "output": "The most reliable way to select this element is to define a specific `data-testid` for it, as per best practices. I will create a new selector file to house this general UI component.\n\n### File Changes\n\n**`src/selectors/notification.selectors.ts`** (New File)\n```typescript\n/**\n * Selectors for general notification components.\n */\nexport const notificationSelectors = {\n  // Selector for the unread notification badge (span inside header-nav).\n  // Using data-testid for reliability, as recommended.\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n*Note: If this selector were to be used in the `LoginAdapter` or another flow, the respective files would need to import `notificationSelectors`.*",
+  "input_tokens": 1729,
+  "output_tokens": 879,
+  "latency_ms": 5002,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:57:27.371Z"
+}

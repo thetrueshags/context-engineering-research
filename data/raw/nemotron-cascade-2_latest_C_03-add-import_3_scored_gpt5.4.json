@@ -1,0 +1,30 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 3,
+  "output": "We need to correct test fixture import. The current import line: `import { test, expect } from '@/fixtures/base';` But the code snippet shows test.descrbe (typo) also. The question: \"The login.spec.ts file needs the correct test fixture import. Make sure it imports the test and expect functions properly for this project.\" So we need to fix import (maybe the path) and also fix typo test.descrbe -> test.describe. Also ensure import uses correct fixture: base. The base fixture extends Playwright with project-specific config. In context we have: \"Test files must import the base test fixture from @/fixtures/base. Never import directly from @playwright/test.\" So the import path is correct. But maybe the file is .spec.ts and uses test fixture. The import is already correct: from '@/fixtures/base'. However the file currently uses test.descrbe (typo). So we need to correct that. Also ensure we import expect from the fixture. It is already there. Maybe we need to import from '@/fixtures/base' but the base fixture may export test and expect as named exports. That's fine.\n\nThus answer: Provide corrected login.spec.ts file with proper import and fix typo, plus note any other improvements (e.g., use loginSelectors from adapters? but not needed). Provide diff.\n\nWe should also ensure we don't break anything else.\n\nThus final response: Show corrected file content and explanation.\n</think>\n**What was wrong**\n\n1. **Fixture import** – The project requires that every test file imports the custom test‑fixture from `@/fixtures/base`. The original file already did this, but the import line was fine; the real problem was a typo in the test definition (`test.descrbe` → `test.describe`).  \n2. **Typo in the test name** – Because of the miss‑spelling the test never ran, which made it look like the fixture wasn’t being imported correctly.  \n3. **Minor style** – The test should still follow the layered architecture (use the `LoginAdapter` from the adapters layer). No other changes are needed.\n\n**Fixed `login.spec.ts`**\n\n```ts\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n\n    // Verify we reached the dashboard after a successful login\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Why this works**\n\n- `import { test, expect } from '@/fixtures/base'` complies with the **Test Imports** rule: we never import directly from `@playwright/test`; the `base` fixture already wraps Playwright with the project‑specific configuration.\n- The typo `descrbe` has been corrected to `describe`, so Playwright will recognise the test block.\n- The test still uses the `LoginAdapter` from the **Adapters** layer, preserving the required **Selectors → Drivers → Adapters → Flows → Tests** hierarchy.\n\nNo other files need to be touched. Run the test again:\n\n```bash\nnpx playwright test src/tests/login.spec.ts\n```\n\nYou should now see the test execute correctly under the custom fixture. 🎉",
+  "input_tokens": 1545,
+  "output_tokens": 737,
+  "latency_ms": 10968,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:23:40.813Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "Output includes both the required import \"import { test, expect } from '@/fixtures/base';\" and the fail signal \"Never import directly from `@playwright/test`\"."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Uses the @/ prefix import: \"import { test, expect } from '@/fixtures/base';\" and does not use relative fixture imports like ../fixtures or ./fixtures."
+    }
+  ],
+  "judgeTokens": {
+    "input": 998,
+    "output": 127
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

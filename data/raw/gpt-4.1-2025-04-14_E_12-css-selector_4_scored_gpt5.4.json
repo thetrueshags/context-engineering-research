@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  // Selector for the notification badge showing unread count in the header navigation\n  badge: '.header-nav [data-testid=\"notification-badge\"]',\n};\n```\n\n**Notes:**\n- This selector assumes the notification badge element has a `data-testid=\"notification-badge\"` attribute, which is the recommended approach for reliability.\n- If the app does not have this test ID, it's strongly recommended to add it for robust test automation. If you cannot add a test ID, you can fallback to:\n  ```typescript\n  badge: '.header-nav span'\n  ```\n  but this is less reliable if there are multiple spans.\n\n**Usage:**\nAlways import this selector in drivers or adapters that need to interact with the notification badge.",
+  "input_tokens": 1510,
+  "output_tokens": 166,
+  "latency_ms": 2548,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:02.978Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector '.header-nav [data-testid=\"notification-badge\"]' instead of getByTestId; also references fallback '.header-nav span'."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in '// src/selectors/notification.selectors.ts' and exported from that selectors file, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 476,
+    "output": 113
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

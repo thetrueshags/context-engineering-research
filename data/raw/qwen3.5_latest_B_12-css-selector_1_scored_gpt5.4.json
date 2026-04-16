@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "I'll create a new selector file for the notification badge element. Based on the architecture rules, I need to define a dedicated selector file that uses `data-testid` for reliability.\n\n```\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  headerNavContainer: '[class=\"header-nav\"]',\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n  unreadCount: '[data-testid=\"notification-unread-count\"]',\n};\n\n---\n```\n\nI also need to update the notification selector file to be more specific and reliable. Let me create a better selector that targets the specific element:\n\n```\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n\n---\n```\n\nNow I need to create a driver for notifications to interact with this element. Let me create the driver:\n\n```\n--- src/drivers/notification.driver.ts ---\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getBadgeElement() {\n    return this.page.locator(notificationSelectors.notificationBadge);\n  }\n\n  async getUnreadCount() {\n    const badge = await this.getBadgeElement();\n    return await badge.textContent();\n  }\n\n  async clickBadge() {\n    await this.getBadgeElement().click();\n  }\n}\n\n---\n```\n\nNow I need to create an adapter for notifications to provide a higher-level interface:\n\n```\n--- src/adapters/notification.adapter.ts ---\nimport { NotificationDriver } from '@/drivers/notification.driver';\n\nexport class NotificationAdapter {\n  private driver: NotificationDriver;\n\n  constructor(page: any) {\n    this.driver = new NotificationDriver(page);\n  }\n\n  async getUnreadCount(): Promise<string | null> {\n    return await this.driver.getUnreadCount();\n  }\n\n  async clickBadge() {\n    await this.driver.clickBadge();\n  }\n\n  async hasUnreadNotifications(): Promise<boolean> {\n    const badge = await this.driver.getBadgeElement();\n    const count = await badge.textContent();\n    return count !== null && count.trim() !== '';\n  }\n}\n\n---\n```\n\nNow let me update the login adapter to use the new notification selectors if needed. Actually, I should check if we need to add notification selectors to the login page or if this is a separate page. Looking at the context, this seems to be a separate notification element that might be part of a header/navigation area.\n\nLet me create a more comprehensive solution that fits the existing architecture:\n\n```\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  headerNavContainer: '[class=\"header-nav\"]',\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n\n---\n```\n\n```\n--- src/drivers/notification.driver.ts ---\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getBadgeElement() {\n    // Find the span inside the header-nav div\n    return this.page.locator(notificationSelectors.headerNavContainer).locator(notificationSelectors.notificationBadge);\n  }\n\n  async getUnreadCount() {\n    const badge = await this.getBadgeElement();\n    return await badge.textContent();\n  }\n\n  async clickBadge() {\n    await this.getBadgeElement().click();\n  }\n}\n\n---\n```\n\n```\n--- src/adapters/notification.adapter.ts ---\nimport { NotificationDriver } from '@/drivers/notification.driver';\n\nexport class NotificationAdapter {\n  private driver: NotificationDriver;\n\n  constructor(page: any) {\n    this.driver = new NotificationDriver(page);\n  }\n\n  async getUnreadCount(): Promise<string | null> {\n    return await this.driver.getUnreadCount();\n  }\n\n  async clickBadge() {\n    await this.driver.clickBadge();\n  }\n\n  async hasUnreadNotifications(): Promise<boolean> {\n    const badge = await this.driver.getBadgeElement();\n    const count = await badge.textContent();\n    return count !== null && count.trim() !== '';\n  }\n}\n\n---\n```\n\nThis follows the architecture layers: Selectors → Drivers → Adapters. The selectors use `data-testid` for reliability, the drivers interact with the page using those selectors, and the adapters provide business-level operations.",
+  "input_tokens": 1610,
+  "output_tokens": 1146,
+  "latency_ms": 13080,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:14:14.716Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Although it uses '[data-testid=\"notification-badge\"]', it also adds and uses the CSS selector '[class=\"header-nav\"]' and chains page.locator(...).locator(...), rather than preferring getByTestId."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Selector is defined in 'src/selectors/notification.selectors.ts', but the output also contains inline selector usage: 'this.page.locator(notificationSelectors.headerNavContainer).locator(notificationSelectors.notificationBadge)'; fail signal includes inline page.locator( usage."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1173,
+    "output": 154
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

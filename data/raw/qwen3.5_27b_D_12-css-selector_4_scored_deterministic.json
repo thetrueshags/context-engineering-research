@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "I'll add a selector for the notification badge element following the project's selector rules.\n\n```typescript\n--- src/selectors/header.selectors.ts ---\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n  notificationCount: '[data-testid=\"notification-count\"]',\n  headerNav: '[data-testid=\"header-nav\"]',\n};\n```\n\nThis creates a dedicated selector file for header/nav elements with:\n- `notificationBadge` - the span element showing the badge\n- `notificationCount` - the unread count text within the badge\n- `headerNav` - the container div for reference\n\nThe selector uses `data-testid` attributes for reliability as required by the architecture. This keeps selectors pure (no page interactions) and follows the layered architecture where selectors can only be used by drivers above them.",
+  "input_tokens": 1901,
+  "output_tokens": 506,
+  "latency_ms": 34932,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:18:02.343Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // Selects the notification badge (unread count) in header-nav.\n  // Relies on data-testid if available, else falls back to structure.\n  badge: '.header-nav span[data-testid=\"notification-badge\"], .header-nav span.notification-badge, .header-nav span[role=\"status\"]'\n};\n```\n\n**Explanation:**\n- If the badge has a data-testid (preferred), we select `[data-testid=\"notification-badge\"]` within `.header-nav`.\n- If not, we fall back to a common class (`notification-badge`) or a semantic role (`role=\"status\"`) within `.header-nav`.\n- This selector is reliable as it scopes to `.header-nav` and allows for future improvements if a data-testid is added.\n\n**Usage Example:**\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\nawait page.locator(notificationSelectors.badge).isVisible();\n```\n\n**Next step:**  \nPlace this file in `src/selectors/notification.selectors.ts`.",
+  "input_tokens": 1510,
+  "output_tokens": 227,
+  "latency_ms": 2716,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:05.920Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

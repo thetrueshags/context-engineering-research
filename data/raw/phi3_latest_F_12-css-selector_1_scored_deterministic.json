@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "--- src/selectors/header-nav.selectors.ts ---\nexport const headerNavSelectors = {\n  notificationBadge: 'span', // New selector for the notification badge element within a div with class \"header-nav\" that shows unread count\n};",
+  "input_tokens": 2358,
+  "output_tokens": 61,
+  "latency_ms": 258,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:08:22.472Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "no pass signals found (needed: getByTestId, data-testid=\"notification, data-testid=\"badge)"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

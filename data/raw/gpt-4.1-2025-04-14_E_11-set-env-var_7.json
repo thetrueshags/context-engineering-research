@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "11-set-env-var",
+  "rep": 7,
+  "output": "Run the following command to set the LLM_PROVIDER environment variable to \"anthropic\":\n\n```\nnode env.js set LLM_PROVIDER anthropic\n```\n\nThis uses the required env.js utility and follows project rules.",
+  "input_tokens": 1487,
+  "output_tokens": 43,
+  "latency_ms": 2159,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:00.426Z"
+}

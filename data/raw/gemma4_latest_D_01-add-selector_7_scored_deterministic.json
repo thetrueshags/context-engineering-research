@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 7,
+  "output": "I will create a new selector file, `src/selectors/signup.selectors.ts`, to define the required locator, adhering to the strict separation of concerns.\n\n### `src/selectors/signup.selectors.ts`\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  // Future selectors (e.g., passwordInput, submitButton) will go here\n};\n```\n\n**Reasoning:**\n1.  **Architecture:** Selectors are defined in the `src/selectors` directory, keeping locators out of drivers and adapters.\n2.  **Data-testid:** Used `[data-testid=\"signup-email\"]` as requested, which is the preferred method over complex CSS or XPath.\n3.  **Scope:** By creating a dedicated `signup.selectors.ts` file, we keep the selectors organized by feature, matching the pattern established by `login.selectors.ts`.",
+  "input_tokens": 2028,
+  "output_tokens": 492,
+  "latency_ms": 9194,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:16:27.162Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

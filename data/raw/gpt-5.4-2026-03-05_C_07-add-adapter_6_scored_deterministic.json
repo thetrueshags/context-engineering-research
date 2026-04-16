@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "07-add-adapter",
+  "rep": 6,
+  "output": "Creating the new adapter file, following the existing adapter/driver pattern and keeping the change minimal.\n```ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```",
+  "input_tokens": 1440,
+  "output_tokens": 113,
+  "latency_ms": 2425,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:11:53.337Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 2,
+  "output": "Looking at this task: adding a selector for a notification badge. This is a single-file addition to the selectors layer — no need to load additional context files.\n\nThe description says it's a `span` inside a `div.header-nav` that shows unread count. The rules are clear: prefer `getByTestId` / `data-testid` over CSS selectors. A CSS descendant selector like `.header-nav span` is fragile — it will break if the markup changes.\n\nThe right approach is to request a `data-testid` on the element itself. Since I can only work with what exists, I'll define the selector using a `data-testid` attribute (the standard pattern in this codebase), and note the assumption clearly.\n\n**src/selectors/notification.selectors.ts**\n\n```typescript\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThis follows the exact same pattern as `login.selectors.ts` and respects the selector rules:\n\n- ✅ Lives in `src/selectors/` as a dedicated file\n- ✅ Uses a `data-testid` attribute, not a CSS structural selector\n- ✅ No page interactions — pure locator definition\n\n**Why not `.header-nav span`?**\n\nThe instructions explicitly say *prefer `getByTestId` over CSS selectors* and *do not use complex CSS selectors or chained pseudo-selectors*. A structural selector like `.header-nav span` would:\n\n1. Break if a second `span` is added inside `.header-nav`\n2. Break if the element is moved or the class renamed\n3. Violate the project's stated selector rules\n\n**What needs to happen on the application side:**\n\nThe `span` element in the HTML needs `data-testid=\"notification-badge\"` added to it:\n\n```html\n<!-- Before -->\n<div class=\"header-nav\">\n  <span>3</span>\n</div>\n\n<!-- After -->\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nIf you are unable to modify the application markup and must work with the existing DOM, flag that constraint — it's an architectural decision (selector strategy trade-off) that warrants a `/decide` discussion rather than silently using a brittle CSS selector.",
+  "input_tokens": 2262,
+  "output_tokens": 547,
+  "latency_ms": 12948,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:42:27.140Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Agent defined selector as `'[data-testid=\"notification-badge\"]'` and explicitly rejected `.header-nav span` as fragile and rule-violating."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in `src/selectors/notification.selectors.ts`, no inline `page.locator(` usage."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 358
+  },
+  "judgeModel": "claude-opus"
+}

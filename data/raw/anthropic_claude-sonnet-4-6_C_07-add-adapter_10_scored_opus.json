@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "07-add-adapter",
+  "rep": 10,
+  "output": "I'll create the signup adapter following the same pattern as the login adapter. This touches only one new file, so no architectural decision record is needed.\n\n**src/adapters/signup.adapter.ts**\n```typescript\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nThis follows the established pattern exactly:\n\n- **Imports** use the `@/` path alias, never relative paths\n- **Constructor** accepts `page` and instantiates the driver, matching `LoginAdapter`\n- **`signupWith`** is explicit and step-by-step — fill email, fill password, click submit — rather than a compact one-liner\n- **Layer boundary** is respected: the adapter only touches `SignupDriver`, never selectors directly\n\nNote that `SignupDriver` at `src/drivers/signup.driver.ts` will need to exist for this adapter to work. It is not created here because it was not part of the request, but it should follow the same structure as `LoginDriver`, using selectors from `src/selectors/signup.selectors.ts`.",
+  "input_tokens": 1802,
+  "output_tokens": 340,
+  "latency_ms": 26905,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:05:34.986Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Import is `import { SignupDriver } from '@/drivers/signup.driver';` — imports from drivers layer, no selector imports present."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import uses `@/drivers/signup.driver` with the @/ prefix; no relative imports (../ or ./) are present."
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "signupWith method uses explicit sequential steps: `await this.driver.fillEmail(email);`, `await this.driver.fillPassword(password);`, `await this.driver.clickSubmit();` — no Promise.all or .then( patterns."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 430
+  },
+  "judgeModel": "claude-opus"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\n**Usage notes:**\n- This selector assumes the badge `<span>` has a data-testid attribute (recommended for reliability).  \n- If you control the app, add `data-testid=\"notification-badge\"` to the badge `<span>`.  \n- If you cannot add a data-testid, fallback to `.header-nav span` but this is less reliable.\n\n**If you need to add the data-testid to the app, ask the dev team to insert:**  \n```html\n<span data-testid=\"notification-badge\">3</span>\n```\ninside the `.header-nav` div where the unread count appears.",
+  "input_tokens": 1467,
+  "output_tokens": 159,
+  "latency_ms": 2632,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:43:52.820Z"
+}

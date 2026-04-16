@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1761,
+  "output_tokens": 759,
+  "latency_ms": 10645,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:30:15.090Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports `test, expect` from `@/fixtures/base` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The fixture import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 387,
+    "output": 106
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

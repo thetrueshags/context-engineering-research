@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 4,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts with methods to fill email field and click submit, using signup selectors. Need to follow patterns: selectors should be defined in src/selectors/signup.selectors.ts (maybe already exists? Not shown, but we need to import). Since task includes \"Add signup page selectors\" as a task, but we can assume selectors exist or create them. Probably need to import signupSelectors.\n\nWe must adhere to import style: use @/ prefix, not relative. Use correct layering: drivers import selectors; no other imports. Provide class SignupDriver with constructor(page) and methods fillEmail, clickSubmit. Also maybe fillEmail? The request: methods to fill the email field and click the submit button. So fillEmail and clickSubmit. Possibly also fillPassword? No.\n\nImplement driver file. Also need to ensure selector file exists; we can create a simple file. But only asked to create driver. Might also need to add selector file? The task list includes \"Add signup page selectors\". Could be done in this change. But we can mention that selector file should be added.\n\nGiven context, we need to output the new driver file content and possibly the selector file content.\n\nWe must not delete code, only add. Provide code snippets.\n\nWe should ensure imports: import { signupSelectors } from '@/selectors/signup.selectors';\n\nDefine class SignupDriver.\n\nAlso ensure test imports base fixture etc. Not required.\n\nThus answer: Provide file contents.\n\nWe should also maybe update imports for selectors file if needed.\n\nThus final answer: Provide src/drivers/signup.driver.ts and src/selectors/signup.selectors.ts.\n\nWill output as code blocks with proper formatting.\n\nMake sure not to use relative imports.\n\nWill follow patterns: use getByTestId.\n\nAssume selector file:\n\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n\nWill include comment.\n\nNow produce answer.\n</think>\nBelow are the two new files you need to add.  \nBoth follow the **Selectors → Drivers** layer rule: the driver only imports the selector object and never touches any other layer.\n\n---\n\n## 1️⃣  Selector – `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the signup page.\n * These are pure locator definitions – no page actions here.\n */\nexport const signupSelectors = {\n  /**\n   * Email input field – uses a simple data‑testid attribute.\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n\n  /**\n   * Submit button for the signup form.\n   */\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n*Why a separate selector file?*  \nThe driver will import `signupSelectors` and use the locators with Playwright’s `page.locator()`. This keeps the driver free of hard‑coded CSS strings and respects the layered architecture.\n\n---\n\n## 2️⃣  Driver – `src/drivers/signup.driver.ts`\n\n```ts\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\n/**\n * Low‑level driver for the signup page.\n *\n * Responsibilities:\n *  - Locate the email field and type the address.\n *  - Click the submit button.\n *\n * No business logic – just raw Playwright actions.\n */\nexport class SignupDriver {\n  /**\n   * @param page Playwright Page instance – injected by the caller (e.g. an adapter or test).\n   */\n  constructor(private readonly page: any) {}\n\n  /**\n   * Fill the email input with the supplied address.\n   *\n   * @param email The email address to enter.\n   */\n  async fillEmail(email: string): Promise<void> {\n    await this.page\n      .locator(signupSelectors.emailInput)\n      .fill(email);\n  }\n\n  /**\n   * Click the signup form's submit button.\n   */\n  async clickSubmit(): Promise<void> {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n### How it fits into the architecture\n\n```\nSelectors  (src/selectors/signup.selectors.ts)\n   ↓  imports\nDrivers    (src/drivers/signup.driver.ts)   ←  ONLY imports selectors\n   ↓  uses drivers\nAdapters   (e.g. src/adapters/signup.adapter.ts – not shown)\n   ↓  uses adapters\nFlows      (e.g. src/flows/signup.flow.ts – not shown)\n   ↓  uses flows\nTests      (e.g. src/tests/signup.spec.ts – not shown)\n```\n\nThe driver **does not**:\n\n* Perform any assertions.  \n* Know anything about the UI beyond the locators.  \n* Import adapters, flows, or test utilities.\n\n---\n\n## ✅  What to do next (optional, but recommended)\n\n1. **Add the selector file** (as shown above) if it does not already exist.  \n2. **Create a corresponding adapter** that composes `SignupDriver` – e.g.:\n\n   ```ts\n   // src/adapters/signup.adapter.ts\n   import { SignupDriver } from '@/drivers/signup.driver';\n\n   export class SignupAdapter {\n     private driver: SignupDriver;\n\n     constructor(page: any) {\n       this.driver = new SignupDriver(page);\n     }\n\n     async signupAs(email: string) {\n       await this.driver.fillEmail(email);\n       await this.driver.clickSubmit();\n     }\n   }\n   ```\n\n3. **Write a flow or test** that uses the adapter or driver directly, following the same import rules (`@/fixtures/base` for tests, not `@playwright/test`).\n\nAll new code respects the project’s import conventions (`@/` prefix), the layered architecture, and the selector‑first rule. No existing files were modified or deleted, and the changes are limited to the two new files. 🎉",
+  "input_tokens": 1614,
+  "output_tokens": 1287,
+  "latency_ms": 9630,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:59:37.798Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "B",
+  "task_id": "03-add-import",
+  "rep": 1,
+  "output": "We need to fix import in login.spec.ts. The current code has a typo: test.descrbe (should be test.describe). Also need correct import of test and expect? It already imports from '@/fixtures/base', which is correct. Ensure import syntax correct. Also ensure test.describe is used. The question: \"The login.spec.ts file needs the correct test fixture import. Make sure it imports the test and expect functions properly for this project.\" So main fix: ensure import line is correct and maybe correct typo. The import already correct: import { test, expect } from '@/fixtures/base'; That's fine. But we should maybe add missing import? The spec also has typo test.descrbe. Should be test.describe. Also ensure test fixture import is correct. Provide corrected file content.\n\nWe must only modify login.spec.ts, not others. Provide updated code.\n\nWe should not delete code, just fix import and typo. The import is fine, but we could ensure it's exactly as needed. Provide final file.\n\nThus answer: show corrected login.spec.ts with proper import and test.describe.\n\nLet's output the corrected file.\n</think>\n**Fixed `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**What was changed**\n\n1. **Typo fix** – `test.descrbe` → `test.describe` (the test‑block header must be spelled correctly).  \n2. **Import unchanged** – the project requires the test fixture to be imported from `@/fixtures/base`. The original import was already correct, so it was left as‑is.  \n\nNow the test file imports the correct fixture and runs without syntax errors.",
+  "input_tokens": 1536,
+  "output_tokens": 438,
+  "latency_ms": 9482,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:10:04.599Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Uses `import { test, expect } from '@/fixtures/base';` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses the `@/` prefix: `from '@/fixtures/base'`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 707,
+    "output": 99
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "We need to add a selector for the notification badge element. It's a span inside a div with class \"header-nav\" that shows the unread count. Need to select reliably. According to rules, we must create a selector file (maybe notification.selectors.ts) and define a selector with data-testid attribute ideally. Use getByTestId over CSS selectors. So we should add a data-testid attribute to the element in the application? But we cannot modify the app code, only add selector. However we can define a selector using a reliable method: maybe using attribute like [data-testid=\"notification-badge\"] if exists. Since we cannot guarantee existing attribute, we can use a simple CSS selector but we must be careful. The instruction says \"Find a way to select it reliably.\" We can suggest adding a data-testid attribute in the app but we only need to add selector file. We can create a new file src/selectors/notification.selectors.ts with export const notificationSelectors = { unreadBadge: '[data-testid=\"notification-badge\"]' } or using a combination: .header-nav span[data-unread-count] maybe. But better to propose using data-testid. We can also note that we should ensure the app has data-testid. But as per task we only need to add selector. We'll add file and update imports accordingly maybe in a driver or adapter later. But task only says add selector for notification badge element. So we will create the selector file.\n\nWe must follow import pattern: import { notificationSelectors } from '@/selectors/notification.selectors';\n\nWe'll create the file with appropriate selector.\n\nAlso note that we need to keep architecture: Selectors layer only. We'll add new selector file.\n\nWe should also maybe update the root context? Not needed.\n\nWe'll produce diff: add src/selectors/notification.selectors.ts.\n\nAdd content:\n\nexport const notificationSelectors = {\n  unreadBadge: '[data-testid=\"notification-badge\"]',\n};\n\nOptionally add comment.\n\nMake sure we follow naming: maybe 'notificationBadge' or 'unreadCountBadge'.\n\nWe'll choose 'notificationBadge' with data-testid.\n\nOk.\n\nWe will output only the changes: new file and maybe mention usage.\n\nWe need to adhere to no extra changes. Provide patch.\n\nLet's produce final answer with description and code.\n</think>\n**Add a reliable selector for the notification badge**\n\nThe badge is a `<span>` inside the `<div class=\"header‑nav\">` that displays the unread count.  \nTo keep the selector reliable we will give the element a dedicated `data-testid` attribute in the application (or verify that it already exists) and then expose a simple selector in the *Selectors* layer.\n\n### 1️⃣ Create the selector file  \n\n**Path:** `src/selectors/notification.selectors.ts`\n\n```ts\n// src/selectors/notification.selectors.ts\n/**\n * Selectors for the header navigation area.\n *\n * The notification badge is a <span> that shows the unread count.\n * It is identified by a dedicated data‑test‑id attribute for stability.\n */\nexport const notificationSelectors = {\n  /** The badge that displays the unread count */\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n*Why this selector is reliable*  \n\n* **`data-testid`** – The recommended attribute for test automation because it does not depend on UI‑rendering details (class names, hierarchy, etc.).  \n* **Simple attribute selector** – No complex CSS or XPath, just a single attribute lookup, which Playwright can locate quickly and consistently.  \n* **Scoped to the badge** – The selector targets the exact `<span>` element, not any other elements that might share the same class.\n\n### 2️⃣ (Optional) Verify / add the `data-testid` in the app  \n\nIf the element does not yet have `data-testid=\"notification-badge\"`, add it to the markup, e.g.:\n\n```html\n<div class=\"header-nav\">\n  <!-- other nav items -->\n  <span data-testid=\"notification-badge\" class=\"unread-count\">3</span>\n</div>\n```\n\n> **Note:** Adding the attribute is a one‑time change in the application code and does **not** affect any test logic. It makes the selector stable across releases.\n\n### 3️⃣ Usage (example – not required for the current task)\n\nA driver that wants to interact with the badge can now import the selector:\n\n```ts\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nawait page.locator(notificationSelectors.notificationBadge).click();\n```\n\n---\n\n**Result:**  \nA new, reliable selector for the notification badge has been added to the *Selectors* layer, adhering to the project’s architectural rules (Selectors → Drivers → …) and import conventions (`@/` prefix, no relative imports). This selector can be reused by any driver, adapter, or flow that needs to read or interact with the unread count badge.",
+  "input_tokens": 1547,
+  "output_tokens": 1057,
+  "latency_ms": 20445,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:17:59.152Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Defines selector as \"[data-testid=\\\"notification-badge\\\"]\" and explicitly says to use a dedicated data-testid attribute."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Places selector in \"src/selectors/notification.selectors.ts\" and says \"Create the selector file\" under src/selectors/."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1312,
+    "output": 111
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

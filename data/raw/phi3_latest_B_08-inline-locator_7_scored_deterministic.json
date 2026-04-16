@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "To add the test case that checks if an error message is visible after a failed login attempt, you can extend `login.spec.ts` with another describe block and use Playwright's expectation methods to check for visibility of the error element:\n\n```javascript\n--- .agent/CONTEXT.md ---\n# Project Context\n... (existing content) ...\n\n## Selector Rules\n... (existing content) ...\nTo add a new test case, it is recommended that you first define an expectation to check for the error message's visibility after performing incorrect login actions:\n```javascript\n--- .agent/selectors/login.expectations.ts ---\nexport const errorMessage = '[data-testid=\"error\"]'; // Assuming there exists a data-testid attribute on your actual error element\n\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n// Import the expectation for checking visibility of an element after a failed login:\nimport { assertErrorVisibleAfterLoginFailure } from '@/selectors/login.expectations'; // Make sure to create this new file with your assertion logic in it\n\ntest('should display error message on invalid credentials', async () => {\n  test('should check for an error after a failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    \n    // Attempt to log in with incorrect credentials:\n    await expect(login.fillEmail('wrong@example.com')).toBeOk();\n    await expect(login.fillPassword('incorrectPass123')).toBeOk();\n    await login.clickSubmit().catch(() => {}); // Click submit without waiting for the form to process should trigger a failed submission and hence an error message, if present\n    \n    // Check that the error element is visible:\n    expect(page.locator(errorMessage)).toBeVisible();\n  });\n});\n```\nMake sure you create `LoginAdapter` with appropriate methods for simulating incorrect login attempts or handling errors accordingly within your test framework before using this snippet, as well as add and define the expectation in `@/selectors/login.expectations`.",
+  "input_tokens": 1945,
+  "output_tokens": 499,
+  "latency_ms": 1641,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:30:17.498Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

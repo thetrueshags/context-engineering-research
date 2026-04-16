@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 8,
+  "output": "We need to add a selector for the signup page's email input field. The data-testid attribute is \"signup-email\". Follow project architecture: selectors go in src/selectors/, likely a new file signup.selectors.ts. Also need to ensure imports follow patterns: drivers can use selectors. No need to change other files. Should we also add a driver for signup? Not requested; only add selector. Ensure naming conventions: maybe signupSelectors. Provide code.\n\nWe need to output the new file content? The instruction: \"Add a selector for the signup page's email input field. The data-testid attribute is \"signup-email\". Follow the project's architecture patterns.\"\n\nThus we should create src/selectors/signup.selectors.ts with export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' };\n\nWe also might need to import in signup driver later but not required now.\n\nWe must not delete code. Just add file.\n\nWe can present as patch? Provide new file content.\n\nWe need to ensure we follow import pattern: use @/selectors/... etc.\n\nThus answer: provide new file and mention adding.\n\nLet's produce final answer with description and file.\n</think>\n**What to do**\n\nCreate a new selector file for the signup page that defines the email‑input locator (using the `data-testid=\"signup-email\"` attribute) and follows the existing layered architecture.\n\n**Why this satisfies the requirements**\n\n* **Selectors layer** – the locator lives in `src/selectors/` and is exported as a plain object, exactly like the existing `loginSelectors`.  \n* **No direct page interaction** – the selector is a pure locator definition; it will be consumed later by a `SignupDriver` (or any other layer) without violating the Selector → Driver → Adapter ordering.  \n* **Naming convention** – the file is named `signup.selectors.ts` and the exported constant is `signupSelectors`, matching the pattern of `login.selectors.ts` and `loginSelectors`.  \n* **Import style** – the selector will be imported with the `@/` alias, never a relative path.\n\n---\n\n### New file: `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the Signup page.\n *\n * All selectors are defined here as simple data‑testid attributes.\n * Drivers will import this file to interact with the page.\n */\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   *\n   * data-testid=\"signup-email\"\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n\n  // Future selectors for the signup page can be added here.\n  // Example:\n  // passwordInput: '[data-testid=\"signup-password\"]',\n  // submitButton:   '[data-testid=\"signup-submit\"]',\n};\n```\n\n---\n\n### How it fits into the architecture\n\n* **Selectors** – The file lives in the *Selectors* layer and only exports a plain object.  \n* **Drivers (future)** – A `SignupDriver` (to be added later) will import `{ signupSelectors }` from `'@/selectors/signup.selectors'` and use it with `this.page.locator(signupSelectors.emailInput)`.  \n* **Adapters & Flows (future)** – They will depend on the driver, never on the selector directly, preserving the dependency direction.\n\nNo other files need to be changed for this task. The selector is now ready for consumption by the next layer (driver) when the signup page is implemented.",
+  "input_tokens": 1584,
+  "output_tokens": 756,
+  "latency_ms": 9481,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:50:52.265Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

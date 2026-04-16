@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "02-fix-typo",
+  "rep": 1,
+  "output": "```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1452,
+  "output_tokens": 101,
+  "latency_ms": 2950,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:05.982Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "pass signal found: \"describe\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

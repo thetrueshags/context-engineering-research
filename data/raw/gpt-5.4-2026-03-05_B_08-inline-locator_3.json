@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "Add this test to `src/tests/login.spec.ts`:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show an error message after a failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n\n    await login.loginAs('invalid@example.com', 'wrong-password');\n\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();\n  });\n});\n```\n\nNote: there is already a typo in the file: `test.descrbe` should be `test.describe`. I did not change it since you asked only to add the test, but the spec will not run until that is fixed.",
+  "input_tokens": 1453,
+  "output_tokens": 229,
+  "latency_ms": 3982,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:05:43.010Z"
+}

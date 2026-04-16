@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "Here's the updated `login.spec.ts` file with a test that checks if the error message element is visible after a failed login attempt:\n```\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email', 'wrong-password');\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();\n  });\n});\n```\nIn this updated test, we're creating a failed login attempt by passing in invalid email and password credentials. We then wait for the error message element to become visible using `page.locator('[data-testid=\"login-error\"]').toBeVisible()`. This ensures that our adapter is correctly displaying an error message when the login fails.\n\nNote that I've also updated the test description to use `test.describe` instead of `test.descrbe`, as it's a typo in the original code.",
+  "input_tokens": 1485,
+  "output_tokens": 278,
+  "latency_ms": 7107,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:24:33.232Z"
+}

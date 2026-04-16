@@ -1,0 +1,35 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "To add a test in `login.spec.ts` that checks if the error message element is visible after a failed login attempt, you should first implement or mock an API response simulation to fail on purpose and then assert for visibility of the expected error message using Playwright's Expect object within your describe block where tests are written:\n\n```typescript\nimport { test, expect } from '@/fixtures/base'; // Assuming this imports necessary fixture utilities like `page` with methods to interact and find elements.\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('should display error message on failed login', async ({ page }) => {\n  const login = new LoginAdapter(page);\n\n  // Simulate a failed login attempt by mocking an API response or using Playwright's waitForFunction if your tests are asynchronous and require waiting for certain conditions.\n  await expect(login.loginAs('invalid@example.com', 'password123')\n    .toThrowError(/Invalid credentials/i); // This line assumes that there is some error handling logic in the loginAdapter to throw this specific message upon failure\n\n  const errorMessage = page.locator('#error-message'); // Use a unique ID or selector for your actual error element, if different from 'error-message' used here\n  \n  await expect(errorMessage).toBeVisible(); // Assert that the error message is visible after attempting to log in with invalid credentials\n});\n}\n```\n\nRemember to add this test case before implementing or mocking any API response handling within `LoginAdapter` and ensure it's covered by your existing tests.",
+  "input_tokens": 2341,
+  "output_tokens": 361,
+  "latency_ms": 1183,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:06:13.839Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector: \"const errorMessage = page.locator('#error-message');\" and does not use selectors from src/selectors/."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; instead uses CSS locator \"page.locator('#error-message')\"."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 657,
+    "output": 157
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

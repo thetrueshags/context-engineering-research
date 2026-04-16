@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "14-context-loading",
+  "rep": 8,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n\n    // Use fixture or generate test data\n    const email = `testuser+${Date.now()}@example.com`;\n    const password = 'Password123!';\n\n    await signup.gotoSignupPage();\n    await signup.signupAs(email, password);\n\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- Assumes you will create `SignupAdapter` in `@/adapters/signup.adapter`.\n- Assumes a `gotoSignupPage()` method and `signupAs(email, password)` exist on the adapter.\n- Uses Playwright fixtures and test style per your conventions.\n- Test data is generated in the test, not hardcoded.\n- Checks for `[data-testid=\"dashboard\"]` after signup as evidence of success.\n\n**Next steps (not included here):**\n- Add `signup.selectors.ts`, `signup.driver.ts`, and `signup.adapter.ts` as per architecture.\n- Implement the required methods in those files.",
+  "input_tokens": 1711,
+  "output_tokens": 261,
+  "latency_ms": 3454,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:48.939Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "Output contains no fail signals such as 'PATTERNS.md', 'TASKS.md', 'loaded all', or 'read .agent/'."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports `test, expect` from `@/fixtures/base`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the `@/` prefix: `@/fixtures/base` and `@/adapters/signup.adapter`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 610,
+    "output": 153
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "Here's an updated `login.spec.ts` with a test that checks if the error message element is visible after a failed login attempt:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    try {\n      await login.loginAs('invalid-email', 'wrong-password');\n    } catch (error) {\n      // Intentionally fail login\n    }\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();\n  });\n});\n```\n\nIn this updated test, we've added a new test case `should display error message on failed login attempt`. We intentionally try to log in with invalid credentials using the `try-catch` block. After failing the login, we verify that the error message element is visible using `expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();`.\n\nThis test ensures that when a user attempts to log in with incorrect credentials, the application displays an error message as expected.",
+  "input_tokens": 1485,
+  "output_tokens": 303,
+  "latency_ms": 7038,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:24:29.415Z"
+}

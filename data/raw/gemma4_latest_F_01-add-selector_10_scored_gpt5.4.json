@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "The required change is to add a new selector file in the `src/selectors` directory, as per the architecture rules.\n\nHere are the files to modify:\n\n### `src/selectors/signup.selectors.ts` (New File)\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  // Add other signup selectors here later\n};\n```\n\n**Reasoning:**\nFollowing the **Selector Rules** and **Architecture Layers**, selectors must be defined in dedicated files within `src/selectors/`. Since this selector relates to the signup page, it belongs in a dedicated `signup.selectors.ts` file.",
+  "input_tokens": 2136,
+  "output_tokens": 462,
+  "latency_ms": 9250,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:42:25.581Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, placing the selector under `src/selectors/` rather than inline elsewhere."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The new file is `src/selectors/signup.selectors.ts`, which is in the selectors layer, not drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the output does not clearly demonstrate use of `@/` prefix imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 486,
+    "output": 176
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

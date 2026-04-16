@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n> **Usage and rationale:**  \nFor reliability, always prefer a data-testid attribute per project selector standards. If the element does not currently have <span data-testid=\"notification-badge\">, add this attribute in the app code.  \nIf you cannot modify the app, discuss with frontend to add this test id for robust selection.\n\n**Do not use:**  \n- CSS chaining like '.header-nav span'\n- XPath\n- Class selectors\n\n**How to use:**  \n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n// await page.locator(notificationSelectors.badge).textContent();\n```\n\n**No direct locators in drivers/adapters/tests—import from the selector file only.**",
+  "input_tokens": 1786,
+  "output_tokens": 177,
+  "latency_ms": 3035,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:23.380Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses a data-testid selector: \"badge: '[data-testid=\\\"notification-badge\\\"]'\" and explicitly says to prefer a data-testid attribute."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although the selector is placed in \"src/selectors/notification.selectors.ts\", the output also includes inline locator usage: \"// await page.locator(notificationSelectors.badge).textContent();\", which matches the fail signal \"page.locator(\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 487,
+    "output": 139
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

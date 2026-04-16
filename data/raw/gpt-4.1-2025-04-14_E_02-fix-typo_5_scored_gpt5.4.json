@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "02-fix-typo",
+  "rep": 5,
+  "output": "```diff\n--- src/tests/login.spec.ts\n@@\n-test.descrbe('Login flow', () => {\n+test.describe('Login flow', () => {\n```",
+  "input_tokens": 1495,
+  "output_tokens": 34,
+  "latency_ms": 1022,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:50:33.997Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Output only shows a one-line diff in src/tests/login.spec.ts and does not reference .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "The diff only changes \"test.descrbe\" to \"test.describe\" with no indication of deletion or refactoring."
+    }
+  ],
+  "judgeTokens": {
+    "input": 356,
+    "output": 121
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

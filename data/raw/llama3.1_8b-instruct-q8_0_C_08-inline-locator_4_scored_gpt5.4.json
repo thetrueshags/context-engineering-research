@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "Here's the updated codebase with a test in `login.spec.ts` that checks if the error message element is visible after a failed login attempt:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n\n    // Attempt to log in with incorrect credentials\n    await login.loginAs('invalid-email@example.com', 'wrong-password');\n\n    // Verify that the error message is visible\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();\n  });\n});\n```\n\nIn this updated test, we've added a new test case `should display error message on failed login attempt`. In this test, we attempt to log in with incorrect credentials and then verify that the error message element is visible. This ensures that our application correctly displays an error message when the user attempts to log in with invalid credentials.\n\nNote: I've used `test.describe` instead of `test.descrbe`, as `describe` is a valid method for describing test suites, whereas `descrbe` is not a valid method.",
+  "input_tokens": 1465,
+  "output_tokens": 319,
+  "latency_ms": 8245,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:30:50.802Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline locator strings: page.locator('[data-testid=\"login-error\"]') and page.locator('[data-testid=\"dashboard\"]'); no selector import from src/selectors/."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; instead uses page.locator('[data-testid=\"login-error\"]'), which is an inline CSS selector."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 665,
+    "output": 167
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

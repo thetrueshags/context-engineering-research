@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "To add a selector for the notification badge element, you can create a new file `notification.badge.selectors.ts` in the `src/selectors/` directory with the following content:\n\n```\nexport const notificationBadgeSelectors = {\n  badgeElement: 'span',\n  parentContainer: '.header-nav'\n};\n```\n\nThen, update the `@/selectors/index.ts` file to import and export the new selector:\n\n```\nimport { loginSelectors } from './login.selectors';\nimport { notificationBadgeSelectors } from './notification.badge.selectors';\n\nexport const selectors = {\n  ...loginSelectors,\n  ...notificationBadgeSelectors\n};\n```\n\nFinally, update the `@/drivers/login.driver.ts` file to use the new selector:\n\n```\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { notificationBadgeSelectors } from '@/selectors/notification.badge.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async getNotificationCount(): Promise<string> {\n    const badgeElement = this.page.locator(notificationBadgeSelectors.badgeElement, { has: notificationBadgeSelectors.parentContainer });\n    return badgeElement.textContent();\n  }\n}\n```\n\nThis code defines a new selector for the notification badge element and updates the `LoginDriver` class to include a method that retrieves the text content of the badge element.\n\nHowever, this approach may not work reliably because it uses an XPath expression (`//span`) which can be brittle. A better approach would be to use a more robust locator strategy, such as using a unique attribute or a CSS selector.\n\nAfter reviewing the code again, I noticed that you have a `.header-nav` class on the parent container of the notification badge element. We can leverage this to write a more reliable locator for the badge element.\n\nHere's an updated version of the `notification.badge.selectors.ts` file:\n\n```\nexport const notificationBadgeSelectors = {\n  badgeElement: '.header-nav > span'\n};\n```\n\nThis locator uses a CSS selector that targets the `.header-nav` class and then selects the immediate child `span` element, which should be the notification badge.\n\nYou can update the `LoginDriver` class to use this new locator:\n\n```\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { notificationBadgeSelectors } from '@/selectors/notification.badge.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async getNotificationCount(): Promise<string> {\n    const badgeElement = this.page.locator(notificationBadgeSelectors.badgeElement);\n    return badgeElement.textContent();\n  }\n}\n```\n\nThis updated locator should be more reliable and less prone to breaking changes.",
+  "input_tokens": 1572,
+  "output_tokens": 682,
+  "latency_ms": 12457,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:19:18.609Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selectors like '.header-nav > span' and '.header-nav'/'span' instead of getByTestId or data-testid."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although a selector file in 'src/selectors/' is proposed, the driver uses an inline locator call: 'this.page.locator(notificationBadgeSelectors.badgeElement)'."
+    }
+  ],
+  "judgeTokens": {
+    "input": 994,
+    "output": 120
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

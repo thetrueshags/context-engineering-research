@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "07-add-adapter",
+  "rep": 8,
+  "output": "```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```",
+  "input_tokens": 1534,
+  "output_tokens": 93,
+  "latency_ms": 1135,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:40:33.088Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports `SignupDriver` from `@/drivers/signup.driver`, not from selectors."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import uses the `@/` prefix: `import { SignupDriver } from '@/drivers/signup.driver';`"
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The `signupWith` method uses explicit sequential awaits: `await this.driver.fillEmail(email);`, `await this.driver.fillPassword(password);`, `await this.driver.clickSubmit();`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 426,
+    "output": 163
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

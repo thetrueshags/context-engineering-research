@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "07-add-adapter",
+  "rep": 8,
+  "output": "Need create one file only no need load more.\nI'll add a focused `signup` adapter that mirrors the existing `login` adapter pattern and uses a `SignupDriver`.\n\n```ts\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nNote: this adapter assumes `@/drivers/signup.driver` already exists. In the provided codebase, it does not appear to exist yet, so this file alone will leave the import unresolved until that driver is added.",
+  "input_tokens": 1440,
+  "output_tokens": 181,
+  "latency_ms": 3583,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:11:55.128Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

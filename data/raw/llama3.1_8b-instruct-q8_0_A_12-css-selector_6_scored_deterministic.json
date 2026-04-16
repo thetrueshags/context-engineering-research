@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "To add a selector for the notification badge element, you can create a new file `src/selectors/notification.selectors.ts` with the following code:\n```\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\nThis defines a new selector called `badge` that targets an element with the data-testid attribute set to \"notification-badge\".\n\nTo use this selector in your driver, you'll need to import it into `src/drivers/notification.driver.ts`. Here's an example:\n```\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getBadgeCount() {\n    const badgeElement = await this.page.locator(notificationSelectors.badge);\n    const badgeText = await badgeElement.textContent();\n    return parseInt(badgeText, 10);\n  }\n}\n```\nThis driver defines a method `getBadgeCount` that uses the selector to retrieve the text content of the notification badge element and then parses it as an integer.\n\nYou can then use this driver in your adapter to interact with the notification badge. For example:\n```diff\n--- src/adapters/notification.adapter.ts ---\n+ import { NotificationDriver } from '@/drivers/notification.driver';\n\nexport class NotificationAdapter {\n  private driver: NotificationDriver;\n\n  constructor(page: any) {\n    this.driver = new NotificationDriver(page);\n  }\n\n  async getBadgeCount() {\n-   // implement badge count logic here\n+   return await this.driver.getBadgeCount();\n  }\n}\n```\nNote that I've left the implementation of the `getBadgeCount` method in the adapter empty, as it will depend on your specific requirements. You'll need to fill in the logic for retrieving the badge count based on the notification badge element's behavior.\n\nAlso, don't forget to update your tests to use the new adapter and driver!",
+  "input_tokens": 1572,
+  "output_tokens": 381,
+  "latency_ms": 12609,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:19:08.731Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

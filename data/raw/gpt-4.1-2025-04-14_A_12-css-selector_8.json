@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // Assumes the badge is a <span> inside a div.header-nav, and the badge displays the unread count.\n  // Prefer data-testid, but if not available, use structure:\n  badge: '.header-nav span[data-testid=\"notification-badge\"], .header-nav span.notification-badge, .header-nav span[aria-label=\"Unread notifications\"]',\n};\n```\n\n**How to use:**  \n- This selector tries, in order:  \n  1. `data-testid=\"notification-badge\"` (preferred if available — update markup to include it if possible)  \n  2. `.notification-badge` class on the span  \n  3. `aria-label=\"Unread notifications\"` for accessibility  \n- All are scoped to a `.header-nav` ancestor for reliability.\n\n**Placement:**  \nSave as `src/selectors/notification.selectors.ts` as per architectural rules.\n\nIf the application adds a `data-testid=\"notification-badge\"` to the span, you can simplify this selector to just that value for maximum reliability:\n\n```typescript\nbadge: '[data-testid=\"notification-badge\"]',\n```\n\nBut until then, the above multi-option selector is the most robust.",
+  "input_tokens": 1540,
+  "output_tokens": 259,
+  "latency_ms": 3596,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:10.770Z"
+}

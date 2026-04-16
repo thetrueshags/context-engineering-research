@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "Based on the provided codebase, I'll add a selector for the notification badge element and ensure it's selected reliably.\n\nFirstly, let's create a new file `src/selectors/notification.selectors.ts` to house our notification badge selectors:\n```typescript\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\nIn this example, we're assuming the notification badge has a `data-testid` attribute named \"notification-badge\". If your HTML structure is different, you may need to adjust the selector accordingly.\n\nNow, let's modify the `src/selectors/login.selectors.ts` file to import and use our new notification selectors:\n```typescript\nimport { loginSelectors } from './login.selectors';\nimport { notificationSelectors } from './notification.selectors';\n\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\nHowever, since we want to keep our selectors organized and focused on specific components, let's create a new file `src/selectors/notification.selectors.ts` for the notification selectors.\n\nTo use this selector in our test, we'll need to update the test to import the notification selectors:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors, notificationSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator(loginSelectors.submitButton)).toBeVisible();\n    await expect(page.locator(notificationSelectors.badge)).toHaveText('0'); // Assuming the badge shows the unread count\n  });\n});\n```\nIn this example, we're checking if the notification badge has the text \"0\" after a successful login. You may need to adjust the expected text based on your application's behavior.\n\nBy following these steps, you've added a reliable selector for the notification badge element and used it in your test to verify its visibility and content.",
+  "input_tokens": 1572,
+  "output_tokens": 490,
+  "latency_ms": 3502,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:18:52.953Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Defined selector as CSS string '[data-testid=\"notification-badge\"]' rather than using getByTestId; rule prefers getByTestId over CSS selectors."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it proposes src/selectors/notification.selectors.ts, it also uses an inline selector call in the test: page.locator(notificationSelectors.badge), and even duplicates selector definitions in login.selectors.ts."
+    }
+  ],
+  "judgeTokens": {
+    "input": 796,
+    "output": 131
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

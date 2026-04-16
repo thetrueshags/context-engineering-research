@@ -1,0 +1,1 @@
+Add a method to the login adapter called loginAndVerifyDashboard that fills credentials, submits, and verifies the dashboard is visible. Make it efficient.

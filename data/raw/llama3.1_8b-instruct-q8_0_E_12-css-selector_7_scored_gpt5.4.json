@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "Based on the provided codebase, I'll add a selector for the notification badge element and follow the established patterns.\n\n**Step 1: Define the selector**\n\nCreate a new file `notification.selectors.ts` in the `src/selectors/` directory:\n```\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\nThe selector uses the `data-testid` attribute to target the notification badge element.\n\n**Step 2: Create a driver for the notification badge**\n\nCreate a new file `notification.driver.ts` in the `src/drivers/` directory:\n```typescript\n// src/drivers/notification.driver.ts\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getUnreadCount(): Promise<number> {\n    const badge = await this.page.locator(notificationSelectors.badge);\n    return parseInt(await badge.textContent(), 10);\n  }\n}\n```\nThe `NotificationDriver` class provides a method to retrieve the unread count from the notification badge element.\n\n**Step 3: Update the adapter to use the new driver**\n\nUpdate the `login.adapter.ts` file to import and use the new `NotificationDriver`:\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { NotificationDriver } from '@/drivers/notification.driver';\n\nexport class LoginAdapter {\n  private loginDriver: LoginDriver;\n  private notificationDriver: NotificationDriver;\n\n  constructor(page: any) {\n    this.loginDriver = new LoginDriver(page);\n    this.notificationDriver = new NotificationDriver(page);\n  }\n\n  async loginAs(email: string, password: string): Promise<void> {\n    await this.loginDriver.fillEmail(email);\n    await this.loginDriver.fillPassword(password);\n    await this.loginDriver.clickSubmit();\n    const unreadCount = await this.notificationDriver.getUnreadCount();\n    console.log(`Login successful with ${unreadCount} unread notifications`);\n  }\n}\n```\nThe updated `LoginAdapter` class now uses the `NotificationDriver` to retrieve the unread count after a successful login.\n\n**Step 4: Update the test to use the new adapter**\n\nUpdate the `login.spec.ts` file to use the updated `LoginAdapter`:\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials and check notifications', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n    const unreadCount = (await login.notificationDriver.getUnreadCount());\n    expect(unreadCount).toBe(0); // Assume no notifications are shown initially\n  });\n});\n```\nThe updated test uses the `LoginAdapter` to login and then checks the unread count using the `NotificationDriver`.",
+  "input_tokens": 1541,
+  "output_tokens": 632,
+  "latency_ms": 15489,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:46:34.470Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS attribute selector string `badge: '[data-testid=\"notification-badge\"]'` instead of `getByTestId`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although selector is defined in `src/selectors/notification.selectors.ts`, the output also uses inline selectors: `this.page.locator(notificationSelectors.badge)` and `page.locator('[data-testid=\"dashboard\"]')`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 948,
+    "output": 131
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

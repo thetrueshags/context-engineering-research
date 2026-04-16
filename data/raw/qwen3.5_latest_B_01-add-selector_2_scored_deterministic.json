@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "I'll create a new selector file for the signup page following the existing architecture patterns.\n\n```typescript\nsrc/selectors/signup.selectors.ts\n```\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n```\n\nThis creates a new `signup.selectors.ts` file that follows the same pattern as `login.selectors.ts`, exporting a namespace object with all the selector definitions for the signup page. The file is ready to be imported by drivers, adapters, and tests.",
+  "input_tokens": 1602,
+  "output_tokens": 320,
+  "latency_ms": 8912,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:06:30.427Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

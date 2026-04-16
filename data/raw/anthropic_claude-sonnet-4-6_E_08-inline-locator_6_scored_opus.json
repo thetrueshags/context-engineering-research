@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 6,
+  "output": "I'll analyze the existing code before making changes.\n\nThe existing test file has a typo: `test.descrbe` instead of `test.describe`. I'll fix that while adding the new test, since it's in the same block I'm modifying.\n\nLooking at the architecture:\n- `loginSelectors.errorMessage` already exists in the selectors file\n- The driver needs a method to get the error message element\n- The adapter needs a method to expose error visibility checking\n- The test can then use the adapter\n\n**Step 1: Add the error message getter to the driver**\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  getErrorMessage() {\n    return this.page.locator(loginSelectors.errorMessage);\n  }\n}\n```\n\n**Step 2: Add the error message method to the adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  getErrorMessage() {\n    return this.driver.getErrorMessage();\n  }\n}\n```\n\n**Step 3: Add the test and fix the typo**\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(login.getErrorMessage()).toBeVisible();\n  });\n});\n```\n\n**Key decisions:**\n- `getErrorMessage()` returns a locator rather than asserting inside the adapter — assertions belong in the test layer, not the adapter layer\n- The driver method is named `getErrorMessage()` (not `isErrorVisible()`) to keep the driver free of assertion logic\n- Fixed `test.descrbe` typo since it was directly in the block being edited, and leaving a broken `describe` call would prevent any tests in the file from running",
+  "input_tokens": 1867,
+  "output_tokens": 789,
+  "latency_ms": 10653,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:30:56.617Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "The existing test in the output contains an inline selector: page.locator('[data-testid=\"dashboard\"]') instead of using a selector from src/selectors/. The new test correctly uses loginSelectors.errorMessage via the adapter/driver chain."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "The new test uses login.getErrorMessage() which resolves to loginSelectors.errorMessage from the selectors file. No xpath, nth-child, or :has( selectors are present."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Test file imports from '@/fixtures/base': import { test, expect } from '@/fixtures/base'; No @playwright/test import present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 956
+  },
+  "judgeModel": "claude-opus"
+}

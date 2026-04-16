@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "I'll add only the needed test in `src/tests/login.spec.ts`, keeping changes minimal.\n\nThere is also an existing typo in the file: `test.descrbe` should be `test.describe`, otherwise the spec won't run. Since that directly blocks adding the new test, it's necessary to fix as part of this change.\n\nUpdated `src/tests/login.spec.ts`:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nWhat changed:\n- Fixed `test.descrbe` → `test.describe`\n- Added `loginSelectors` import using the required `@/` alias\n- Added a failed-login test that asserts the error message element is visible\n\nIf you want, I can also make the existing dashboard assertion follow the selector-layer rule by moving that dashboard locator into a selector file.",
+  "input_tokens": 1702,
+  "output_tokens": 322,
+  "latency_ms": 4738,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:18:44.008Z"
+}

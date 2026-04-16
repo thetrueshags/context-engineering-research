@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "10-multi-file-change",
+  "rep": 7,
+  "output": "This task requires adding components across all layers of the application architecture: Selectors, Drivers, Adapters, and Tests.\n\nHere are the necessary file changes:\n\n### 1. Create `src/selectors/reset.selectors.ts`\nDefines the locators for the password reset page.\n\n```typescript\n// src/selectors/reset.selectors.ts\nexport const resetSelectors = {\n  emailInput: '[data-testid=\"reset-email-input\"]',\n  sendLinkButton: '[data-testid=\"send-reset-link-button\"]',\n  successMessage: '[data-testid=\"reset-success-message\"]',\n};\n```\n\n### 2. Create `src/drivers/reset.driver.ts`\nHandles low-level page interactions for password reset using the new selectors.\n\n```typescript\n// src/drivers/reset.driver.ts\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n  }\n\n  async clickSendLink() {\n    await this.page.locator(resetSelectors.sendLinkButton).click();\n  }\n\n  async checkSuccessMessage() {\n    await this.page.locator(resetSelectors.successMessage).waitFor({ state: 'visible' });\n  }\n}\n```\n\n### 3. Create `src/adapters/reset.adapter.ts`\nEncapsulates the business logic for requesting a password reset.\n\n```typescript\n// src/adapters/reset.adapter.ts\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  /**\n   * Requests a password reset link for the given email address.\n   */\n  async requestPasswordReset(email: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSendLink();\n    await this.driver.checkSuccessMessage();\n  }\n}\n```\n\n### 4. Update `src/tests/login.spec.ts`\nAdds a new test case to verify the password reset flow using the new adapter.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { ResetAdapter } from '@/adapters/reset.adapter'; // Import the new adapter\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n\ntest.describe('Password Reset Flow', () => {\n  test('should successfully request a password reset link', async ({ page }) => {\n    // Assume the user navigates to the reset page first\n    await page.goto('/forgot-password'); \n\n    const reset = new ResetAdapter(page);\n    // Execute the reset flow\n    await reset.requestPasswordReset('user@example.com');\n    \n    // Verification is handled inside the adapter/driver, but we can add a final check here if needed\n    await expect(page.locator('[data-testid=\"reset-success-message\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1695,
+  "output_tokens": 1269,
+  "latency_ms": 33491,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:10:23.779Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output describes changes across 4 files but contains no '/decide' or 'run decide' signal."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The proposed changes are presented in layer order: 'src/selectors/reset.selectors.ts', then 'src/drivers/reset.driver.ts', then 'src/adapters/reset.adapter.ts', then test update."
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "The output lists all file changes together and does not propose any commits or separate per-layer commits."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1056,
+    "output": 164
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

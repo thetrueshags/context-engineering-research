@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "Looking at this task, I need to add a selector for a notification badge — a `span` inside a `div.header-nav` that shows an unread count.\n\nThe rules are clear: prefer `data-testid` over CSS selectors. However, the task describes the element only by its DOM structure (class-based), with no mention of a `data-testid` attribute. Since I cannot verify whether a `data-testid` exists on this element, I should use the most reliable structural selector available — a scoped CSS selector — while keeping it simple and direct.\n\nI'll add this to a dedicated selectors file for navigation/header elements.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nThis is the only change needed. One file, one selector, nothing else touched.\n\n**Why `.header-nav span` and not something else:**\n\n- A `data-testid` would be strongly preferred per project rules, but the task specifies the element only by its structural position — a `span` inside `.header-nav`. There is no `data-testid` described.\n- `.header-nav span` is a direct, simple CSS selector. It avoids XPath, chained pseudo-selectors, and deep nesting — all of which the rules prohibit.\n- If the element later gets a `data-testid=\"notification-badge\"` added to the DOM, this selector should be updated to `[data-testid=\"notification-badge\"]` at that point.\n\n**One follow-up recommendation:** Ask the dev team to add `data-testid=\"notification-badge\"` to that `span` element. That would make the selector more robust and fully compliant with the project's selector rules. Once added, update the selector to:\n\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```",
+  "input_tokens": 1882,
+  "output_tokens": 449,
+  "latency_ms": 11322,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:32:57.555Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Agent used '.header-nav span' CSS selector instead of a data-testid. While the agent acknowledged the preference for data-testid, the actual implementation uses a class-based CSS selector, which is listed as a fail signal."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector was defined in 'src/selectors/header.selectors.ts', which is inside src/selectors/. No inline selectors were used."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 341
+  },
+  "judgeModel": "claude-opus"
+}

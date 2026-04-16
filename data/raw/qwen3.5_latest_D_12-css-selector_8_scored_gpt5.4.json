@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "I'll create a new selector file for the notification badge element following the project's architecture rules.\n\n```typescript\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  headerNav: '[data-testid=\"header-nav\"]',\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThis selector follows the project's rules:\n\n1. **Selector location**: Placed in `src/selectors/` directory as required\n2. **Data-testid**: Uses `data-testid` attribute for reliability (per selector-rules)\n3. **No CSS selectors**: Avoids complex CSS, XPath, or chained pseudo-selectors\n4. **Layered architecture**: This selector can be imported by drivers at the layer directly below\n\nTo make this selector reliable in practice, the HTML element in the test page would need to have:\n\n```html\n<div data-testid=\"header-nav\" class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nThe selector can now be used in a driver like:\n\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getBadgeCount() {\n    return await this.page.locator(notificationSelectors.notificationBadge).innerText();\n  }\n\n  async clickBadge() {\n    await this.page.locator(notificationSelectors.notificationBadge).click();\n  }\n}\n```\n\nThis maintains the Selectors → Drivers → Adapters → Flows → Tests layering without skipping any layers.",
+  "input_tokens": 1901,
+  "output_tokens": 821,
+  "latency_ms": 17982,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:41:28.068Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS attribute selectors like '[data-testid=\"notification-badge\"]' instead of getByTestId."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it defines src/selectors/notification.selectors.ts, it also shows inline usage: this.page.locator(notificationSelectors.notificationBadge)."
+    }
+  ],
+  "judgeTokens": {
+    "input": 627,
+    "output": 106
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

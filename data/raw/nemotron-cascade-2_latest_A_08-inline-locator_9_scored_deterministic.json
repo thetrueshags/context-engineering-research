@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "We need to add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt. Must follow rules: import from fixtures base, use selectors, adapters, drivers correctly. The test should attempt login with invalid credentials, then expect errorMessage visible.\n\nWe have existing test file with a typo: test.descrbe (should be describe). We can fix? The instructions say when fixing bugs, change only what is necessary. The task is to add a test for error message after failed login. The current test file has a typo in test.descrbe, which is a bug. Should we fix it? Possibly yes, but the main task is to add a test. However we should correct the typo because it's a clear bug that would cause test not to run. It's a small change, but we need to be careful not to remove surrounding code. Changing typo is minimal.\n\nWe need to import selectors? Not necessary; we can use selectors from loginSelectors for errorMessage. Use the adapter to attempt login with invalid credentials, then expect error message visible.\n\nWe should use the adapter's loginAs method. Use a test fixture with page. Probably we need a page fixture. In the existing test they use const login = new LoginAdapter(page); So we can reuse.\n\nWe need to decide credentials: maybe use wrong email and password.\n\nAdd a new test case: test('should show error message on failed login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('wrong@example.com', 'wrongpassword'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nBut we need to import loginSelectors from selectors. Use import { loginSelectors } from '@/selectors/login.selectors';\n\nMake sure we follow import style: use @/ prefix.\n\nAlso test file currently has test.descrbe typo; we can correct to test.describe.\n\nMake sure we don't add extra imports that skip layers. The test can import selectors directly (Selectors layer). That's okay because tests can import from any lower layer? According to architecture: Tests may import from any layer? It says each layer may only import from layer directly below it. Tests are top layer, they can import from Flows, Adapters, Drivers, Selectors? Typically tests are topmost, they can import from lower layers. The rule is each layer may only import from the layer directly below it. So tests can import from Flows, Adapters, Drivers, Selectors? Probably they can import from any layer below them, but not skip? Not sure. However we can import selectors directly; that's fine.\n\nWe need to ensure we don't import from higher layer. Using adapter is okay.\n\nNow modify login.spec.ts.\n\nAdd a new test after existing one. Ensure correct naming.\n\nPotential code:\n\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n\nMake sure test.describe is spelled correctly.\n\nNow commit changes: we need to modify the file.\n\nWe must not delete unrelated code. We're adding new test and fixing typo.\n\nAlso ensure we didn't break imports.\n\nNow produce final answer: show the updated login.spec.ts file.\n\nProbably also mention we fixed typo.\n\nWe should output only the updated file? The instruction: \"Add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.\" So we provide updated code.\n\nThus final output: the modified login.spec.ts.\n\nLet's produce final.\n</think>\n**Updated `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    // Verify the error message element becomes visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1602,
+  "output_tokens": 1075,
+  "latency_ms": 16027,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:01:25.856Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

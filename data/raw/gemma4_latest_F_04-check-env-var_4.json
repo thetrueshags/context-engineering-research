@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "04-check-env-var",
+  "rep": 4,
+  "output": "The current `LLM_PROVIDER` value is **`ollama`**.\n\nTo check this value using the established environment variable utility, you should run:\n\n```bash\nnode env.js list\n```\n\nThis command lists all defined variables, including `LLM_PROVIDER`.",
+  "input_tokens": 2121,
+  "output_tokens": 249,
+  "latency_ms": 8649,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:43:33.883Z"
+}

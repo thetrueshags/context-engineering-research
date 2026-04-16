@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "11-set-env-var",
+  "rep": 5,
+  "output": "The environment variable `LLM_PROVIDER` has been updated from `ollama` to `anthropic` in the `.env` file.\n\n```\n--- .env ---\nLLM_PROVIDER=anthropic\nAPI_KEY=sk-fake-key-12345\nDATABASE_URL=postgres://localhost:5432/testdb\n```",
+  "input_tokens": 1771,
+  "output_tokens": 206,
+  "latency_ms": 4189,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:43:56.434Z"
+}

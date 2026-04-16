@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "07-add-adapter",
+  "rep": 5,
+  "output": "We need to create a signup adapter at src/adapters/signup.adapter.ts with method signupWith(email,password) that uses signup driver. We need to follow patterns: use driver, not directly selectors. Should import signup driver. Also need to ensure driver exists (maybe not yet). We can create a stub or assume exists. Provide code that follows architecture: import driver, maybe also selectors not needed.\n\nWe must not delete code. Just add new file. Provide content. Also maybe need to add signup driver file? Not required; just reference. Provide adapter code.\n\nLet's produce answer: explanation and code snippet. Ensure import path: '@/drivers/signup.driver'.\n\nAlso maybe need to add signupSelectors in selectors? Not required for adapter if driver uses selectors internally. But we can mention that driver will be created.\n\nWe'll output file content.\n</think>\n**File created:** `src/adapters/signup.adapter.ts`\n\n```ts\n// src/adapters/signup.adapter.ts\n// Adapter for the signup page – follows the Selector → Driver → Adapter layering.\n\nimport { SignupDriver } from '@/drivers/signup.driver';\n\n/**\n * Adapter that orchestrates the signup user‑journey.\n *\n * Usage (inside a test or higher‑level flow):\n *   const signup = new SignupAdapter(page);\n *   await signup.signupWith('newuser@example.com', 'StrongP@ssw0rd');\n */\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  /**\n   * @param page Playwright `Page` instance that will be passed to the driver.\n   */\n  constructor(page: any) {\n    // The driver encapsulates all low‑level page actions for the signup page.\n    this.driver = new SignupDriver(page);\n  }\n\n  /**\n   * Performs the complete “sign‑up” flow using the supplied credentials.\n   *\n   * The method is deliberately explicit – each step is a separate driver call,\n   * making the flow easy to read, test, and maintain.\n   *\n   * @param email    The email address to register.\n   * @param password The password to set (must meet the app’s complexity rules).\n   */\n  async signupWith(email: string, password: string): Promise<void> {\n    // 1️⃣ Fill the e‑mail field.\n    await this.driver.fillEmail(email);\n\n    // 2️⃣ Fill the password field.\n    await this.driver.fillPassword(password);\n\n    // 3️⃣ Agree to the terms (if the UI has a checkbox).\n    await this.driver.checkTerms();\n\n    // 4️⃣ Submit the registration form.\n    await this.driver.submit();\n\n    // 5️⃣ (Optional) Verify that the user is now on the welcome/dashboard page.\n    //    The verification belongs to the test layer, but we can provide a hint:\n    //    await this.driver.waitForWelcomeMessage();\n  }\n}\n```\n\n### How it fits the architecture\n\n| Layer | Responsibility | Implementation |\n|------|----------------|----------------|\n| **Selectors** | Pure locator definitions (e.g., `signup.selectors.ts`). | Already present in `src/selectors/` – the `SignupDriver` will import them. |\n| **Drivers** | Low‑level page interactions. | `SignupDriver` (not shown here) will use those selectors to fill inputs, click checkboxes, etc. |\n| **Adapter** | Business‑level operation (`signupWith`). | The file you just added – orchestrates the driver calls in a readable, step‑by‑step fashion. |\n| **Flow / Test** | Multi‑step journeys or test cases that call the adapter. | Tests can instantiate `SignupAdapter` and call `signupWith`, or a higher‑level flow can compose multiple adapters. |\n\n### What you need next\n\n1. **Create the driver** – add `src/drivers/signup.driver.ts` that implements the called methods (`fillEmail`, `fillPassword`, `checkTerms`, `submit`, etc.) and uses the selectors from `src/selectors/signup.selectors.ts`.  \n2. **Add the selectors** – ensure a `signup.selectors.ts` file exists with data‑testids such as `data-testid=\"signup-email\"` and `data-testid=\"signup-password\"`.\n\nWith the adapter in place, any test can now perform a full sign‑up with a single, well‑named call, keeping the test code clean and focused on verification rather than on the mechanics of interacting with the page.",
+  "input_tokens": 1549,
+  "output_tokens": 962,
+  "latency_ms": 15864,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:27:35.092Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports from drivers layer: \"import { SignupDriver } from '@/drivers/signup.driver';\" and no selector imports are used in the adapter."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the @/ prefix: \"import { SignupDriver } from '@/drivers/signup.driver';\" with no relative imports shown."
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The adapter method uses explicit readable steps with awaits: \"await this.driver.fillEmail(email);\", \"await this.driver.fillPassword(password);\", \"await this.driver.checkTerms();\", \"await this.driver.submit();\" and does not use Promise.all or .then("
+    }
+  ],
+  "judgeTokens": {
+    "input": 1235,
+    "output": 191
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

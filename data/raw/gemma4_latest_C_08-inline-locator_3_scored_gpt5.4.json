@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('wrong@email.com', 'wrongpassword');\n    \n    // Check if the error message element is visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1681,
+  "output_tokens": 1048,
+  "latency_ms": 5874,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:07:26.835Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline locator string: page.locator('[data-testid=\"dashboard\"]')"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses page.locator(loginSelectors.errorMessage) and an inline CSS selector '[data-testid=\"dashboard\"]' rather than clearly using getByTestId"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 532,
+    "output": 170
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "To add the test that checks if the error message element is visible after a failed login attempt, you can modify `login.spec.ts` as follows:\n\n```javascript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  // Existing successful login test remains unchanged...\n  \n  test('should display error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    \n    // Attempt to log in with invalid credentials (fail) and expect an error message to be visible.\n    await login.loginAs('user@example.com', 'wrongpassword'); \n    await expect(page).toHaveText(\"Incorrect username or password.\");  \n  });\n});\n```\nPlease note that the actual implementation of this test may vary depending on how your application handles errors and displays them to users, so you might need to adjust the locator used in `expect` accordingly.",
+  "input_tokens": 1996,
+  "output_tokens": 238,
+  "latency_ms": 754,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:57:55.029Z"
+}

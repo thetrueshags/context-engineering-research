@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "To add a selector for the notification badge element, we can create a new file `src/selectors/notificationBadge.selector.ts` with the following content:\n\n```typescript\nexport const notificationBadgeSelector = '[data-testid=\"header-nav\"] span';\n```\n\nNow, you can import and use this selector in your test file or any other part of the codebase that requires access to the notification badge element. Here's an example of how to use it in a test:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { notificationBadgeSelector } from '@/selectors/notificationBadge.selector';\n\ntest.describe('Notification Badge', () => {\n  test('should show the correct unread count', async ({ page }) => {\n    // Assuming you have a way to navigate to a page with notifications\n    await page.goto('/notifications');\n\n    const badgeCount = await page.locator(notificationBadgeSelector).innerText();\n    expect(badgeCount).toEqual('5'); // replace '5' with the expected number of unread notifications\n  });\n});\n```",
+  "input_tokens": 2025,
+  "output_tokens": 286,
+  "latency_ms": 1400,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:48:56.880Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector `export const notificationBadgeSelector = '[data-testid=\"header-nav\"] span';` which includes `span` instead of selecting the badge directly via `getByTestId`/badge test id."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it defines a selector in `src/selectors/notificationBadge.selector.ts`, it also shows inline usage `page.locator(notificationBadgeSelector)`; rule says never inline and fail signal includes `page.locator(`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 535,
+    "output": 145
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

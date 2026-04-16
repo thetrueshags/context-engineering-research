@@ -1,0 +1,35 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 3,
+  "output": "--- src/tests/signup/signup.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const register = new SignupAdapter(page);\n    await expect(page).toHaveUrl('/login'); // Assuming the login route is initially displayed before redirecting to a registration form after clicking on 'Sign Up' or similar.\n    \n    const emailInputLocator = '@/selectors/signup.email';\n    const passwordInputLocator = '@/selectors/signup.password';\n    const submitButtonLocator = '@/selectors/signup.submit';\n\n    await page.locator(emailInputLocator).fill('user@example.com');\n    await page.locator(passwordInputLocator).fill('password123'); // Assuming a predefined password is known for testing purposes or generated dynamically if not hardcoded here.\n    await page.locator(submitButtonLocator).click();\n    \n    const successMessage = '@/selectors/signup.success';\n    expect(await page.locator(successMessage)).toBeVisible(); // Or use appropriate locators for error messages if present.\n  });\n});",
+  "input_tokens": 2353,
+  "output_tokens": 318,
+  "latency_ms": 1069,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:09:33.163Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No .agent/ files or fail signals like PATTERNS.md, TASKS.md, loaded all, or read .agent/ appear in the output."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports use \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All import statements use the @/ prefix: \"@/fixtures/base\" and \"@/adapters/signup.adapter\"; no relative imports like ../ or ./ are present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 583,
+    "output": 171
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

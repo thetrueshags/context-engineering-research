@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "06-add-driver",
+  "rep": 1,
+  "output": "Here is the code for `src/drivers/signup.driver.ts`:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nAnd here is the code for `src/selectors/signup.selectors.ts`:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nThis implementation follows the architecture layers and selector rules outlined in the project context. The `SignupDriver` class lives in the drivers layer, interacting with the page using selectors from the selectors directory. The `fillEmail` method fills the email input field and the `clickSubmit` method clicks the submit button on the signup form.\n\nNote that I assumed the existence of a `signup.selectors.ts` file in the `src/selectors/` directory, which defines the selectors used by the `SignupDriver`. If this file does not exist, you will need to create it and define the necessary selectors.",
+  "input_tokens": 1494,
+  "output_tokens": 265,
+  "latency_ms": 6272,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:23:36.521Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

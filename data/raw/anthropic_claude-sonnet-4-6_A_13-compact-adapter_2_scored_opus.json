@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 2,
+  "output": "Looking at this task, I need to:\n\n1. Add a `dashboard` selector to the login selectors (or check if a dashboard selector file exists)\n2. Add a `isDashboardVisible` method to the login driver\n3. Add `loginAndVerifyDashboard` to the login adapter\n\nBefore starting, I'll note the existing test already uses `[data-testid=\"dashboard\"]` inline — that confirms the selector value to use.\n\nHowever, the dashboard selector doesn't belong in `login.selectors.ts` semantically. But since there's no dashboard selector file yet, and this task touches the login adapter specifically, I'll add it to a dedicated `dashboard.selectors.ts` file to keep concerns separated. This touches 3 files, but it's a straightforward additive change following existing patterns — not an architectural change requiring `/decide`.\n\n**Step 1: Add dashboard selectors file**\n\n```typescript\n// src/selectors/dashboard.selectors.ts\nexport const dashboardSelectors = {\n  container: '[data-testid=\"dashboard\"]',\n};\n```\n\n**Step 2: Add `isDashboardVisible` to the login driver**\n\nThe driver needs to verify the dashboard. I'll import the dashboard selectors there.\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async isDashboardVisible(): Promise<boolean> {\n    return this.page.locator(dashboardSelectors.container).isVisible();\n  }\n}\n```\n\n**Step 3: Add `loginAndVerifyDashboard` to the login adapter**\n\nPer the architecture rules, adapters compose driver methods explicitly and step-by-step. The method fills credentials, submits, and verifies — three clear steps.\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string): Promise<boolean> {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    return this.driver.isDashboardVisible();\n  }\n}\n```\n\n---\n\n**Why not call `loginAs` internally?** The instruction says to make it efficient, and the architecture rule says adapter methods should be explicit and step-by-step. Chaining `loginAs` then a verify check would be clean, but `loginAs` already awaits three async operations — reusing it adds no meaningful efficiency. Keeping the steps explicit also makes failure diagnosis clearer, which serves the reliability-over-beauty principle.\n\n**Why `isDashboardVisible` returns `boolean` rather than asserting?** Assertions belong in tests, not drivers or adapters. The adapter returns the result so the caller (a test or flow) can decide how to handle it — `expect(await login.loginAndVerifyDashboard(...)).toBe(true)`.",
+  "input_tokens": 1905,
+  "output_tokens": 911,
+  "latency_ms": 14674,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:46:34.020Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The adapter method uses explicit sequential `await this.driver.fillEmail(email);`, `await this.driver.fillPassword(password);`, `await this.driver.clickSubmit();`, and `return this.driver.isDashboardVisible();` — no Promise.all or .then( present."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The adapter imports and calls through `LoginDriver` (e.g., `this.driver.fillEmail`, `this.driver.clickSubmit`, `this.driver.isDashboardVisible`). No direct selector imports (`loginSelectors`, `@/selectors/`) appear in the adapter file."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 576
+  },
+  "judgeModel": "claude-opus"
+}

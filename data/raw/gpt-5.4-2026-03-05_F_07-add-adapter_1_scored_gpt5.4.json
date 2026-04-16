@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "F",
+  "task_id": "07-add-adapter",
+  "rep": 1,
+  "output": "I’ll add only the requested adapter file, following the existing adapter pattern and using the signup driver via the layered architecture.\n\n```ts\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nNote: this assumes `@/drivers/signup.driver` already exists with `fillEmail`, `fillPassword`, and `clickSubmit` methods. If you want, I can add the missing signup driver and selectors too.",
+  "input_tokens": 1779,
+  "output_tokens": 170,
+  "latency_ms": 2884,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:29:59.698Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports from drivers layer: \"import { SignupDriver } from '@/drivers/signup.driver';\" and no selector imports are used."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import uses the @/ prefix: \"@/drivers/signup.driver\"; no relative imports like \"../\" or \"./\" appear."
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit sequential steps: \"await this.driver.fillEmail(email);\", \"await this.driver.fillPassword(password);\", \"await this.driver.clickSubmit();\" with no Promise.all or .then("
+    }
+  ],
+  "judgeTokens": {
+    "input": 494,
+    "output": 178
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

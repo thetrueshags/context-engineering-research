@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "The fixture import in `src/tests/login.spec.ts` is already correct for this project:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nThat said, there is a typo in the same file: `test.descrbe` should be `test.describe`.\n\nUpdated file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIf you want, I can also fix the inline locator for `dashboard` to follow the selector-layer rule.",
+  "input_tokens": 1500,
+  "output_tokens": 181,
+  "latency_ms": 3078,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:22:06.259Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

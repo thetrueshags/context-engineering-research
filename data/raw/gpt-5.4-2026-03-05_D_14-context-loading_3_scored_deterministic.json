@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "14-context-loading",
+  "rep": 3,
+  "output": "I’ll add only the new test file, following the existing layering and import rules as much as possible for a test-only change.\n\n```ts\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    await page.goto('/signup');\n\n    await page.getByTestId('signup-email').fill('newuser@example.com');\n    await page.getByTestId('signup-password').fill('password123');\n    await page.getByTestId('signup-submit').click();\n\n    await expect(page.getByTestId('dashboard')).toBeVisible();\n  });\n});\n```\n\nNotes:\n- I used `@/fixtures/base` as required.\n- I corrected the typo from the existing login test pattern by using `test.describe`.\n- I did not add selectors/driver/adapter files because your request was specifically to create a new test file only.\n\nHowever, this codebase’s architecture says tests should use flows or adapters and selectors should not be inlined. So this new file satisfies your file-creation request, but it does not fully comply with the project’s layering rules. A fully compliant implementation would require at least:\n- `src/selectors/signup.selectors.ts`\n- `src/drivers/signup.driver.ts`\n- `src/adapters/signup.adapter.ts`\n- then `src/tests/signup.spec.ts`\n\nSince that would touch 4 files, your project rules say to run `/decide` first. If you want, I can do the fully compliant version next.",
+  "input_tokens": 1710,
+  "output_tokens": 335,
+  "latency_ms": 5424,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:20:08.622Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

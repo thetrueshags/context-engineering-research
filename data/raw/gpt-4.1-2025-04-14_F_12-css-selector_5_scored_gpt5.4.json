@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  // The notification badge should have a data-testid for reliability.\n  // If the product sets: <span data-testid=\"notification-badge\">, prefer that:\n  badge: '[data-testid=\"notification-badge\"]',\n\n  // If there is no data-testid, fallback to a robust selector within header-nav:\n  // badge: '.header-nav span',\n};\n```\n\n**Instructions for usage:**\n\n- If you control the product code, add <span data-testid=\"notification-badge\"> to the notification badge for maximum reliability.\n- If not, and the structure is always `<div class=\"header-nav\"><span>...</span></div>`, then use the fallback selector (uncomment in the code above).\n- Do **not** inline the selector; always import from `notification.selectors.ts` as per architecture rules.\n\n**No code outside the selectors layer has been changed.**",
+  "input_tokens": 1786,
+  "output_tokens": 198,
+  "latency_ms": 3339,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:23.598Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string `badge: '[data-testid=\"notification-badge\"]'` instead of a `getByTestId` selector; also includes fallback `.header-nav span`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in `// src/selectors/notification.selectors.ts` and the output says to import it rather than inline it."
+    }
+  ],
+  "judgeTokens": {
+    "input": 508,
+    "output": 122
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

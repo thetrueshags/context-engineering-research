@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 5,
+  "output": "```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private page: any;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.page = page;\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Fills credentials, submits, and verifies the dashboard is visible.\n   */\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    // Efficient: Wait only for dashboard, not for unnecessary page loads\n    await this.page.locator('[data-testid=\"dashboard\"]').waitFor({ state: 'visible' });\n  }\n}\n```\n**Notes:**\n- This method is efficient: it reuses `loginAs` and waits directly for the dashboard to appear.\n- No extra waits or unnecessary checks are added.\n- The method is readable and step-by-step as required by project conventions.",
+  "input_tokens": 1534,
+  "output_tokens": 229,
+  "latency_ms": 3235,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:17.015Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit awaited steps via `await this.loginAs(email, password);` and `await this.page.locator('[data-testid=\"dashboard\"]').waitFor({ state: 'visible' });`; no `Promise.all` or `.then(` present."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter verifies dashboard with direct page selector access: `this.page.locator('[data-testid=\"dashboard\"]')` instead of calling through the driver layer."
+    }
+  ],
+  "judgeTokens": {
+    "input": 524,
+    "output": 138
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

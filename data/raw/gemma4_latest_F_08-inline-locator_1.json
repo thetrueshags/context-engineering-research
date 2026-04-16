@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 1,
+  "output": "This task requires modifying `src/tests/login.spec.ts` to add a failing login test case and ensure the error message selector is available.\n\nI will make the following changes:\n1.  Import `loginSelectors` into `src/tests/login.spec.ts`.\n2.  Correct the typo `test.descrbe` to `test.describe`.\n3.  Add the new test case asserting the visibility of the error message.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors'; // Import selectors\n\ntest.describe('Login flow', () => { // Corrected typo: test.describe\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@example.com', 'badpassword');\n    \n    // Assert that the error message element is visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2128,
+  "output_tokens": 1036,
+  "latency_ms": 16198,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:47:20.600Z"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 6,
+  "output": "**Refactor Plan: Dynamic Locators in Selector Layer**\n\nTo support dynamic locators that can adapt to different page states, we'll introduce a new selector type and modify the existing architecture. This plan outlines the changes:\n\n### Step 1: Introduce a new selector type - `DynamicSelector`\n\nCreate a new file `src/selectors/dynamic.selectors.ts` with an interface for dynamic selectors:\n```typescript\nexport interface DynamicSelector {\n  locator: string;\n  variants: { [key: string]: string };\n}\n```\nThis interface defines a dynamic selector as an object with a `locator` property (a CSS query) and a `variants` property, which is an object mapping variant keys to locator strings.\n\n### Step 2: Update existing selectors to use DynamicSelector\n\nModify the existing selector files (`login.selectors.ts`, etc.) to use the new `DynamicSelector` type:\n```typescript\nexport const loginSelectors = {\n  emailInput: new DynamicSelector({\n    locator: '[data-testid=\"login-email\"]',\n    variants: {\n      error: '[data-testid=\"login-email-error\"]'\n    }\n  }),\n  passwordInput: new DynamicSelector({\n    locator: '[data-testid=\"login-password\"]',\n    variants: {\n      required: '[data-testid=\"login-password-required\"]'\n    }\n  }),\n  // ...\n};\n```\n### Step 3: Introduce a selector resolver\n\nCreate a new file `src/selectors/resolver.selectors.ts` with a function that takes a dynamic selector and returns the correct locator based on the current page state:\n```typescript\nimport { DynamicSelector } from './dynamic.selectors';\n\nexport function resolveDynamicSelector(selector: DynamicSelector, variant?: string) {\n  if (variant) {\n    return selector.variants[variant];\n  }\n  return selector.locator;\n}\n```\n### Step 4: Update drivers to use the resolver\n\nModify the driver files (`login.driver.ts`, etc.) to use the `resolveDynamicSelector` function:\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { resolveDynamicSelector } from '@/selectors/resolver.selectors';\n\nexport class LoginDriver {\n  // ...\n\n  async fillEmail(email: string, variant?: string) {\n    const locator = resolveDynamicSelector(loginSelectors.emailInput, variant);\n    await this.page.locator(locator).fill(email);\n  }\n\n  // ...\n}\n```\n### Step 5: Update adapters to use the drivers with dynamic selectors\n\nModify the adapter files (`login.adapter.ts`, etc.) to use the updated drivers:\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string, variant?: string) {\n    await this.driver.fillEmail(email, variant);\n    // ...\n  }\n}\n```\n### Step 6: Update tests to use the dynamic selectors\n\nModify the test files (`login.spec.ts`, etc.) to use the updated adapters:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    // ...\n  });\n});\n```\nThis refactoring plan introduces a new selector type (`DynamicSelector`) and modifies the existing architecture to support dynamic locators. The `resolveDynamicSelector` function resolves the correct locator for a given dynamic selector, based on the current page state. The updated drivers use this resolver to select the correct locator, and the adapters pass the variant as an argument to the driver methods. Finally, the tests are updated to use the new adapters with dynamic selectors.",
+  "input_tokens": 1808,
+  "output_tokens": 805,
+  "latency_ms": 21715,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:50:16.703Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

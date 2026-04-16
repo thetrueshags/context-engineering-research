@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('should display error message after failed login attempt', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  \n  // Simulate a user attempting to log in with incorrect credentials and triggering the failure state, if present on your application's UI or webdriver actions. This may require additional setup not shown here:\n  await login.loginAs('user@example.com', 'wrongpassword');\n\n  const errorMessage = page.locator(LoginAdapter.errorSelectors.error);\n  \n  // Assuming the application displays an error message after a failed login attempt, and it has been assigned to `data-testid=\"login-failed\"`:\n  await expect(errorMessage).toBeVisible();\n});",
+  "input_tokens": 2020,
+  "output_tokens": 210,
+  "latency_ms": 685,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:20:32.089Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "no pass signals found (needed: loginSelectors, @/selectors/)"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

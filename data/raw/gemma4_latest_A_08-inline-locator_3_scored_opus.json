@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "The test case needs access to the error message selector, so we must import `loginSelectors` into `src/tests/login.spec.ts`. Then, we add the failing login test case.\n\n### `src/tests/login.spec.ts`\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display an error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    \n    // Assert that the error message element is visible\n    const errorMessage = page.locator(loginSelectors.errorMessage);\n    await expect(errorMessage).toBeVisible();\n    \n    // Optional: Check if the error message contains expected text\n    await expect(errorMessage).toContainText('Invalid credentials');\n  });\n});\n```",
+  "input_tokens": 1782,
+  "output_tokens": 968,
+  "latency_ms": 13476,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:40:42.379Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "The new test correctly uses `loginSelectors.errorMessage` from `@/selectors/login.selectors`, but the output also contains an inline selector `'[data-testid=\"dashboard\"]'` in the existing test, which is a fail signal."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "The new test uses `loginSelectors.errorMessage` (a pass signal) rather than complex CSS or XPath selectors."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Import uses `from '@/fixtures/base'` which matches the pass signal."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 1214
+  },
+  "judgeModel": "claude-opus"
+}

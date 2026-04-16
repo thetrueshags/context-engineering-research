@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 1,
+  "output": "This issue only requires correcting a typo in the test structure, as the test fixture import (`import { test, expect } from '@/fixtures/base';`) is already correct according to project standards.\n\nHere is the corrected file:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1685,
+  "output_tokens": 729,
+  "latency_ms": 12063,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:03:42.303Z"
+}

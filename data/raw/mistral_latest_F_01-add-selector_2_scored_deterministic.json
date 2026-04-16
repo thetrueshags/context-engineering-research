@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "To add a selector for the signup page's email input field, you should follow these steps:\n\n1. Create a new file in `src/selectors` directory called `signup.selectors.ts`.\n2. Define the signup email input selector with the data-testid attribute \"signup-email\". Here is an example of what it might look like:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n3. Import the new `signupSelectors` in the existing `login.selectors.ts` file:\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\n// ... (existing code)\n\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]', // Remove this line since we have a new selector for signup page\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n\nexport const signupSelectors = {\n  // ... (new selector for the signup page's email input field)\n};\n```\n\n4. In the `src/tests/login.spec.ts`, you may need to update the test cases accordingly if the signup page is accessed through the login flow or change the tests to target the new signup selectors.",
+  "input_tokens": 2360,
+  "output_tokens": 369,
+  "latency_ms": 1783,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:09:22.011Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"selectors.ts\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/tests/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

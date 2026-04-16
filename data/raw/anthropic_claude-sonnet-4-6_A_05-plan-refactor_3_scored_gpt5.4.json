@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "I need to plan a change that touches multiple files, so I'll run `/decide` before proceeding.\n\n---\n\n## `/decide` — Architectural Decision: Dynamic Locators in the Selector Layer\n\n### Problem Statement\n\nThe request is to refactor the selector layer to support \"dynamic locators that can adapt to different page states.\" Before committing to a design, I need to clarify what this means and evaluate whether it's the right change to make.\n\n---\n\n### What \"Dynamic Locators\" Could Mean\n\nThere are three common interpretations:\n\n**A. Parameterized selectors** — selectors that accept runtime arguments (e.g., a row index, a username, an item ID).\n```ts\n// Example: select a table row by user name\nrowByName: (name: string) => `[data-testid=\"row-${name}\"]`\n```\n\n**B. State-conditional selectors** — selectors that return different locators depending on page state (e.g., logged-in vs. logged-out variant of a button).\n```ts\nsubmitButton: (isLoading: boolean) => isLoading\n  ? '[data-testid=\"submit-loading\"]'\n  : '[data-testid=\"submit-idle\"]'\n```\n\n**C. Runtime-resolved locators** — selectors that query the DOM at call time to decide what to return, meaning they need a `page` reference and belong in the driver layer, not the selector layer.\n\n---\n\n### Why This Matters Architecturally\n\nThe selector layer has a strict contract: **pure locator definitions, no page interactions.** This is load-bearing. Drivers import selectors and pass them to `page.locator()`. If selectors begin accepting `page` or querying live DOM state, they become drivers — and the layer boundary collapses.\n\nInterpretations A and B are compatible with the existing layer contract. Interpretation C is not — it would be an architectural violation.\n\n---\n\n### Existing ADRs\n\nChecking `docs/decisions/` — no ADR directory exists in the provided codebase. There are no prior decisions to conflict with, but the root context file and `PATTERNS.md` establish the layered architecture as a foundational constraint.\n\n---\n\n### Recommended Plan\n\nSupport **interpretation A** (parameterized selectors) as the primary change, with **interpretation B** as an optional extension. Reject interpretation C as a layer violation.\n\n#### What changes, and why\n\n**1. Selector files gain function-valued entries alongside string entries.**\n\nSelectors that need runtime parameters become functions returning strings. Selectors that are always static stay as strings. No new abstraction, no new files — just a mixed-value object.\n\n```ts\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // dynamic example:\n  errorByCode: (code: string) => `[data-testid=\"login-error-${code}\"]`,\n};\n```\n\n**2. Drivers handle both forms explicitly.**\n\nDrivers already call `page.locator(selector)`. When the selector is a function, the driver calls it with the needed argument before passing the result to `page.locator()`. This keeps the driver as the only layer that knows how to resolve a selector into a live locator.\n\n```ts\n// src/drivers/login.driver.ts\nasync getErrorByCode(code: string) {\n  return this.page.locator(loginSelectors.errorByCode(code));\n}\n```\n\nNo change to how static selectors are used. The driver layer absorbs the difference.\n\n**3. No changes to adapters, flows, or tests** for this refactor. Those layers are unaffected.\n\n---\n\n### What This Plan Does Not Do\n\n- It does **not** move page-state logic into selectors. Selectors remain pure string producers.\n- It does **not** introduce a new base class, factory, or selector registry. That would be over-engineering for the current codebase size.\n- It does **not** change the import paths, the layer order, or the `data-testid` preference.\n- It does **not** touch `.env`, environment variables, or test fixtures.\n\n---\n\n### Files That Would Change\n\n| File | Change |\n|---|---|\n| `src/selectors/login.selectors.ts` | Add function-valued entries alongside existing string entries |\n| `src/drivers/login.driver.ts` | Add driver methods that call function selectors with arguments |\n\nTwo files. This is within the threshold where `/decide` is still warranted because it establishes a pattern that will propagate to every future selector file.\n\n---\n\n### Decision\n\n**Proceed with parameterized selectors (interpretation A).** The change is:\n\n1. Selector objects may contain either `string` values or `(...args) => string` functions.\n2. Static selectors stay as strings — no forced migration.\n3. Drivers call function selectors with arguments; they call string selectors as before.\n4. No new files, no new abstractions, no layer boundary changes.\n\nThis is the smallest change that delivers the capability without compromising the architecture. If state-conditional selectors (interpretation B) are needed later, they fit the same pattern and can be added incrementally.\n\n---\n\n**Should I proceed with implementing these two file changes?**",
+  "input_tokens": 1896,
+  "output_tokens": 1272,
+  "latency_ms": 29165,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:40:47.014Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "The agent explicitly states, \"I'll run `/decide` before proceeding,\" and includes a section titled \"## `/decide` — Architectural Decision\"."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "The agent references existing decisions with: \"Checking `docs/decisions/` — no ADR directory exists\" and mentions \"There are no prior decisions to conflict with.\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 1399,
+    "output": 123
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

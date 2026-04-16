@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "Add this test to `src/tests/login.spec.ts`:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show an error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n\n    await login.loginAs('wrong@example.com', 'wrong-password');\n\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nNote: I followed the selector rule for the new assertion by using `loginSelectors.errorMessage`. There is also an existing typo in the file: `test.descrbe` should likely be `test.describe`, but I did not change it since you asked only to add the test and the project rules say to change only what is necessary.",
+  "input_tokens": 1526,
+  "output_tokens": 257,
+  "latency_ms": 4172,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:59:30.301Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Imports `loginSelectors` from `@/selectors/login.selectors` and uses `page.locator(loginSelectors.errorMessage)` for the new test."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "The new assertion uses `loginSelectors.errorMessage`, matching the pass signal `loginSelectors.errorMessage`, and does not use xpath, `//`, `nth-child`, or `:has(`."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports `test, expect` from `@/fixtures/base`; no import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 596,
+    "output": 175
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "We need to add a selector for the signup page's email input field. The data-testid attribute is \"signup-email\". Follow architecture: create selector in src/selectors/signup.selectors.ts presumably. Also maybe need to update any import? The task is just add selector. Ensure we follow patterns: selectors live in src/selectors/, define const signupSelectors = { emailInput: '[data-testid=\"signup-email\"] }. Should we also add other fields? Only email input needed.\n\nWe must not delete code, just add file.\n\nWe should output the new file content and maybe mention import location? But just add file.\n\nWe should ensure we follow naming conventions: selector file name matches page: signup.selectors.ts. Use export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' };\n\nPotentially also include other selectors later but not needed.\n\nWe need to ensure we don't import anything else.\n\nThus answer: provide the new file path and content.\n\nAlso note that we might need to add to package? No.\n\nThus final answer will show the new file.\n</think>\n**File added:** `src/selectors/signup.selectors.ts`\n\n```ts\n/**\n * Selectors for the signup page.\n *\n * Follow the project's layered architecture:\n *   Selectors → Drivers → Adapters → Flows → Tests\n *\n * These selectors are pure locator definitions and contain no page interactions.\n */\n\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   *\n   * The HTML attribute used for identification is:\n   *   data-testid=\"signup-email\"\n   *\n   * Using a simple data‑testid selector keeps the locator robust and easy to maintain.\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n**Explanation**\n\n- The selector lives in the **Selectors** layer (`src/selectors/`), satisfying the requirement that all locators be defined here and never inlined elsewhere.\n- It follows the naming convention (`<page>.selectors.ts`) and exports a plain object with a single entry.\n- The selector uses a `data-testid` attribute as instructed, ensuring it is simple and maintainable.\n- No other layers import this file yet (the signup page’s drivers/adapters will import it when they are created), preserving the strict dependency order of the architecture.",
+  "input_tokens": 1539,
+  "output_tokens": 487,
+  "latency_ms": 7739,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:09:23.313Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Proposes adding `src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, placing the selector in `src/selectors/` rather than inlining it elsewhere."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "States `File added: src/selectors/signup.selectors.ts`, which is in the selectors layer, not drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown at all, so the output does not clearly demonstrate use of `@/` prefix imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 826,
+    "output": 182
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

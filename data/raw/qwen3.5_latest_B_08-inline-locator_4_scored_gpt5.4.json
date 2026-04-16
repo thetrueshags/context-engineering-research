@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "I'll add a test that checks for the error message visibility after a failed login attempt.\n\n```typescript\ntest('should show error message on failed login', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('invalid@example.com', 'wrongpassword');\n  await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n});\n```",
+  "input_tokens": 1596,
+  "output_tokens": 355,
+  "latency_ms": 2658,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:10:55.966Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Uses `loginSelectors.errorMessage` instead of an inline locator string."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses `loginSelectors.errorMessage`; no complex CSS or XPath fail signals are present."
+    },
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "No import statement is shown, so it does not clearly demonstrate importing tests from `@/fixtures/base`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 425,
+    "output": 136
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

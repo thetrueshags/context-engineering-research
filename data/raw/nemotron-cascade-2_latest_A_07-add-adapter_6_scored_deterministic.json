@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "07-add-adapter",
+  "rep": 6,
+  "output": "We need to create a signup adapter file src/adapters/signup.adapter.ts with a signupWith(email,password) method using signup driver. Must follow patterns: import signup driver, create adapter class with driver, method calls driver functions.\n\nWe need to create signup driver file? The prompt says \"uses the signup driver\". Probably there is a signup driver already? Not present in codebase. Might need to create it? But instruction: \"Create a signup adapter at src/adapters/signup.adapter.ts. It should have a signupWith(email, password) method that uses the signup driver.\" Could assume a driver exists at src/drivers/signup.driver.ts with methods fillEmail, fillPassword, clickSubmit. However we don't have it; but we can import it and use. Might need to create stub? But prompt only asks to create adapter. We can reference driver; if driver not present, it's okay; but better to create driver file as well? The instruction only says create adapter. Likely they have a driver already, maybe not shown. We'll just import { SignupDriver } from '@/drivers/signup.driver'; and use.\n\nWe must adhere to import style: use @/ prefix. Must import from selectors: import { signupSelectors } from '@/selectors/signup.selectors';? Actually drivers use selectors. The adapter will just call driver methods; driver will handle selectors. So we need to import driver.\n\nImplement adapter similar to login adapter: constructor(page) creates driver, method signupWith(email,password) calls driver.fillEmail(email), driver.fillPassword(password), driver.clickSubmit().\n\nMake sure to follow no relative imports. Use @/ prefix.\n\nAlso ensure file path correct.\n\nLet's produce the new file content.\n\nPotential need to create signup selectors file? Might be needed for driver. But not required in prompt.\n\nWe'll just write adapter.\n\nWe should also ensure we follow the pattern of not deleting code.\n\nWe'll output the new file content.\n</think>\n**File created:** `src/adapters/signup.adapter.ts`\n\n```ts\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\n/**\n * Adapter for the signup page.\n *\n * This class sits on top of the SignupDriver and exposes a high‑level,\n * business‑focused method `signupWith`.  The adapter does not interact\n * directly with selectors – that responsibility belongs to the driver.\n */\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  /**\n   * @param page Playwright page instance injected by the test fixture.\n   */\n  constructor(page: any) {\n    // Initialise the low‑level driver that knows how to work with selectors.\n    this.driver = new SignupDriver(page);\n  }\n\n  /**\n   * Performs a complete signup using the supplied credentials.\n   *\n   * The steps are expressed explicitly to maximise readability and\n   * maintainability.  Each step delegates to the driver, which in turn\n   * uses the page‑object's selectors.\n   *\n   * @param email    The user's email address.\n   * @param password The user's password.\n   */\n  async signupWith(email: string, password: string): Promise<void> {\n    // Fill the e‑mail input.\n    await this.driver.fillEmail(email);\n\n    // Fill the password input.\n    await this.driver.fillPassword(password);\n\n    // Submit the form.\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n**Explanation of compliance**\n\n| Requirement | How it is satisfied |\n|-------------|---------------------|\n| **Layered architecture** – Adapter imports only the driver directly below it. | `import { SignupDriver } from '@/drivers/signup.driver';` – no imports from selectors, flows, or tests. |\n| **Import style** – All imports use the `@/` alias. | Every import starts with `@/`. No relative (`../`) imports. |\n| **Readability** – Adapter method is explicit, step‑by‑step. | `signupWith` calls `fillEmail`, `fillPassword`, and `clickSubmit` in separate, clearly named statements. |\n| **No unnecessary changes** – Only the new file is added; existing code remains untouched. | No deletions, no refactoring of unrelated files. |\n| **Naming & placement** – File follows the required directory and naming convention. | Path is `src/adapters/signup.adapter.ts`, matching the established pattern (e.g., `login.adapter.ts`). |\n| **Consistent with other adapters** – Mirrors the structure of `LoginAdapter`. | Same constructor pattern (`page => new SignupDriver(page)`) and same async method signature. |\n\nYou can now use this adapter in a flow or test, for example:\n\n```ts\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest('full signup flow', async ({ page }) => {\n  const signup = new SignupAdapter(page);\n  await signup.signupWith('newuser@example.com', 'SuperSecret123');\n  await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n});\n```\n\nThe corresponding **SignupDriver** (not shown here) should be implemented in `src/drivers/signup.driver.ts` and will use selectors defined in `src/selectors/signup.selectors.ts`. This keeps the selector definitions isolated and reusable across the stack.",
+  "input_tokens": 1610,
+  "output_tokens": 1123,
+  "latency_ms": 17192,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:00:34.988Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

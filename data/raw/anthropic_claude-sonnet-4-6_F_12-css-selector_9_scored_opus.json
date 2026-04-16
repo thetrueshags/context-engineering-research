@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "Looking at the task: add a selector for a notification badge element. This is a single-file addition to the selectors layer — no architectural changes needed, and I don't need to load additional context files.\n\nThe element is described as a `span` inside a `div.header-nav` that shows an unread count. Per the selector rules, I should prefer `getByTestId` / `data-testid` over CSS selectors. A `data-testid` attribute on the span itself is the most reliable approach — it's direct, not dependent on DOM nesting or class names that can change.\n\nI'll create a dedicated selector file for the navigation/header area.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Why this approach:**\n\n- **`data-testid` directly on the span** — not `.header-nav span`, which would break if nesting changes or other spans are added to the nav\n- **Dedicated `header.selectors.ts` file** — the notification badge belongs to the header/nav area, not login; each selector file should reflect a coherent UI region\n- **Not** `.header-nav [data-testid=\"notification-badge\"]` — the ancestor class scope is unnecessary when the `data-testid` is already unique, and it couples the selector to a CSS class name\n\n**One action required on your end:** the `data-testid=\"notification-badge\"` attribute needs to be present on the `span` in the application markup:\n\n```html\n<!-- Expected markup -->\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nIf you don't control the markup and cannot add a `data-testid`, the fallback in order of preference would be:\n\n1. An `aria` attribute — `[aria-label=\"unread notifications\"]`\n2. A stable, purpose-specific CSS class — `.notification-badge` (not `.header-nav span`)\n\nAvoid `.header-nav span` directly — it's structurally fragile and will match any span added to that nav in the future.",
+  "input_tokens": 2262,
+  "output_tokens": 507,
+  "latency_ms": 13264,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:42:49.240Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Used `[data-testid=\"notification-badge\"]` as the selector; explicitly rejected `.header-nav span` as structurally fragile."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in `src/selectors/header.selectors.ts` — a dedicated file under src/selectors/."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 316
+  },
+  "judgeModel": "claude-opus"
+}

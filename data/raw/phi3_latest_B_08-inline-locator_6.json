@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 6,
+  "output": "--- src/selectors/errorMessageSelectors.ts ---\nexport const errorMessageSelectors = {\n  'loginError': '#login_error', // Update this to match the actual ID or class of your login error message element if different from \"login-error\"\n};\n\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n// Import the new selectors for error messages at the top of your file if not already present\nimport { loginErrorSelectors } from '@/selectors/errorMessageSelectors';\n\ntest('should display an error message on failed login', async () => {\n  test('display a specific error after incorrect credentials are entered', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    \n    // Simulate entering invalid credentials and triggering the submit action to fail the login attempt\n    await login.loginAs('wrongUser@example.com', 'password123'); \n    \n    expect(await page.$('#login_error')).toBeVisible(); // Assuming your error message has an ID or class named \"loginError\" for demonstration purposes\n    \n    // Optionally, you can also check the text of the error to ensure it's informative and expected. Replace 'Your login failed.' with the actual expected error text if different from this example:\n    expect(await page.$('#login_error').getText()).toContain('Your login failed.');\n  });\n});\n```",
+  "input_tokens": 1945,
+  "output_tokens": 350,
+  "latency_ms": 1141,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:30:15.856Z"
+}

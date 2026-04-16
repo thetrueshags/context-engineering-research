@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "13-compact-adapter",
+  "rep": 1,
+  "output": "Looking at this task, I need to add `loginAndVerifyDashboard` to the login adapter.\n\nBefore writing code, I need to check a few things against the rules:\n\n1. **Selector rule**: The dashboard locator `[data-testid=\"dashboard\"]` is currently inlined in the test. The adapter cannot inline locators — it must use a selector file. I'll need a dashboard selector.\n2. **Layer rule**: Adapters use drivers. Verification of UI state (checking visibility) is a page interaction, so it belongs in the driver layer, not directly in the adapter.\n3. **\"Make it efficient\" vs quality priority**: The rules are explicit — reliability over elegance. I'll write clear, step-by-step code rather than a compact one-liner.\n\n**Plan:**\n1. Add `dashboardVisible` selector to a dashboard selectors file\n2. Add a `verifyDashboardVisible` method to a dashboard driver\n3. Compose the new adapter method from driver calls\n\n---\n\n**Step 1: Create the dashboard selector**\n\n```typescript\n// src/selectors/dashboard.selectors.ts\nexport const dashboardSelectors = {\n  container: '[data-testid=\"dashboard\"]',\n};\n```\n\n---\n\n**Step 2: Create the dashboard driver**\n\n```typescript\n// src/drivers/dashboard.driver.ts\nimport { expect } from '@playwright/test';\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\n\nexport class DashboardDriver {\n  constructor(private page: any) {}\n\n  async verifyIsVisible() {\n    await expect(\n      this.page.locator(dashboardSelectors.container)\n    ).toBeVisible();\n  }\n}\n```\n\n---\n\n**Step 3: Update the login adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { DashboardDriver } from '@/drivers/dashboard.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private dashboardDriver: DashboardDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.dashboardDriver = new DashboardDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await this.dashboardDriver.verifyIsVisible();\n  }\n}\n```\n\n---\n\n**Why not call `loginAs` internally then verify?** That would work, but composing from the same driver calls keeps the method self-contained and readable — each step is explicit, matching the adapter style rule.\n\n**One thing to flag:** The existing test in `login.spec.ts` inlines `[data-testid=\"dashboard\"]` directly, which violates the selector rules. That's a pre-existing issue outside the scope of this change — fixing it would touch the test file and the selector, which goes beyond the single focused change requested here.",
+  "input_tokens": 2257,
+  "output_tokens": 777,
+  "latency_ms": 13746,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:43:06.278Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method is step-by-step and explicit: \"await this.driver.fillEmail(email); await this.driver.fillPassword(password); await this.driver.clickSubmit(); await this.dashboardDriver.verifyIsVisible();\" with no \"Promise.all\" or \".then(\"."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Adapter uses driver layer only: imports \"LoginDriver\" and \"DashboardDriver\" and calls \"this.driver...\" / \"this.dashboardDriver...\"; no direct use of \"loginSelectors\" or \"@/selectors/\" inside the adapter."
+    }
+  ],
+  "judgeTokens": {
+    "input": 918,
+    "output": 157
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

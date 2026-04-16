@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // Selects the notification badge span inside the header navigation\n  // Prefer data-testid, but fallback to a robust selector if not available\n  badge: '.header-nav span[data-testid=\"notification-badge\"], .header-nav span.notification-badge, .header-nav span',\n};\n```\n\n**Notes:**\n- This selector first attempts to match a `span` with `data-testid=\"notification-badge\"` within `.header-nav` (best practice).  \n- If that doesn't exist, it tries `.header-nav span.notification-badge` (in case there's a class for the badge).\n- As a last fallback, it will match any `span` inside `.header-nav`.\n- Once you can, add `data-testid=\"notification-badge\"` to the badge in the app for maximum reliability.  \n- Place this file at `src/selectors/notification.selectors.ts`.",
+  "input_tokens": 1540,
+  "output_tokens": 196,
+  "latency_ms": 3210,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:09.658Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

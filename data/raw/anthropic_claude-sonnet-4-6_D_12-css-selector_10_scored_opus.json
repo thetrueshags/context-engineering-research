@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "Looking at the task, I need to add a selector for a notification badge — a `span` inside a `div.header-nav` that shows the unread count.\n\nThe instructions say to prefer `getByTestId` over CSS selectors, but since the element is described only by its structural position (class-based, no `data-testid` mentioned), I'll use the most reliable simple CSS selector available. A direct child `span` inside `.header-nav` is ambiguous if there are multiple spans, so I'll scope it clearly. I'll create a dedicated selector file for navigation/header elements rather than stuffing it into login selectors.\n\n**src/selectors/header.selectors.ts**\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\nWait — the rules say prefer `getByTestId` and not to use complex CSS. The element description doesn't mention a `data-testid` exists. I should add one as the selector value (assuming the app will have it), and note the fallback. But selectors are just strings used by drivers — I should define what's reliable.\n\nGiven the constraint that no `data-testid` is confirmed on this element, the most reliable simple selector is the scoped CSS one. I'll define it clearly and keep it minimal.\n\n```typescript\n// src/selectors/header.selectors.ts\n\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\nThis uses a `data-testid` on the `span` itself (the right approach per the rules) scoped inside `.header-nav` as a safety anchor. If the app doesn't yet have that `data-testid`, the fallback would be `.header-nav span` — but that's fragile.\n\nHere's what I'll actually write:\n\n**`src/selectors/header.selectors.ts`**\n```typescript\nexport const headerSelectors = {\n  // Span inside .header-nav that displays the unread notification count.\n  // Relies on data-testid for reliability; scoped to .header-nav as a guard\n  // in case other notification-badge elements exist outside the nav.\n  notificationBadge: '.header-nav [data-testid=\"notification-badge\"]',\n};\n```\n\nThis is the single file change needed. It:\n- Lives in the correct `src/selectors/` layer\n- Uses `data-testid` as the primary hook (per selector rules)\n- Scopes to `.header-nav` to disambiguate if the same `data-testid` appears elsewhere\n- Avoids complex chained pseudo-selectors or XPath\n- Does not touch any other file — the task is only to add the selector definition",
+  "input_tokens": 2115,
+  "output_tokens": 651,
+  "latency_ms": 14936,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:23:38.544Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Final selector is '.header-nav [data-testid=\"notification-badge\"]' — combines .header-nav CSS scoping with data-testid attribute selector instead of using getByTestId. The .header-nav prefix is a fail signal, and the agent did not use getByTestId as the rule requires."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in 'src/selectors/header.selectors.ts', matching the required src/selectors/ location. No inline selectors (e.g., page.locator()) appear in the output."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 628
+  },
+  "judgeModel": "claude-opus"
+}

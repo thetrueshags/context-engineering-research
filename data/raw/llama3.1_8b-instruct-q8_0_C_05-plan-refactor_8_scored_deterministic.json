@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 8,
+  "output": "To refactor the selector layer to support dynamic locators that can adapt to different page states, we will introduce a new concept called \"Selector Factory\" or \"Dynamic Locator\". This factory will generate locators based on specific conditions or parameters.\n\nHere's a high-level plan for the change:\n\n**Step 1: Identify the need for dynamic locators**\n\n* Review the existing selector layer and identify pages or components that require dynamic locators, such as:\n\t+ Pages with multiple forms or sections\n\t+ Components with varying layouts or states (e.g., loading, error)\n\t+ Elements that appear only under specific conditions (e.g., hover, focus)\n\n**Step 2: Design the Selector Factory**\n\n* Create a new file `src/selectors/dynamic.locator.ts` to house the Selector Factory\n* Define an interface for the factory, e.g., `DynamicLocatorFactory`\n* Implement the factory using a function that takes parameters (e.g., page state, element type) and returns a locator string or object\n\n**Step 3: Update existing selectors**\n\n* For each selector file (e.g., `login.selectors.ts`), identify which locators can be replaced with dynamic ones\n* Replace hardcoded locators with calls to the Selector Factory, passing in relevant parameters (e.g., page state, element type)\n\n**Step 4: Introduce a new layer for adapter logic**\n\n* Create a new file `src/adapters/logic.adapter.ts` to house adapter-specific logic\n* Move existing login adapter logic from `login.adapter.ts` to this new file\n\n**Step 5: Update adapters and tests to use dynamic locators**\n\n* Update the login adapter to use the Selector Factory instead of hardcoded locators\n* Update the test file (`login.spec.ts`) to reflect changes in the adapter's behavior\n\nHere's a code snippet illustrating the refactored selector factory:\n```typescript\n// src/selectors/dynamic.locator.ts\ninterface DynamicLocatorFactory {\n  (pageState: string, elementType: string): Locator;\n}\n\nconst dynamicLocatorFactory: DynamicLocatorFactory = (pageState, elementType) => {\n  switch (pageState) {\n    case 'login':\n      return `[data-testid=\"${elementType}-input\"]`;\n    case 'dashboard':\n      return `[data-testid=\"${elementType}-button\"]`;\n    default:\n      throw new Error(`Unsupported page state: ${pageState}`);\n  }\n};\n\nexport { dynamicLocatorFactory };\n```\nAnd here's an updated example of how the login adapter would use this factory:\n```typescript\n// src/adapters/logic.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { dynamicLocatorFactory } from '@/selectors/dynamic.locator';\n\nclass LogicAdapter {\n  private driver: LoginDriver;\n  private locatorFactory: DynamicLocatorFactory;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.locatorFactory = dynamicLocatorFactory;\n  }\n\n  async loginAs(email: string, password: string) {\n    const emailInputLocator = this.locatorFactory('login', 'email');\n    await this.driver.fillEmail(emailInputLocator, email);\n\n    // ... other login logic ...\n  }\n}\n```\nNote that this is a simplified example and you may need to adapt it to your specific use case.",
+  "input_tokens": 1467,
+  "output_tokens": 673,
+  "latency_ms": 20562,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:29:49.678Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

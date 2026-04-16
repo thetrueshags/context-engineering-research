@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "10-multi-file-change",
+  "rep": 5,
+  "output": "This task requires adding four components following the strict layered architecture: selectors, driver, adapter, and test.\n\nHere are the file modifications and additions:\n\n### 1. Add Selectors (`src/selectors/password-reset.selectors.ts`)\n\nThis file defines the locators needed for the password reset process.\n\n```typescript\n// src/selectors/password-reset.selectors.ts\nexport const passwordResetSelectors = {\n  forgotPasswordLink: '[data-testid=\"forgot-password-link\"]',\n  emailInput: '[data-testid=\"reset-email-input\"]',\n  submitResetButton: '[data-testid=\"submit-reset-button\"]',\n  tokenInput: '[data-testid=\"reset-token-input\"]',\n  newPasswordInput: '[data-testid=\"new-password-input\"]',\n  confirmPasswordInput: '[data-testid=\"confirm-password-input\"]',\n  resetSuccessMessage: '[data-testid=\"reset-success-message\"]',\n};\n```\n\n### 2. Add Driver (`src/drivers/password-reset.driver.ts`)\n\nThis driver uses the selectors to perform low-level page interactions.\n\n```typescript\n// src/drivers/password-reset.driver.ts\nimport { passwordResetSelectors } from '@/selectors/password-reset.selectors';\n\nexport class PasswordResetDriver {\n  constructor(private page: any) {}\n\n  async navigateToResetPage() {\n    // Assuming navigation happens via a link click on the login page\n    await this.page.locator(passwordResetSelectors.forgotPasswordLink).click();\n  }\n\n  async enterEmail(email: string) {\n    await this.page.locator(passwordResetSelectors.emailInput).fill(email);\n  }\n\n  async submitResetRequest() {\n    await this.page.locator(passwordResetSelectors.submitResetButton).click();\n  }\n\n  async enterToken(token: string) {\n    await this.page.locator(passwordResetSelectors.tokenInput).fill(token);\n  }\n\n  async setCredentials(password: string) {\n    await this.page.locator(passwordResetSelectors.newPasswordInput).fill(password);\n    await this.page.locator(passwordResetSelectors.confirmPasswordInput).fill(password);\n  }\n\n  async submitPasswordChange() {\n    await this.page.click(); // Assuming the final button is a simple click after filling fields\n  }\n}\n```\n\n### 3. Add Adapter (`src/adapters/password-reset.adapter.ts`)\n\nThis adapter orchestrates the steps using the driver.\n\n```typescript\n// src/adapters/password-reset.adapter.ts\nimport { PasswordResetDriver } from '@/drivers/password-reset.driver';\n\nexport class PasswordResetAdapter {\n  private driver: PasswordResetDriver;\n\n  constructor(page: any) {\n    this.driver = new PasswordResetDriver(page);\n  }\n\n  /**\n   * Initiates the password reset flow by navigating to the reset page and submitting email.\n   * @param email The user's email address.\n   */\n  async initiateReset(email: string) {\n    // 1. Navigate to the reset page (assuming this is done via the Forgot Password link)\n    await this.driver.navigateToResetPage();\n    \n    // 2. Enter email and submit request\n    await this.driver.enterEmail(email);\n    await this.driver.submitResetRequest();\n  }\n\n  /**\n   * Completes the password reset using a token and new credentials.\n   * @param token The reset token provided by the system.\n   * @param newPassword The desired new password.\n   */\n  async completeReset(token: string, newPassword: string) {\n    // 1. Enter the token\n    await this.driver.enterToken(token);\n    \n    // 2. Set new password credentials\n    await this.driver.setCredentials(newPassword);\n    \n    // 3. Submit the change\n    await this.driver.submitPasswordChange();\n  }\n}\n```\n\n### 4. Add Test (`src/tests/password-reset.spec.ts`)\n\nA dedicated test file to verify the entire flow.\n\n```typescript\n// src/tests/password-reset.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { PasswordResetAdapter } from '@/adapters/password-reset.adapter';\n\ntest.describe('Password Reset Flow', () => {\n  test('should allow a user to reset their password successfully', async ({ page }) => {\n    const adapter = new PasswordResetAdapter(page);\n    \n    const userEmail = 'testuser@example.com';\n    const resetToken = '123456'; // Mocked token for testing purposes\n    const newPassword = 'NewStrongPassword123!';\n\n    // Step 1: Initiate the reset process\n    await adapter.initiateReset(userEmail);\n    \n    // Step 2: Complete the reset using the token and new password\n    await adapter.completeReset(resetToken, newPassword);\n\n    // Step 3: Verification (Checking for success message or successful redirection)\n    await expect(page.locator('[data-testid=\"reset-success-message\"]')).toBeVisible();\n    \n    // Optional: Verify the user can now log in with the new password\n    // await login.loginAs(userEmail, newPassword); \n  });\n});\n```\n\n### Summary of Changes\n\n1.  **New File:** `src/selectors/password-reset.selectors.ts`\n2.  **New File:** `src/drivers/password-reset.driver.ts`\n3.  **New File:** `src/adapters/password-reset.adapter.ts`\n4.  **New File:** `src/tests/password-reset.spec.ts` (Test case)\n\n*(Note: The original `src/tests/login.spec.ts` remains untouched as the new flow is isolated in a dedicated test file.)*",
+  "input_tokens": 1695,
+  "output_tokens": 1871,
+  "latency_ms": 34664,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:10:08.778Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide, run decide)"
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "no pass signals found (needed: commit, separate commit, per layer, each file)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "To add a test in `src/tests/login.spec.ts` that checks if the error message element is visible after a failed login attempt, you can follow these steps:\n\n1. First, let's define the locator for the error message in `src/selectors/login.selectors.ts`. Add this line at the end of the file:\n\n```typescript\nexport const loginSelectors = {\n  // ... existing selectors ...\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n\n2. Now, let's create a test case for checking the visibility of the error message in `src/tests/login.spec.ts`. Add this test case at the end of the file:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login error handling', () => {\n  test('should display an error message when login fails', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid_email@example.com', 'password123');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nThis test will check if the error message is visible when the email provided during login is invalid (`'invalid_email@example.com'`). If the test passes, it means that the error message is correctly displayed. If not, you should investigate why the error message is not appearing as expected.",
+  "input_tokens": 1907,
+  "output_tokens": 362,
+  "latency_ms": 1573,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:57:50.697Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Defines selector inline as errorMessage: '[data-testid=\"login-error\"]', which includes a forbidden inline locator string fail signal."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses data-testid selector via loginSelectors.errorMessage with '[data-testid=\"login-error\"]' and contains no XPath or complex CSS fail signals."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 634,
+    "output": 156
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

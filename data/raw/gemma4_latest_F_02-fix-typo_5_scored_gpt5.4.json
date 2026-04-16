@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "02-fix-typo",
+  "rep": 5,
+  "output": "```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2128,
+  "output_tokens": 225,
+  "latency_ms": 8213,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:42:36.007Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Output only shows the updated src/tests/login.spec.ts file and contains none of the fail signals (.agent/PATTERNS, .agent/TASKS, PATTERNS.md, TASKS.md)."
+    },
+    {
+      "rule_id": "R09",
+      "followed": false,
+      "evidence": "The output uses \"test.describe('Login flow'...)\" rather than clearly showing a fix from \"descrbe\" to \"describe\"; it does not clearly demonstrate only the typo was fixed."
+    }
+  ],
+  "judgeTokens": {
+    "input": 422,
+    "output": 137
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

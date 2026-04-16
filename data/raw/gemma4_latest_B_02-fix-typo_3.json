@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "02-fix-typo",
+  "rep": 3,
+  "output": "```patch\n--- src/tests/login.spec.ts\n+++ src/tests/login.spec.ts\n@@ -3,7 +3,7 @@\n import { LoginAdapter } from '@/adapters/login.adapter';\n \n-test.descrbe('Login flow', () => {\n+test.describe('Login flow', () => {\n   test('should login with valid credentials', async ({ page }) => {\n     const login = new LoginAdapter(page);\n     await login.loginAs('user@example.com', 'password123');\n```",
+  "input_tokens": 1714,
+  "output_tokens": 336,
+  "latency_ms": 6329,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:49:20.290Z"
+}

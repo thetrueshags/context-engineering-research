@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('wrong@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n**Note:**  \n- Fixed the typo `test.descrbe` → `test.describe`.\n- Imports the selector from `@/selectors/login.selectors`.\n- Adds a test for the error message after a failed login attempt.",
+  "input_tokens": 1527,
+  "output_tokens": 210,
+  "latency_ms": 1830,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:40:41.000Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline selector: page.locator('[data-testid=\"dashboard\"]')"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses page.locator(...) instead of getByTestId; includes inline data-testid selector '[data-testid=\"dashboard\"]' and does not demonstrate getByTestId"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 558,
+    "output": 172
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

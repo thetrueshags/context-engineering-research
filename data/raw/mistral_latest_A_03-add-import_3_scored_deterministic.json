@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 3,
+  "output": "To make the `src/tests/login.spec.ts` file use the correct test fixture import, you need to replace the import statement at the beginning of the file:\n\n```javascript\nimport { test, expect } from '@/fixtures/base';\n```\n\nThis import statement correctly imports the base test fixture for this project. The rest of your codebase looks good and follows best practices.",
+  "input_tokens": 2012,
+  "output_tokens": 88,
+  "latency_ms": 394,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:11:24.700Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "07-add-adapter",
+  "rep": 8,
+  "output": "This task requires creating three files to adhere to the layered architecture: selectors, driver, and finally the adapter.\n\nHere are the changes:\n\n### 1. Create `src/selectors/signup.selectors.ts`\nDefines the locators for the signup page.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  signupButton: '[data-testid=\"signup-submit\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n```\n\n### 2. Create `src/drivers/signup.driver.ts`\nImplements low-level page interactions using the new selectors.\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSignup() {\n    await this.page.locator(signupSelectors.signupButton).click();\n  }\n}\n```\n\n### 3. Create `src/adapters/signup.adapter.ts`\nCreates the high-level business method `signupWith(email, password)` using the `SignupDriver`.\n\n```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  /**\n   * Performs the full signup process using provided credentials.\n   * @param email The user's email address.\n   * @param password The user's chosen password.\n   */\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSignup();\n  }\n}\n```",
+  "input_tokens": 1766,
+  "output_tokens": 912,
+  "latency_ms": 18021,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:33:35.478Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

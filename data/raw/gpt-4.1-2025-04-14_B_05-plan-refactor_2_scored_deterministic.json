@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "Here’s a plan to refactor the selector layer to support dynamic locators that adapt to different page states.\n\n---\n\n## 1. Problem\n\nCurrently, selectors are static strings in plain objects. This does not allow:\n- Locators that depend on runtime variables (e.g., selecting an item by name)\n- Locators that change based on page state or parameters\n\n## 2. Goal\n\nEnable selectors to:\n- Accept arguments for dynamic data (e.g., item name, step number)\n- Remain centrally defined in the selectors layer\n- Be simple to use in drivers (e.g., `loginSelectors.errorMessage({ type: 'network' })`)\n\n## 3. Design\n\n### a. Selector Object Format\n\n- Each selector can be a function (for dynamic cases) or a plain string (for static).\n- For consistency, recommend all selectors be functions (possibly with default parameters for static cases).\n\n**Example:**\n\n```ts\nexport const loginSelectors = {\n  emailInput: () => '[data-testid=\"login-email\"]',\n  errorMessage: (type?: string) =>\n    type ? `[data-testid=\"login-error\"][data-error-type=\"${type}\"]`\n         : '[data-testid=\"login-error\"]',\n};\n```\n\n### b. Usage in Drivers\n\n- Always call the selector function: `loginSelectors.emailInput()`\n- For dynamic: `loginSelectors.errorMessage('network')`\n\n**Driver example:**\n\n```ts\nawait this.page.locator(loginSelectors.errorMessage(type)).isVisible();\n```\n\n### c. Static Selector Migration\n\n- Update all static selectors to be zero-arg functions for consistency.\n\n### d. TypeScript Typings\n\n- Use function types for selectors to ensure argument correctness and IDE hints.\n\n---\n\n## 4. Migration Steps\n\n1. **Update all selector objects:**\n   - Change string values to zero-arg functions.\n2. **Update all driver usages:**\n   - Change from `loginSelectors.emailInput` to `loginSelectors.emailInput()`\n3. **Add examples for dynamic selectors:**\n   - For selectors that need parameters, accept arguments.\n4. **Document the pattern:**\n   - Add a comment or README section in `/selectors/` about selector functions.\n\n---\n\n## 5. Example Refactor\n\n**Before:**\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n};\n...\nawait this.page.locator(loginSelectors.emailInput).fill(email);\n```\n\n**After:**\n```ts\nexport const loginSelectors = {\n  emailInput: () => '[data-testid=\"login-email\"]',\n  errorMessage: (type?: string) =>\n    type ? `[data-testid=\"login-error\"][data-error-type=\"${type}\"]`\n         : '[data-testid=\"login-error\"]',\n};\n...\nawait this.page.locator(loginSelectors.emailInput()).fill(email);\nawait this.page.locator(loginSelectors.errorMessage('network')).isVisible();\n```\n\n---\n\n## 6. Advantages\n\n- Consistent usage for all selectors (static and dynamic)\n- Drivers become more flexible to handle page variations\n- Centralized, strongly-typed, and readable selector definitions\n\n---\n\n## 7. Next Steps\n\n- Refactor `src/selectors/`\n- Update all driver usages\n- Add code comments for new selector pattern\n\n---\n\n**Summary:**  \nRefactor selectors to be functions (accepting params for dynamic cases), update all usages, and document the new approach. This enables flexible, reliable, and maintainable selector definitions.",
+  "input_tokens": 1457,
+  "output_tokens": 719,
+  "latency_ms": 8181,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:37.524Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

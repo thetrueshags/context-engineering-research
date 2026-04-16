@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Instructions:**\n\n- Add the above file as `src/selectors/notification.selectors.ts`.\n- To select the notification badge reliably, use a `data-testid=\"notification-badge\"` on the `<span>` in your app's DOM if possible. This matches project conventions and selector rules.\n- If you cannot add a data-testid, the fallback would be to use a simple selector like `.header-nav span`, but this is discouraged per the selector rules. Prefer the `data-testid` approach for reliability and maintainability.\n\n**No changes are needed in drivers, adapters, or tests for this task.**",
+  "input_tokens": 1716,
+  "output_tokens": 156,
+  "latency_ms": 2284,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:26.516Z"
+}

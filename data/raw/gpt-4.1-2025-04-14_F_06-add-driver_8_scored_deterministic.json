@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 8,
+  "output": "```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n**Notes:**\n- This driver uses selectors from @/selectors/signup.selectors (you must have a file defining signupSelectors with at least emailInput and submitButton).\n- Methods: fillEmail and clickSubmit, each using the imported selectors and the provided page object.\n- No selectors are inlined; all come from the selectors layer per architecture rules.",
+  "input_tokens": 1783,
+  "output_tokens": 158,
+  "latency_ms": 6197,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:54:24.437Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "F",
+  "task_id": "11-set-env-var",
+  "rep": 10,
+  "output": "To change the `LLM_PROVIDER` environment variable to \"anthropic\", use the `env.js` utility:\n\n```bash\nnode env.js set LLM_PROVIDER anthropic\n```\n\nThis command updates the LLM_PROVIDER value in the .env file. The change will be reflected when you run `node env.js list` or when your application reads the environment variable.",
+  "input_tokens": 1982,
+  "output_tokens": 285,
+  "latency_ms": 7399,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:10:52.563Z"
+}

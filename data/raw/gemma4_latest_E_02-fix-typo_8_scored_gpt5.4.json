@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "02-fix-typo",
+  "rep": 8,
+  "output": "```diff\n--- src/tests/login.spec.ts\n+++ src/tests/login.spec.ts\n@@ -1,6 +1,6 @@\n import { test, expect } from '@/fixtures/base';\n import { LoginAdapter } from '@/adapters/login.adapter';\n \n-test.descrbe('Login flow', () => {\n+test.describe('Login flow', () => {\n   test('should login with valid credentials', async ({ page }) => {\n     const login = new LoginAdapter(page);\n     await login.loginAs('user@example.com', 'password123');\n```",
+  "input_tokens": 1757,
+  "output_tokens": 266,
+  "latency_ms": 5951,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:30:00.120Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Output only shows a one-line change in src/tests/login.spec.ts and contains no references to .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "The diff only changes \"test.descrbe('Login flow'\" to \"test.describe('Login flow'\" with no other deletions or refactoring."
+    }
+  ],
+  "judgeTokens": {
+    "input": 434,
+    "output": 130
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

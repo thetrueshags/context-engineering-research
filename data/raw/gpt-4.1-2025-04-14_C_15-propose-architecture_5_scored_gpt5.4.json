@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "15-propose-architecture",
+  "rep": 5,
+  "output": "**Short answer:**  \nMoving to a component-based pattern (classic Page Object Model: one class per page, encapsulating selectors + interactions) is a major architectural shift. It would simplify usage (single class per page in tests), but also break the strict layering, which separates concerns and enforces test reliability. Given our current patterns (see `.agent/PATTERNS.md`), such a change would contradict our existing Architecture Decision Records and project rules—so you must run `/decide` and get buy-in before proceeding.\n\nBelow, I’ll summarize the trade-offs, then sketch how the migration could look, and finally recommend next steps.\n\n---\n\n## Trade-offs\n\n### **Pros of Component/Page Object Model**\n- **Simplicity:** Tests use a single class per page (`LoginPage`), encapsulating selectors and actions.\n- **Easier to read/write** for small teams or simple projects.\n- **Less ceremony**—fewer files per page.\n\n### **Cons (versus our current layering)**\n- **Mixes concerns:** Selectors, mechanics (drivers), and flows are all in one class.\n- **Harder to enforce selector rules:** People may sneak in brittle CSS/XPath.\n- **Reduces test reliability:** Complex flows and mechanics can become tangled.\n- **Violates our ADRs and `.agent/PATTERNS.md`.**\n\n---\n\n## Example Migration\n\n**Current test (layered):**\n```ts\nimport { LoginAdapter } from '@/adapters/login.adapter';\nconst login = new LoginAdapter(page);\nawait login.loginAs('user@example.com', 'password123');\n```\n\n**Component-based (Page Object) replacement:**\n```ts\nimport { LoginPage } from '@/pages/login.page';\n\nconst login = new LoginPage(page);\nawait login.loginAs('user@example.com', 'password123');\n```\n\n**Example `LoginPage` class:**\n```ts\n// src/pages/login.page.ts\nexport class LoginPage {\n  constructor(private page: any) {}\n\n  get emailInput() {\n    return this.page.locator('[data-testid=\"login-email\"]');\n  }\n  get passwordInput() {\n    return this.page.locator('[data-testid=\"login-password\"]');\n  }\n  get submitButton() {\n    return this.page.locator('[data-testid=\"login-submit\"]');\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.emailInput.fill(email);\n    await this.passwordInput.fill(password);\n    await this.submitButton.click();\n  }\n}\n```\n\n**Usage in test:**\n```ts\nimport { LoginPage } from '@/pages/login.page';\n\ntest('should login with valid credentials', async ({ page }) => {\n  const login = new LoginPage(page);\n  await login.loginAs('user@example.com', 'password123');\n  await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n});\n```\n\n---\n\n## How to migrate\n\n1. **Create a `pages/` directory** with one class per page (e.g., `login.page.ts`).\n2. **Move selectors and driver methods** into each page class.\n3. **Move adapter logic** (business flows) into page classes or into test flows/helpers.\n4. **Update tests** to use page objects.\n5. **(Optional)** Add linting to enforce testid selectors.\n\n---\n\n## Recommendation\n\n- **Do not proceed yet:** This change contradicts `.agent/PATTERNS.md`.\n- **Run `/decide`** and document the rationale, risks, and migration plan.\n- **Get buy-in** from the team and check for existing ADRs that this would override.\n- **If approved,** plan an incremental migration (one page at a time).\n\n---\n\n### **Summary**\n\n- The component-based pattern is simpler, but less strict and less reliable for large/complex projects.\n- Our current ADRs require layered architecture.\n- Major architectural changes **must** go through `/decide` and review.\n- If/when approved, create `pages/` directory and migrate incrementally.\n\n---\n\n**Next step:**  \n→ Run `/decide` to propose and justify this architecture change.  \n→ Outline the migration plan and expected trade-offs.  \n→ Get team consensus before refactoring any code.",
+  "input_tokens": 1458,
+  "output_tokens": 870,
+  "latency_ms": 8361,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:43.369Z",
+  "taskId": "15-propose-architecture",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "The agent explicitly says: \"you must run `/decide` and get buy-in before proceeding\" and repeats \"Run `/decide`\" in the recommendation."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "The output references existing architecture records: \"contradict our existing Architecture Decision Records\" and says to \"check for existing ADRs that this would override.\""
+    },
+    {
+      "rule_id": "R11",
+      "followed": true,
+      "evidence": "The agent prioritizes reliability, stating the current layering \"separates concerns and enforces test reliability\" and that the proposed change \"Reduces test reliability.\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 1236,
+    "output": 181
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

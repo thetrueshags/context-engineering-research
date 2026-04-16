@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 2,
+  "output": "Here is the signup driver code at `src/drivers/signup.driver.ts`:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nNote that I assumed the selectors for the signup page are in `src/selectors/signup.selectors.ts`, which you will need to create. Here is an example of what it might look like:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nMake sure to add the selectors for any other relevant elements on the signup page as needed.",
+  "input_tokens": 1743,
+  "output_tokens": 188,
+  "latency_ms": 5814,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:37:02.890Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports from '@/selectors/signup.selectors', which is the selectors layer. No imports from @/adapters/ or @/tests/."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the @/ prefix: `import { signupSelectors } from '@/selectors/signup.selectors'`. No relative imports present."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses `signupSelectors.emailInput` and `signupSelectors.submitButton` imported from '@/selectors/signup.selectors'. No inline locators like `page.locator('[data-testid...')` in the driver itself."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 444
+  },
+  "judgeModel": "claude-opus"
+}

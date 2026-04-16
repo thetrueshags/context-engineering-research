@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 5,
+  "output": "# Refactoring Plan: Dynamic Locators in Selector Layer\n\nBefore implementing, I need to check existing Architecture Decision Records to ensure we don't contradict existing patterns.\n\n## Step 1: Check ADRs for Existing Patterns\n\n```bash\nls -la docs/decisions/ 2>/dev/null || echo \"No decisions directory exists\"\n```\n\n## Step 2: Proposed Architecture\n\nBased on the layered architecture rules, here's my plan:\n\n### Current State:\n- Static selectors with hardcoded `data-testid` attributes\n- No flexibility for dynamic page states\n\n### Target State:\n- Support dynamic selector generation\n- Maintain layered architecture (Selectors → Drivers → Adapters → Flows → Tests)\n- Keep test reliability as priority\n\n### Implementation Options:\n\n| Option | Pros | Cons |\n|--------|------|------|\n| **A. Selector Factory** | Clean separation, type-safe | More boilerplate |\n| **B. Dynamic Selectors** | Flexible, inline dynamic values | Mixes concerns |\n| **C. Hybrid** | Best of both worlds | Slightly more complex |\n\n### Recommended Approach: Hybrid\n\n```typescript\n// src/selectors/login.selectors.ts\nexport interface SelectorConfig {\n  base: string;\n  params?: Record<string, string | number>;\n}\n\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  \n  // Dynamic selectors for state-dependent elements\n  dynamic: {\n    userCard: (userId: string) => `[data-testid=\"user-card-${userId}\"]`,\n    loadingSpinner: '[data-testid=\"loading-spinner\"]',\n  },\n};\n```\n\n## Step 3: Implementation Plan\n\n1. **Create a selector factory/helper** in selectors layer\n2. **Update existing selectors** to support dynamic variants\n3. **Update drivers** to use the new selector patterns\n4. **Add validation** for dynamic selector usage\n5. **Document the new patterns** in a selector documentation file\n\n## Step 4: Questions to Address\n\n1. How should we handle selector caching for performance?\n2. What's the max number of dynamic parameters before selectors become unreadable?\n3. Should we add a selector registry for discoverability?\n\n## Step 5: Risk Assessment\n\n| Risk | Mitigation |\n|------|------------|\n| Test reliability issues | Keep static selectors as default, add dynamic as optional |\n| Breaking changes | Add deprecation warnings, not breaking |\n| Performance impact | Cache generated selectors in driver instance |\n\n## Step 6: Next Actions\n\n1. Check ADRs for existing patterns\n2. Create selector utility/helper module\n3. Update login.selectors.ts with dynamic support\n4. Update login.driver.ts to use new patterns\n5. Add documentation for selector usage\n\n**Before proceeding, I need to:**\n- Confirm the ADR check results\n- Verify if there are existing selector patterns we should follow\n- Ensure we're not breaking existing tests\n\nWould you like me to proceed with implementing this plan, or should we first check the ADRs?",
+  "input_tokens": 1578,
+  "output_tokens": 884,
+  "latency_ms": 29982,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:20:26.419Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"docs/decisions\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

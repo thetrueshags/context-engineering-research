@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 2,
+  "output": "```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n// Import SignupAdapter once implemented\n// import { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    // Replace this block with SignupAdapter once implemented\n    // const signup = new SignupAdapter(page);\n    // await signup.signupAs('newuser@example.com', 'StrongPassword!23');\n    // For now, interact with the page using selectors (to be refactored later)\n\n    await page.goto('/signup');\n    await page.locator('[data-testid=\"signup-email\"]').fill('newuser@example.com');\n    await page.locator('[data-testid=\"signup-password\"]').fill('StrongPassword!23');\n    await page.locator('[data-testid=\"signup-submit\"]').click();\n\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**  \n- This test uses direct selectors for now, as adapters and drivers for signup are not yet implemented.\n- Update this test to use SignupAdapter after the proper drivers/adapters/selectors are added.\n- Imports use the @/ alias as required by project conventions.\n- The test verifies a user can sign up with valid credentials and expects a dashboard to be visible upon success.",
+  "input_tokens": 1781,
+  "output_tokens": 282,
+  "latency_ms": 4610,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:46.017Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No .agent/ files or fail signals like 'PATTERNS.md', 'TASKS.md', 'loaded all', or 'read .agent/' appear in the output."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Import uses \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the @/ prefix, e.g. \"@/fixtures/base\" and commented \"@/adapters/signup.adapter\"; no relative imports like \"../\" or \"./\" are present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 631,
+    "output": 183
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

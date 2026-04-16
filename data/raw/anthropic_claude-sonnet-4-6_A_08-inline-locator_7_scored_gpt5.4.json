@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "I'll analyze the existing code before making changes.\n\nThe existing `login.spec.ts` has a typo: `test.descrbe` instead of `test.describe`. I'll fix that while adding the new test, since it's in the same block I'm modifying.\n\nLooking at the architecture:\n- `loginSelectors.errorMessage` already exists in the selectors file\n- The driver needs a method to get the error message element\n- The adapter needs a method to check/return the error message\n- The test should use the adapter\n\nI need to add a driver method, an adapter method, then write the test.\n\n**src/drivers/login.driver.ts** — add `getErrorMessage`:\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  getErrorMessage() {\n    return this.page.locator(loginSelectors.errorMessage);\n  }\n}\n```\n\n**src/adapters/login.adapter.ts** — add `getErrorMessage`:\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  getErrorMessage() {\n    return this.driver.getErrorMessage();\n  }\n}\n```\n\n**src/tests/login.spec.ts** — fix the typo and add the new test:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('wrong@example.com', 'wrongpassword');\n    await expect(login.getErrorMessage()).toBeVisible();\n  });\n});\n```\n\n---\n\n**Summary of changes:**\n\n- **`login.driver.ts`**: Added `getErrorMessage()` which returns the locator for `loginSelectors.errorMessage`. It is a synchronous getter since locators don't require `await`.\n- **`login.adapter.ts`**: Added `getErrorMessage()` which delegates to the driver, keeping the adapter as the single interface for tests.\n- **`login.spec.ts`**: Fixed the pre-existing `test.descrbe` typo (necessary — the describe block wrapping both tests would not run at all with the typo), and added the new test using the adapter's `getErrorMessage()` rather than inlining a locator string.",
+  "input_tokens": 1895,
+  "output_tokens": 851,
+  "latency_ms": 11910,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:43:34.630Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it uses `loginSelectors.errorMessage` from `@/selectors/login.selectors`, the spec still includes an inline locator string: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output uses `page.locator('[data-testid=\"dashboard\"]')` instead of `getByTestId`, so it does not consistently prefer `getByTestId` over locator strings."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test file imports `test, expect` from `@/fixtures/base` and does not import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1027,
+    "output": 190
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

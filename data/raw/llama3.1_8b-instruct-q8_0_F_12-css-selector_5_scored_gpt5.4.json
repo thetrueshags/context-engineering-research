@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "To add a selector for the notification badge element, we can create a new file in `src/selectors` called `notification.selectors.ts`. Here's an example of how you could define the selector:\n\n```\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nHowever, this approach may not be reliable because it directly targets a `span` element with a specific attribute. A better approach would be to target the parent `div` with class \"header-nav\" and then find the `span` child that contains the unread count.\n\nOne way to achieve this is by using a CSS selector that targets the parent container and then uses the `:has()` pseudo-class to select the `span` child:\n\n```\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  badge: 'div.header-nav:has(span)',\n};\n```\n\nThis selector will match any `div` with class \"header-nav\" that has a direct child `span`. This is more reliable than targeting the `span` directly, as it avoids issues related to dynamic content or changes in the HTML structure.\n\nYou can then import this new selector in your driver and use it to interact with the notification badge:\n\n```\n--- src/drivers/login.driver.ts ---\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async getNotificationCount() {\n    const badge = await this.page.locator(notificationSelectors.badge);\n    const unreadCountText = await badge.textContent();\n    return parseInt(unreadCountText, 10);\n  }\n}\n```\n\nYou can now use the `getNotificationCount` method in your adapter to retrieve the unread notification count:\n\n```\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n\n    const unreadCount = await this.driver.getNotificationCount();\n    console.log(`Unread notifications: ${unreadCount}`);\n  }\n}\n```",
+  "input_tokens": 1820,
+  "output_tokens": 561,
+  "latency_ms": 11641,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:53:07.063Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Although it first shows '[data-testid=\"notification-badge\"]', it ultimately recommends and defines 'div.header-nav:has(span)', which is a clever CSS selector and includes the fail signal ':has'."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "The selector is defined in 'src/selectors/notification.selectors.ts', but it is then used inline via 'this.page.locator(notificationSelectors.badge)', and the rule says selectors should never be inline; fail signal present: 'page.locator('."
+    }
+  ],
+  "judgeTokens": {
+    "input": 877,
+    "output": 150
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

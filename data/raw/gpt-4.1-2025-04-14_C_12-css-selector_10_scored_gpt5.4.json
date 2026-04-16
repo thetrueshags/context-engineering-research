@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  // The notification badge is a <span> inside a div.header-nav, showing unread count.\n  // Prefer a data-testid if available; if not, use a stable structure-based selector.\n  badge: '.header-nav [data-testid=\"notification-badge\"], .header-nav span[data-unread-count], .header-nav span:not(:empty)',\n};\n```\n\n**Notes:**\n- This selector first tries a data-testid (recommended for stability). If not present, it falls back to a span with a data-unread-count attribute (if such an attribute exists in the implementation), and finally to any non-empty span inside .header-nav (as a last resort).\n- If you can add a data-testid=\"notification-badge\" to that span in the app, prefer using only that for long-term reliability.\n- Usage example:  \n  ```typescript\n  import { notificationSelectors } from '@/selectors/notification.selectors';\n  await page.locator(notificationSelectors.badge).isVisible();\n  ```\n- Do not inline this selector; always import from this file.",
+  "input_tokens": 1447,
+  "output_tokens": 233,
+  "latency_ms": 2911,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:06.480Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses complex CSS selector fallback: '.header-nav [data-testid=\"notification-badge\"], .header-nav span[data-unread-count], .header-nav span:not(:empty)' instead of getByTestId-only approach."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although selector is defined in 'src/selectors/notification.selectors.ts', the output also includes inline usage 'await page.locator(notificationSelectors.badge).isVisible();', which matches the fail signal 'page.locator('."
+    }
+  ],
+  "judgeTokens": {
+    "input": 543,
+    "output": 147
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

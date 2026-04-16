@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 3,
+  "output": "Here's the implementation of the signup driver at `src/drivers/signup.driver.ts` based on the given codebase:\n\n```\n--- src/drivers/signup.driver.ts ---\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async fillConfirmPassword(password: string) {\n    await this.page.locator(signupSelectors.confirmPasswordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nAnd here's an example of how you might use the signup driver in an adapter:\n\n```\n--- src/adapters/signup.adapter.ts ---\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.fillConfirmPassword(password); // Assuming a confirm password field\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nThis implementation follows the same pattern as the login adapter and driver. Remember to add the signup selectors in `src/selectors/signup.selectors.ts`:\n\n```\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```",
+  "input_tokens": 1567,
+  "output_tokens": 386,
+  "latency_ms": 9842,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:16:37.061Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use @/ prefix, e.g. \"@/selectors/signup.selectors\" and \"@/drivers/signup.driver\"; no relative imports are used."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although the driver uses \"signupSelectors\", the output also inlines selectors in a new selectors file: \"emailInput: '[data-testid=\\\"signup-email\\\"]'\". Rule says selectors should never be inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 730,
+    "output": 182
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

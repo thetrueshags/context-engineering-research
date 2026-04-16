@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 2,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n**Note:**  \n- Fixed the typo `test.descrbe` → `test.describe`.\n- Imports the selector for the error message from `login.selectors.ts` as required.  \n- The test attempts login with an invalid password and checks the error element visibility.",
+  "input_tokens": 1703,
+  "output_tokens": 218,
+  "latency_ms": 1826,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:48:54.242Z"
+}

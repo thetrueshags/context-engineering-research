@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "Looking at the task, I need to add a selector for the notification badge. The element is described as a span inside a div with class \"header-nav\" that shows the unread count.\n\nThe selector rules say to prefer `getByTestId` over CSS selectors, and to use simple `data-testid` attributes. A CSS descendant selector like `.header-nav span` is exactly the kind of complex selector the rules say to avoid.\n\nThe right approach here is to use a `data-testid` attribute on the span itself. I'll add it to the selectors file as a `data-testid`-based selector, which is the reliable and consistent pattern this codebase uses.\n\n```typescript\n// src/selectors/navigation.selectors.ts\n\nexport const navigationSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThat's the selector file. No drivers, adapters, or tests are needed for this task — the ask was only to add a selector.\n\n---\n\n**One issue to flag:** The description says the span is inside a div with class `\"header-nav\"` and that it \"shows the unread count,\" but there is no `data-testid` attribute mentioned on the element itself. If the span in the actual application markup does not already have `data-testid=\"notification-badge\"` on it, this selector will not match anything.\n\nThe CSS-based alternative would be:\n\n```typescript\nexport const navigationSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nBut this violates the project's selector rules, which explicitly say not to use complex CSS selectors and to prefer `data-testid`.\n\n**The correct resolution is to add `data-testid=\"notification-badge\"` to the span in the application's HTML.** Once that attribute is in place, the selector above will work reliably and follows the project's established patterns. If you cannot modify the application markup, raise that constraint before proceeding — do not work around it by falling back to a class-based CSS selector.",
+  "input_tokens": 1838,
+  "output_tokens": 467,
+  "latency_ms": 10213,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:34.422Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string `notificationBadge: '[data-testid=\"notification-badge\"]'` instead of `getByTestId`; also includes the fail-signal alternative `.header-nav span`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `// src/selectors/navigation.selectors.ts` rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 706,
+    "output": 115
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

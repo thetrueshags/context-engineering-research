@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 9,
+  "output": "This change requires refactoring the `selectors` layer to export functions that generate locators based on parameters, rather than exporting static strings. This maintains the principle of keeping the selector layer pure while enabling dynamic behavior.\n\nThe change will affect the `selectors` and `drivers` layers.\n\n### Plan\n\n1.  **Refactor `src/selectors/login.selectors.ts`:** Change the export structure from a static object of strings to a module exporting functions. These functions will accept parameters (e.g., field names) and return the appropriate selector string or a Playwright locator definition.\n2.  **Refactor `src/drivers/login.driver.ts`:** Update the driver methods to accept the necessary parameters and call the new functional selectors.\n3.  **Review `src/adapters/login.adapter.ts`:** Check if the adapter methods need updates. Since the adapter only interacts with the driver's public API, and the driver's public API signatures are maintained, minimal changes are expected here.\n4.  **Review `src/tests/login.spec.ts`:** No changes are anticipated here as the calling signature remains the same.\n\n---\n\n### Code Modifications\n\n#### 1. `src/selectors/login.selectors.ts` (Refactored)\n\nWe change the export from a static object to a module containing factory functions.\n\n```typescript\n// src/selectors/login.selectors.ts\n\n/**\n * Generates the data-testid selector for the email input field.\n */\nexport const getEmailInputSelector = (): string => {\n  return '[data-testid=\"login-email\"]';\n};\n\n/**\n * Generates the data-testid selector for the password input field.\n */\nexport const getPasswordInputSelector = (): string => {\n  return '[data-testid=\"login-password\"]';\n};\n\n/**\n * Generates the data-testid selector for the submit button.\n */\nexport const getSubmitButtonSelector = (): string => {\n  return '[data-testid=\"login-submit\"]';\n};\n\n/**\n * Generates the data-testid selector for a generic error message.\n * This example shows how a selector can adapt based on a context parameter (e.g., error code).\n */\nexport const getErrorMessageSelector = (errorCode: string): string => {\n    return `[data-testid=\"login-error-${errorCode}\"]`;\n};\n```\n\n#### 2. `src/drivers/login.driver.ts` (Refactored)\n\nThe driver now imports and uses the functional selectors, and its methods must be updated to handle any parameters required by the selectors.\n\n```typescript\n// src/drivers/login.driver.ts\nimport {\n  getEmailInputSelector,\n  getPasswordInputSelector,\n  getSubmitButtonSelector,\n} from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(getEmailInputSelector()).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(getPasswordInputSelector()).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(getSubmitButtonSelector()).click();\n  }\n}\n```\n\n#### 3. `src/adapters/login.adapter.ts` (No Change Required)\n\nThe adapter remains clean, utilizing the driver's methods without knowing the underlying selector implementation details.\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n#### 4. `src/tests/login.spec.ts` (No Change Required)\n\nThe test remains clean, utilizing the adapter's methods.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n### Summary of Changes\n\nBy refactoring the selectors into functions, we have achieved dynamic locator support while strictly adhering to the layered architecture:\n\n1.  **Purity Maintained:** `src/selectors/` still only defines locator logic (pure functions).\n2.  **Adaptability:** We can now create selectors that take parameters (e.g., `getErrorMessageSelector(errorCode: string)`) to find elements that vary based on the page state or context.\n3.  **Isolation:** The `drivers` layer is the only component aware of the functional nature of the selectors and handles the execution.",
+  "input_tokens": 2021,
+  "output_tokens": 1917,
+  "latency_ms": 49289,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:19:35.412Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output plans changes affecting multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1298,
+    "output": 93
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

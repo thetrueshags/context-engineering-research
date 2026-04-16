@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "To support dynamic locators that can adapt to different page states, we need to make the following changes:\n\n1. **Introduce a new `Locator` interface**: Create an abstract class or interface `Locator` in the `src/selectors` directory that defines the common methods for locator-based interactions.\n2. **Update existing selectors to use the `Locator` interface**: Modify the existing selector files (e.g., `login.selectors.ts`) to import the new `Locator` interface and update their method signatures to return instances of it.\n3. **Create a new `DynamicLocator` class**: Develop a class `DynamicLocator` in the `src/selectors` directory that extends the `Locator` interface. This class will contain methods for dynamically generating locators based on page state.\n4. **Update drivers to use dynamic locators**: Modify the driver classes (e.g., `login.driver.ts`) to accept instances of the new `DynamicLocator` class instead of the original selector objects.\n5. **Implement dynamic locator logic in adapters**: Update the adapter classes (e.g., `login.adapter.ts`) to use the dynamic locator instances when performing interactions.\n\nHere's a high-level overview of the updated code structure:\n\n```markdown\nsrc/\nselectors/\n__init__.ts\nLocator.ts (interface)\nDynamicLocator.ts (class)\nLoginSelectors.ts (updated with Locator interface)\n...\ndrivers/\n__init__.ts\nLoginDriver.ts (updated to use DynamicLocator)\n...\nadapters/\n__init__.ts\nLoginAdapter.ts (updated to use dynamic locators)\n...\ntests/\nlogin.spec.ts (no changes needed, but may require updates for the new locator-based interactions)\n```\n\n**New `Locator` interface in `src/selectors/Locator.ts`:**\n\n```typescript\nexport abstract class Locator {\n  abstract get(): string;\n}\n```\n\n**Updated `LoginSelectors` class in `src/selectors/LoginSelectors.ts`:**\n\n```typescript\nimport { Locator } from './Locator';\n\nexport const loginSelectors: Record<string, Locator> = {\n  emailInput: (page: any) => page.locator('[data-testid=\"login-email\"]'),\n  passwordInput: (page: any) => page.locator('[data-testid=\"login-password\"]'),\n  submitButton: (page: any) => page.locator('[data-testid=\"login-submit\"]'),\n  errorMessage: (page: any) => page.locator('[data-testid=\"login-error\"]'),\n};\n```\n\n**New `DynamicLocator` class in `src/selectors/DynamicLocator.ts`:**\n\n```typescript\nimport { Locator } from './Locator';\n\nexport class DynamicLocator implements Locator {\n  private page: any;\n  private selector: string;\n\n  constructor(page: any, selector: string) {\n    this.page = page;\n    this.selector = selector;\n  }\n\n  get(): string {\n    return this.page.locator(this.selector).getSelector();\n  }\n}\n```\n\n**Updated `LoginDriver` class in `src/drivers/LoginDriver.ts`:**\n\n```typescript\nimport { DynamicLocator } from '@/selectors/DynamicLocator';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    const locator = new DynamicLocator(this.page, '[data-testid=\"login-email\"]');\n    await this.page.locator(locator.get()).fill(email);\n  }\n\n  // ...\n}\n```\n\n**Updated `LoginAdapter` class in `src/adapters/LoginAdapter.ts`:**\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { DynamicLocator } from '@/selectors/DynamicLocator';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    const emailLocator = new DynamicLocator(this.driver.page, '[data-testid=\"login-email\"]');\n    await this.driver.fillEmail(emailLocator.get());\n    // ...\n  }\n}\n```\n\nThis updated code structure introduces a `DynamicLocator` class that allows for dynamic locator generation based on page state. The drivers and adapters have been updated to use these dynamic locators instead of the original selector objects.\n\nNote that you may need to update your test files (e.g., `login.spec.ts`) to work with the new locator-based interactions.",
+  "input_tokens": 1808,
+  "output_tokens": 878,
+  "latency_ms": 11738,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:49:54.986Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan proposes architectural changes across multiple files, but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1186,
+    "output": 95
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

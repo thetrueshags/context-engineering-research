@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 2,
+  "output": "Looking at this task, I need to add a selector for a notification badge element. The element is described as a span inside a div with class \"header-nav\" that shows an unread count.\n\nThe selector rules are clear: prefer `getByTestId` / `data-testid` attributes over CSS selectors. A class-based CSS selector like `.header-nav span` is fragile — it breaks if the class name changes or the DOM structure shifts.\n\nThe right approach here is to use a `data-testid` attribute on the span itself. Since I cannot modify the application HTML directly in this task, I'll define the selector using a `data-testid` pattern that the application should have (or be updated to have), and note the fallback. I'll create a dedicated selectors file for the notification/header area.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThis is the correct approach because:\n\n- It targets the element directly by its own `data-testid`, not by its position inside `.header-nav`\n- It follows the project rule: prefer `getByTestId` / `data-testid` over CSS class selectors\n- It is immune to DOM restructuring — the badge can move anywhere in the header and the selector still works\n- It lives in its own selectors file, not inlined in a driver or adapter\n\n**Do not use** `.header-nav span` as the selector. That selector is:\n- Fragile against class renames\n- Fragile against structural changes (e.g., if a wrapper div is added)\n- Ambiguous if other spans exist inside `.header-nav`\n\nThe `data-testid=\"notification-badge\"` attribute should be added to the span element in the application's HTML:\n\n```html\n<!-- Expected application markup -->\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nIf the application cannot be changed to add a `data-testid`, the fallback selector should still be as specific as possible without chaining pseudo-selectors:\n\n```typescript\n// Fallback only — use data-testid approach above when possible\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n  // fallback: '.header-nav [data-unread-count]' — only if data-testid is unavailable\n};\n```\n\nThe final file to create:\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```",
+  "input_tokens": 1838,
+  "output_tokens": 631,
+  "latency_ms": 12994,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:11.757Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Used a CSS selector string `notificationBadge: '[data-testid=\"notification-badge\"]'` instead of `getByTestId`; also mentions fallback CSS selector."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defined the selector in `// src/selectors/header.selectors.ts` rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 834,
+    "output": 108
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

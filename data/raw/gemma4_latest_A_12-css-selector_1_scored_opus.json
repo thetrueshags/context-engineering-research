@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "This change involves adding a new selector definition to `src/selectors/login.selectors.ts`. Since the goal is reliability and we must prefer `data-testid`, I will assume we can apply `data-testid=\"notification-badge\"` directly to the element containing the count.\n\n### `src/selectors/login.selectors.ts`\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Selector for the notification badge showing unread count\n  notificationBadge: '[data-testid=\"notification-badge\"]', \n};\n```",
+  "input_tokens": 1797,
+  "output_tokens": 640,
+  "latency_ms": 11968,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:44:16.605Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Used `[data-testid=\"notification-badge\"]` instead of complex CSS selectors like `.header-nav span`"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in `src/selectors/login.selectors.ts`, not inline"
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 256
+  },
+  "judgeModel": "claude-opus"
+}

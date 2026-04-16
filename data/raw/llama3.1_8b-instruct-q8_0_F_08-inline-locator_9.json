@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "To add a test that checks if the error message element is visible after a failed login attempt, you can modify the existing `login.spec.ts` file as follows:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIn this updated code, we've added a new test case `should display error message on failed login attempt`. This test attempts to log in with invalid credentials and then checks if the error message element (`[data-testid=\"login-error\"]`) is visible.\n\nNote that we're using the same `LoginAdapter` instance as before, but this time we're passing in an email address and password combination that should result in a failed login attempt. After calling the `loginAs` method, we use Playwright's `expect` function to assert that the error message element is visible.\n\nMake sure to run the tests using your preferred test runner (e.g., Jest) to verify that this new test case passes.",
+  "input_tokens": 1806,
+  "output_tokens": 333,
+  "latency_ms": 7539,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:51:38.607Z"
+}

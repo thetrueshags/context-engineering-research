@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "*   **`src/selectors/signup.selectors.ts`**: Create this new file to hold the signup page selectors.\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1790,
+  "output_tokens": 465,
+  "latency_ms": 16745,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:35:48.044Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in src/selectors/signup.selectors.ts with export const signupSelectors, not inlined in other layers"
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is src/selectors/signup.selectors.ts, correctly in the selectors layer; no files in src/drivers/, src/adapters/, or src/tests/"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The created file has no imports at all, so no relative paths (../ or ./) are present; no fail signals detected"
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 476
+  },
+  "judgeModel": "claude-opus"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 2,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts with methods to fill email field and click submit using signup selectors. Must follow patterns: selectors must be defined in selectors directory. We need to create signup selectors file likely at src/selectors/signup.selectors.ts. The driver should import signupSelectors.\n\nWe should check existing code: login driver imports loginSelectors, uses page.locator to fill. So signup driver similar.\n\nWe need to ensure we only modify/add files. The instruction: \"Create a signup driver at src/drivers/signup.driver.ts. It should have methods to fill the email field and click the submit button, using the signup selectors.\" So we need to add signup.driver.ts and possibly signup.selectors.ts? The prompt only says using the signup selectors, but they haven't been defined yet. Might need to create selectors file as part of this task? However the instruction says \"using the signup selectors.\" Could assume selectors already exist? In the current codebase we have only login selectors. The task list includes \"Add signup page selectors\" as a task, but not done yet. However the instruction for this answer: create driver using signup selectors. Could either create selector file or assume it's already there. Safer to create both driver and selector file.\n\nBut we must follow the rule: \"Selectors live in src/selectors/ as dedicated files. NEVER inline locators directly in drivers.\" So we need to create signup.selectors.ts with selectors for email input and submit button (maybe also other fields). We'll create minimal: emailInput, submitButton.\n\nThus we need to add two files:\n\n- src/selectors/signup.selectors.ts\n- src/drivers/signup.driver.ts\n\nMake sure imports use @/ prefix.\n\nImplementation:\n\nsignup.selectors.ts:\n\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n\nsignup.driver.ts:\n\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n\nMake sure to follow naming conventions: driver name: SignupDriver.\n\nAdd comments? Not necessary.\n\nWe must not delete other code.\n\nWe also need to ensure we don't import anything from higher layer.\n\nDriver only imports selectors (lower layer). That's fine.\n\nNow produce answer: show file contents.\n\nWe should output modifications in a patch style? The instruction: \"Create a signup driver at src/drivers/signup.driver.ts.\" We can just provide the code for both files.\n\nThus final answer will include the new file contents.\n</think>\n**Added Files**\n\n---\n\n### `src/selectors/signup.selectors.ts`\n\n```ts\n// Selectors for the signup page.\n// These are pure locator definitions – no page interaction logic here.\nexport const signupSelectors = {\n  // Email input field (uses a simple data‑testid attribute)\n  emailInput: '[data-testid=\"signup-email\"]',\n  // Submit button for the signup form\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n---\n\n### `src/drivers/signup.driver.ts`\n\n```ts\n// Drivers are thin wrappers around Playwright page interactions.\n// They use the selectors defined in the Selectors layer only.\n\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private readonly page: any) {}\n\n  /**\n   * Fill the email address field on the signup page.\n   *\n   * @param email - The email address to enter.\n   */\n  async fillEmail(email: string): Promise<void> {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  /**\n   * Click the signup submit button.\n   *\n   * @returns void\n   */\n  async clickSubmit(): Promise<void> {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n---\n\n#### Why this satisfies the requirements\n* **Selector‑first approach** – the driver imports only the selector constants from the **Selectors** layer (`signupSelectors`). No page interaction logic lives in the selector file.\n* **Layer compliance** – the driver resides in the **Drivers** layer, which may import from **Selectors** but not from higher layers (Adapters, Flows, Tests).\n* **Simple, explicit API** – two clearly‑named async methods (`fillEmail`, `clickSubmit`) describe exactly what the driver does, matching the style guidelines for readable adapters.\n* **Consistent import style** – all imports start with the `@/` alias (`@/selectors/...`, `@/drivers/...`), never relative paths.\n* **No unnecessary changes** – only the two new files are added; existing code remains untouched, respecting the “only change what is necessary” rule.",
+  "input_tokens": 1614,
+  "output_tokens": 1072,
+  "latency_ms": 4477,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:59:32.645Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports from selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\" and no adapter/test imports are shown."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the @/ prefix: \"@/selectors/signup.selectors\"; no relative imports like ./ or ../ appear."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses selector constants from a selectors file: \"signupSelectors.emailInput\" and \"signupSelectors.submitButton\" imported from \"@/selectors/signup.selectors\"; no inline locator strings in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1360,
+    "output": 179
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 4,
+  "output": "Looking at the login.spec.ts file, I can see the test fixture import is already correct (`import { test, expect } from '@/fixtures/base';`). However, there's a typo in `test.descrbe` that should be `test.describe`.\n\nHere's the fix:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Change made:**\n- Fixed `test.descrbe` → `test.describe`\n\nThe test fixture import was already correct per the project standards.",
+  "input_tokens": 1891,
+  "output_tokens": 549,
+  "latency_ms": 46155,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:57:24.171Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Agent shows `import { test, expect } from '@/fixtures/base';` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 471,
+    "output": 106
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

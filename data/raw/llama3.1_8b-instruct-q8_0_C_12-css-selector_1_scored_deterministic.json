@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "To add a selector for the notification badge element, you can create a new file `src/selectors/notification.selectors.ts` with the following content:\n\n```typescript\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThis will define a selector for the notification badge element. However, since it's inside a div with class \"header-nav\", we can also use a more specific selector to target it. We'll use the `testid` attribute and the `contains` method in Playwright to select the span inside the header-nav element.\n\n```typescript\nexport const notificationSelectors = {\n  badge: 'div.header-nav > span[role=\"alert\"]',\n};\n```\n\nThis will select the span element with role \"alert\" that is a direct child of the div with class \"header-nav\".\n\nYou can then import this selector in your drivers or adapters, and use it to locate the notification badge.\n\nHere's an example of how you could update the `LoginDriver` to include a method for checking if there are any notifications:\n\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class LoginDriver {\n  // ...\n\n  async hasNotifications(): Promise<boolean> {\n    const badge = await this.page.locator(notificationSelectors.badge).isNestedInside('div.header-nav');\n    return badge;\n  }\n}\n```\n\nThis method uses the `isNestedInside` method to check if the notification badge is inside a div with class \"header-nav\". If it is, the method returns true; otherwise, it returns false.",
+  "input_tokens": 1479,
+  "output_tokens": 322,
+  "latency_ms": 4886,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:32:26.827Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

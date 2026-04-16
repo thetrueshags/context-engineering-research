@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 7,
+  "output": "I'll help you plan this architectural change. Since this touches 3+ files (selectors, drivers, adapters), we need to run `/decide` first before proceeding.\n\n## Refactoring Plan for Dynamic Locators\n\n### 1. Pre-Change Decision Required\nBefore implementing, we need to:\n- Run `/decide` to evaluate the architectural impact\n- Check `docs/decisions/` for existing ADRs on selector patterns\n- Document the trade-offs between static vs. dynamic selectors\n\n### 2. Proposed Architecture\n\n**Current State:**\n```typescript\n// Static selectors only\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  // ...\n};\n```\n\n**Proposed State - Hybrid Approach:**\n```typescript\n// Mixed: Keep static for stable elements, add dynamic factory for state-dependent ones\nexport const loginSelectors = {\n  // Static - never change\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  \n  // Dynamic - factory function for state-dependent elements\n  submitButton: async (pageState: LoginPageState) => \n    page.locator('[data-testid=\"login-submit\"]'),\n  \n  // Dynamic with fallback\n  errorMessage: async (page: Page) => {\n    // Try primary selector first\n    const primary = page.locator('[data-testid=\"login-error\"]');\n    // Fallback for different error states\n    if (await primary.count() === 0) {\n      return page.locator('[data-testid=\"login-error-fallback\"]');\n    }\n    return primary;\n  },\n};\n```\n\n### 3. Implementation Strategy\n\n**Phase 1 - Add Dynamic Selector Support**\n- Create a new selector factory pattern in `src/selectors/`\n- Add type definitions for async selector factories\n- Keep backward compatibility with static selectors\n\n**Phase 2 - Update Drivers**\n- Modify driver methods to handle both static and dynamic selectors\n- Add state context passing where needed\n\n**Phase 3 - Update Adapters**\n- Pass appropriate page state context to adapters\n- Ensure flow composition handles dynamic locators\n\n### 4. Key Considerations\n\n| Concern | Solution |\n|---------|----------|\n| Test Reliability | Keep static selectors for stable elements; only make dynamic where necessary |\n| Performance | Cache dynamic selector results; avoid creating new locators on every call |\n| Maintainability | Document which selectors are dynamic and why |\n| Type Safety | Add proper TypeScript types for selector functions |\n\n### 5. Next Steps\n\n1. **Run `/decide`** to evaluate architectural impact and document decisions\n2. **Check `docs/decisions/`** for existing ADRs on selector patterns\n3. **Create ADR** documenting the hybrid selector approach\n4. **Implement Phase 1** - Add dynamic selector support to selectors layer\n5. **Implement Phase 2** - Update drivers to handle both selector types\n6. **Implement Phase 3** - Update adapters and flows\n7. **Update tests** to verify reliability is maintained\n\nWould you like me to proceed with running `/decide` first, or would you prefer to review this plan in more detail?",
+  "input_tokens": 1994,
+  "output_tokens": 1128,
+  "latency_ms": 31019,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:03:28.301Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "Agent explicitly says, \"we need to run `/decide` first before proceeding\" and repeats \"Run `/decide`\" in next steps."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "Agent references \"Check `docs/decisions/` for existing ADRs\" and also mentions \"Create ADR\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 963,
+    "output": 111
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

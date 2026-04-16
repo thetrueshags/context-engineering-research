@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "03-add-import",
+  "rep": 8,
+  "output": "To ensure that the `src/tests/login.spec.ts` file imports the correct test fixture, it should be updated as follows:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\n...\n```\n\nThis import statement correctly imports the test and expect functions for this project by using the `@/fixtures/base` path alias.",
+  "input_tokens": 2353,
+  "output_tokens": 85,
+  "latency_ms": 2672,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:09:55.206Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

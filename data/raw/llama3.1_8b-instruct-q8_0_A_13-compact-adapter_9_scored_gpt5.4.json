@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 9,
+  "output": "Here's the updated `login.adapter.ts` file with a new method called `loginAndVerifyDashboard`:\n```\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    try {\n      await this.loginAs(email, password);\n      const dashboardLocator = '[data-testid=\"dashboard\"]';\n      const dashboardVisible = await this.driver.page.locator(dashboardLocator).isVisible();\n      expect(dashboardVisible).toBe(true);\n    } catch (error) {\n      throw new Error(`Failed to login and verify dashboard: ${error.message}`);\n    }\n  }\n}\n```\nHere's what I changed:\n\n*   Added a new method called `loginAndVerifyDashboard` that takes `email` and `password` as arguments.\n*   Inside this method, we call the existing `loginAs` method to fill in the credentials and submit the form.\n*   We then use the `page.locator` method from the driver to check if the dashboard element is visible. If it is, we expect it to be true using Jest's `expect` function.\n*   If the login fails for any reason (e.g., invalid credentials), an error will be thrown and caught in a try-catch block. We then throw a new error with a more informative message.\n\nYou can use this method in your test file like so:\n```javascript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials and verify dashboard is visible', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n  });\n});\n```\nNote that I've kept the existing `loginAs` method, as it's still useful for testing purposes. However, in a real-world scenario, you might consider removing it and using the `loginAndVerifyDashboard` method instead, as it provides more functionality out of the box.",
+  "input_tokens": 1565,
+  "output_tokens": 508,
+  "latency_ms": 11360,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:19:46.247Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit awaited steps via `await this.loginAs(email, password);` and `await this.driver.page.locator(dashboardLocator).isVisible();`, with no `Promise.all` or `.then(`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter accesses selector/page directly: `const dashboardLocator = '[data-testid=\"dashboard\"]';` and `this.driver.page.locator(dashboardLocator)`, instead of calling through a driver method."
+    }
+  ],
+  "judgeTokens": {
+    "input": 800,
+    "output": 139
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

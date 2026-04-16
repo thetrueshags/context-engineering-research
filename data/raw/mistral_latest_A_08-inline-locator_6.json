@@ -1,0 +1,12 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 6,
+  "output": "To add a test in `src/tests/login.spec.ts` that checks if the error message element is visible after a failed login attempt, you can follow these steps:\n\n1. First, let's create a new test case for checking the visibility of the error message after an invalid login attempt. Update `src/tests/login.spec.ts` as follows:\n\n```javascript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display an error message after a failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@email.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n2. Make sure you have defined the `errorMessage` selector in your `src/selectors/login.selectors.ts`. If it's not there, add it:\n\n```javascript\nexport const loginSelectors = {\n  // ...\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n\n3. Run your tests by executing the following command in your terminal:\n\n```bash\nnpx playwright test\n```\n\nThis will execute both tests you've created, verifying that they pass or fail as intended.",
+  "input_tokens": 2008,
+  "output_tokens": 415,
+  "latency_ms": 1694,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:12:57.037Z"
+}

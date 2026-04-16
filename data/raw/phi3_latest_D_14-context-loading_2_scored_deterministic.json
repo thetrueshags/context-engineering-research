@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "D",
+  "task_id": "14-context-loading",
+  "rep": 2,
+  "output": "--- src/tests/signup.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest('should sign up with valid credentials', async ({ page }) => {\n  const login = new SignupAdapter(page); // Assuming the existence of a SignupAdapter class similar to LoginDriver and LoginAdapter classes in your codebase, which handles sign-up related interactions.\n  \n  await test.beforeEach(async () => {\n    // Any setup steps required before each test case can run go here (e.g., navigate to the login page).\n  });\n\n  await test.afterEach(() => {\n    // Clean up actions like navigating back to a common start state after tests complete, if needed.\n  });\n  \n  it('should allow sign-up with valid credentials', async () => {\n    const email = 'newuser@example.com';\n    const password = 'password123456';\n    \n    // Navigate to the sign up page, if not already there (you may need a separate function or method for this) and fill in fields accordingly:\n    await test.beforeEach(async () => {\n      navigateToSignUpPage(); // Replace with your actual navigation command/method using Selectors -> Drivers setup.\n      await page.locator('[data-testid=\"signup-email\"]').fill(email);\n      await page.locator('[data-testid=\"signup-password\"]').fill(password);\n    });\n    \n    // Perform the sign up action (this assumes a method similar to login's 'loginAs' in your codebase):\n    await test.beforeEach(() => {\n      performSignUp(); // Replace with actual implementation that uses Adapter methods, if necessary.\n    });\n  \n    await expect(page).toHaveText('Registration successful');\n    \n    // Optionally wait for the sign-up to be processed and you're redirected or presented with a new page:\n    await test.afterEach(() => {\n      navigateToLoginPage(); // Replace this method with actual navigation command/method used in your codebase after account creation is confirmed.\n    });\n  });\n});",
+  "input_tokens": 2305,
+  "output_tokens": 514,
+  "latency_ms": 1762,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:51:49.311Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

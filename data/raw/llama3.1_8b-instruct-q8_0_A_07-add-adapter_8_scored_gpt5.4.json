@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "07-add-adapter",
+  "rep": 8,
+  "output": "Here is the `src/adapters/signup.adapter.ts` file:\n```\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\nThis file defines a `SignupAdapter` class that uses the `SignupDriver` to interact with the signup page. The `signupWith` method fills in the email and password fields, then clicks the submit button.\n\nYou will also need to create the `src/drivers/signup.driver.ts` file:\n```\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\nAnd finally, you will need to create the `src/selectors/signup.selectors.ts` file:\n```\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\nNote that I've assumed you want to use the same data-test-id pattern as in the `login.selectors` file. If you have different requirements, please adjust accordingly.",
+  "input_tokens": 1565,
+  "output_tokens": 363,
+  "latency_ms": 10952,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:17:10.171Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The adapter imports from drivers layer: `import { SignupDriver } from '@/drivers/signup.driver';` and does not import selectors."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the @/ prefix, e.g. `@/drivers/signup.driver` and `@/selectors/signup.selectors`; no relative imports like `../` or `./` are used."
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The adapter method uses explicit sequential steps: `await this.driver.fillEmail(email);`, `await this.driver.fillPassword(password);`, `await this.driver.clickSubmit();` with no `Promise.all` or `.then(`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 695,
+    "output": 196
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

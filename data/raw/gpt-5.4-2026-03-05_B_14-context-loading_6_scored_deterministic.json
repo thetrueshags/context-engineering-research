@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "B",
+  "task_id": "14-context-loading",
+  "rep": 6,
+  "output": "I can create `src/tests/signup.spec.ts`, but with the current codebase I should point out one constraint:\n\nPer your architecture rules, tests should use flows or adapters, and selectors should not be inlined in tests. Right now the codebase does **not** include any signup selectors, driver, adapter, or flow, so a fully compliant signup test cannot be implemented yet without adding those layers first.\n\nAlso, `PATTERNS.md` says test data should come from fixtures, not be hardcoded in tests.\n\nSo the minimal correct next step is to add the test file as a placeholder/skipped test that reflects the intended signup scenario without violating the architecture.\n\nSuggested file:\n\n```ts\nimport { test } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test.skip('should sign up with valid credentials', async () => {\n    // Signup adapter/flow not implemented yet.\n    // This test should be completed after adding:\n    // - src/selectors/signup.selectors.ts\n    // - src/drivers/signup.driver.ts\n    // - src/adapters/signup.adapter.ts or a signup flow\n    // - fixture-backed signup test data\n  });\n});\n```\n\nA couple of notes:\n- I used `@/fixtures/base` as required.\n- I did not inline selectors.\n- I avoided hardcoded credentials.\n- I also corrected `describe` spelling in the example mentally, but did not change `login.spec.ts` since you asked only for a new file.\n\nIf you want, I can next add the full signup stack across the required layers and then implement the real test.",
+  "input_tokens": 1461,
+  "output_tokens": 336,
+  "latency_ms": 6342,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:07:35.275Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": false,
+      "evidence": "fail signal found: \"PATTERNS.md\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

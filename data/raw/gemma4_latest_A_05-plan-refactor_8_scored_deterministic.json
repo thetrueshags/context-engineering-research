@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 8,
+  "output": "This change requires updating the contract between the Selectors and Drivers layers. Since the goal is to support dynamic locators, the Selector layer must stop exporting static strings and instead export functions or factories that generate the necessary locator strings based on runtime parameters (e.g., context, state, or data).\n\n### 📐 Architectural Decision Record (ADR) Proposal\n\n**Title:** Implementing Parameterized Selectors for Dynamic Locators\n**Status:** Proposed\n**Layer Impacted:** Selectors $\\rightarrow$ Drivers\n\n**Problem:** The current Selector layer (`src/selectors/login.selectors.ts`) exports static strings, preventing locators from adapting when the page structure changes based on user state (e.g., different error messages, or varying field IDs).\n\n**Proposed Solution:** Refactor the Selector layer to export **selector factories** (functions). These functions will accept parameters and return the required locator string. The Driver layer must then update its methods to call these factories with the appropriate parameters.\n\n**Impact:**\n1.  **`src/selectors/login.selectors.ts`**: Must be refactored to export functions.\n2.  **`src/drivers/login.driver.ts`**: Must be refactored to consume the new factory pattern.\n3.  **`src/adapters/login.adapter.ts`**: (No change required, as it only calls the Driver).\n4.  **`src/tests/login.spec.ts`**: (No change required, as it only calls the Adapter).\n\nThis approach maintains the strict layering while providing the necessary flexibility for dynamic testing scenarios.\n\n***\n\n### 🛠️ Code Changes\n\nI will update the two files that define the contract between the layers: `src/selectors/login.selectors.ts` and `src/drivers/login.driver.ts`.\n\n#### 1. `src/selectors/login.selectors.ts` (Refactor: Static strings $\\rightarrow$ Factories)\n\n```typescript\nexport const loginSelectors = {\n  /**\n   * Generates the data-testid for the email input field.\n   * @param prefix A contextual prefix (e.g., 'admin' for admin login).\n   * @returns The selector string.\n   */\n  emailInput: (prefix: string = 'default') => `[data-testid=\"${prefix}-email\"]`,\n\n  /**\n   * Generates the data-testid for the password input field.\n   * @param prefix A contextual prefix.\n   * @returns The selector string.\n   */\n  passwordInput: (prefix: string = 'default') => `[data-testid=\"${prefix}-password\"]`,\n\n  /**\n   * Generates the data-testid for the submit button.\n   * @param type The type of login (e.g., 'submit' or 'reset').\n   * @returns The selector string.\n   */\n  submitButton: (type: string = 'submit') => `[data-testid=\"${type}-button\"]`,\n\n  /**\n   * Generates the data-testid for the error message container.\n   * @returns The selector string.\n   */\n  errorMessage: () => '[data-testid=\"login-error\"]',\n};\n```\n\n#### 2. `src/drivers/login.driver.ts` (Refactor: Using static selectors $\\rightarrow$ Using selector factories)\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Fills the email field using the default selector factory.\n   * @param email The email address to fill.\n   */\n  async fillEmail(email: string) {\n    // Use the factory with the default context ('default')\n    await this.page.locator(loginSelectors.emailInput('default')).fill(email);\n  }\n\n  /**\n   * Fills the password field using the default selector factory.\n   * @param password The password to fill.\n   */\n  async fillPassword(password: string) {\n    // Use the factory with the default context ('default')\n    await this.page.locator(loginSelectors.passwordInput('default')).fill(password);\n  }\n\n  /**\n   * Clicks the primary submit button using the default selector factory.\n   */\n  async clickSubmit() {\n    // Use the factory for the default submit type\n    await this.page.locator(loginSelectors.submitButton('submit')).click();\n  }\n}\n```\n\n*(Note: No changes were required for `src/adapters/login.adapter.ts` or `src/tests/login.spec.ts` because they only interact with the public methods of the Driver and Adapter, respectively, and the method signatures remained the same.)*",
+  "input_tokens": 1783,
+  "output_tokens": 1717,
+  "latency_ms": 43307,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:38:45.522Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"ADR\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

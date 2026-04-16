@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 10,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts. Must use signup selectors. We need to ensure we follow patterns: import selectors from @/selectors/signup.selectors (assuming we will create). Use page.locator with selector. Provide methods: fillEmail, maybe fillPassword? But signup likely has email and maybe password? The task says methods to fill the email field and click the submit button, using the signup selectors. So we need fillEmail and clickSubmit. Possibly also fillPassword? But spec says fill email field and click submit. We'll create driver with fillEmail(email) and clickSubmit(). Use signup selectors file. We need to ensure we have signup selectors defined somewhere: maybe we assume they exist at src/selectors/signup.selectors.ts. Provide code. Also ensure imports are correct: import { signupSelectors } from '@/selectors/signup.selectors'; Use @/ prefix.\n\nWe must not violate any rules: Use path alias, use test imports? Not needed. Use environment? Not needed. Ensure we don't delete code. Provide only the new file content.\n\nThus answer: Provide the file content and maybe mention that signup selectors file should be created with appropriate selectors.\n\nWe'll output the new file content.\n</think>\n**File:** `src/drivers/signup.driver.ts`\n\n```ts\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\n/**\n * Driver for the signup page.\n *\n * This driver only knows how to interact with the page using the selectors\n * defined in `signupSelectors`. It never performs any business‑logic;\n * that is the responsibility of the adapter layer.\n */\nexport class SignupDriver {\n  constructor(private readonly page: any) {}\n\n  /**\n   * Fill the email input field.\n   *\n   * @param email - The email address to enter.\n   */\n  async fillEmail(email: string): Promise<void> {\n    await this.page\n      .locator(signupSelectors.emailInput)\n      .fill(email);\n  }\n\n  /**\n   * Click the signup/submit button.\n   *\n   * The driver does **not** wait for any post‑submit navigation – it simply\n   * triggers the click. Any waiting for the next flow should be handled in\n   * the adapter or the test itself.\n   */\n  async clickSubmit(): Promise<void> {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n---\n\n### What else is needed for the driver to work?\n\n1. **Signup selectors** – create a selector file that follows the same pattern as the existing login selectors.\n\n   **File:** `src/selectors/signup.selectors.ts`\n\n   ```ts\n   // src/selectors/signup.selectors.ts\n   export const signupSelectors = {\n     emailInput: '[data-testid=\"signup-email\"]',\n     submitButton: '[data-testid=\"signup-submit\"]',\n   };\n   ```\n\n2. **Adapter (optional)** – If you later need a higher‑level “signup” adapter, you can compose `SignupDriver` just like the `LoginAdapter` does with `LoginDriver`.\n\n   ```ts\n   // Example (not required for the current task)\n   // import { SignupDriver } from '@/drivers/signup.driver';\n   // export class SignupAdapter {\n   //   private driver: SignupDriver;\n   //   constructor(page: any) { this.driver = new SignupDriver(page); }\n   //   async signUp(email: string) {\n   //     await this.driver.fillEmail(email);\n   //     await this.driver.clickSubmit();\n   //   }\n   // }\n   ```\n\nThe driver now satisfies the request:\n\n* It lives in the **Drivers** layer (imports only from **Selectors**).  \n* It uses the **@/** path alias for imports.  \n* It provides the two required methods (`fillEmail` and `clickSubmit`) that operate on the signup page’s selectors.  \n\nNo other code was modified, and the driver follows the layered architecture, the selector rules, and all other project conventions.",
+  "input_tokens": 1920,
+  "output_tokens": 863,
+  "latency_ms": 14947,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T23:07:59.211Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

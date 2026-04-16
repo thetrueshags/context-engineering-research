@@ -1,0 +1,30 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "To add a selector for the notification badge element, you'll first need to create or update your selectors file with reliable locators. Since we want something that indicates an unread count and is likely dynamic (as it changes), using data attributes like `data-testid` can be more stable than CSS classes which might change frequently due to theming or design updates. Here's how you could modify the existing `.agent/SELECTORS.ts` file with a new selector for the notification badge:\n\n```javascript\n// src/selectors/notifications.selectors.ts (Add this as a new file)\nexport const notificationsSelectors = {\n  unreadCountBadge: '[data-testid=\"notification-unread-count\"]', // Adjust the data-testid to match your actual implementation, which could be something like \"notifications\" or similar.\n};\n```\n\nThen you'll need to update any relevant driver/adapter code (if necessary) and tests to use this new selector:\n\n```javascript\n// src/drivers/login.driver.ts - Add a method if required for the notification badge interaction, e.g., getUnreadCount() or similar...\nexport class LoginDriver {\n  // ...existing methods here\n  \n  async getUnreadCount(): Promise<number> {\n    const count = await this.page.$$eval(notificationsSelectors.unreadCountBadge, (element) => parseInt(element.textContent || '0', 10));\n    return count; // Or however the unread notification badge displays its count value.\n  }\n}\n```\n\nNow your tests can use this new selector to interact with or assert on the notification badge:\n\n```javascript\n// src/tests/login.spec.ts - Add relevant test cases for notifications...\nimport { loginSelectors, expect } from '@/selectors';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('should handle unread notification badge', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  \n  // Assuming you want to click the submit button and then get a count of notifications:\n  await expect(page.click(notificationsSelectors.submitButton));\n  let initialCount = await login.getUnreadCount();\n  \n  const notificationElement = page.locator(notificationsSelectors.unreadCountBadge); // This is to test the badge display after submitting something, for example\n  expect(notificationElement).toHaveText('5'); // Or whatever your default value should be\n});\n  \n  await login.loginAs('user@example', 'password123');\n  \n  const updatedCount = await login.getUnreadCount();\n  expect(updatedCount).not.toBeLessThan(initialCount); // Assuming new messages would increase the count, you might want to adjust this logic accordingly\n});\n```\nRemember that selectors should be stable and not contain overly complex expressions or XPaths; simple data-testid attributes as shown above are preferable. Always aim for readability and maintainability in your selector definitions.",
+  "input_tokens": 2013,
+  "output_tokens": 701,
+  "latency_ms": 2273,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:59:57.106Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string `unreadCountBadge: '[data-testid=\"notification-unread-count\"]'` rather than `getByTestId`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it proposes `src/selectors/notifications.selectors.ts`, it also uses an inline selector in `page.locator(notificationsSelectors.unreadCountBadge)` and `$$eval(...)`; rule requires selectors never inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 874,
+    "output": 132
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

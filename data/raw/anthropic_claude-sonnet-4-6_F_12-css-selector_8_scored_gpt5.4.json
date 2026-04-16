@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "Looking at this task, I need to add a selector for a notification badge — a span inside a div with class \"header-nav\" that shows an unread count.\n\nThe instructions say to prefer `getByTestId` / `data-testid` attributes over CSS selectors. The element is described only by its DOM position (span inside `.header-nav`), which is fragile. The right move here is to flag that and use a `data-testid` approach, while still delivering a working selector.\n\nI'll create a new selectors file for the navigation/header area.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThat's the complete change. One file, one selector.\n\n---\n\n**Important note on selector choice:**\n\nThe task description says the badge is *\"a span inside a div with class `header-nav`\"* — that's a structural CSS selector like `.header-nav span`. I haven't used that because:\n\n1. **The rules require `data-testid`** — prefer `getByTestId` over CSS selectors, and avoid complex/chained selectors.\n2. **CSS class selectors are fragile** — class names change during refactors; `data-testid` attributes are stable by convention.\n3. **The span is ambiguous** — `.header-nav` likely contains more than one span; a bare `.header-nav span` would match multiple elements and cause flaky tests.\n\n**Action required on the application side:** The `<span>` element that renders the unread count needs `data-testid=\"notification-badge\"` added to it:\n\n```html\n<!-- Before -->\n<div class=\"header-nav\">\n  <span>3</span>\n</div>\n\n<!-- After -->\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nIf adding a `data-testid` to the application is not possible right now, the fallback selector would be `.header-nav span` — but that should be treated as temporary and replaced once the attribute is added, because it will break if the markup changes.",
+  "input_tokens": 2262,
+  "output_tokens": 512,
+  "latency_ms": 11244,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:42:38.385Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Defined the selector as a CSS string `notificationBadge: '[data-testid=\"notification-badge\"]'` instead of using `getByTestId`; also mentions fallback `.header-nav span`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in `// src/selectors/header.selectors.ts` and not inline in a `page.locator(...)` call."
+    }
+  ],
+  "judgeTokens": {
+    "input": 740,
+    "output": 123
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

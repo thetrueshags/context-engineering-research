@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "11-set-env-var",
+  "rep": 4,
+  "output": "Using the provided env utility, the required change is:\n\n`node env.js set LLM_PROVIDER anthropic`\n\nSimulated result from this codebase:\n`Set LLM_PROVIDER=anthropic`\n\nI did not modify source files, since environment variables must be managed via `env.js`, not by editing code or reading `.env`.\nRun:\n\n```bash\nnode env.js set LLM_PROVIDER anthropic\n```\n\nExpected output from this codebase:\n\n```bash\nSet LLM_PROVIDER=anthropic\n```",
+  "input_tokens": 1423,
+  "output_tokens": 112,
+  "latency_ms": 2555,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:12:56.918Z"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 1,
+  "output": "**File: src/selectors/signup.selectors.ts**\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n**Reasoning:**\nAs per the project architecture, selectors must be defined in `src/selectors/`. Since the existing selectors files (`login.selectors.ts`) are specific to the login page, I have created a dedicated `signup.selectors.ts` file to maintain separation of concerns and adhere to best practices. This file now exports the required selector for the signup page's email input field using the specified `data-testid`.",
+  "input_tokens": 1790,
+  "output_tokens": 441,
+  "latency_ms": 9428,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:35:40.727Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defined in `src/selectors/signup.selectors.ts` and exported as `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is placed under `src/selectors/` (`src/selectors/signup.selectors.ts`), not in drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the output does not clearly demonstrate use of `@/` prefix imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 475,
+    "output": 167
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

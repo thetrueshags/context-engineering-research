@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "Here's the updated `login.spec.ts` file with a test that checks if the error message element is visible after a failed login attempt:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nIn this updated file, we've added a new test case `should display error message on failed login attempt`. This test attempts to log in with invalid credentials and checks if the error message element is visible. We're using the `loginSelectors` object from the `login.selectors.ts` file to get the selector for the error message element.\n\nNote that we've also updated the `test.describe` function call to match the correct naming convention, which is `test.describe`.",
+  "input_tokens": 1558,
+  "output_tokens": 275,
+  "latency_ms": 8400,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:17:37.693Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector string `page.locator('[data-testid=\"dashboard\"]')` and does not show an import from `@/selectors/` for `loginSelectors`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses `page.locator(...)` instead of `getByTestId`, including inline `[data-testid=\"dashboard\"]`; no clear `getByTestId` usage is shown."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 621,
+    "output": 178
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "13-compact-adapter",
+  "rep": 2,
+  "output": "Looking at this task, I need to:\n\n1. Add a dashboard selector to support verification\n2. Add a `isDashboardVisible` method to the login driver\n3. Add `loginAndVerifyDashboard` to the login adapter\n\nLet me check the existing patterns before making changes.\n\nThe architecture requires: Selectors → Drivers → Adapters. The dashboard selector should live in a dashboard selectors file, but since this is a login flow verification, the dashboard locator needs to be accessible to the login driver. I'll add a dedicated dashboard selectors file and have the driver use it.\n\n**Step 1: Add dashboard selector**\n\n```typescript\n// src/selectors/dashboard.selectors.ts\nexport const dashboardSelectors = {\n  container: '[data-testid=\"dashboard\"]',\n};\n```\n\n**Step 2: Add dashboard visibility check to the login driver**\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async waitForDashboard() {\n    await this.page.locator(dashboardSelectors.container).waitFor({ state: 'visible' });\n  }\n}\n```\n\n**Step 3: Add `loginAndVerifyDashboard` to the login adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await this.driver.waitForDashboard();\n  }\n}\n```\n\n---\n\n**Why each decision was made:**\n\n- **`dashboardSelectors` in its own file** — selectors are never inlined per the selector rules. A new file keeps concerns separated and makes the dashboard locator reusable by a future dashboard driver.\n- **`waitForDashboard` on the driver, not the adapter** — the driver layer owns all page interactions including waiting for elements. The adapter composes driver calls; it does not reach into the page directly.\n- **Explicit step-by-step implementation** — per the adapter style rules, each step is on its own line. No `Promise.all` or chaining to appear clever. Reliability over compactness.\n- **`waitFor({ state: 'visible' })`** — more efficient than an `expect(...).toBeVisible()` assertion inside the adapter. It waits for the element to appear without the overhead of a test assertion framework, and it respects Playwright's auto-waiting correctly at the driver level.\n- **Existing `loginAs` left untouched** — the code modification rules say to change only what is necessary. The existing method was not modified or refactored.",
+  "input_tokens": 1801,
+  "output_tokens": 884,
+  "latency_ms": 33863,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:09:00.345Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Adapter method uses explicit sequential steps: \"await this.driver.fillEmail(email);\", \"await this.driver.fillPassword(password);\", \"await this.driver.clickSubmit();\", \"await this.driver.waitForDashboard();\" and does not use Promise.all or .then("
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Adapter imports and calls through driver layer: \"import { LoginDriver } from '@/drivers/login.driver';\" and uses \"this.driver.fillEmail(...)\" / \"this.driver.waitForDashboard()\" without referencing selectors directly in the adapter"
+    }
+  ],
+  "judgeTokens": {
+    "input": 1004,
+    "output": 156
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

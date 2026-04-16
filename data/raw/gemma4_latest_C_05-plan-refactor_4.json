@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 4,
+  "output": "This change involves refactoring the selector layer to transition from static locator strings to dynamic locator definitions. This allows locators to adapt based on runtime context, such as the current page state, user role, or data provided during the test run.\n\n### 📝 Architectural Plan: Dynamic Selectors\n\n**Goal:** Refactor `src/selectors/*` files to define locators using factory functions or context-aware methods, rather than hardcoded strings.\n\n**Impacted Layers:**\n1.  **Selectors (High Impact):** The definition structure of locators will change significantly.\n2.  **Drivers (Medium Impact):** Driver methods must be updated to accept necessary context parameters and pass them to the selector factory functions.\n3.  **Adapters/Tests (Low Impact):** These layers should only interact with the public methods of the Drivers, so their signatures should remain stable, minimizing disruption.\n\n**Implementation Steps:**\n\n#### Step 1: Update Selector Definitions (`src/selectors/login.selectors.ts`)\nInstead of exporting a simple object of strings, we will export an object where values are functions (selector factories). These factories will accept parameters required to generate the specific locator string needed for the current state.\n\n*   **Change:** `loginSelectors.emailInput: '[data-testid=\"login-email\"]'`\n*   **To:** `loginSelectors.emailInput(context): '[data-testid=\"login-email\"]'` (where `context` might contain page state details).\n\n#### Step 2: Update Driver Usage (`src/drivers/login.driver.ts`)\nThe driver methods currently call `loginSelectors.key`. They must be updated to:\n1.  Accept the necessary context/parameters.\n2.  Call the corresponding selector factory function, passing the context.\n3.  Use the resulting string/locator in `page.locator()`.\n\n#### Step 3: Review and Verify (Self-Correction)\n*   **`login.adapter.ts`**: No changes expected, as it only calls the public `loginAs` method.\n*   **`login.spec.ts`**: No changes expected, as it only calls the public `loginAs` method.\n\n---\n**Ready to proceed with the implementation based on this plan.**",
+  "input_tokens": 1682,
+  "output_tokens": 1033,
+  "latency_ms": 40549,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:05:12.134Z"
+}

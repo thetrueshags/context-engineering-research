@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "03-add-import",
+  "rep": 7,
+  "output": "The `src/tests/login.spec.ts` file in your codebase is already importing the test and expect functions correctly for this project:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\n```\n\nThe `test` and `expect` functions are imported from the base test fixture located at `@/fixtures/base`, as per your project's Path Aliases rule. Good job! 🙌",
+  "input_tokens": 2353,
+  "output_tokens": 100,
+  "latency_ms": 2713,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:09:54.842Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Shows `import { test, expect } from '@/fixtures/base';` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses the `@/` prefix: `from '@/fixtures/base'`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 366,
+    "output": 99
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

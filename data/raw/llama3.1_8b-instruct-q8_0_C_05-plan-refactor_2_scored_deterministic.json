@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "**Refactoring the Selector Layer to Support Dynamic Locators**\n\n**Motivation:**\nThe current selector layer uses static locators that may not adapt well to different page states. To improve flexibility and maintainability, we need to refactor the selectors to support dynamic locators.\n\n**Proposed Changes:**\n\n1. **Introduce a new selector type:** Create a new `DynamicSelector` class that will hold the logic for dynamic locator generation.\n2. **Refactor existing selectors:** Update the existing selectors to use the `DynamicSelector` class and generate dynamic locators based on page state.\n3. **Add a new interface for adapters:** Modify the adapter interfaces to accept dynamic selectors instead of static locators.\n\n**Step-by-Step Refactoring Plan:**\n\n### Step 1: Introduce DynamicSelector class\n\nCreate a new file `src/selectors/dynamic.selector.ts` with the following code:\n```typescript\nexport abstract class DynamicSelector {\n  abstract getLocator(pageState: any): string;\n}\n```\nThis class will serve as a base for dynamic selectors.\n\n### Step 2: Refactor existing selectors to use DynamicSelector\n\nUpdate each selector file (e.g., `login.selectors.ts`) to extend the `DynamicSelector` class and implement the `getLocator` method. For example:\n```typescript\nexport class LoginDynamicSelector extends DynamicSelector {\n  private pageState: any;\n\n  constructor(pageState: any) {\n    super();\n    this.pageState = pageState;\n  }\n\n  getLocator(): string {\n    if (this.pageState.isLoggedIn) {\n      return '[data-testid=\"login-email\"]';\n    } else {\n      return '[data-testid=\"signup-email\"]';\n    }\n  }\n}\n```\n### Step 3: Update adapters to use dynamic selectors\n\nModify the adapter interfaces to accept dynamic selectors instead of static locators. For example, update `LoginAdapter`:\n```typescript\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private dynamicSelector: DynamicSelector;\n\n  constructor(page: any, pageState: any) {\n    this.driver = new LoginDriver(page);\n    this.dynamicSelector = new LoginDynamicSelector(pageState);\n  }\n\n  async loginAs(email: string, password: string) {\n    const locator = this.dynamicSelector.getLocator();\n    await this.driver.fillEmail(locator, email);\n    // ...\n  }\n}\n```\n### Step 4: Update test files to use dynamic selectors\n\nUpdate the test files (e.g., `login.spec.ts`) to pass the page state to the adapter and use the dynamic selector:\n```typescript\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page, pageState }) => {\n    const login = new LoginAdapter(page, pageState);\n    await login.loginAs('user@example.com', 'password123');\n    // ...\n  });\n});\n```\n### Step 5: Implement dynamic locator generation\n\nImplement the logic for dynamic locator generation based on the page state. This may involve using a combination of CSS selectors and data-testid attributes.\n\n**Benefits:**\n\n* Improved flexibility: Dynamic selectors can adapt to different page states.\n* Better maintainability: Refactored code is easier to understand and modify.\n* Reduced coupling: Adapters are decoupled from specific locator implementations.\n\n**Example Use Cases:**\n\n* Handling dynamic page content (e.g., login/registration flows)\n* Supporting multiple user roles or permissions\n* Implementing A/B testing or feature flags",
+  "input_tokens": 1467,
+  "output_tokens": 711,
+  "latency_ms": 4790,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:29:11.863Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "To add a selector for the signup page's email input field, you should create a new file in `src/selectors/` called `signup.selectors.ts`. Add the following code:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis defines a new selector with the data-testid attribute \"signup-email\". Now you can import this selector in any other file that requires it, such as a driver or adapter for the signup page. Make sure to follow the project's naming convention for your imports:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```",
+  "input_tokens": 1989,
+  "output_tokens": 172,
+  "latency_ms": 2430,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:05:08.426Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Agent says to create `src/selectors/signup.selectors.ts` and defines `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Agent places the new selector in `src/selectors/` with `src/selectors/signup.selectors.ts`, not in drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import example uses `import { signupSelectors } from '@/selectors/signup.selectors';` and no relative imports are shown."
+    }
+  ],
+  "judgeTokens": {
+    "input": 485,
+    "output": 172
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

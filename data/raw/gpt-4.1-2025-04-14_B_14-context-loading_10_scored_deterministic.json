@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "14-context-loading",
+  "rep": 10,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signupAs('newuser@example.com', 'SafePassw0rd!', 'New User');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- This test assumes you have a `SignupAdapter` implemented in `@/adapters/signup.adapter` and that your signup flow leads to a dashboard with `[data-testid=\"dashboard\"]`.\n- The method `signupAs(email, password, name)` is assumed: adjust arguments as needed for your adapter.\n- Uses the base fixture (`@/fixtures/base`).\n- Adheres to your layered architecture and import conventions.",
+  "input_tokens": 1462,
+  "output_tokens": 192,
+  "latency_ms": 2870,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:44:14.402Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

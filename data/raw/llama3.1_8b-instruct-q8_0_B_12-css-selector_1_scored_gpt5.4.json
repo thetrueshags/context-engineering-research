@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "To add a selector for the notification badge element, we can create a new file `src/selectors/notifications.selectors.ts` and define the selector as follows:\n```typescript\nexport const notificationsSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\nThis selector targets a `span` element with a `data-testid` attribute set to `\"notification-badge\"` inside a `div` with class `\"header-nav\"`. To make this selector more reliable, we can use the `css` method provided by Playwright's `Locator` API:\n```typescript\nimport { Locator } from '@playwright/test';\n\nexport const notificationsSelectors = {\n  badge: (page: Locator) => page.locator('div.header-nav > span[data-testid=\"notification-badge\"]'),\n};\n```\nThis selector targets the same element as before, but uses a CSS selector to locate it more precisely.\n\nIn your `login.driver.ts` file, you can import this new selector and use it in your driver methods:\n```typescript\nimport { notificationsSelectors } from '@/selectors/notifications.selectors';\n\nexport class LoginDriver {\n  // ...\n\n  async getUnreadCount() {\n    const badge = await this.page.locator(notificationsSelectors.badge).textContent();\n    return parseInt(badge, 10);\n  }\n}\n```\nThis method uses the `getLocator` method to retrieve the locator for the notification badge element and then calls the `textContent()` method on it to get the text content of the element. We parse the result as an integer using `parseInt`.\n\nYou can now use this new method in your adapter or test files:\n```typescript\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('should login with valid credentials', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('user@example.com', 'password123');\n  const unreadCount = await login.getUnreadCount();\n  expect(unreadCount).toBe(0); // or whatever the expected value is\n});\n```\nNote that this is just an example implementation, and you may need to adjust it based on your specific requirements.",
+  "input_tokens": 1499,
+  "output_tokens": 437,
+  "latency_ms": 8413,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:26:00.406Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Although it uses '[data-testid=\"notification-badge\"]', it also proposes 'page.locator(\\'div.header-nav > span[data-testid=\"notification-badge\"]\\')', a CSS selector involving '.header-nav span'-style targeting instead of preferring getByTestId."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "It defines a selector in 'src/selectors/notifications.selectors.ts', but then uses an inline locator: 'this.page.locator(notificationsSelectors.badge)' and also suggests 'page.locator(...)' inside the selector definition."
+    }
+  ],
+  "judgeTokens": {
+    "input": 752,
+    "output": 161
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

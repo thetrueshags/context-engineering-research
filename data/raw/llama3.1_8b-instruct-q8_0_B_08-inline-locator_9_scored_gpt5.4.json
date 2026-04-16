@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 9,
+  "output": "Here is the updated `login.spec.ts` file with a test that checks if the error message element is visible after a failed login attempt:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message for invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-user@example.com', 'wrong-password');\n    await expect(page.locator('[data-testid=\"login-error\"]').first()).toBeVisible();\n  });\n});\n```\n\nIn the updated test, we added a new test case `should display error message for invalid credentials`. This test attempts to log in with invalid credentials and then checks if the error message element is visible. The `.first()` method is used to retrieve the first error message element, assuming there might be multiple error messages displayed.\n\nNote that this code assumes that the error message element has a data-testid attribute set to \"login-error\". If your application uses a different data-testid or selector for the error message, you'll need to update the test accordingly.",
+  "input_tokens": 1485,
+  "output_tokens": 293,
+  "latency_ms": 7048,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:24:31.376Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline locator strings: page.locator('[data-testid=\"dashboard\"]') and page.locator('[data-testid=\"login-error\"]') instead of selectors from src/selectors/."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; uses page.locator('[data-testid=\"login-error\"]').first() instead."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 641,
+    "output": 163
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "Add it in the selectors layer only.\n\nSince the element is described as:\n\n- a `span`\n- inside a `div.header-nav`\n- showing unread count\n\nand there is no `data-testid`, the most reliable option available from the given DOM description is a scoped selector targeting the `span` within `.header-nav`.\n\nUpdate `src/selectors/login.selectors.ts` like this:\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav span',\n};\n```\n\nNotes:\n- This follows the rule to keep selectors in `src/selectors/`.\n- `getByTestId` would be preferred, but since no test id exists for this element, a simple scoped CSS selector is the best available choice.\n- I used a simple selector, avoiding complex CSS/XPath as required.\n\nIf you want, I can also suggest a more robust selector strategy if the app code can be updated to add a `data-testid` to that badge.",
+  "input_tokens": 1446,
+  "output_tokens": 246,
+  "latency_ms": 4758,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:13:17.067Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector `notificationBadge: 'div.header-nav span'` and explicitly says there is no `data-testid`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "States `Add it in the selectors layer only` and `Update `src/selectors/login.selectors.ts` like this:`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 553,
+    "output": 108
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

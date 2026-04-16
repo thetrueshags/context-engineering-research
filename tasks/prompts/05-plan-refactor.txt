@@ -1,0 +1,1 @@
+We need to refactor the selector layer to support dynamic locators that can adapt to different page states. Plan the change.

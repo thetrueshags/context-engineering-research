@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "07-add-adapter",
+  "rep": 5,
+  "output": "Here is the signup adapter at `src/adapters/signup.adapter.ts`:\n```\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(private page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\nAnd here is the `SignupDriver` at `src/drivers/signup.driver.ts`:\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\nAnd here is the `signup.selectors.ts` file at `src/selectors/signup.selectors.ts`:\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\nRemember to add the `SignupAdapter` and `SignupDriver` to your tests in `src/tests/signup.spec.ts`. For example:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signupWith('user@example.com', 'password123');\n    // assert that the user is signed up successfully\n  });\n});\n```\nNote: You'll need to create the `signup.selectors.ts` file and add the necessary selectors for the signup page.",
+  "input_tokens": 1565,
+  "output_tokens": 435,
+  "latency_ms": 11107,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:17:02.129Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The adapter imports the driver, not selectors: `import { SignupDriver } from '@/drivers/signup.driver';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the `@/` prefix, e.g. `@/drivers/signup.driver`, `@/selectors/signup.selectors`, `@/fixtures/base`, `@/adapters/signup.adapter`."
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The adapter method uses explicit awaited steps: `await this.driver.fillEmail(email);`, `await this.driver.fillPassword(password);`, `await this.driver.clickSubmit();`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 767,
+    "output": 185
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

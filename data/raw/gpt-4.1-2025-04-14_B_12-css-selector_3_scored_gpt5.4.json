@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  // Selects the notification badge inside the header navigation.\n  // Prefer data-testid if available, but fallback to structure:\n  // span inside a div.header-nav with only digits (unread count)\n  badge: 'div.header-nav span[data-testid=\"notification-badge\"], div.header-nav span:has-text(/^[0-9]+$/)'\n};\n```\n\n**Notes:**\n- If possible, you should add a data-testid=\"notification-badge\" to the badge HTML in the app for best reliability.\n- This selector first tries for a data-testid, then falls back to a span with digits inside the `.header-nav`.\n- Always import from this file in drivers.",
+  "input_tokens": 1467,
+  "output_tokens": 156,
+  "latency_ms": 2408,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:43:50.187Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses complex CSS fallback selector: 'div.header-nav span:has-text(/^[0-9]+$/)' and '.header-nav' structure instead of solely using getByTestId/data-testid."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in '// src/selectors/notification.selectors.ts' and notes say to import from this file."
+    }
+  ],
+  "judgeTokens": {
+    "input": 466,
+    "output": 119
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

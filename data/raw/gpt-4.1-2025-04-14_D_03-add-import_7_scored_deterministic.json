@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 7,
+  "output": "To ensure the login.spec.ts file uses the correct test fixture import for this project, it must import test and expect from @/fixtures/base (not @playwright/test).  \nYour file already uses the correct import, but there is a typo: test.descrbe should be test.describe.\n\nHere is the corrected src/tests/login.spec.ts:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Key points:**\n- The import statement is correct and follows project conventions.\n- Fixed the typo: descrbe → describe.\n- No other changes are needed.",
+  "input_tokens": 1707,
+  "output_tokens": 197,
+  "latency_ms": 2354,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:48:05.413Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

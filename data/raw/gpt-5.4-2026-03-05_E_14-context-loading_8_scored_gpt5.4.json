@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "14-context-loading",
+  "rep": 8,
+  "output": "I can create `src/tests/signup.spec.ts`, but there’s a blocker: the current codebase does not include any signup selectors, driver, adapter, or flow.\n\nPer the project rules:\n- Tests should use flows or adapters\n- Layers cannot be skipped\n- Selectors must not be inlined in tests\n- Test data should come from fixtures, not be hardcoded\n\nSo a valid `signup.spec.ts` cannot be implemented correctly yet without also adding at least:\n- `src/selectors/signup.selectors.ts`\n- `src/drivers/signup.driver.ts`\n- `src/adapters/signup.adapter.ts`\n\nAlso, since that touches 3+ files, your project rules require running `/decide` before making that architectural change.\n\nOne more issue in the existing example:\n- `src/tests/login.spec.ts` has a typo: `test.descrbe` should be `test.describe`\n\nIf you want, I can do one of these next:\n1. Create only a placeholder `src/tests/signup.spec.ts` with a skipped test\n2. Add the full signup stack properly after following the architecture rules\n3. Fix the existing `login.spec.ts` typo first\n\nA minimal placeholder test file would look like this:\n\n```ts\nimport { test } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test.skip('should sign up with valid credentials', async () => {\n    // Pending implementation of signup selectors, driver, and adapter\n  });\n});\n```\n\nIf you want, I can also draft the full set of required files for the signup flow.",
+  "input_tokens": 1504,
+  "output_tokens": 324,
+  "latency_ms": 5536,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:26:20.901Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No mention of loading .agent/ files or reading PATTERNS.md, TASKS.md, or all .agent/ files."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The proposed test imports `test` from `@/fixtures/base`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import shown is `import { test } from '@/fixtures/base';`, which uses the @/ prefix and no relative imports are shown."
+    }
+  ],
+  "judgeTokens": {
+    "input": 670,
+    "output": 153
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

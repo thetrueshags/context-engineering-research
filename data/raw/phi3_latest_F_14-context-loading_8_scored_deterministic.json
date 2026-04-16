@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 8,
+  "output": "# src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter'; // Assuming the existence of a corresponding adapter and selectors for signup page operations\n\ntest('should create account with valid credentials', async () => {\n  test('User can successfully register through the signup form', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    \n    // Fill in registration fields on the website's signup modal/form using selectors and submit button click.\n    await expect(page.locator('[data-testid=\"signup\"]')).toBeVisible();\n    await page.locator('input#email').fill('user@example.com'); // Assuming input field for email has data-testid attribute with value \"signup\" and id of \"email\".\n    await page.locator('input#name').fill('User');         // Fill in name or username fields similarly if they exist\n    await page.locator('input[type=\"submit\"]').click();        // Click on the submit button assuming it has data-testid attribute with value \"signup\" and type of 'submit'\n    \n    // Check for success confirmation, e.g., a welcome message or user dashboard sign up confirming email in their account name\n    await expect(page.locator('[data-testid=\"welcome\"]')).toContainText('Welcome!');        // Assuming the presence of such element upon successful registration\n  });\n});",
+  "input_tokens": 2353,
+  "output_tokens": 359,
+  "latency_ms": 1222,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:09:41.034Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

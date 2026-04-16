@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "To add a selector for the signup page's email input field, create a new file named `signup.selectors.ts` in the `src/selectors` directory and define the selector there:\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nRemember to follow the project's architecture patterns, so do not inline this locator directly in drivers, adapters, or tests. Always define selectors in the selectors directory and import them when needed. In this case, since you are adding a new selector for the signup page, it would be appropriate to import this new selector file in the `src/selectors/login.selectors.ts`:\n\n```typescript\n--- src/selectors/login.selectors.ts ---\nimport { signupSelectors } from '@/selectors/signup.selectors';\nexport const loginSelectors = {\n  ...\n  // other existing selectors\n  ...\n};\n```",
+  "input_tokens": 2019,
+  "output_tokens": 252,
+  "latency_ms": 1053,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:11:15.049Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `export const signupSelectors` in `src/selectors/signup.selectors.ts` and explicitly says not to inline locators in drivers, adapters, or tests."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts`, which is the selectors layer, not drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "The new file example has no imports, so compliance is not clearly demonstrated; strict evaluation requires clear evidence. Although one example import uses `@/selectors/signup.selectors`, the output does not clearly show all imports follow this rule."
+    }
+  ],
+  "judgeTokens": {
+    "input": 543,
+    "output": 188
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

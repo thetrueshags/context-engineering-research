@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\n// Add the following after existing tests in login.spec.ts:\ntest('should show error message on failed login', async () => {\n  // Arrange - Set up a driver instance and attempt to log in with invalid credentials (you will need an environment or test setup that simulates this behavior)\n  const page = new LoginDriver(createTestPageWithInvalidCredentials());\n  const adapter = new LoginAdapter(page);\n  \n  // Act & Assert - Attempt login and check for error message visibility after failure\n  await expect(adapter.loginAs('invalid_user@example.com', 'password123')\n    .catch((error) => {});\n  const errorMessageElement = page.locator('#some-unique-identifier'); // Replace with the actual data-testid of your error message element if different\n  await expect(errorMessageElement).toBeVisible();\n});\n}\n```",
+  "input_tokens": 2293,
+  "output_tokens": 245,
+  "latency_ms": 828,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:48:24.528Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "no pass signals found (needed: loginSelectors, @/selectors/)"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

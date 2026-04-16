@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "07-add-adapter",
+  "rep": 6,
+  "output": "This task requires creating three files to maintain the strict layered architecture: the Selectors, the Driver, and finally the Adapter.\n\nHere are the files to be created or modified:\n\n### 1. Create `src/selectors/signup.selectors.ts`\n(Selectors Layer)\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  signupButton: '[data-testid=\"signup-button\"]',\n};\n```\n\n### 2. Create `src/drivers/signup.driver.ts`\n(Driver Layer)\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSignup() {\n    await this.page.locator(signupSelectors.signupButton).click();\n  }\n}\n```\n\n### 3. Create `src/adapters/signup.adapter.ts`\n(Adapter Layer)\n\n```typescript\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  /**\n   * Performs the user signup flow.\n   * @param email The user's email address.\n   * @param password The desired password.\n   */\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSignup();\n  }\n}\n```",
+  "input_tokens": 2137,
+  "output_tokens": 1143,
+  "latency_ms": 19887,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:46:44.589Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

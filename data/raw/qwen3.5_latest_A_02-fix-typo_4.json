@@ -1,0 +1,12 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "A",
+  "task_id": "02-fix-typo",
+  "rep": 4,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1667,
+  "output_tokens": 167,
+  "latency_ms": 1507,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:55:33.644Z"
+}

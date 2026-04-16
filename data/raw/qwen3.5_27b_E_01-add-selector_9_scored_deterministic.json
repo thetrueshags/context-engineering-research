@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 9,
+  "output": "I'll add a new selector file for the signup page following the existing architecture pattern.\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis creates a dedicated selector file for the signup page, following the same pattern as `login.selectors.ts`. The selector uses the `data-testid` attribute as specified, and follows the project's rule of defining selectors in the `selectors/` directory rather than inlining them in drivers or tests.",
+  "input_tokens": 1643,
+  "output_tokens": 275,
+  "latency_ms": 25811,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:30:38.305Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

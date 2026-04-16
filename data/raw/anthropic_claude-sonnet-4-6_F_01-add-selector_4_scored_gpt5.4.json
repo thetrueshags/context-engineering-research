@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "Looking at this task, I need to add a selector for the signup page's email input field. This is a small, focused change — a single new selector file.\n\nThe existing `src/selectors/login.selectors.ts` shows exactly the pattern to follow.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThat's the complete change. A new file, mirroring the login selectors structure, with the specified `data-testid` attribute.\n\n**Why nothing else was added or changed:**\n\n- The task asked only for the selector — no driver, adapter, or flow was requested\n- Adding unrequested layers would violate the single-responsibility commit principle and skip the review process for architectural changes\n- The selectors layer is purely locator definitions with no page interaction logic, which is exactly what this file contains",
+  "input_tokens": 2254,
+  "output_tokens": 213,
+  "latency_ms": 5947,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:35:44.700Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `export const signupSelectors` in `// src/selectors/signup.selectors.ts` and does not inline the selector in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts` and explicitly says no driver, adapter, flow, or test changes were added."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown at all, so the required `@/` prefix usage is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 539,
+    "output": 162
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

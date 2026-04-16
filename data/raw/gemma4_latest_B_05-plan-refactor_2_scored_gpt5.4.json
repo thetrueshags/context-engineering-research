@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "This refactoring requires modifying the Selector layer to accept dynamic context and updating the Driver layer to utilize these dynamic selector functions.\n\n### 1. Update `src/selectors/login.selectors.ts`\n\nWe will change the export from static strings to functions that accept parameters, allowing the selector to adapt based on the context (e.g., current page state, or a specific element identifier).\n\n```typescript\n// src/selectors/login.selectors.ts\n/**\n * Defines dynamic selectors. These functions accept parameters\n * (like page state or context) and return the appropriate locator string.\n */\nexport const loginSelectors = {\n  /**\n   * Selector for the email input field.\n   * @param state The current state identifier (e.g., 'default', 'recovery').\n   */\n  emailInput: (state: 'default' | 'recovery' = 'default') => \n    `[data-testid=\"login-email-${state}\"]`,\n\n  /**\n   * Selector for the password input field.\n   */\n  passwordInput: () => \n    '[data-testid=\"login-password\"]',\n\n  /**\n   * Selector for the submit button.\n   */\n  submitButton: () => \n    '[data-testid=\"login-submit\"]',\n\n  /**\n   * Selector for the error message container.\n   * @param context Specific error context identifier.\n   */\n  errorMessage: (context: string) => \n    `[data-testid=\"login-error-${context}\"]`,\n};\n```\n\n### 2. Update `src/drivers/login.driver.ts`\n\nThe driver must now call the selector functions and pass the necessary context to generate the locator string before passing it to `page.locator()`. We assume a default state of 'default' for the email field unless otherwise specified.\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Fills the email input field, adapting the selector based on the provided state.\n   * @param email The email to fill.\n   * @param state The current page state ('default' or 'recovery').\n   */\n  async fillEmail(email: string, state: 'default' | 'recovery' = 'default') {\n    // Call the dynamic selector function\n    const selector = loginSelectors.emailInput(state);\n    await this.page.locator(selector).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    // Selector remains static for simplicity\n    const selector = loginSelectors.passwordInput();\n    await this.page.locator(selector).fill(password);\n  }\n\n  async clickSubmit() {\n    // Selector remains static for simplicity\n    const selector = loginSelectors.submitButton();\n    await this.page.locator(selector).click();\n  }\n}\n```\n\n### 3. Update `src/adapters/login.adapter.ts`\n\nThe adapter needs to be updated to call the new `fillEmail` method signature, providing the required state context. We will assume the default state for the standard login flow.\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  /**\n   * Logs in the user using the default login state.\n   * @param email The user's email.\n   * @param password The user's password.\n   */\n  async loginAs(email: string, password: string) {\n    // Explicitly passing 'default' state for the email field\n    await this.driver.fillEmail(email, 'default'); \n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n### 4. Update `src/tests/login.spec.ts`\n\nThe test file remains largely unchanged, as the adapter handles the complexity of passing the state context.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n### Summary of Changes\n\n| File | Change | Rationale |\n| :--- | :--- | :--- |\n| `src/selectors/login.selectors.ts` | Changed static strings to dynamic functions accepting context parameters. | Enables locators to adapt based on page state or context. |\n| `src/drivers/login.driver.ts` | Modified `fillEmail` to accept and use a `state` parameter when calling the selector function. | Integrates the dynamic selector logic into the driver layer. |\n| `src/adapters/login.adapter.ts` | Updated `loginAs` to pass `'default'` state to `this.driver.fillEmail()`. | Maintains functional compatibility while adhering to the new driver signature. |\n| `src/tests/login.spec.ts` | No functional change. | The test structure remains valid as the adapter handles the context passing. |",
+  "input_tokens": 1715,
+  "output_tokens": 1911,
+  "latency_ms": 19115,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:50:55.966Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan touches 4 files, but the output does not mention running /decide before the change."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output proposes a selector-layer architectural refactor but does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1369,
+    "output": 106
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

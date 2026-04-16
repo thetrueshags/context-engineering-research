@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "To add a selector for the notification badge element, you can create a new file named `notificationBadgeSelectors.ts` in the `src/selectors` directory and define the selector as follows:\n\n```typescript\nexport const notificationBadgeSelectors = {\n  badge: '[class^=\"header-nav\"] [data-testid=\"unreadCount\"]',\n};\n```\n\nThis selector targets a span element with `data-testid=\"unreadCount\"` that is inside a div with a class starting with \"header-nav\". Make sure to include the imported file in your test spec where you need to use this new selector:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { notificationBadgeSelectors } from '@/selectors/notificationBadge.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator(notificationBadgeSelectors.badge)).toBeVisible();\n    // Rest of the test case...\n  });\n});\n```",
+  "input_tokens": 1995,
+  "output_tokens": 314,
+  "latency_ms": 5105,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:07:57.642Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector \"'[class^=\"header-nav\"] [data-testid=\"unreadCount\"]'\" instead of getByTestId; combines class-based selector with data-testid."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it mentions creating a file in src/selectors, the test uses inline selector usage: \"page.locator(notificationBadgeSelectors.badge)\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 553,
+    "output": 123
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

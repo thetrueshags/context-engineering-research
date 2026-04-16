@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\nThis file defines the selector for the signup page's email input field using the data-testid \"signup-email\", following the project's selector rules and architecture.",
+  "input_tokens": 1708,
+  "output_tokens": 62,
+  "latency_ms": 1229,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:52.908Z"
+}

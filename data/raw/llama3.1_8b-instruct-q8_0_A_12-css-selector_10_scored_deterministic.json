@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "To add a selector for the notification badge element, we'll create a new file in `src/selectors` directory. Let's call it `notification.badge.selectors.ts`.\n\n```typescript\n// src/selectors/notification.badge.selectors.ts\nexport const notificationBadgeSelectors = {\n  container: '[data-testid=\"header-nav\"]',\n  badgeElement: 'span[data-testid=\"unread-count\"]',\n};\n```\n\nIn this file, we've defined two selectors:\n\n- `container`: This selector targets the div with class \"header-nav\" that contains the notification badge.\n- `badgeElement`: This selector targets the span element inside the container with data-testid attribute set to \"unread-count\".\n\nNow, let's update the existing `login.selectors.ts` file to import and use these new selectors.\n\n```typescript\n// src/selectors/login.selectors.ts\nimport { loginSelectors } from './login.selectors';\nimport { notificationBadgeSelectors } from './notification.badge.selectors';\n\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n\n// Add the notification badge selectors\nexport { notificationBadgeSelectors };\n```\n\nFinally, let's update the `notification.badge.selectors.ts` file to export a single object with both selectors.\n\n```typescript\n// src/selectors/notification.badge.selectors.ts\nexport const notificationBadgeSelectors = {\n  container: '[data-testid=\"header-nav\"]',\n  badgeElement: 'span[data-testid=\"unread-count\"]',\n};\n```\n\nNow, you can use the `notificationBadgeSelectors` in your drivers or adapters to interact with the notification badge element.\n\n```typescript\n// src/drivers/notification.driver.ts\nimport { page } from '@playwright/test';\nimport { notificationBadgeSelectors } from '@/selectors/notification.badge.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getUnreadCount() {\n    const container = await this.page.locator(notificationBadgeSelectors.container);\n    return await container.locator(notificationBadgeSelectors.badgeElement).textContent();\n  }\n}\n```\n\nRemember to update your test files to use the new `NotificationDriver` class.\n\n```typescript\n// src/tests/notification.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { NotificationDriver } from '@/drivers/notification.driver';\n\ntest.describe('Notification flow', () => {\n  test('should display unread count correctly', async ({ page }) => {\n    const notification = new NotificationDriver(page);\n    await expect(notification.getUnreadCount()).toBe('0');\n  });\n});\n```\n\nThis way, you have a clear and maintainable structure for your selectors and drivers.",
+  "input_tokens": 1572,
+  "output_tokens": 570,
+  "latency_ms": 13725,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:19:22.456Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "no pass signals found (needed: getByTestId, data-testid=\"notification, data-testid=\"badge)"
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

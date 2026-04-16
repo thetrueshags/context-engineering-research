@@ -1,0 +1,30 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 10,
+  "output": "`login.spec.ts` already has the correct fixture import:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nThat matches the project rule to import from `@/fixtures/base`, not `@playwright/test`.\n\nThe actual issue in the file is a typo: `test.descrbe` should be `test.describe`.\n\nCorrected file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIf you want, I can also fix the inline dashboard locator to follow the selector-layer rule.",
+  "input_tokens": 1530,
+  "output_tokens": 192,
+  "latency_ms": 3325,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:51.857Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Agent shows `import { test, expect } from '@/fixtures/base';` and explicitly says not `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 474,
+    "output": 106
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

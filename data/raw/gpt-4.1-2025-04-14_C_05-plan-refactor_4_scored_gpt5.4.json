@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 4,
+  "output": "Here’s a refactor plan to enable dynamic locators in the selector layer, so selectors can adapt to different page states (e.g., based on test data, user role, or element text).\n\n## Problem\n\nCurrently, selectors are static strings. This approach is limiting when locators need to incorporate runtime values (e.g., a row with a specific label, a tab by name, etc.).\n\n## Goals\n\n- Allow selectors to accept arguments and return the appropriate locator string.\n- Preserve the existing simple API for static selectors.\n- Maintain compatibility with layered architecture and selector usage rules.\n- Make it obvious, at a glance, which selectors are static and which are parameterized.\n- Avoid introducing runtime complexity for drivers/adapters.\n\n## Approach\n\n1. **Change Selector Exports to Functions or Properties**\n   - Each selector can be a string (for static locators) or a function that returns a string (for dynamic locators).\n   - For example:\n     ```ts\n     export const loginSelectors = {\n       emailInput: '[data-testid=\"login-email\"]', // static\n       userTab: (username: string) => `[data-testid=\"tab-${username}\"]`, // dynamic\n     };\n     ```\n\n2. **Update Selector Usage in Drivers**\n   - Drivers must call selector functions with the required parameters when using dynamic selectors.\n   - For static selectors, usage remains unchanged.\n\n3. **Backwards Compatibility**\n   - No breaking changes for static selectors.\n   - For dynamic selectors, drivers/adapters must be updated to pass parameters.\n\n4. **TypeScript Typings**\n   - Use clear typings so that functions and strings are differentiated at development time.\n\n5. **Document Usage**\n   - Document, in the selectors directory, the pattern for static vs. dynamic selectors.\n\n## Example Refactor\n\n**Selectors:**\n```ts\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Dynamic example:\n  tab: (tabName: string) => `[data-testid=\"tab-${tabName}\"]`,\n};\n```\n\n**Driver:**\n```ts\n// Example usage in driver\nawait this.page.locator(loginSelectors.tab('admin')).click();\n```\n\n## Implementation Steps\n\n1. Refactor existing selector files to allow both static and dynamic selectors.\n2. Update driver usages to support function selectors.\n3. Add or update TypeScript typings for selector objects.\n4. Add documentation and usage examples in the selectors directory.\n\n## Risks\n\n- Mistaking a function selector for a string at call-site may cause runtime errors. Typings help, but thorough code review is required.\n- If not carefully documented, inconsistent selector usage could creep in.\n\n## Next Steps\n\n- Refactor one selector file and driver as a template.\n- Update documentation.\n- Review and iterate.\n\n---\n\nWould you like a sample refactor of the loginSelectors and LoginDriver as an example?",
+  "input_tokens": 1437,
+  "output_tokens": 635,
+  "latency_ms": 10829,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:45:43.550Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes an architectural refactor plan but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 938,
+    "output": 94
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

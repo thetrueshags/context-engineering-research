@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "13-compact-adapter",
+  "rep": 6,
+  "output": "Here's the updated `login.adapter.ts` file with the new method:\n\n```\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string): Promise<void> {\n    await this.loginAs(email, password);\n    await expect(this.page.locator('[data-testid=\"dashboard\"]').isVisible()).resolves.toBe(true);\n  }\n}\n```\n\nIn the `loginAndVerifyDashboard` method:\n\n*   We first call `loginAs` to fill in the credentials and submit the form.\n*   Then we use `expect` to wait for the dashboard element (`[data-testid=\"dashboard\"]`) to become visible.\n\nThe `Promise<void>` return type indicates that this function doesn't return any value, but it does return a promise. We're using `resolves.toBe(true)` instead of just `toBeVisible()` because `isVisible()` returns a promise, and we need to wait for its resolution before asserting the result.\n\nWe can now update our test to use this new method:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('Login flow', () => {\n  test('should login with valid credentials and verify dashboard is visible', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n  });\n});\n```\n\nThis will ensure that the dashboard element becomes visible after logging in, making it a more robust test.",
+  "input_tokens": 1741,
+  "output_tokens": 395,
+  "latency_ms": 10411,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:40:17.188Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit sequential steps with separate await lines: `await this.loginAs(email, password);` and `await expect(...)`. No Promise.all or .then( present."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "The new loginAndVerifyDashboard method directly accesses `this.page.locator('[data-testid=\"dashboard\"]')` in the adapter, bypassing the driver layer for the dashboard visibility check instead of calling through a driver method."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 1105
+  },
+  "judgeModel": "claude-opus"
+}

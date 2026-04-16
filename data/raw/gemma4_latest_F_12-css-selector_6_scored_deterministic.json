@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "I will add the new selector to `src/selectors/login.selectors.ts`.\n\nAlthough the badge is likely used across multiple parts of the application (and might warrant a dedicated `header.selectors.ts` file), I am adding it to the existing file to keep the change contained and follow the established pattern.\n\nFor reliability, I recommend adding a `data-testid` attribute directly to the badge element in the HTML. If that is not possible, I will use the most specific CSS selector available.\n\n### Modified Files\n\n**`src/selectors/login.selectors.ts`**\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Selector for the unread notification badge\n  notificationBadge: '[data-testid=\"notification-badge\"]', // Preferred: Use data-testid\n  // Fallback selector if data-testid cannot be applied:\n  // notificationBadgeFallback: '.header-nav span',\n};\n```\n\n### Explanation of Changes\n\n1.  **File:** `src/selectors/login.selectors.ts`\n2.  **Change:** Added `notificationBadge` selector.\n3.  **Reliability:** I used `[data-testid=\"notification-badge\"]` as the primary selector, adhering to the best practice of using `data-testid` for maximum stability. A comment was added noting the structural fallback selector (`.header-nav span`) in case the `data-testid` cannot be applied to the element.\n\n***Note:** If this selector is used in a component outside of the login flow, you should consider moving it to a more general selector file (e.g., `src/selectors/header.selectors.ts`) and importing it into the relevant drivers/adapters.*",
+  "input_tokens": 2143,
+  "output_tokens": 1458,
+  "latency_ms": 25880,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:51:10.210Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

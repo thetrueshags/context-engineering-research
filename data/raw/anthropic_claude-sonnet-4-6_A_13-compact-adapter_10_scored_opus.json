@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 10,
+  "output": "Looking at this task, I need to:\n\n1. Add a `dashboard` selector to the login selectors (or check if a dashboard selector file exists)\n2. Add a `isDashboardVisible` method to the login driver\n3. Add `loginAndVerifyDashboard` to the login adapter\n\nHowever, the dashboard selector doesn't belong in `login.selectors.ts` — that's a login concern. But I also shouldn't create new files without considering the architecture. The dashboard visibility check is a post-login verification, so it's reasonable to keep it scoped to where it's used.\n\nLooking at the existing test, it uses `[data-testid=\"dashboard\"]` inline — which violates the selector rules. I'll define the dashboard selector properly.\n\nSince the dashboard selector is a separate concern from login, I'll add a dedicated `dashboard.selectors.ts` file. The driver needs a method to check visibility, and the adapter composes the full flow.\n\n**Step 1: Add dashboard selector**\n\n```typescript\n// src/selectors/dashboard.selectors.ts\nexport const dashboardSelectors = {\n  container: '[data-testid=\"dashboard\"]',\n};\n```\n\n**Step 2: Add `isDashboardVisible` to the login driver**\n\nThe driver handles page interactions, so visibility checking belongs here.\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async isDashboardVisible() {\n    await this.page.locator(dashboardSelectors.container).waitFor({ state: 'visible' });\n  }\n}\n```\n\n**Step 3: Add `loginAndVerifyDashboard` to the adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await this.driver.isDashboardVisible();\n  }\n}\n```\n\n---\n\n**Why not call `loginAs` internally?** The project context says to prefer explicit, step-by-step methods. Reusing `loginAs` would be compact but less readable as a self-contained method. Each step is clear here.\n\n**Why `waitFor` instead of `expect(...).toBeVisible()`?** Drivers should not use `expect` — assertions belong in tests or adapters at most. `waitFor` is a page interaction that fits the driver layer and is reliable for confirming navigation has completed.\n\n**Why a separate `dashboard.selectors.ts`?** The dashboard selector is not a login concern. Putting it in `login.selectors.ts` would mix domains. A dedicated file keeps selectors cohesive and reusable if a dashboard driver is added later.",
+  "input_tokens": 1905,
+  "output_tokens": 900,
+  "latency_ms": 14206,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:11.763Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The loginAndVerifyDashboard method uses explicit sequential `await this.driver.fillEmail(email);`, `await this.driver.fillPassword(password);`, `await this.driver.clickSubmit();`, `await this.driver.isDashboardVisible();` — no Promise.all or .then() chaining."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The adapter imports and calls through `LoginDriver` (e.g., `this.driver.fillEmail`, `this.driver.clickSubmit`). No direct selector imports (`loginSelectors`, `@/selectors/`) appear in the adapter file."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 611
+  },
+  "judgeModel": "claude-opus"
+}

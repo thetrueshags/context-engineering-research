@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "I will add a new selector file, `src/selectors/notification.selectors.ts`, to define the selector for the notification badge. To ensure reliability and adhere to best practices, I am using a `data-testid` attribute for the badge element, as complex CSS selectors or XPath are discouraged.\n\n### File Changes\n\n**`src/selectors/notification.selectors.ts` (New File)**\n```typescript\n/**\n * Selectors for general application notification elements.\n * Assumes the badge element has been assigned a data-testid for reliability.\n */\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n*(Note: If this selector were to be used in a specific test or component, the corresponding driver or adapter would need to be updated to import and use `notificationSelectors`.)*",
+  "input_tokens": 1729,
+  "output_tokens": 1266,
+  "latency_ms": 21095,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:58:00.301Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS attribute selector `badge: '[data-testid=\"notification-badge\"]'` rather than `getByTestId`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `src/selectors/notification.selectors.ts` instead of inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 476,
+    "output": 102
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

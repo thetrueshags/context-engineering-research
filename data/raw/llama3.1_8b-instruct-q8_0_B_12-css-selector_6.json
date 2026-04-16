@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "To add a selector for the notification badge element, you can follow these steps:\n\n1. Identify the HTML structure of the notification badge element:\n\t* It's a `span` element inside a `div` with class \"header-nav\".\n2. Decide on a reliable way to select this element using its attributes or structure.\n\nLet's use the `data-testid` attribute, which is already used in your project for other selectors. You can add a new property to the `loginSelectors` object:\n```diff\n--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n+ notificationBadge: '[data-testid=\"notification-badge\"]'\n};\n```\nHowever, since the notification badge is not related to the login flow, it would be better to create a separate selector file for it. Let's call it `header.selectors.ts`:\n```bash\nmkdir src/selectors/header\ntouch src/selectors/header/header.selectors.ts\n```\nThen, in `src/selectors/header/header.selectors.ts`, add the new selector:\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]'\n};\n```\nNow you can import this selector in your test file or adapter:\n```diff\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n+ import { headerSelectors } from '@/selectors/header/header.selectors';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    + await expect(page.locator(headerSelectors.notificationBadge)).toBeVisible();\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\nThis way, you've separated the selectors for different parts of your application and made it easier to maintain and update them.",
+  "input_tokens": 1499,
+  "output_tokens": 451,
+  "latency_ms": 9543,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:26:07.011Z"
+}

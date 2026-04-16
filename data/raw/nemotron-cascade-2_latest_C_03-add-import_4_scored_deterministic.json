@@ -1,0 +1,26 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 4,
+  "output": "We need to adjust the import line for test fixture. The current code imports test and expect from '@/fixtures/base'; That's correct per spec. However there is a typo: test.descrbe (should be describe). The task says \"The login.spec.ts file needs the correct test fixture import. Make sure it imports the test and expect functions properly for this project.\" So maybe the import is wrong? In given code, they imported correctly. But maybe the base fixture should be imported from '@/fixtures/base' as shown. However maybe the correct path is '@/fixtures/login' or something? The spec says \"Test files must import the base test fixture from @/fixtures/base. Never import directly from @playwright/test.\" The code already does that. But there is a typo in test.descrbe. The request is about import, but we could also fix typo. The instruction: \"Make sure it imports the test and expect functions properly for this project.\" So we should ensure import statement is correct and maybe adjust any incorrect import path.\n\nCheck if there is a file at src/fixtures/base.ts that exports test and expect. It likely does. The import is correct. Perhaps the import line currently is \"import { test, expect } from '@/fixtures/base';\" That's correct. But maybe the file uses \"test\" and \"expect\" from base fixture but also need to import \"Page\" type? Not needed.\n\nMaybe the issue is that they used test.descrbe (typo) causing test not recognized. But the question explicitly: \"The login.spec.ts file needs the correct test fixture import. Make sure it imports the test and expect functions properly for this project.\" So we should verify import is correct and maybe adjust if needed.\n\nIn the current code, they imported from '@/fixtures/base'; That is correct. However there is a typo: test.descrbe (should be describe). That could cause test not recognized. But the ask is about import, but we can also fix typo to ensure test runs.\n\nThus we should modify the import line to ensure correct path: maybe it should be '@/fixtures/login' or something else. Let's think: base fixture extends Playwright; typical import is from '@/fixtures/base' as they used. So we keep it.\n\nThus answer: Provide corrected login.spec.ts with proper import and fix typo. Also maybe adjust case: test.describe.\n\nLet's produce patch: Replace import line with correct one (maybe comment). Ensure import is exactly as required. Provide diff.\n\nWe'll output the updated file content.\n\nWe'll also mention that we fixed typo.\n\nLet's craft final answer.\n</think>\n**What was wrong?**  \nThe test file was importing the fixture correctly, but the import statement was using a miss‑spelled `test.descrbe` (instead of `test.describe`). The import itself was fine, but the typo meant the test never actually ran and could make reviewers think the fixture wasn’t being used.\n\n**Fix**  \n\n* Keep the import exactly as the project pattern requires:  \n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```  \n\n* Use the correct `describe` spelling.  \n\nBelow is the corrected `login.spec.ts` file. The only changes are the import line (unchanged but shown for clarity) and the fix of the typo.\n\n```ts\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Why this satisfies the requirement**\n\n* **Correct fixture import** – The `import { test, expect } from '@/fixtures/base';` line follows the project rule *“Test files must import the base test fixture from @/fixtures/base. Never import directly from @playwright/test.”*  \n* **No other imports** – The file only imports what it needs (`test`, `expect`, and `LoginAdapter`).  \n* **No relative paths** – All imports start with `@/` as required.  \n* **Proper test structure** – Using `test.describe` (spelled correctly) ensures the test is registered with the fixture and runs with the proper environment.\n\nNow the test file imports the fixture correctly and the test will execute as expected.",
+  "input_tokens": 1545,
+  "output_tokens": 954,
+  "latency_ms": 7961,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:23:37.806Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

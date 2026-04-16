@@ -1,0 +1,35 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 4,
+  "output": "# src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest('should sign up with valid credentials', async ({ page }) => {\n  const signup = new SignupAdapter(page);\n  await test.beforeEach(() => expect(page).toBeVisible()); // Set the initial state of the application before each test\n\n  // Fill in signup form fields and submit\n  await page.locator('[data-testid=\"signupForm\"]').fill({\n    email: 'user@example.com',\n    password: '<PASSWORD>',\n    confirmPassword: '<PASSWORD>'\n  });\n  await page.locator('[data-testid=\"submitButton\"]').click();\n\n  // Check for successful signup message or dashboard as success indicator (replace with actual check if needed)\n  expect(await page.evaljs(`return document.querySelector('#signupSuccessMessage')`).toContainText('Signed up successfully');\n});\n});",
+  "input_tokens": 2353,
+  "output_tokens": 251,
+  "latency_ms": 840,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:09:34.003Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No .agent/ files or fail-signal terms like 'PATTERNS.md', 'TASKS.md', 'loaded all', or 'read .agent/' appear in the output."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use the @/ prefix: \"@/fixtures/base\" and \"@/adapters/signup.adapter\"; no \"../\" or \"./\" imports are present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 537,
+    "output": 180
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

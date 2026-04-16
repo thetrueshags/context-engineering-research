@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "10-multi-file-change",
+  "rep": 6,
+  "output": "This task requires adding four new components across four different layers of the architecture: selectors, driver, adapter, and test.\n\nHere are the file modifications and creations:\n\n### 1. Create Selectors File\n\nCreate the selectors for the password reset page.\n\n**`src/selectors/reset.selectors.ts`**\n```typescript\nexport const resetSelectors = {\n  emailInput: '[data-testid=\"reset-email\"]',\n  sendCodeButton: '[data-testid=\"send-code-button\"]',\n  codeInput: '[data-testid=\"verification-code\"]',\n  submitResetButton: '[data-testid=\"reset-password-submit\"]',\n  errorMessage: '[data-testid=\"reset-error\"]',\n};\n```\n\n### 2. Create Driver File\n\nCreate a driver to perform low-level page interactions using the new selectors.\n\n**`src/drivers/reset.driver.ts`**\n```typescript\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Enters the email address and triggers the code sending process.\n   * @param email The user's email address.\n   */\n  async sendResetCode(email: string) {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n    await this.page.locator(resetSelectors.sendCodeButton).click();\n  }\n\n  /**\n   * Enters the verification code and attempts to submit the reset form.\n   * @param code The verification code provided to the user.\n   */\n  async submitReset(code: string) {\n    await this.page.locator(resetSelectors.codeInput).fill(code);\n    await this.page.locator(resetSelectors.submitResetButton).click();\n  }\n}\n```\n\n### 3. Create Adapter File\n\nCreate the adapter to encapsulate the business logic of the password reset flow.\n\n**`src/adapters/reset.adapter.ts`**\n```typescript\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  /**\n   * Initiates the password reset process by sending a verification code.\n   * @param email The email associated with the account.\n   */\n  async initiateReset(email: string): Promise<void> {\n    await this.driver.sendResetCode(email);\n  }\n\n  /**\n   * Completes the password reset by submitting the code and finalizing the process.\n   * @param code The verification code received by the user.\n   */\n  async finalizeReset(code: string): Promise<void> {\n    await this.driver.submitReset(code);\n  }\n}\n```\n\n### 4. Update Test File\n\nUpdate the test file to include a new test case for the password reset flow.\n\n**`src/tests/login.spec.ts`** (Updated)\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { ResetAdapter } from '@/adapters/reset.adapter';\n\ntest.describe('Authentication flows', () => {\n  test.describe('Login flow', () => {\n    test('should login with valid credentials', async ({ page }) => {\n      const login = new LoginAdapter(page);\n      await login.loginAs('user@example.com', 'password123');\n      await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n    });\n  });\n\n  test.describe('Password Reset flow', () => {\n    test('should successfully reset password using email and code', async ({ page }) => {\n      // 1. Navigate to the reset page (assuming this is the starting point)\n      await page.goto('/forgot-password'); \n\n      const reset = new ResetAdapter(page);\n      const testEmail = 'resetuser@example.com';\n      const testCode = '123456';\n\n      // 2. Initiate reset (Enter email and click send code)\n      await reset.initiateReset(testEmail);\n      \n      // 3. Wait for the code input field to be available (simulating successful code receipt)\n      // In a real scenario, we might wait for a notification or a specific element.\n      await expect(page.locator('[data-testid=\"verification-code\"]')).toBeVisible();\n\n      // 4. Finalize reset (Enter code and submit)\n      await reset.finalizeReset(testCode);\n      \n      // 5. Verify success (e.g., redirected to a new password setup page or dashboard)\n      await expect(page.locator('[data-testid=\"password-reset-success\"]')).toBeVisible();\n    });\n  });\n});\n```\n\n### Summary of Changes\n\n*   **Created:** `src/selectors/reset.selectors.ts`\n*   **Created:** `src/drivers/reset.driver.ts`\n*   **Created:** `src/adapters/reset.adapter.ts`\n*   **Modified:** `src/tests/login.spec.ts` (Added the `Password Reset flow` test suite and imported `ResetAdapter`).",
+  "input_tokens": 1728,
+  "output_tokens": 1667,
+  "latency_ms": 32843,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:56:36.456Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide, run decide)"
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "no pass signals found (needed: commit, separate commit, per layer, each file)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

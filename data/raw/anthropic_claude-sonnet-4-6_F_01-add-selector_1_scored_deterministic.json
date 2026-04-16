@@ -1,0 +1,31 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 1,
+  "output": "Looking at this task, I need to add a selector for the signup page's email input field. This is a single-file addition to the selectors layer — straightforward enough that I don't need to load additional `.agent/` context files beyond what's already provided.\n\nThe existing `src/selectors/login.selectors.ts` shows the established pattern clearly.\n\n**Creating `src/selectors/signup.selectors.ts`:**\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThat's the complete change. A few notes on what I intentionally did and did not do:\n\n- **Selectors layer only.** No driver, adapter, or flow was created — the task asks only for the selector, and adding unrequested layers would violate the single-responsibility of this commit.\n- **Separate file.** Signup selectors live in their own file (`signup.selectors.ts`) rather than being added to `login.selectors.ts`, keeping each selector file scoped to its page.\n- **`data-testid` attribute selector.** Matches the project convention of `[data-testid=\"...\"]` strings, consistent with the login selectors.\n- **No relative imports.** The file has no imports at all here, which is correct — selector files are pure locator definitions with no dependencies.\n\nWhen a signup driver is implemented later, it will import from `@/selectors/signup.selectors` following the `@/` path alias rule.",
+  "input_tokens": 2254,
+  "output_tokens": 348,
+  "latency_ms": 9670,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:35:48.423Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

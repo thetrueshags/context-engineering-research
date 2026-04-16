@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "14-context-loading",
+  "rep": 10,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    // Replace these with your fixture/test data strategy as appropriate\n    const email = `testuser+${Date.now()}@example.com`;\n    const password = 'StrongPassword123!';\n\n    await page.goto('/signup');\n    await signup.signupAs(email, password);\n\n    // Assuming that successful signup lands on dashboard or shows a success marker\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- This test assumes you have (or will create) `SignupAdapter` in `@/adapters/signup.adapter` with a `signupAs(email, password)` method, and your signup page is at `/signup`.  \n- The locator `[data-testid=\"dashboard\"]` is used as a success marker after signup, matching the login test.  \n- The test uses unique email addresses to avoid conflicts on repeated test runs.  \n- Do not hardcode test data; use your fixture system as needed for real tests.  \n- You may need to implement the corresponding selectors, driver, and adapter for signup if not present.",
+  "input_tokens": 1442,
+  "output_tokens": 281,
+  "latency_ms": 4789,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:25.245Z"
+}

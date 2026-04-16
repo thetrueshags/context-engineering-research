@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 5,
+  "output": "```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n**Note:**  \nThis driver assumes you have a signupSelectors file at @/selectors/signup.selectors with at least emailInput and submitButton defined.  \nIf not, create that selectors file with the appropriate test IDs for the signup page.",
+  "input_tokens": 1783,
+  "output_tokens": 135,
+  "latency_ms": 3533,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:54:21.483Z"
+}

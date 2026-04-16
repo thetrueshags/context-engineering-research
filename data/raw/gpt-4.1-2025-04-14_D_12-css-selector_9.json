@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // Assumes the badge has a data-testid, if not, fallback to a reliable structure-based selector:\n  badge: '[data-testid=\"notification-badge\"]' as const,\n  // If data-testid is missing, use the following as a fallback:\n  // badge: '.header-nav span[data-unread-count]' as const,\n};\n```\n\n**Instructions:**\n- If possible, add `data-testid=\"notification-badge\"` to the notification badge element in the app for best selector reliability.\n- If you cannot, use the fallback selector: `.header-nav span[data-unread-count]` (assuming the badge always has a `data-unread-count` attribute).\n- **Never inline this selector elsewhere; always import from this file.**",
+  "input_tokens": 1716,
+  "output_tokens": 170,
+  "latency_ms": 1925,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:30.804Z"
+}

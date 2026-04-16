@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "13-compact-adapter",
+  "rep": 5,
+  "output": "Here's the updated codebase:\n\n```\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    try {\n      await this.loginAs(email, password);\n      await expect(this.driver.page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n    } catch (error) {\n      console.error(error);\n      throw new Error('Failed to log in and verify dashboard');\n    }\n  }\n}\n```\n\nHere's a brief explanation of the changes:\n\n*   I added a new method called `loginAndVerifyDashboard` to the `LoginAdapter` class. This method takes email and password as input, logs in using the existing `loginAs` method, and then verifies that the dashboard is visible.\n*   Inside the `try-catch` block, I used the `expect` function from Playwright's `@playwright/test` module to assert that the dashboard locator (`'[data-testid=\"dashboard\"]'`) is visible. If this assertion fails, it will throw an error and we catch it in the `catch` block.\n*   In the `catch` block, I logged the error using `console.error` for debugging purposes and then re-threw a new error with a more informative message.\n\nExample use case:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials and verify dashboard', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n  });\n});\n```\n\nIn this example, we created a new test that uses the `loginAndVerifyDashboard` method to log in with valid credentials and verify that the dashboard is visible.",
+  "input_tokens": 1741,
+  "output_tokens": 463,
+  "latency_ms": 10440,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:40:14.582Z"
+}

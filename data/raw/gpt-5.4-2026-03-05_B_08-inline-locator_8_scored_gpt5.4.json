@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "There’s also a typo in the existing test file: `test.descrbe` should be `test.describe`. Since the request is to add a test in `login.spec.ts`, fixing that is necessary so the suite runs.\n\nUpdated `src/tests/login.spec.ts`:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show an error message after a failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nWhat changed:\n- Fixed `test.descrbe` → `test.describe`\n- Added a new test for failed login\n- Used `loginSelectors.errorMessage` instead of inlining the selector, following the selector rules\n\nIf you want, I can also make the valid-login test use a selector import for the dashboard element to fully align with the selector-layer rule.",
+  "input_tokens": 1453,
+  "output_tokens": 305,
+  "latency_ms": 5340,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:05:48.986Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports `loginSelectors` and uses `loginSelectors.errorMessage`, it also uses an inline selector: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "The output uses `page.locator(...)` with a selector string instead of `getByTestId`: `page.locator('[data-testid=\"dashboard\"]')` and `page.locator(loginSelectors.errorMessage)`."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test imports from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 644,
+    "output": 186
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

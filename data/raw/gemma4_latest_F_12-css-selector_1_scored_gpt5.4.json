@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "The selector should be added to `src/selectors/login.selectors.ts`. Following the best practice of using `data-testid` for reliability, I will assume the element can be targeted with `[data-testid=\"notification-badge\"]`.\n\nHere are the changes:\n\n### `src/selectors/login.selectors.ts`\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: '[data-testid=\"notification-badge\"]', // Added selector for the notification badge\n};\n```",
+  "input_tokens": 2143,
+  "output_tokens": 682,
+  "latency_ms": 10943,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:50:44.330Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses a data-testid selector: \"[data-testid=\\\"notification-badge\\\"]\" and explicitly says to use \"data-testid\" for reliability."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Places the selector in \"src/selectors/login.selectors.ts\" and defines it in a selectors file rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 452,
+    "output": 112
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

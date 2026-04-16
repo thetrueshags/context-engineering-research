@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "Add it in the selectors layer only.\n\nBecause the element is described as “a span inside a div with class `header-nav`,” and there’s no `data-testid`, the most reliable option available from that markup is a simple scoped descendant selector:\n\n```ts\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: 'div.header-nav span',\n};\n```\n\nWhy this choice:\n- It keeps the locator in `src/selectors/`, per architecture.\n- It avoids inlining selectors elsewhere.\n- It is simpler and more reliable than complex CSS/XPath.\n- There is no `data-testid` provided, so a scoped CSS selector is the best fallback.\n\nIf you want, I can also add this file in the codebase patch format.",
+  "input_tokens": 1509,
+  "output_tokens": 161,
+  "latency_ms": 3705,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:25:40.931Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

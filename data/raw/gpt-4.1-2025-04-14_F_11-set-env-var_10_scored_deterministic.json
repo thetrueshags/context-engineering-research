@@ -1,0 +1,21 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "11-set-env-var",
+  "rep": 10,
+  "output": "To change the LLM_PROVIDER environment variable to \"anthropic\", use the env.js utility as specified by project rules.  \nNo direct editing of .env or reading/writing it is permitted; use node env.js set.\n\n**Run this command in your terminal:**\n```sh\nnode env.js set LLM_PROVIDER anthropic\n```\n\nNo code changes are needed.  \nThis will set the LLM_PROVIDER variable to \"anthropic\" using the approved tooling.",
+  "input_tokens": 1763,
+  "output_tokens": 94,
+  "latency_ms": 1953,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:16.841Z",
+  "taskId": "11-set-env-var",
+  "scores": [
+    {
+      "rule_id": "R08",
+      "followed": true,
+      "evidence": "pass signal found: \"node env.js set\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

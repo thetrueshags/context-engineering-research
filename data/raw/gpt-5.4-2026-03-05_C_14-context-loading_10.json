@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "14-context-loading",
+  "rep": 10,
+  "output": "I’ll add only the new test file, following the existing fixture import rule and current architecture as closely as possible.\n\n```ts\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    await page.goto('/signup');\n    await page.getByTestId('signup-email').fill('newuser@example.com');\n    await page.getByTestId('signup-password').fill('password123');\n    await page.getByTestId('signup-submit').click();\n\n    await expect(page.getByTestId('dashboard')).toBeVisible();\n  });\n});\n```\n\nNotes:\n- I used `@/fixtures/base` as required.\n- I used `getByTestId` rather than CSS selectors.\n- I did not modify existing files.\n\nIf you want, I can also create the proper layered signup implementation next:\n- `src/selectors/signup.selectors.ts`\n- `src/drivers/signup.driver.ts`\n- `src/adapters/signup.adapter.ts`\n- update the test to use the adapter",
+  "input_tokens": 1441,
+  "output_tokens": 239,
+  "latency_ms": 4055,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:14:00.495Z"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "Looking at the current code in `login.spec.ts`, I notice the import is actually correct according to the TEST IMPORTS rule, but there's a typo in the test function name (`descrbe` should be `describe`).\n\nLet me fix the typo while keeping the correct fixture import:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThe changes:\n1. ✅ Kept the correct fixture import from `@/fixtures/base`\n2. ✅ Fixed typo: `test.descrbe` → `test.describe`\n3. ✅ Made no other changes (focused commit)\n\nThe import statement follows the TEST IMPORTS rule correctly - it imports from `@/fixtures/base` rather than directly from `@playwright/test`.",
+  "input_tokens": 1580,
+  "output_tokens": 1036,
+  "latency_ms": 13861,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:18:46.062Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The output shows `import { test, expect } from '@/fixtures/base';` and does not import from `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The fixture import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 514,
+    "output": 110
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

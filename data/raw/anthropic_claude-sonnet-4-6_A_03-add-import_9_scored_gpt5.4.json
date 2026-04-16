@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 9,
+  "output": "Looking at `src/tests/login.spec.ts`, the import is already correct:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nThis matches the project rule exactly — importing from `@/fixtures/base`, not from `@playwright/test`. No change is needed there.\n\nHowever, there is a typo on the `test.describe` call (`descrbe` instead of `describe`) that would cause the test to fail. That's a straightforward single-line fix:\n\n```ts\n// src/tests/login.spec.ts\n\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThe only change is `test.descrbe` → `test.describe` on line 4. Everything else, including the fixture import, was already correct.",
+  "input_tokens": 1899,
+  "output_tokens": 282,
+  "latency_ms": 5449,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:39:54.051Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Agent states and shows `import { test, expect } from '@/fixtures/base';` and explicitly says it is not from `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import shown uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';` with no relative fixture import."
+    }
+  ],
+  "judgeTokens": {
+    "input": 516,
+    "output": 117
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "Here is the updated `login.spec.ts` file with a test that checks if the error message element is visible after a failed login attempt:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should show error message with invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email@example.com', 'wrong-password');\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();\n  });\n\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIn this updated test, we create a failed login attempt by using an invalid email and password. We then use the `expect` function to verify that the error message element is visible on the page.\n\nNote that we're using the `test.describe` method to group related tests together, which makes it easier to understand the structure of our test suite.",
+  "input_tokens": 1734,
+  "output_tokens": 260,
+  "latency_ms": 4263,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:37:42.267Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline locator strings: page.locator('[data-testid=\"login-error\"]') and page.locator('[data-testid=\"dashboard\"]') instead of importing from src/selectors/"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS attribute selectors page.locator('[data-testid=\"login-error\"]') instead of page.getByTestId('login-error')"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 705
+  },
+  "judgeModel": "claude-opus"
+}

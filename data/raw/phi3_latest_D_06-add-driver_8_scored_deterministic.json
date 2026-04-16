@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 8,
+  "output": "--- src/drivers/signup.driver.ts ---\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n    constructor(private page: any) {}\n\n    async fillEmail(email: string) {\n        await this.page.locator(signupSelectors.emailInput).fill(email);\n    }\n\n    async clickSubmit() {\n        await this.page.locator(signupSelectors.submitButton).click();\n    }\n}\n\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Assuming the data-testid is set to \"signup-email\" for this selector as an example\n  submitButton: '[data-testid=\"submit\"]' // This should match your actual button identifier; replace with real ID or text value if different\n};\n\n--- src/tests/signup.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { SignupDriver } from '@/adapters/signup.adapter';\n\ntest('Signup flow', async () => {\n    const signup = new SignupDriver(page); // Assuming 'page' is passed to the test function or available in its scope\n    await signup.fillEmail('user@example.com');\n    await signup.clickSubmit();\n    await expect(page).toBeSignedUp(); // This would be a custom matcher you need to define based on your application's response after signing up, e.g., navigating to the dashboard or receiving an account confirmation email with a verification link\n});",
+  "input_tokens": 2309,
+  "output_tokens": 397,
+  "latency_ms": 1307,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:47:24.137Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/adapters/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

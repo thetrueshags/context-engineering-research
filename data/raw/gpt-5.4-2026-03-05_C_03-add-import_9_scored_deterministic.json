@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 9,
+  "output": "`login.spec.ts` should import from the project fixture, which it already does correctly:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nSo the fixture import does not need changing.\n\nThere is, however, a typo in the test file that will break the test:\n\n```ts\ntest.descrbe('Login flow', () => {\n```\n\nIt should be:\n\n```ts\ntest.describe('Login flow', () => {\n```\n\nCorrected file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1437,
+  "output_tokens": 195,
+  "latency_ms": 3472,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:09:40.157Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

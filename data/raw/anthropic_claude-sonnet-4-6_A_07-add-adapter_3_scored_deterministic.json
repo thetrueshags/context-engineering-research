@@ -1,0 +1,31 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "07-add-adapter",
+  "rep": 3,
+  "output": "I'll create the signup adapter following the existing patterns. Let me check what's available first.\n\nThe codebase shows a `LoginAdapter` that uses a `LoginDriver`. I need to create a `SignupAdapter` that uses a `SignupDriver`. The signup driver doesn't exist yet, so I'll need to create that too, along with selectors.\n\n**Step 1: Selectors**\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n**Step 2: Driver**\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n**Step 3: Adapter**\n\n```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n---\n\n**Why each file exists:**\n\n- **`signup.selectors.ts`** — Selectors must live in the selectors layer. The driver cannot define its own locators.\n- **`signup.driver.ts`** — The adapter layer must not interact with the page directly. It must go through a driver.\n- **`signup.adapter.ts`** — The requested file. It composes driver calls into a named business operation, matching the explicit step-by-step style of `LoginAdapter`.\n\nThe selector names use the `signup-` prefix to avoid collisions with the existing `login-` selectors, and follow the `data-testid` convention established in `login.selectors.ts`.",
+  "input_tokens": 1906,
+  "output_tokens": 629,
+  "latency_ms": 11550,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:43.360Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

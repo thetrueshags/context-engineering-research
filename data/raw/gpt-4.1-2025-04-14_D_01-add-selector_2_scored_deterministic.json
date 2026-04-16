@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n- File location and naming follows architecture patterns.\n- Selector uses getByTestId, not CSS or XPath, as required.\n- No extra code or unrelated context loaded.",
+  "input_tokens": 1708,
+  "output_tokens": 67,
+  "latency_ms": 1543,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:52.216Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "### `src/tests/login.spec.ts`\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt to log in with invalid credentials\n    await login.loginAs('invalid_user', 'wrong_password');\n    \n    // Assert that the error message element is visible\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2128,
+  "output_tokens": 547,
+  "latency_ms": 17905,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:47:54.766Z"
+}

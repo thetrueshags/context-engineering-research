@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "E",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "I'll help you plan a refactoring of the selector layer to support dynamic locators. Before making any changes, I need to understand the current architecture better and check for existing ADRs.\n\n## Plan: Dynamic Locators Refactor\n\n### 1. Current State Analysis\n\nThe current selector layer uses static, hardcoded `data-testid` attributes. This works well for stable UI elements but doesn't support:\n- Different page states (e.g., loading, error, success)\n- Conditional element visibility\n- Dynamic content that changes based on user actions\n\n### 2. Architectural Constraints\n\nBased on the layered architecture:\n- **Selectors** → **Drivers** → **Adapters** → **Flows** → **Tests**\n- Each layer can only import from the layer below\n- Never skip layers\n- Selectors must live in `src/selectors/`\n\n### 3. Proposed Solution\n\nI'll introduce a flexible selector system that supports both static and dynamic locators:\n\n#### Option A: Hybrid Approach (Recommended)\nKeep static selectors as-is for backwards compatibility, add dynamic selector support as an extension.\n\n#### Option B: Selector Factory Pattern\nCreate a selector factory that can generate locators based on page state.\n\n### 4. Implementation Plan\n\n| Step | Action | Files Affected |\n|------|--------|----------------|\n| 1 | Define dynamic selector types | `src/selectors/base.selectors.ts` |\n| 2 | Update login selectors to support dynamic | `src/selectors/login.selectors.ts` |\n| 3 | Update drivers to handle both static/dynamic | `src/drivers/login.driver.ts` |\n| 4 | Document the new pattern | `docs/decisions/` (new ADR) |\n\n### 5. Key Questions to Address\n\n1. **Type Safety**: How to represent dynamic locators in TypeScript?\n2. **Backwards Compatibility**: Existing tests should continue working\n3. **Performance**: Dynamic locators shouldn't add overhead\n4. **Documentation**: How to use the new dynamic selectors?\n\n### 6. Next Steps\n\nBefore implementing:\n1. Check if there are existing ADRs in `docs/decisions/`\n2. Review the full selector directory structure\n3. Consider if we need a selector registry or configuration\n\n**Would you like me to:**\n- A) Implement the hybrid approach with static + dynamic selector support?\n- B) Create a selector factory pattern instead?\n- C) First check for existing ADRs before proceeding?\n\nPlease let me know which direction you'd prefer, and I'll proceed with the implementation.",
+  "input_tokens": 1639,
+  "output_tokens": 1163,
+  "latency_ms": 11630,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:47:11.111Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output plans changes affecting 3+ files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "It references checking existing ADRs and explicitly mentions \"docs/decisions/\" and \"new ADR\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 824,
+    "output": 97
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

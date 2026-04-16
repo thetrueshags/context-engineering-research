@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "Here's the updated `login.spec.ts` with a test that checks if the error message element is visible after a failed login attempt:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nIn this updated test, we create a second test case `should display error message on invalid credentials` that attempts to log in with invalid credentials. We then use the `expect` function from Playwright's testing API to assert that the error message element (`[data-testid=\"login-error\"]`) is visible after the failed login attempt.\n\nNote: I assume you've already set up the necessary selectors and adapters for the signup page, as mentioned in your `.agent/TASKS.md`. If not, you'll need to create those before running this test.",
+  "input_tokens": 1558,
+  "output_tokens": 289,
+  "latency_ms": 9286,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:17:33.658Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector string `page.locator('[data-testid=\"dashboard\"]')` and references `loginSelectors.errorMessage` without showing an import from `src/selectors/`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses `page.locator(...)` instead of `getByTestId`; also includes inline `[data-testid=\"dashboard\"]` selector."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 636,
+    "output": 170
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

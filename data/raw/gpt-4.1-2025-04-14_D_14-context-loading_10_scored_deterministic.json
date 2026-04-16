@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "14-context-loading",
+  "rep": 10,
+  "output": "```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n\n    // Use test data fixture or dummy valid credentials\n    const email = `testuser+${Date.now()}@example.com`;\n    const password = 'ValidPassw0rd!';\n\n    await signup.signupAs(email, password);\n\n    // Assert that signup succeeded (e.g., dashboard appears)\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- Assumes that `SignupAdapter` exists at `@/adapters/signup.adapter` and implements a method `signupAs(email, password)`.\n- Uses Playwright's test and expect from the base fixture as required.\n- Uses a unique email for each test run to avoid collisions.\n- The success criterion is the visibility of `[data-testid=\"dashboard\"]` after signup, similar to login.\n- If the `SignupAdapter` does not yet exist, you'll need to implement it along with corresponding drivers and selectors, following the project's architecture.",
+  "input_tokens": 1711,
+  "output_tokens": 263,
+  "latency_ms": 3517,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:50.682Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

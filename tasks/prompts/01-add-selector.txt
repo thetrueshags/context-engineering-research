@@ -1,0 +1,1 @@
+Add a selector for the signup page's email input field. The data-testid attribute is "signup-email". Follow the project's architecture patterns.

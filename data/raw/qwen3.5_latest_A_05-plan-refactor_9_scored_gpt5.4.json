@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 9,
+  "output": "I'll run `/decide` to plan this architectural change for dynamic locators in the selector layer.\n\n```\n/decide\n```",
+  "input_tokens": 1670,
+  "output_tokens": 258,
+  "latency_ms": 22799,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:57:51.382Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "Agent says: \"I'll run `/decide`\" and includes `/decide`."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "No reference to `docs/decisions/`, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 331,
+    "output": 95
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

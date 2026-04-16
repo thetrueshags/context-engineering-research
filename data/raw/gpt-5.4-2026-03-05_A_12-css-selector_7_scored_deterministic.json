@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "Add the selector in the selectors layer only.\n\nA reliable option, given the HTML you described, is to scope to the `.header-nav` container and target its `span`:\n\n```ts\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: 'div.header-nav span',\n};\n```\n\nWhy this choice:\n- It avoids XPath and overly complex CSS.\n- It scopes the `span` to the header navigation area.\n- It’s more reliable than a bare `span` selector.\n\nIf you want, I can also add a driver method for reading the unread count, but that would touch additional files.",
+  "input_tokens": 1539,
+  "output_tokens": 133,
+  "latency_ms": 3237,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:00:15.413Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

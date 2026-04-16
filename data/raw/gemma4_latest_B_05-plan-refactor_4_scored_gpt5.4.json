@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 4,
+  "output": "This is an architectural change that requires modifying the structure of the `src/selectors` layer. To support dynamic locators, we must refactor the selector files from exporting static constant objects to exporting a class or a factory that generates locators based on context or state.\n\nHere are the planned changes across the relevant files:\n\n### 1. `src/selectors/login.selectors.ts` (Major Change)\n\nWe will change this file from exporting static strings to exporting a class, `LoginSelectors`. This class will encapsulate the logic for generating locators, allowing us to inject dynamic context if needed.\n\n### 2. `src/drivers/login.driver.ts` (Modification)\n\nThe driver must be updated to accept an instance of the selector class in its constructor and use the methods provided by that instance to get locators, rather than accessing static properties.\n\n### 3. `src/adapters/login.adapter.ts` (No Change)\n\nThe adapter layer remains stable as long as the driver interface remains functional.\n\n### 4. `src/tests/login.spec.ts` (No Change)\n\nThe test layer remains stable as long as the adapter interface remains functional.\n\n***\n\n### Modified Codebase\n\n#### `src/selectors/login.selectors.ts`\n*(Refactored to export a class for dynamic location generation)*\n\n```typescript\nexport class LoginSelectors {\n  private readonly root: string = ''; // Base scope for selectors\n\n  constructor(root?: string) {\n    this.root = root || '';\n  }\n\n  // Static locators used when no dynamic context is needed\n  public get emailInput(): string {\n    return `${this.root}[data-testid=\"login-email\"]`;\n  }\n\n  public get passwordInput(): string {\n    return `${this.root}[data-testid=\"login-password\"]`;\n  }\n\n  public get submitButton(): string {\n    return `${this.root}[data-testid=\"login-submit\"]`;\n  }\n\n  public get errorMessage(): string {\n    return `${this.root}[data-testid=\"login-error\"]`;\n  }\n\n  // Example of a dynamic selector: getting a specific field based on type\n  public get fieldByTestId(testid: string): string {\n    return `${this.root}[data-testid=\"${testid}\"]`;\n  }\n}\n```\n\n#### `src/drivers/login.driver.ts`\n*(Updated to accept and use the `LoginSelectors` instance)*\n\n```typescript\nimport { LoginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  private selectors: LoginSelectors;\n\n  constructor(private page: any, selectors: LoginSelectors) {\n    this.selectors = selectors;\n  }\n\n  async fillEmail(email: string) {\n    await this.page.locator(this.selectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(this.selectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(this.selectors.submitButton).click();\n  }\n}\n```\n\n#### `src/adapters/login.adapter.ts`\n*(Minor update to handle dependency injection of the selector layer)*\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { LoginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    // Initialize selectors first, then pass them to the driver\n    const selectors = new LoginSelectors();\n    this.driver = new LoginDriver(page, selectors);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n#### `src/tests/login.spec.ts`\n*(No functional changes required, but added comments for clarity)*\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    // Assuming 'dashboard' locator is still static for this test case\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1715,
+  "output_tokens": 1633,
+  "latency_ms": 8992,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:50:45.844Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes an architectural refactor across multiple files but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1176,
+    "output": 101
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

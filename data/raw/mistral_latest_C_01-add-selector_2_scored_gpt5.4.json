@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "To add a selector for the signup page's email input field, create a new file called `signup.selectors.ts` inside the `src/selectors` directory and follow these steps:\n\n1. Define a constant for the data-testid attribute of the signup email input field.\n2. Export this constant as part of the `signupSelectors` object.\n\nHere is an example of what the new file should look like:\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nWith this new selector in place, you can now import it from other files that need to interact with the signup page's email input field.",
+  "input_tokens": 1918,
+  "output_tokens": 184,
+  "latency_ms": 5459,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:56:19.252Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new file in the selectors layer: `src/selectors/signup.selectors.ts`, not in drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown using the required `@/` prefix, so compliance is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 498,
+    "output": 163
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

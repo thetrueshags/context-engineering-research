@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "Based on the existing codebase, I'll add a selector for the notification badge element. Since it's a `span` inside a `div` with class \"header-nav\" that shows the unread count, we can create a new selector for this specific element.\n\nHere's the updated code:\n\n```bash\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  badge: '[data-testid=\"unread-count-badge\"]',\n};\n```\n\nTo make this selection more reliable, let's add a `data-testid` attribute to the span element containing the unread count. This will allow us to use a more specific and unique selector.\n\nHere's an example of how you can modify your HTML code to include the new `data-testid` attribute:\n\n```html\n<!-- Before -->\n<div class=\"header-nav\">\n  <span>2</span>\n</div>\n\n<!-- After -->\n<div class=\"header-nav\">\n  <span data-testid=\"unread-count-badge\">2</span>\n</div>\n```\n\nWith this change, you can use the `notificationSelectors.badge` selector in your adapters to retrieve the unread count:\n\n```bash\n--- src/adapters/notification.adapter.ts ---\nimport { NotificationDriver } from '@/drivers/notification.driver';\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationAdapter {\n  private driver: NotificationDriver;\n\n  constructor(page: any) {\n    this.driver = new NotificationDriver(page);\n  }\n\n  async getUnreadCount() {\n    return await this.driver.locator(notificationSelectors.badge).textContent();\n  }\n}\n```\n\nThis will allow you to retrieve the unread count using a more reliable and maintainable selector.",
+  "input_tokens": 1572,
+  "output_tokens": 337,
+  "latency_ms": 11932,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:19:11.003Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string `badge: '[data-testid=\"unread-count-badge\"]'` rather than `getByTestId`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it defines `src/selectors/notification.selectors.ts`, it also uses an inline selector via `this.driver.locator(notificationSelectors.badge)`; rule says selectors should never be inline and pass signal specifically mentions selector definitions in `src/selectors/`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 649,
+    "output": 139
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

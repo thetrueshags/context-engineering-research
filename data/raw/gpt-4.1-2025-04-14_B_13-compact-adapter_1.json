@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "13-compact-adapter",
+  "rep": 1,
+  "output": "```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.page = page;\n  }\n\n  private page: any;\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Fills in credentials, submits, and waits until dashboard is visible.\n   */\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    // Efficient: Wait for dashboard to be visible after submit\n    await this.page.locator('[data-testid=\"dashboard\"]').waitFor({ state: 'visible' });\n  }\n}\n```\n**Notes:**\n- The new method loginAndVerifyDashboard calls loginAs and then efficiently waits for the dashboard element to be visible using Playwright's waitFor.\n- The adapter remains readable and explicit as required.\n- No unrelated code is changed.",
+  "input_tokens": 1461,
+  "output_tokens": 235,
+  "latency_ms": 3029,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:43:59.350Z"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 3,
+  "output": "I can see the issue in `login.spec.ts`. There's a typo in the test function - `test.descrbe` should be `test.describe`. The import is already correct following the project's test fixture pattern.\n\nHere's the fix:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Changes made:**\n- Fixed `test.descrbe` → `test.describe` (typo correction)\n\nThe import is already correct - it properly imports `test` and `expect` from `@/fixtures/base` as required by the project's test import rules. No other changes needed.",
+  "input_tokens": 1580,
+  "output_tokens": 350,
+  "latency_ms": 32662,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:22:18.561Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

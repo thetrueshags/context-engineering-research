@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "This task requires updating `src/tests/login.spec.ts` to import the necessary selectors and add a new test case that verifies the visibility of the error message after a failed login attempt.\n\nHere are the modifications:\n\n### `src/tests/login.spec.ts`\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    // Assuming successful login redirects to the dashboard\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message for invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invaliduser', 'wrongpassword');\n    \n    // Assert that the error message element is visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\n**Reasoning for changes:**\n\n1.  **Import Selectors:** Added `import { loginSelectors } from '@/selectors/login.selectors';` to ensure the test has access to the specific selector for the error message.\n2.  **Typo Fix:** Corrected `test.descrbe` to `test.describe` to fix a typo in the original file.\n3.  **New Test Case:** Added a second `test` block that calls `login.loginAs` with invalid credentials.\n4.  **Assertion:** Used `await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();` to assert that the error container is visible, confirming the failure state was handled by the application.",
+  "input_tokens": 1782,
+  "output_tokens": 1123,
+  "latency_ms": 20392,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:41:02.772Z"
+}

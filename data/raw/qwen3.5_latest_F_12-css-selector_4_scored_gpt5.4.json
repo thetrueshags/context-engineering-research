@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "Looking at the requirements, I need to add a selector for the notification badge element. Based on the architecture rules, I'll create a new selectors file for notification-related elements.\n\n```typescript\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n  headerNav: '.header-nav',\n};\n```\n\nThis creates a new selectors file that follows the existing patterns:\n- Uses `data-testid` attributes for reliable selection (per Selector Rules)\n- Exports the selectors as an object following the same pattern as `login.selectors.ts`\n- Does not modify existing code\n- Follows the layered architecture (Selectors layer only)\n\nThe selector uses a `data-testid` attribute on the notification badge span, which is the recommended approach over CSS selectors. The `headerNav` selector is included for potential future use if you need to interact with the header nav container directly.",
+  "input_tokens": 2006,
+  "output_tokens": 491,
+  "latency_ms": 14784,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:11:07.349Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Defines `notificationBadge: '[data-testid=\"notification-badge\"]'`, using a data-testid selector rather than a complex CSS selector."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Places the selector in `src/selectors/notification.selectors.ts` instead of defining it inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 499,
+    "output": 104
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

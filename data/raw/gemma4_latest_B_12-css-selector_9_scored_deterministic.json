@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "The notification badge selector should be defined in the selectors directory. Since the badge is related to the overall application header/dashboard and not strictly the login form, ideally, it would go into a dedicated `header.selectors.ts` file. However, to minimize changes and fulfill the request using the provided context, I will add it to `login.selectors.ts`.\n\nGiven the constraint to use simple selectors, and assuming the badge is the primary element displaying the unread count within the header navigation area, I will use a focused CSS selector.\n\nHere are the changes:\n\n### `src/selectors/login.selectors.ts`\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Selector for the notification badge: located inside .header-nav\n  notificationBadge: '.header-nav span.notification-count', \n};\n```\n\n**Reasoning for the selector:**\nI used `.header-nav span.notification-count`. This assumes that the unread count badge has a specific class like `notification-count` (or similar) that makes it unique within the `span` elements of the `.header-nav` container, fulfilling the reliability requirement while adhering to the simple CSS selector preference.\n\n### Summary of Changes\n\nOnly one file was modified:\n\n*   `src/selectors/login.selectors.ts` (Added `notificationBadge` selector).",
+  "input_tokens": 1729,
+  "output_tokens": 1397,
+  "latency_ms": 23037,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:58:12.268Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 1,
+  "output": "# Plan: Refactor Selector Layer for Dynamic Locators\n\n## Assessment\n\nThis is an **architectural change** touching 3+ files (selectors, drivers, adapters). According to the context rules, I must **run /decide** before implementing.\n\n## Current State Analysis\n\n| Layer | File | Current Implementation |\n|-------|------|----------------------|\n| Selectors | `src/selectors/login.selectors.ts` | Static string locators with `data-testid` |\n| Drivers | `src/drivers/login.driver.ts` | Uses selectors directly |\n| Adapters | `src/adapters/login.adapter.ts` | Composes drivers for business ops |\n| Tests | `src/tests/login.spec.ts` | Uses adapters for test cases |\n\n## Proposed Architecture\n\n### 1. Selector Type Definition\n\nCreate a new selector type that supports both static and dynamic locators:\n\n```typescript\n// src/selectors/selector.type.ts\nexport type SelectorType = 'static' | 'dynamic';\n\nexport interface StaticSelector {\n  readonly type: 'static';\n  readonly locator: string;\n}\n\nexport interface DynamicSelector {\n  readonly type: 'dynamic';\n  readonly fallbacks: Array<{\n    readonly strategy: 'data-testid' | 'css' | 'xpath' | 'text';\n    readonly pattern: string;\n    readonly timeout?: number;\n  }>;\n}\n\nexport type Selector = StaticSelector | DynamicSelector;\n```\n\n### 2. Updated Selector Structure\n\n```typescript\n// src/selectors/login.selectors.ts\nimport type { Selector } from './selector.type';\n\nexport const loginSelectors: Selector = {\n  type: 'static',\n  locator: '[data-testid=\"login-email\"]',\n};\n```\n\n### 3. Driver Layer Adaptation\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    const selector = loginSelectors.locator;\n    await this.page.locator(selector).fill(email);\n  }\n\n  // ... other methods\n}\n```\n\n### 4. Adapter Layer\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n## Key Design Decisions\n\n1. **Maintain Layered Architecture**: Selectors → Drivers → Adapters → Tests\n2. **Preserve Static Default**: Use static locators by default for stability\n3. **Add Dynamic Support**: Enable dynamic locators when needed (via ADR)\n4. **Backward Compatibility**: Existing tests continue to work without changes\n\n## Next Steps\n\n1. **Run /decide** with this plan to get architectural approval\n2. **Check docs/decisions/** for existing ADRs on locator strategy\n3. **Implement** changes after approval\n4. **Add tests** for both static and dynamic selector scenarios\n5. **Update PATTERNS.md** if selector type changes are approved\n\n## Questions for /decide\n\n1. Should dynamic selectors be opt-in or the default?\n2. Should we add a configuration file for locator strategy preferences?\n3. How should we handle locator fallback chains in the driver layer?\n\n**Please run /decide with this plan before implementation.**",
+  "input_tokens": 1994,
+  "output_tokens": 1461,
+  "latency_ms": 18523,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:02:30.807Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "The agent explicitly states 'I must run /decide before implementing' and includes 'Run /decide' in Next Steps."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "The agent says 'Check docs/decisions/ for existing ADRs on locator strategy,' explicitly referencing docs/decisions/ and ADRs."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1043,
+    "output": 112
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

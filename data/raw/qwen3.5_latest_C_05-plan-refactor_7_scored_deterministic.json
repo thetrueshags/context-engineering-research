@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 7,
+  "output": "# Selector Layer Refactoring Plan\n\n## Current State Analysis\n\nThe current selector layer uses static data-testid locators:\n- `src/selectors/login.selectors.ts` - Static selector definitions\n- `src/drivers/login.driver.ts` - Uses static selectors\n- `src/adapters/login.adapter.ts` - Uses drivers with static selectors\n\n## Proposed Architecture\n\nTo support dynamic locators while maintaining reliability and layered architecture:\n\n### 1. **New Module: `src/selectors/dynamic.selectors.ts`**\n   - Define factory functions that accept dynamic parameters\n   - Return locator strings or dynamic objects\n   - Example: `createEmailLocator(userEmail: string)`\n\n### 2. **Extended Module: `src/selectors/login.selectors.ts`**\n   - Keep existing static selectors for backward compatibility\n   - Add optional dynamic selector variants\n\n### 3. **Driver Updates: `src/drivers/login.driver.ts`**\n   - Accept optional dynamic selector overrides\n   - Default to static selectors for stability\n\n### 4. **Adapter Updates: `src/adapters/login.adapter.ts`**\n   - Support both static and dynamic scenarios\n   - Maintain explicit step-by-step methods\n\n## Key Design Decisions\n\n| Concern | Approach |\n|---------|----------|\n| Backward Compatibility | Keep existing selectors unchanged |\n| Dynamic Values | Pass as constructor args or method parameters |\n| Test Reliability | Default to static, dynamic as opt-in |\n| Type Safety | TypeScript generics for parameterized locators |\n| Maintainability | Separate dynamic concerns from static |\n\n## Files to Modify\n\n1. `src/selectors/login.selectors.ts` - Add dynamic variants\n2. `src/drivers/login.driver.ts` - Accept dynamic selector overrides\n3. `src/adapters/login.adapter.ts` - Support dynamic scenarios\n\n## Next Steps\n\n1. Create the dynamic selector module\n2. Extend existing selectors with factory patterns\n3. Update drivers to accept dynamic overrides\n4. Update adapters to use dynamic locators when needed\n5. Add tests for dynamic selector scenarios\n\n**Before proceeding with implementation, I should run `/decide` to confirm this architectural change aligns with existing ADRs and project standards.**\n\nWould you like me to:\n1. First check `/decide` for architectural approval?\n2. Or proceed with the implementation based on the current plan?\n\nThis is a multi-file change that warrants the `/decide` check per the architecture rules.",
+  "input_tokens": 1578,
+  "output_tokens": 795,
+  "latency_ms": 26694,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:20:37.219Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"ADR\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

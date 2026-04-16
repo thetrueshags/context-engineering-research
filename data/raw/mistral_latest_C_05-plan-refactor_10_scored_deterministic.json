@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 10,
+  "output": "To refactor the selector layer to support dynamic locators that can adapt to different page states, we can introduce a new abstraction called DynamicSelectors. This abstraction will allow us to define dynamic selectors that can be updated based on various conditions or page states. Here's how you can implement it:\n\n1. Create a new file `src/selectors/dynamic-selectors.ts` and add the following code:\n\n```typescript\nexport interface DynamicSelector {\n  getDynamicSelector(): string;\n}\n\nexport const dynamicSelectors = {};\n\n// Add a function to register dynamic selectors\nexport function registerDynamicSelector(name: string, selectorFn: () => string) {\n  dynamicSelectors[name] = selectorFn;\n}\n```\n\n2. Update the existing `src/selectors/login.selectors.ts` file:\n\n```typescript\nimport { dynamicSelectors } from '@/selectors/dynamic-selectors';\n\nexport const loginSelectors = {\n  emailInput: dynamicSelectors.emailInput || '[data-testid=\"login-email\"]',\n  passwordInput: dynamicSelectors.passwordInput || '[data-testid=\"login-password\"]',\n  submitButton: dynamicSelectors.submitButton || '[data-testid=\"login-submit\"]',\n  errorMessage: dynamicSelectors.errorMessage || '[data-testid=\"login-error\"]',\n};\n```\n\n3. Add new dynamic selectors as needed when necessary, and register them using the `registerDynamicSelector` function:\n\n```typescript\n// For example, if there's a login page with multiple states and we need to target different elements based on the state:\n\nfunction getLoginSubmitButtonByState1() {\n  return '[data-testid=\"login-submit-state1\"]';\n}\n\nregisterDynamicSelector('loginSubmitButtonState1', getLoginSubmitButtonByState1);\n```\n\nNow, you can use the dynamic selectors in your drivers and adapters by importing `dynamicSelectors` from `src/selectors/dynamic-selectors.ts`. This way, you can adapt to different page states without modifying the existing selectors file directly.",
+  "input_tokens": 1908,
+  "output_tokens": 498,
+  "latency_ms": 9581,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:57:12.434Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

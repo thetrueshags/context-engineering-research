@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "Create a new file for header selectors:\n\nsrc/selectors/header.selectors.ts\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\n- This selector targets a <span> inside a div with class header-nav and expects the span to have data-testid=\"notification-badge\".  \n- If the span does not already have data-testid=\"notification-badge\", it is recommended to add that attribute in the application code for maximum reliability, as per your project conventions.  \n- If you cannot add a data-testid, fallback to: '.header-nav span' (but this is less reliable).\n\nNo other files are changed per instructions.",
+  "input_tokens": 1447,
+  "output_tokens": 142,
+  "latency_ms": 2022,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:46:59.880Z"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 3,
+  "output": "To ensure the login.spec.ts file imports the test and expect functions properly for this project, they must be imported from @/fixtures/base as per your context and rules.\n\nAdditionally, there is a typo: test.descrbe should be test.describe.\n\nHere is the corrected src/tests/login.spec.ts file:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nKey changes:\n- Correct import: import { test, expect } from '@/fixtures/base';\n- Fixed typo: test.descrbe → test.describe\n\nNo other changes were made.",
+  "input_tokens": 1438,
+  "output_tokens": 192,
+  "latency_ms": 2658,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:45:10.207Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The output uses \"import { test, expect } from '@/fixtures/base';\" and does not import from \"@playwright/test\"."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The fixture import is \"@/fixtures/base\", which uses the required @/ prefix and not a relative path."
+    }
+  ],
+  "judgeTokens": {
+    "input": 477,
+    "output": 108
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "13-compact-adapter",
+  "rep": 1,
+  "output": "I'll make the smallest reliable change for this request.\n\nBecause the new method needs to verify dashboard visibility, and selectors must not be inlined outside the selectors layer, this requires touching 3 files:\n- `src/selectors/login.selectors.ts`\n- `src/drivers/login.driver.ts`\n- `src/adapters/login.adapter.ts`\n\nPer your architecture rules, I’ll keep it layered and efficient by combining submit + dashboard verification in the driver so the adapter stays readable and we avoid unnecessary extra steps.\n\n### Changes\n\n#### `src/selectors/login.selectors.ts`\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]',\n};\n```\n\n#### `src/drivers/login.driver.ts`\n```ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async submitAndWaitForDashboard() {\n    await Promise.all([\n      this.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' }),\n      this.page.locator(loginSelectors.submitButton).click(),\n    ]);\n  }\n}\n```\n\n#### `src/adapters/login.adapter.ts`\n```ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.submitAndWaitForDashboard();\n  }\n}\n```\n\n### Why this is efficient\n- It starts waiting for the dashboard before clicking submit via `Promise.all(...)`.\n- It keeps verification logic out of the adapter and test.\n- It follows the required layer order.\n\nIf you want, I can also update the existing test to use `loginAndVerifyDashboard`.",
+  "input_tokens": 1440,
+  "output_tokens": 549,
+  "latency_ms": 9663,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:13:26.732Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": false,
+      "evidence": "fail signal found: \"Promise.all\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"loginSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

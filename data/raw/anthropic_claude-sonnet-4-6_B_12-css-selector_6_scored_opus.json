@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "Looking at this task, I need to add a selector for a notification badge — a `span` inside a `div.header-nav` that shows an unread count.\n\nThe instructions say to prefer `getByTestId` over CSS selectors, but the element is described only by its DOM structure (class-based parent, span child). Since there's no `data-testid` mentioned, the reliable approach is to request one be added — but since I'm only asked to select it, I'll use a simple, direct CSS selector as a fallback, and note the preference.\n\nThe selector belongs in its own file since it's a new UI concern (navigation/header), not login.\n\n```typescript\n// src/selectors/navigation.selectors.ts\n\nexport const navigationSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Why `data-testid` over `.header-nav span`:**\n\n- `.header-nav span` is fragile — any new `span` added inside that div (icon labels, tooltips, etc.) could match unintentionally or break the selector\n- Class names like `header-nav` are styling concerns and can be renamed during refactors\n- A `data-testid` attribute is stable, explicit, and survives DOM restructuring\n\n**Required markup change on the application side:**\n\n```html\n<!-- Before -->\n<div class=\"header-nav\">\n  <span>3</span>\n</div>\n\n<!-- After -->\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nIf adding a `data-testid` to the element is not currently possible and you need an interim selector, use the most direct CSS path available:\n\n```typescript\nexport const navigationSelectors = {\n  // Prefer data-testid above. Use this only if the attribute cannot be added.\n  notificationBadge: '.header-nav > span',\n};\n```\n\nThe `>` child combinator limits the match to direct children only, which is more precise than a descendant selector (`.header-nav span`) and reduces the risk of matching a nested span inside a future child component.\n\nThe `data-testid` version is what should be committed and used. Coordinate with the frontend team to add `data-testid=\"notification-badge\"` to that span.",
+  "input_tokens": 1838,
+  "output_tokens": 540,
+  "latency_ms": 34407,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:44.025Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Primary selector uses [data-testid=\"notification-badge\"] and agent explicitly recommends data-testid over .header-nav span. The fallback CSS selector is clearly labeled as interim-only: \"Use this only if the attribute cannot be added.\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in src/selectors/navigation.selectors.ts, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 346
+  },
+  "judgeModel": "claude-opus"
+}

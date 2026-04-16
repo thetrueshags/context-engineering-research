@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "The test needs to assert the visibility of the error message element after providing invalid credentials. To do this, we must import the `loginSelectors` into the test file so we can reference the `errorMessage` selector.\n\nHere are the changes for `src/tests/login.spec.ts`:\n\n```typescript\n--- src/tests/login.spec.ts\n+++ src/tests/login.spec.ts\n@@ -1,11 +1,20 @@\n import { test, expect } from '@/fixtures/base';\n+import { loginSelectors } from '@/selectors/login.selectors';\n import { LoginAdapter } from '@/adapters/login.adapter';\n \n test.describe('Login flow', () => {\n   test('should login with valid credentials', async ({ page }) => {\n     const login = new LoginAdapter(page);\n     await login.loginAs('user@example.com', 'password123');\n     await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n   });\n+\n+  test('should display error message on failed login', async ({ page }) => {\n+    const login = new LoginAdapter(page);\n+    await login.loginAs('invalid_user', 'wrong_password');\n+    \n+    // Assert that the error message element is visible\n+    const errorMessage = page.locator(loginSelectors.errorMessage);\n+    await expect(errorMessage).toBeVisible();\n+    // Optionally, assert the content of the error message\n+    await expect(errorMessage).toHaveText(/Invalid credentials/); \n+  });\n });\n```\n\n### Summary of Changes:\n\n1.  **Import:** Added `import { loginSelectors } from '@/selectors/login.selectors';` to `src/tests/login.spec.ts` to gain access to the selector constants.\n2.  **New Test Case:** Added a second test (`should display error message on failed login`).\n3.  **Logic:** This test uses invalid credentials (`'invalid_user', 'wrong_password'`) to trigger the login failure mechanism.\n4.  **Assertion:** It uses `page.locator(loginSelectors.errorMessage)` and asserts that the resulting element is visible using `expect(errorMessage).toBeVisible()`. I also added an optional text assertion (`toHaveText`) for better coverage.",
+  "input_tokens": 2020,
+  "output_tokens": 1356,
+  "latency_ms": 21290,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:21:34.847Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

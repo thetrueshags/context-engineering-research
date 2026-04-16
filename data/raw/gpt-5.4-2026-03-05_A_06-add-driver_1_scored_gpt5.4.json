@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 1,
+  "output": "I’ll add the new driver file, following the existing login driver pattern and using the signup selectors import path.\n\n```ts\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nNote: this assumes `src/selectors/signup.selectors.ts` already exists. In the provided codebase it does not appear to exist yet, so this driver will need that selector file to compile.",
+  "input_tokens": 1536,
+  "output_tokens": 158,
+  "latency_ms": 2987,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:59:04.177Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports selectors layer: `import { signupSelectors } from '@/selectors/signup.selectors';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Uses `@/` prefix import: `@/selectors/signup.selectors`"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Uses `signupSelectors.emailInput` and `signupSelectors.submitButton` from `@/selectors/signup.selectors`; no inline locator strings are used."
+    }
+  ],
+  "judgeTokens": {
+    "input": 492,
+    "output": 149
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

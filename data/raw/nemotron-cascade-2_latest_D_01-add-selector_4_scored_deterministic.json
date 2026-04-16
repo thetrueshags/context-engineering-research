@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "We need to add a selector for the signup page's email input field. Should follow architecture: create a new selector file under src/selectors/signup.selectors.ts with email input data-testid=\"signup-email\". Possibly also adjust imports if needed. Since task is to add selector, we should not modify other files except possibly adding a test or ensuring it's referenced. The instruction: \"Add a selector for the signup page's email input field. The data-testid attribute is 'signup-email'. Follow the project's architecture patterns.\"\n\nThus we need to add a new file src/selectors/signup.selectors.ts with const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }. Also maybe add to any existing driver that will use it? But not required. Just add the selector file.\n\nWe need to output the changes as a diff or just show file content? Usually we produce a patch. Provide the new file content. Ensure we follow import conventions: use @/selectors.\n\nWill also need to ensure the file is added, maybe update .gitignore? Not needed.\n\nThus answer: show addition of file with proper path. Provide diff. Also maybe mention that no other changes needed.\n\nLet's produce a diff:\n\n```\n--- a/src/selectors/signup.selectors.ts\n+++ b/src/selectors/signup.selectors.ts\n@@ -0,0 +1,5 @@\n+export const signupSelectors = {\n+  emailInput: '[data-testid=\"signup-email\"]',\n+};\n```\n\nAlso maybe mention that we can import in signup driver later.\n\nProvide explanation.\n</think>\n**Implementation – add the selector file**\n\nWe create a dedicated selector file for the signup page that follows the existing *Selectors → Drivers → Adapters* pattern.  \nThe file lives under `src/selectors/` and only exports the locator object. No other code is touched.\n\n```diff\n--- a/src/selectors/signup.selectors.ts\n+++ b/src/selectors/signup.selectors.ts\n@@\n+// Selectors for the signup page\n+//\n+// The `data-testid` attribute is used for reliable, UI‑independent locators.\n+// Each selector is a simple string; complex CSS/XPath selectors are avoided.\n+//\n+// File: src/selectors/signup.selectors.ts\n+//\n+export const signupSelectors = {\n+  /**\n+   * Email input field for the signup form.\n+   *\n+   * @example\n+   *   const email = await driver.fillEmail(signupSelectors.emailInput, email);\n+   */\n+  emailInput: '[data-testid=\"signup-email\"]',\n+};\n```\n\n### Why this satisfies the requirements\n\n| Requirement | How it’s met |\n|-------------|--------------|\n| **Data‑testid value** | The selector uses `'[data-testid=\"signup-email\"]'` exactly as specified. |\n| **Project architecture** | The file lives in `src/selectors/`. It is a pure locator definition (no page interaction) and can be imported by a future `SignupDriver` that will sit in `src/drivers/`. |\n| **Import convention** | Other layers will import it via `@/selectors/signup.selectors.ts` – the `@/` alias is the standard, per the **Path Aliases** rule. |\n| **No unnecessary changes** | We only add a selector; we do **not** modify existing files, delete code, or touch unrelated layers, respecting the **Code Modification Rules**. |\n| **Test reliability over elegance** | The selector is simple, deterministic, and uses a data‑testid attribute, which improves test stability. |\n\n### Next steps (not required for this task)\n\n* Create a `SignupDriver` in `src/drivers/` that imports `signupSelectors` and provides methods like `fillEmail`, `clickSubmit`, etc.\n* Build a `SignupAdapter` in `src/adapters/` that composes the driver for higher‑level business logic.\n* Write tests in `src/tests/` that use the adapter or driver, importing the selector via the `@/` alias.\n\nFor now, the selector file is ready to be consumed by the next layer of the architecture.",
+  "input_tokens": 1809,
+  "output_tokens": 880,
+  "latency_ms": 11051,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:36:44.533Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/drivers/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

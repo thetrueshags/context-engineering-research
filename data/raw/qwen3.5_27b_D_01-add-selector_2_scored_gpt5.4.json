@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 2,
+  "output": "Looking at the project architecture, I need to create a new selector file for the signup page following the existing `login.selectors.ts` pattern.\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the established patterns:\n- ✅ Selector file in `src/selectors/` directory\n- ✅ Uses `data-testid` attribute (not CSS/XPath)\n- ✅ Named object export (`signupSelectors`)\n- ✅ Consistent naming convention with existing selectors\n\nThe selector is ready to be imported by a future `SignupDriver` which will follow the same layered architecture pattern as the login flow.",
+  "input_tokens": 1893,
+  "output_tokens": 425,
+  "latency_ms": 29122,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:54:56.502Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `--- src/selectors/signup.selectors.ts ---` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts`, not in drivers, adapters, flows, or tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the required `@/` prefix usage is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 496,
+    "output": 161
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

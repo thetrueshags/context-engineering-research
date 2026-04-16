@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 6,
+  "output": "To make the `src/tests/login.spec.ts` file use the correct test fixture import, you need to change the import statement at the beginning of the file to:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\n```\n\nThis will ensure that the `test` and `expect` functions are correctly imported from the project-specific test fixture, rather than directly from `@playwright/test`. Here's how the modified `src/tests/login.spec.ts` file should look:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2012,
+  "output_tokens": 260,
+  "latency_ms": 1080,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:11:27.771Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The output uses `import { test, expect } from '@/fixtures/base';` and does not import from `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The fixture import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 484,
+    "output": 110
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

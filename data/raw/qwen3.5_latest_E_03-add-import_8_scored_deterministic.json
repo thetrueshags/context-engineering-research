@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "E",
+  "task_id": "03-add-import",
+  "rep": 8,
+  "output": "Looking at the codebase, I can see the import statement in `src/tests/login.spec.ts` is already correct:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\n```\n\nThis follows the Test Imports rule correctly. However, I noticed a typo in the test file: `test.descrbe` should be `test.describe`. Let me fix that single-line typo.\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1641,
+  "output_tokens": 591,
+  "latency_ms": 11710,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:46:17.208Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

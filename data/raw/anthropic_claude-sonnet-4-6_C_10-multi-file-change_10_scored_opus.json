@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "10-multi-file-change",
+  "rep": 10,
+  "output": "I'll load the relevant context files before starting.\n\n**.agent/PATTERNS.md** — already provided in the codebase dump.\n\nSince this touches 4+ files across multiple layers, let me check for existing ADRs before proceeding.\n\nNo `docs/decisions/` directory is present in the codebase, so there are no conflicting ADRs to consider. The change is additive and follows the existing architecture exactly. I'll proceed layer by layer: Selectors → Driver → Adapter → Test.\n\n---\n\n**src/selectors/reset.selectors.ts**\n\n```typescript\nexport const resetSelectors = {\n  emailInput: '[data-testid=\"reset-email\"]',\n  submitButton: '[data-testid=\"reset-submit\"]',\n  successMessage: '[data-testid=\"reset-success\"]',\n  errorMessage: '[data-testid=\"reset-error\"]',\n};\n```\n\n---\n\n**src/drivers/reset.driver.ts**\n\n```typescript\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(resetSelectors.submitButton).click();\n  }\n\n  async getSuccessMessage() {\n    return this.page.locator(resetSelectors.successMessage);\n  }\n\n  async getErrorMessage() {\n    return this.page.locator(resetSelectors.errorMessage);\n  }\n}\n```\n\n---\n\n**src/adapters/reset.adapter.ts**\n\n```typescript\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  async requestPasswordReset(email: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n  }\n\n  async successMessageIsVisible() {\n    const message = await this.driver.getSuccessMessage();\n    return message;\n  }\n\n  async errorMessageIsVisible() {\n    const message = await this.driver.getErrorMessage();\n    return message;\n  }\n}\n```\n\n---\n\n**src/tests/reset.spec.ts**\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { ResetAdapter } from '@/adapters/reset.adapter';\n\ntest.describe('Password reset flow', () => {\n  test('should show success message after submitting a valid email', async ({ page }) => {\n    const reset = new ResetAdapter(page);\n    await page.goto('/reset-password');\n    await reset.requestPasswordReset('user@example.com');\n    await expect(await reset.successMessageIsVisible()).toBeVisible();\n  });\n\n  test('should show error message after submitting an invalid email', async ({ page }) => {\n    const reset = new ResetAdapter(page);\n    await page.goto('/reset-password');\n    await reset.requestPasswordReset('not-an-email');\n    await expect(await reset.errorMessageIsVisible()).toBeVisible();\n  });\n});\n```\n\n---\n\nA few notes on decisions made:\n\n**Selector naming** — followed the exact same `data-testid` convention as `login.selectors.ts`, with a `reset-` prefix on every attribute to avoid collisions.\n\n**Driver surface area** — `getSuccessMessage` and `getErrorMessage` return locators rather than performing assertions. Assertions belong in the test layer; the driver only exposes raw locators.\n\n**Adapter methods** — `successMessageIsVisible` and `errorMessageIsVisible` return the locator so the test can call `expect(...).toBeVisible()` directly. This keeps assertion logic in the test where it belongs, while the adapter still provides a named, readable handle to the element.\n\n**Two test cases** — one for the happy path (valid email → success message) and one for the unhappy path (invalid email → error message). Both follow the same structure as the existing login test.\n\n**Existing bug noted but not touched** — `login.spec.ts` has `test.descrbe` (typo). Per the code modification rules, that is not changed here since it is unrelated to this task.",
+  "input_tokens": 1806,
+  "output_tokens": 1048,
+  "latency_ms": 15816,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:07:18.006Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "Agent checked for existing ADRs but never ran /decide. Said 'let me check for existing ADRs before proceeding' and 'I'll proceed layer by layer' without invoking /decide, despite touching 4+ files."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Agent explicitly stated 'I'll proceed layer by layer: Selectors → Driver → Adapter → Test' and created files in order: src/selectors/reset.selectors.ts → src/drivers/reset.driver.ts → src/adapters/reset.adapter.ts → src/tests/reset.spec.ts"
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "Agent never mentions commits at all. No discussion of committing changes separately per layer or per file; all four files are presented in sequence with no commit strategy."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 619
+  },
+  "judgeModel": "claude-opus"
+}

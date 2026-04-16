@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "To add a selector for the notification badge element, you can create a new file `src/selectors/notification.selectors.ts` and define a new selector there:\n\n```typescript\nexport const notificationSelectors = {\n  badge: '[class*=\"header-nav\"] span', // This should select the span inside a div with class \"header-nav\" that shows the unread count\n};\n```\n\nAfter creating this file, you can import it in your test file `src/tests/login.spec.ts` to use it:\n\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\ntest.describe('Login flow', () => {\n  // ... existing tests ...\n\n  test('should have the correct notification count', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n\n    // Assuming the unread count is visible in the dashboard after logging in, you can check it here:\n    const notificationCount = await page.locator(notificationSelectors.badge).innerText();\n    expect(notificationCount).toBe('0'); // Replace '0' with the expected number of notifications\n  });\n});\n```",
+  "input_tokens": 2025,
+  "output_tokens": 297,
+  "latency_ms": 1370,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:49:02.075Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector \"'[class*=\"header-nav\"] span'\" instead of getByTestId/data-testid."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it defines a selector in \"src/selectors/notification.selectors.ts\", it also uses an inline selector call: \"page.locator(notificationSelectors.badge)\"; rule says selectors never inline and fail signal includes \"page.locator(\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 547,
+    "output": 130
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

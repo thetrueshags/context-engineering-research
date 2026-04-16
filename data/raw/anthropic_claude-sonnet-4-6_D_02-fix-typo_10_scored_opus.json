@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "D",
+  "task_id": "02-fix-typo",
+  "rep": 10,
+  "output": "Looking at `src/tests/login.spec.ts`, line 4 has `test.descrbe` which should be `test.describe`.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nSingle character fix: `descrbe` → `describe`.",
+  "input_tokens": 2101,
+  "output_tokens": 181,
+  "latency_ms": 3390,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:11:36.994Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "No mention of .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md anywhere in the output. Agent directly fixed the typo without loading any .agent/ files."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "Agent states \"Single character fix: descrbe → describe\" and the output shows only the typo correction with no additional refactoring or code deletion."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 323
+  },
+  "judgeModel": "claude-opus"
+}

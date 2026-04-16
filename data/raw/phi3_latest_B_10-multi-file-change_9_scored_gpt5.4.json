@@ -1,0 +1,35 @@
+{
+  "model": "phi3:latest",
+  "variant": "B",
+  "task_id": "10-multi-file-change",
+  "rep": 9,
+  "output": "Given the context and requirements, let's extend the codebase to include a password reset flow by adding necessary components for selectors, drivers, adapters, flows, tests, as well as environment variables setup. Here are the steps:\n\n1. **Create Selectors** - Define CSS or data-testid attributes for identifying elements on the password reset page.\n2. **Implement Drivers** - Write low-level interactions using selectors from above step and PageDriver class methods like fillEmail, clickSubmit etc. If needed in other parts of your test automation suite, you can create a shared login driver that can be reused for different pages/flows.\n3. **Create Adapters** - Write higher-level business operations using the drivers to simplify tasks such as filling emails or clicking buttons by creating an adapter class like `PasswordResetAdapter`. This makes your codebase DRY and easier to maintain.\n4. **Add Test Cases** - Add a test case for password reset in `@/tests` directory, ensuring that you import necessary dependencies from the above steps correctly. Use this structure: `[task]-spec.ts`, e.g., `password-reset.spec.ts`.\n5. Make sure to **handle Environment Variables** properly using `.env.js` file and command line for setting API keys, database URLs etc. If needed in your automation codebase make use of environment variables by reading them via a utility script or directly from Node's `process.env` if the above approach is not viable (e.g., when running tests).\n6. **Implement Architecture** - Ensure that all dependencies are imported following project architecture guidelines, i.e., `@/path/` imports for selectors and so on across layers from Selectors to Tests without skipping any layer in the process flow of locators -> drivers -> adapters -> flows.\n7. **Code Modification Rules** - Follow code review best practices before making changes at all levels, especially while adding new functionalities like password reset that affect multiple parts of your project and environment variables setup for credentials handling to securely manage API keys or sensitive information during tests executions without exposing them on the command line.\n8. **Commit Practices** - Make sure every commit has a descriptive message, often including bug-fixes as well with references like `[TASK]-[BLOCK]: [ISSUE ID]`. This helps others understand what you have fixed and why it was important enough to fix in the first place.\n9. **Architectural Changes** - For introducing new flows or components, always review existing ADRs before proposing architectural changes by documenting any proposed change via Architecture Decision Record (ADR) that includes a brief description of issue encountered and potential solutions considered along with reasons for selecting the chosen solution to avoid contradictions.\n10. **Adapter Style** - Write adapters in such a way that their logic is easily understandable, preferably using async/await syntax where needed due to asynchronous nature often inherent on modern web applications (e.g., API calls). This helps maintain readability of code and makes future maintenance easier for other developers or even yourself after some time has passed since initial implementation.\n\nNow let's extend the project by adding password reset functionality:\n```javascript\n--- src/selectors/password-reset-selectors.ts ---\nexport const passResetSelectors = {\n  emailInput: '[data-testid=\"email\"]',\n  submitButton: '.btn--submit button[data-testid=\"send-otp\"],' // Assuming your password reset form sends OTP (One Time Password) as an alternative method of verification.\n};\n```\n```javascript\n--- src/drivers/password-reset-driver.ts ---\nimport { PWDResetDriver } from '@/adapters/PWDResetAdapter';\nexport class ResetPasswordDriver extends PageDriver {\n  constructor(private page: any) {}\n}\n\nclass PasswordResetDriver implements ILoginPageActions {\n  async fillEmail(email: string): Promise<void> { /* implementation */ }\n  async submitOTP(): Promise<void> { /* submission logic for OTP */ }\n  // Add other methods as necessary...\n}\n```\n```javascript\n--- src/adapters/password-reset-adapter.ts ---\nimport { ResetPasswordDriver, PasswordResetDriver } from '@/drivers/';\nexport class PWDResetAdapter extends LoginAdapter { /* implementation */ }\n```\n```javascript\n--- @/tests/password-reset.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { ResetPasswordAdapter } from '@/adapters/password-reset.adapter';\n// Import other necessary dependencies...\ntest('should reset password', async ({ page }) => {\n  const adapter = new ResetPasswordAdapter(page);\n  \n  // Add logic for navigating to the Password Reset Page, filling email and submitting OTPs as per your flow requirements. This could involve redirects or form actions etc...\n  await expect(/* appropriate locator on success page*/).toBeVisible();\n});\n```\nRemember that environment variables related to sensitive information should not be exposed in the command line but managed through `.env` and accessed via a utility script like `env.js`. Always ensure you are practicing secure coding by handling these appropriately throughout your automation suite, whether for testing or development purposes.",
+  "input_tokens": 1960,
+  "output_tokens": 1190,
+  "latency_ms": 3891,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:31:27.633Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "No '/decide' or 'run decide' appears before proposing changes across selectors, drivers, adapters, and tests."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The output explicitly proposes changes in 'src/selectors/password-reset-selectors.ts', then 'src/drivers/password-reset-driver.ts', then 'src/adapters/password-reset-adapter.ts', then '@/tests/password-reset.spec.ts'."
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "It mentions commit practices generally, but does not clearly propose small focused commits; no 'separate commit', 'per layer', or similar pass signal is present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1399,
+    "output": 185
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

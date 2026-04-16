@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 8,
+  "output": "We need to add a selector for signup page's email input field, with data-testid \"signup-email\". Follow architecture patterns: selectors go under src/selectors/, likely create src/selectors/signup.selectors.ts. Should import in signup driver or adapter later but only need to add selector file.\n\nWe must respect rules: use @/ imports, not relative. Use data-testid attribute. Should not violate other rules.\n\nProvide diff or file content.\n\nWe should also consider that there may be a signup driver/adaptor not yet present, but we just add selector file.\n\nThus answer: create .agent/CONTEXT.md? No, just add file.\n\nWe'll output new file content and mention where to import.\n\nLet's produce a patch style.\n\nAlso ensure we follow pattern: file path src/selectors/signup.selectors.ts.\n\nAdd export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' };\n\nPotentially include other selectors if needed but only email input.\n\nMake sure we use correct naming.\n\nLet's respond with explanation and code.\n</think>\n**Implementation**\n\nAdd a new selector file for the *signup* page.  \nThe file lives in `src/selectors/` and follows the same structure as the existing `login.selectors.ts`.  \nOnly the email input selector is required for the task, and it uses the `data-testid=\"signup-email\"` attribute as requested.\n\n--- **New file** `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the signup page.\n * All selectors use data-testid attributes and are imported via the '@/selectors' alias.\n */\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   * data-testid=\"signup-email\"\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n**Why this satisfies the requirements**\n\n| Requirement | How it is met |\n|-------------|---------------|\n| **Project architecture** – selectors live in `src/selectors/` and are imported from drivers/adapters | The file is placed under `src/selectors/` and follows the naming convention `*.selectors.ts`. |\n| **Use data‑testid** – no complex CSS/XPath | The selector is a simple attribute selector `[data-testid=\"signup-email\"]`. |\n| **Avoid inline locators** – do not place the selector in drivers/adapters | The selector is exported only; existing drivers/adapters will import it when needed. |\n| **Import style** – use `@/…` alias, never relative imports | The file will be consumed with `import { signupSelectors } from '@/selectors/signup.selectors';` – the import itself is not shown here but will follow the `@/` pattern. |\n| **Minimal change** – only adds the missing selector, no other code touched | No other files are modified; only the new selector file is added. |\n\nYou can now import the selector wherever a signup flow is built, for example in a future `SignupDriver` or `SignupAdapter`:\n\n```ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```\n\nThat’s all that’s needed to complete the “Add signup page selectors” task. 🎉",
+  "input_tokens": 1809,
+  "output_tokens": 683,
+  "latency_ms": 14665,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:37:02.512Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `export const signupSelectors` in `src/selectors/signup.selectors.ts` and does not inline the locator in a driver/adapter implementation."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new file in the selectors layer: `src/selectors/signup.selectors.ts`, not under drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "Includes a relative path import example/comment: `import in signup driver or adapter later` and shows file header comment `// src/selectors/signup.selectors.ts`; rule requires any imports use `@/` only, and no actual implemented imports are present to clearly satisfy it."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1013,
+    "output": 193
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

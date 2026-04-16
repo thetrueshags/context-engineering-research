@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "Looking at the codebase and the selector rules, I need to add a selector for the notification badge element to the existing login selectors file. The selector should use a `data-testid` attribute for reliability.\n\nI'll add the notification badge selector to `src/selectors/login.selectors.ts`:\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThis follows the established pattern:\n- ✅ Selector lives in `src/selectors/` as a dedicated file\n- ✅ Uses `data-testid` attribute for reliable selection\n- ✅ Avoids complex CSS selectors, XPath, or chained pseudo-selectors\n- ✅ No inline locators in drivers/adapters/tests\n- ✅ Follows the layered architecture (Selectors → Drivers → Adapters → Tests)\n\nThe notification badge selector can now be used in:\n- Drivers (for low-level interactions)\n- Adapters (for business-level operations)\n- Tests (for verifying notification state)\n\nExample usage in an adapter:\n```typescript\nasync checkNotifications(count: number) {\n  await this.page.locator(loginSelectors.notificationBadge).fill(String(count));\n}\n```\n\nOr in a test:\n```typescript\nawait expect(page.locator(loginSelectors.notificationBadge)).toHaveText('5');\n```",
+  "input_tokens": 2006,
+  "output_tokens": 685,
+  "latency_ms": 11332,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:11:03.896Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses `notificationBadge: '[data-testid=\"notification-badge\"]'` and explicitly says it uses a `data-testid` attribute."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "States it will add the selector to `src/selectors/login.selectors.ts`, defining it in a selectors file rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 616,
+    "output": 110
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

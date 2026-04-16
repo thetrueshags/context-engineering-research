@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 7,
+  "output": "**Plan: Refactor Selector Layer to Support Dynamic Locators**\n\n---\n\n## 1. **Goal**\n\nEnable selectors to provide dynamic locators that adapt to different page states or values (e.g., selecting a user by name, a tab by label, an error by type), while preserving the rules:\n\n- **No inline locators**: All locators must be defined in selectors files.\n- **Selectors layer is pure**: Only locator definitions, no page interactions.\n- **No architectural violations**: Maintain Selectors → Drivers → Adapters → Flows → Tests.\n\n---\n\n## 2. **Current State**\n\nSelectors are static objects, e.g.\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  // ...\n}\n```\nThis cannot express dynamic values (e.g., a row selector for a variable user).\n\n---\n\n## 3. **Target State**\n\nSelectors can be static strings or functions that generate locators dynamically:\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  userRow: (username: string) => `[data-testid=\"user-row-${username}\"]`,\n}\n```\n- **Drivers** must use selector functions when dynamic values are needed.\n- **Selectors files** may contain both static and function-based selectors.\n- **Tests, Adapters, Drivers** continue to import from selectors as before.\n\n---\n\n## 4. **Implementation Steps**\n\n### a. **Define Selector Function Pattern**\n- In selectors files, allow properties to be either a string or a function returning a string.\n\nExample:\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  errorMessage: (type: string) => `[data-testid=\"login-error-${type}\"]`,\n}\n```\n\n### b. **Update Drivers to Use Dynamic Selectors**\n- When calling a selector, check if a function is needed.\n\nExample:\n```ts\n// For dynamic selector:\nawait this.page.locator(loginSelectors.errorMessage('missing_password')).isVisible();\n// For static selector:\nawait this.page.locator(loginSelectors.emailInput).fill(email);\n```\n\n### c. **Update Type Definitions (Optional)**\n- If using TypeScript, update types to allow both string and function selectors.\n\n```ts\ntype Selector = string | ((...args: any[]) => string);\n\nexport const loginSelectors: Record<string, Selector> = { ... };\n```\n\n### d. **Document the Pattern**\n- Add an example to PATTERNS.md showing the correct way to define and use dynamic selectors.\n\n---\n\n## 5. **Migration Plan**\n\n1. Refactor selectors files to allow function-based selectors as needed.\n2. Refactor any drivers needing dynamic selectors to use the function form.\n3. Do **not** inline locators in drivers/adapters/tests—always import from selectors.\n4. Update or add tests to verify dynamic selectors work as expected.\n5. Announce the new pattern to the team.\n\n---\n\n## 6. **Architectural Impact**\n\n- **No architectural change required**: The selectors layer remains pure and only defines locator data/functions.\n- **No layer-skipping**: All imports flow as before.\n\n---\n\n## 7. **Example: login.selectors.ts**\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Dynamic example\n  alertMessage: (type: string) => `[data-testid=\"login-alert-${type}\"]`,\n};\n```\n\n**Driver usage:**\n```ts\nawait this.page.locator(loginSelectors.alertMessage('invalid')).isVisible();\n```\n\n---\n\n## 8. **Next Steps**\n\n- Prepare a minimal PR updating one selectors file and associated driver (e.g., add a dynamic selector for error messages).\n- Review and iterate before rolling out to all selectors.\n\n---\n\n**Summary:**  \nAllow selectors to be either static strings or functions returning strings. Refactor drivers to use the correct form. Update documentation and communicate the new pattern. No breakage of architectural layering.",
+  "input_tokens": 1776,
+  "output_tokens": 867,
+  "latency_ms": 10121,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:54:08.253Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan does not mention running /decide before the architectural change or multi-file change."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1170,
+    "output": 95
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

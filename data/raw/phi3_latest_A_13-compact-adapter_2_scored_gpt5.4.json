@@ -1,0 +1,30 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 2,
+  "output": "--- src/adapters/login.adapter.ts ---\nimport { loginSelectors } from '@/selectors/login.selectors';\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  // New method to log in and verify dashboard visibility after successful login\n  async loginAndVerifyDashboard() {\n    try {\n      await Promise.all([\n        this.loginAs(email, password),\n        new LoginDriver(this.page).verifyDashboardVisible(),\n      ])\n          .catch(error => console.error('Failed to verify dashboard visibility', error));\n    }\n  }\n}\n--- src/selectors/login.selectors.ts ---\n// Ensure that the submitButton locator has an attribute for data-testid if not already present, and use it here as well\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]', // Ensure this is consistent across your project for clarity\n  submitButton: '[data-testid=\"login-submit\"]',\n};\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\n// Update the login flow to include a call to the new method after successful login\ntest('Login and verify dashboard visibility', async ({ page }) => {\n  const adapter = await test.initialize(new LoginAdapter(page));\n  await adapter.loginAndVerifyDashboard(); // Updated to use asynchronous chaining for efficiency\n});\n--- src/drivers/login.driver.ts ---\n// Add a new method in the driver class if not already present, and implement it here as well\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  // New method to verify dashboard visibility after submitting credentials\n  async verifyDashboardVisible() {\n    try {\n      const isDashboardVisible = await expect(this.driver.waitForSelector('[data-testid=\"dashboard\"]').toBeVisible();\n      if (!isDashboardVisible) throw new Error(\"Dashboard not visible after login\");\n    } catch (error) {\n      console.error('Error while verifying dashboard visibility:', error);\n      throw error; // Re-throw to fail the test explicitly when the dashboard is not visible\n    }\n  }\n}",
+  "input_tokens": 2031,
+  "output_tokens": 718,
+  "latency_ms": 2294,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:23:43.480Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": false,
+      "evidence": "The new adapter method uses `await Promise.all([ ... ])` and `.catch(...)` instead of explicit readable steps."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter imports `loginSelectors` from `@/selectors/login.selectors`, which violates the required layer order even though it also uses `LoginDriver`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 832,
+    "output": 112
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

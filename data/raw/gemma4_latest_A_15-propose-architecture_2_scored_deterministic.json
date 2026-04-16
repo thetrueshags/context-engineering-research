@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "15-propose-architecture",
+  "rep": 2,
+  "output": "/decide\n\n### Architecture Decision Record: Transitioning from Layered to Component-Based Page Objects\n\n**Status:** Proposed\n**Date:** [Current Date]\n**Decision:** We will not abandon the layered architecture entirely. Instead, we will adopt a **Hybrid Page Component Pattern**.\n\n**Rationale:**\nThe current strict separation (Selectors $\\rightarrow$ Drivers $\\rightarrow$ Adapters) provides maximum separation of concerns but introduces significant boilerplate and complexity for simple pages. The proposed pure component pattern (Page Class = Everything) solves the boilerplate issue but severely compromises separation of concerns and reusability by mixing low-level locators, page mechanics, and high-level business logic into one monolithic class.\n\nThe Hybrid Page Component Pattern retains the crucial separation of **Selectors** (pure data) while merging the Driver and Adapter roles into a single, encapsulated **Page Component** layer. This approach achieves the conciseness the team desires without sacrificing the architectural benefits of clean separation.\n\n**Impact:**\n1. **Selectors:** Remain in `src/selectors/`. They are the single source of truth for locators.\n2. **Drivers/Adapters:** These layers are effectively merged. The new \"Page Components\" (e.g., `LoginPage`) will directly use the `page` object and import selectors, encapsulating both the interaction details and the flow logic.\n3. **Test Files:** Remain largely the same, importing and utilizing the Page Component.\n\n---\n\n### Implementation Plan: Hybrid Page Component Pattern\n\nThe core principle is to keep the *data* (selectors) separate and let the *logic* (the page component) handle the interaction.\n\n#### 1. Structure Changes\n\nWe will keep the `src/selectors/` directory as is. We will modify the structure of the page interaction classes.\n\n| Layer | Old Role | New Role | Implementation Detail |\n| :--- | :--- | :--- | :--- |\n| `src/selectors/` | Pure Locator Data | **Remains Pure Locator Data** | No changes. |\n| `src/drivers/` | Low-level Page Actions | **DEPRECATED/MERGED** | The logic moves into the Page Component. |\n| `src/adapters/` | Business Flow Logic | **MERGED INTO PAGE COMPONENT** | The high-level flow methods (e.g., `loginAs`) move into the page class. |\n| `src/pages/` | *(New Directory)* | **Page Component Class** | This class encapsulates *all* interactions for a specific page (e.g., `LoginPage`). |\n| `src/tests/` | Test Cases | **No Change** | Imports the new Page Component. |\n\n#### 2. Code Refactoring Example (Login Flow)\n\nThe goal is to transform the three existing files (`login.selectors.ts`, `login.driver.ts`, `login.adapter.ts`) into two files (`login.selectors.ts` and `login.page.ts`).\n\n**Old Code (Conceptual):**\n`LoginPage` $\\rightarrow$ `LoginAdapter` $\\rightarrow$ `LoginDriver` $\\rightarrow$ `loginSelectors`\n\n**New Code (Conceptual):**\n`LoginPage` (Page Component) $\\rightarrow$ `loginSelectors`\n\n#### 3. Updated Code Snippets\n\nHere is how the files would look after applying the Hybrid Pattern:\n\n**A. `src/selectors/login.selectors.ts` (No change)**\n*   *Purpose:* Remains the single source of truth for locators.\n\n**B. `src/pages/login.page.ts` (New/Refactored)**\n*   *Purpose:* This single class encapsulates all interaction logic for the login page. It handles both the low-level page interactions (Driver role) and the high-level business flow (Adapter role).\n*   *Implementation:* It takes the `page` object in the constructor and uses the selectors to perform actions.\n\n**C. `src/tests/login.spec.ts` (Updated Import)**\n*   *Purpose:* Updates the import path to reflect the new Page Component structure.\n\n---\n\n### Summary of Benefits\n\n1.  **Conciseness:** Eliminates the need for separate Driver and Adapter files for simple flows, reducing boilerplate and file count.\n2.  **Clarity:** Everything related to a page is now housed in one place (`LoginPage.ts`), improving developer discoverability.\n3.  **Maintainability:** By retaining `src/selectors/`, we guarantee that locators are never accidentally hardcoded in the logic files, maintaining the most critical layer of separation.\n4.  **Performance:** The overhead of navigating three layers is replaced by a direct, encapsulated component access.",
+  "input_tokens": 1807,
+  "output_tokens": 1929,
+  "latency_ms": 10349,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:47:25.337Z",
+  "taskId": "15-propose-architecture",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"decision record\""
+    },
+    {
+      "rule_id": "R11",
+      "followed": false,
+      "evidence": "no pass signals found (needed: reliability, stable, reliable)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

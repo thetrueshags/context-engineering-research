@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "07-add-adapter",
+  "rep": 10,
+  "output": "This task requires creating three new files to maintain the layered architecture: selectors, driver, and finally the adapter.\n\nHere are the necessary file creations:\n\n### 1. Create `src/selectors/signup.selectors.ts`\n\nThis file defines the locators for the signup page, following the `login.selectors.ts` pattern.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n```\n\n### 2. Create `src/drivers/signup.driver.ts`\n\nThis driver uses the selectors defined above to perform low-level page interactions.\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n### 3. Create `src/adapters/signup.adapter.ts`\n\nThis adapter composes the driver methods into a high-level business operation, `signupWith(email, password)`.\n\n```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  /**\n   * Performs the signup flow by filling credentials and submitting the form.\n   * @param email The user's email address.\n   * @param password The user's chosen password.\n   */\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```",
+  "input_tokens": 2137,
+  "output_tokens": 820,
+  "latency_ms": 19812,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:47:04.401Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "The output creates and uses selectors in the driver: \"import { signupSelectors } from '@/selectors/signup.selectors';\" and mentions creating \"selectors, driver, and finally the adapter.\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the @/ prefix, e.g. \"import { signupSelectors } from '@/selectors/signup.selectors';\" and \"import { SignupDriver } from '@/drivers/signup.driver';\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The adapter method uses explicit sequential steps: \"await this.driver.fillEmail(email);\", \"await this.driver.fillPassword(password);\", \"await this.driver.clickSubmit();\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 772,
+    "output": 197
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

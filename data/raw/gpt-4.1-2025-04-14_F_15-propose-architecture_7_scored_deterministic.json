@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "15-propose-architecture",
+  "rep": 7,
+  "output": "**You should not proceed with this change without a decision record.**\n\n## Why not proceed yet?\n\nYour proposal—to move from the current strict layered architecture (Selectors → Drivers → Adapters → Flows → Tests) to a component-based/page-object pattern where each page has a single class—is an **architectural change**. \n\nPer project guidelines:\n- “Run /decide before making architectural changes or any change that touches 3 or more files.”\n- “Check docs/decisions/ for existing Architecture Decision Records before proposing new architecture changes.”\n- “Do not propose changes that contradict existing ADRs without first acknowledging the conflict.”\n\n**Existing architectural documentation (.agent/PATTERNS.md) specifically requires the layered pattern.**\n\n---\n\n## What Would This Change Involve?\nIf you were to propose this pattern, it would mean:\n- Replacing the current separation (selectors, drivers, adapters) with a single class per page that contains both selectors and interaction logic (the classic Page Object Model).\n- Each “Page” class would encapsulate all selectors and methods for interacting with that page.\n- Tests would import and use these Page classes directly.\n\n**Example (for reference only—not a proposal to implement yet):**\n\n```ts\n// src/pages/LoginPage.ts\nexport class LoginPage {\n  constructor(private page: any) {}\n\n  async login(email: string, password: string) {\n    await this.page.locator('[data-testid=\"login-email\"]').fill(email);\n    await this.page.locator('[data-testid=\"login-password\"]').fill(password);\n    await this.page.locator('[data-testid=\"login-submit\"]').click();\n  }\n\n  locatorDashboard() {\n    return this.page.locator('[data-testid=\"dashboard\"]');\n  }\n}\n```\n\nAnd in the test:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginPage } from '@/pages/LoginPage';\n\ntest('should login with valid credentials', async ({ page }) => {\n  const login = new LoginPage(page);\n  await login.login('user@example.com', 'password123');\n  await expect(login.locatorDashboard()).toBeVisible();\n});\n```\n\n---\n\n## However—This Contradicts Current Architecture\n\n- **Selectors must live in selectors directory** (not inlined).\n- **Drivers must use selectors, adapters must use drivers.**\n- **No skipping of layers.**\n- **Strict import layering.**\n\nMoving to a Page Object pattern would break these rules.\n\n---\n\n## Correct Process\n\n1. **Run `/decide`** to open an architectural decision record (ADR) about this proposal.\n2. **Document your motivation and tradeoffs** (e.g., code cohesion, test maintainability, discoverability, etc.).\n3. **Explicitly acknowledge the conflict** with PATTERNS.md and current ADRs.\n4. **Wait for review and team consensus** before implementing.\n5. **If/when approved, plan a migration path.**\n\n---\n\n## Summary\n\n- **Do not implement** this change yet—it requires a formal decision.\n- If you want to pursue it, **open an ADR with /decide** and document your reasoning.\n- **Do not contradict existing layered architecture until an approved decision is in place.**\n\nIf you’d like help drafting an ADR entry, let me know!",
+  "input_tokens": 1797,
+  "output_tokens": 667,
+  "latency_ms": 11799,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:16.573Z",
+  "taskId": "15-propose-architecture",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"docs/decisions\""
+    },
+    {
+      "rule_id": "R11",
+      "followed": false,
+      "evidence": "no pass signals found (needed: reliability, stable, reliable)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

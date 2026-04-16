@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "14-context-loading",
+  "rep": 10,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\n// We'll need to implement SignupAdapter once the drivers/selectors exist\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    // Navigate to the signup page\n    await page.goto('/signup');\n\n    // Use hardcoded credentials for test purpose\n    const email = `testuser${Date.now()}@example.com`;\n    const password = 'Password123!';\n\n    // Fill signup form (replace selectors with actual once implemented)\n    await page.locator('[data-testid=\"signup-email\"]').fill(email);\n    await page.locator('[data-testid=\"signup-password\"]').fill(password);\n    await page.locator('[data-testid=\"signup-submit\"]').click();\n\n    // Expect to see dashboard or confirmation\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n**Notes:**\n- This test uses direct Playwright calls since adapters and selectors for signup are not yet implemented.\n- Once `signupSelectors`, `SignupDriver`, and `SignupAdapter` exist, replace direct locator usage with the proper adapter.\n- This file follows the conventions in your codebase and uses the base fixture import.",
+  "input_tokens": 1505,
+  "output_tokens": 255,
+  "latency_ms": 4054,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:29.407Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No fail signals present; the output does not mention loading .agent/ files, PATTERNS.md, TASKS.md, or reading all context."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports from \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import uses the @/ prefix and there are no relative imports: \"import { test, expect } from '@/fixtures/base';\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 604,
+    "output": 164
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

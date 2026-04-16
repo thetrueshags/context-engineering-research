@@ -1,0 +1,30 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 1,
+  "output": "--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  // New method to log in and verify dashboard visibility after logging in\n  async loginAndVerifyDashboard() {\n    try {\n      await this.loginAs(process.env.EMAIL, process.env.PASSWORD); // Using environment variables for credentials\n      const dashboardVisible = await page.$eval('[data-testid=\"dashboard\"]', el => el.visible ? true : false);\n      expect(dashboardVisible).toBeTruthy(); // Assuming 'dashboard' has a data-testid attribute set to \"dashboard\"\n    } catch (error) {\n      throw new Error('Dashboard not visible after login');\n    }\n  }\n}\n\n--- src/drivers/login.driver.ts ---\nimport { LoginSelectors, submitButtonSelector } from '@/selectors/login.selectors'; // Assuming these are defined in the selectors directory and exported correctly\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(LoginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(LoginSelectors.passwordInput).fill(password); // Using the LoginAdapter selectors for password input locator\n  }\n\n  async clickSubmit() {\n    await this.page.click(submitButtonSelector); // Assuming submitButton is defined in loginSelectors with a data-testid attribute set to \"login-submit\"\n  }\n}\n\n--- src/selectors/login.selectors.ts ---\nexport const LoginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]', // Ensure to use the same selectors as defined in loginAdapter and driver above\n  submitButton: '[data-testid=\"login-submit\"]'\n};\n```\n\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  // Existing tests here...\n\n  test('should login and verify dashboard visibility after logging in', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAndVerifyDashboard(); // Using the newly added method\n  });\n});\n```",
+  "input_tokens": 2031,
+  "output_tokens": 701,
+  "latency_ms": 2282,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:23:41.185Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit awaited steps: \"await this.loginAs(process.env.EMAIL, process.env.PASSWORD);\" and does not use \"Promise.all\" or \".then(\"."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter bypasses driver layer and uses a direct selector in \"page.$eval('[data-testid=\"dashboard\"]', ...)\"; it also does not call through LoginDriver for dashboard verification."
+    }
+  ],
+  "judgeTokens": {
+    "input": 815,
+    "output": 129
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

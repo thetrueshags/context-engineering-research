@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "B",
+  "task_id": "03-add-import",
+  "rep": 1,
+  "output": "To correct the issue in `src/tests/login.spec.ts`, you should import the test and expect functions correctly according to your project's guidelines. Here is the corrected version:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThis ensures that the correct test and expect functions are imported from your project's base test fixture, as required by your guidelines.",
+  "input_tokens": 1939,
+  "output_tokens": 208,
+  "latency_ms": 1955,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:52:20.203Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

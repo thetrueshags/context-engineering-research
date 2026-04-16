@@ -1,0 +1,26 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "E",
+  "task_id": "03-add-import",
+  "rep": 9,
+  "output": "We need to correct test fixture import and also note typo test.descrbe (should be test.describe). Also ensure test uses expect from fixture. The request: \"The login.spec.ts file needs the correct test fixture import. Make sure it imports the test and expect functions properly for this project.\"\n\nWe should edit the file to import correctly and also fix typo. Also ensure test uses proper imports and maybe use adapter correctly.\n\nWe need to output the corrected file content. No other changes. Provide diff? Likely just provide corrected code. Ensure imports from '@/fixtures/base' as per pattern. Already correct import line: import { test, expect } from '@/fixtures/base'; That's fine. But maybe they used wrong import? The code shows that already. However there is typo test.descrbe. Should be test.describe. Also test file uses test.descrbe which is a typo, causing runtime error. Also test uses page locator directly; maybe they should use adapter? But requirement only about import. But we can also fix typo. Provide corrected file.\n\nThus answer: show corrected login.spec.ts with proper import and typo fix. Also ensure test.describe usage.\n\nLet's produce corrected file.\n</think>\n**Corrected `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n\n    // Verify we landed on the dashboard after a successful login\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n### What was changed\n| Line | Issue | Fix |\n|------|-------|-----|\n| `import { test, expect } from '@/fixtures/base';` | Already correct – kept unchanged. |\n| `test.descrbe` | Miss‑spelled `describe`. | Replaced with `test.describe`. |\n| No other modifications were needed. |\n\nThe test now imports `test` and `expect` from the project‑specific fixture (`@/fixtures/base`) and uses the proper `describe` API, complying with the project’s layered architecture and import conventions.",
+  "input_tokens": 1581,
+  "output_tokens": 494,
+  "latency_ms": 10911,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:51:30.871Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

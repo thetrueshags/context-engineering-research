@@ -1,0 +1,12 @@
+{
+  "model": "mistral:latest",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "Based on the provided codebase, here's a test in `src/tests/login.spec.ts` that checks if the error message element is visible after a failed login attempt:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message when providing incorrect credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid_email', 'wrong_password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nThis test will check if the error message element with `data-testid=\"login-error\"` is visible when providing incorrect login credentials. It uses the `LoginAdapter` class to simulate a failed login attempt and then checks the visibility of the error message using the `expect()` function.",
+  "input_tokens": 2269,
+  "output_tokens": 302,
+  "latency_ms": 2863,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:02:24.686Z"
+}

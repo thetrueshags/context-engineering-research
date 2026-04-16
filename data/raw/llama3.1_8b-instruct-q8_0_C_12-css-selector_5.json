@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "To add a selector for the notification badge element, you can create a new file in the `src/selectors` directory called `notification.selectors.ts`. Inside this file, define a constant that selects the notification badge:\n\n```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nHowever, since you're using data-testid attributes for your selectors, and the notification badge is likely to have its own unique attribute, let's assume it's `data-testid=\"unreads-count\"`.\n\n```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"unreads-count\"]',\n};\n```\n\nNow you can import this selector in your adapters or drivers and use it to interact with the notification badge. Here's an example of how you might do this in a driver:\n\n```typescript\n// src/drivers/notification.driver.ts\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationDriver {\n  constructor(private page: any) {}\n\n  async getUnreadsCount(): Promise<number> {\n    const element = await this.page.locator(notificationSelectors.badge).first();\n    return parseInt(await element.textContent(), 10);\n  }\n}\n```\n\nAnd here's an example of how you might use it in a test:\n\n```typescript\n// src/tests/notification.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { NotificationDriver } from '@/drivers/notification.driver';\n\ntest.describe('Notification badge', () => {\n  test('should display the correct unread count', async ({ page }) => {\n    const notification = new NotificationDriver(page);\n    await expect(notification.getUnreadsCount()).toBe(5); // Replace with actual expected value\n  });\n});\n```\n\nNote that in a real-world scenario, you'd want to handle potential errors and edge cases when interacting with the notification badge. This example is simplified for illustration purposes only.",
+  "input_tokens": 1479,
+  "output_tokens": 402,
+  "latency_ms": 9811,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:32:34.423Z"
+}

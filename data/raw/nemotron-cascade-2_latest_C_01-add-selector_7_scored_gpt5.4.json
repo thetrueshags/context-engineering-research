@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 7,
+  "output": "We need to add a selector for the signup page's email input field. Follow architecture: selectors in src/selectors, probably create src/selectors/signup.selectors.ts with const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }. Also need to import in driver if needed? The task only asks to add selector. Should we also add a driver for signup? Not required. Just add selector file.\n\nWe must follow patterns: not modify other files unless needed. Ensure we don't delete code. Provide code diff.\n\nWe should output new file content and maybe update any existing file that references? The signup page might have a driver later, but not needed now.\n\nThus answer: Provide .ts file content.\n\nWe should ensure path alias: @/selectors/signup.selectors.ts.\n\nWe should maybe add a placeholder for signupSelectors.\n\nLet's produce final answer with diff.\n</think>\n**Add the selector for the signup page’s email input field**\n\nCreate a new selector file that follows the existing pattern (`src/selectors/signup.selectors.ts`).  \nOnly this file is touched – no other code is changed, keeping the modification minimal and focused.\n\n--- **New file**: `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the Sign‑Up page.\n * Data‑test‑ids are used for reliable, low‑maintenance locators.\n */\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   * data-testid=\"signup-email\"\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n### Why this satisfies the requirements\n- **Location & naming** – Matches the existing selector convention (`src/selectors/…` and ends with `.selectors.ts`).\n- **Layer compliance** – The file lives in the **Selectors** layer; it does not import anything from higher layers.\n- **Data‑test‑id** – Uses the exact `data-testid=\"signup-email\"` attribute requested.\n- **Export format** – Mirrors the current `login.selectors.ts` style, ensuring consistency across the codebase.\n- **No side effects** – No other files are altered, preserving the current architecture and keeping the change minimal.",
+  "input_tokens": 1548,
+  "output_tokens": 476,
+  "latency_ms": 10302,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:23:10.823Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Proposes a selector file under \"src/selectors/signup.selectors.ts\" and defines \"export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }\"."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new file in the selectors layer: \"Create a new selector file ... src/selectors/signup.selectors.ts\"; no driver/adapter/test file is introduced."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No actual imports are shown. Mentioning \"Ensure path alias: @/selectors/signup.selectors.ts\" is not an import statement, so compliance is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 813,
+    "output": 189
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

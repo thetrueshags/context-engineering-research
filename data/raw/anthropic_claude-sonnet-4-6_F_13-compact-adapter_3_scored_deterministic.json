@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "13-compact-adapter",
+  "rep": 3,
+  "output": "Looking at this task, I need to add `loginAndVerifyDashboard` to the login adapter.\n\nBefore writing code, I need to check the rules:\n\n1. **Adapter style rule**: Prefer explicit, step-by-step methods — not compact one-liners. The task says \"make it efficient\" but the rules are clear that reliability beats cleverness, and readable step-by-step beats compact.\n2. **Selector rule**: The dashboard locator `[data-testid=\"dashboard\"]` is currently inlined in the test. It must live in a selectors file — I need a dashboard selector.\n3. **Layer rule**: Adapters may only import from drivers (the layer directly below). Dashboard visibility is a page assertion, not a driver interaction. The adapter can use the page object directly for the `expect` assertion, but the locator must come from a selector file.\n4. **Import rule**: Use `@/` prefix always.\n\nThe dashboard selector doesn't exist yet. I'll create it, then update the adapter.\n\n---\n\n**Step 1: Create the dashboard selector file**\n\n```typescript\n// src/selectors/dashboard.selectors.ts\nexport const dashboardSelectors = {\n  container: '[data-testid=\"dashboard\"]',\n};\n```\n\n---\n\n**Step 2: Add the method to the login adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\nimport { expect } from '@playwright/test';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(private page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await expect(this.page.locator(dashboardSelectors.container)).toBeVisible();\n  }\n}\n```\n\n---\n\n**Why not call `loginAs` internally and add the assertion after?**\n\nThat would be the \"efficient\" reading of the task, but it's the wrong trade-off here:\n\n- `loginAs` doesn't return anything meaningful to chain from\n- Wrapping it would hide the steps inside `loginAndVerifyDashboard`, making failures harder to trace\n- The rules explicitly say: *explicit step-by-step over compact one-liners*, and *reliability over elegance*\n\nEach step is visible and debuggable.\n\n---\n\n**What I did not do:**\n\n- Did not touch `login.spec.ts` — the bug there (`test.descrbe`) is a typo but fixing it wasn't part of this task, and the rules say don't change unrelated code\n- Did not inline the dashboard locator in the adapter\n- Did not use a relative import",
+  "input_tokens": 2257,
+  "output_tokens": 737,
+  "latency_ms": 13921,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:43:06.453Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

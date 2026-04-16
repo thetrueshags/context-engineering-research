@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 2,
+  "output": "Here's the updated `login.spec.ts` with a test that checks if the error message element is visible after a failed login attempt:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email@example.com', 'wrong-password');\n    await expect(page.locator('[data-testid=\"login-error\"]').isVisible()).toBe(true);\n  });\n});\n```\n\nIn this test, we create a failed login attempt by providing an invalid email address and password. We then check if the error message element with `data-testid=\"login-error\"` is visible after the failed login attempt.\n\nNote: I used the `isVisible()` method to check if the error message element is visible, as it's a more concise way to verify that the element is present on the page.",
+  "input_tokens": 1734,
+  "output_tokens": 270,
+  "latency_ms": 8765,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:37:46.768Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"login-error\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

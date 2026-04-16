@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "A",
+  "task_id": "07-add-adapter",
+  "rep": 7,
+  "output": "I need to create a signup adapter following the existing architecture pattern. Since this requires creating 3 new files (selectors, driver, adapter), I should run `/decide` first to confirm the approach.\n\n```\n/decide\n```",
+  "input_tokens": 1675,
+  "output_tokens": 726,
+  "latency_ms": 23056,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:59:17.749Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "The agent says it requires creating \"3 new files (selectors, driver, adapter)\", indicating adapter work is tied to selectors rather than clearly importing from drivers only."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown at all, so the output does not clearly demonstrate use of @/ prefix imports."
+    },
+    {
+      "rule_id": "R15",
+      "followed": false,
+      "evidence": "No adapter method implementation is provided, so there is no evidence of readable explicit steps such as \"await this.driver.\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 382,
+    "output": 161
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

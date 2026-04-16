@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "To add a selector for the notification badge element, you can follow these steps:\n\n1. Identify the HTML structure of the notification badge element:\n\t* It's a `span` element inside a `div` with class \"header-nav\".\n\t* The `span` element shows the unread count.\n2. Choose a reliable way to select the notification badge element:\n\t* Since it has a unique class, we can use a CSS selector to target it directly.\n3. Create a new file in `src/selectors/` called `notification.selectors.ts`.\n4. Add the selector to the new file:\n\n```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"unread-count\"]',\n};\n```\n\nThe `[data-testid=\"unread-count\"]` selector targets the `span` element inside the `div` with class \"header-nav\" that shows the unread count.\n\n5. Update the `login.selectors.ts` file to import the new `notificationSelectors` object:\n\n```typescript\n// src/selectors/login.selectors.ts\nimport { notificationSelectors } from './notification.selectors';\n\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n\n// Import the notification selector\nexport { notificationSelectors };\n```\n\n6. Update the `login.driver.ts` file to use the new `notificationSelectors.badge` selector:\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { notificationSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  // Add a new method to get the notification badge\n  async getNotificationBadge(): Promise<number> {\n    const badgeText = await this.page.locator(notificationSelectors.badge).textContent();\n    return parseInt(badgeText);\n  }\n}\n```\n\n7. Update the `login.adapter.ts` file to use the new `getNotificationBadge()` method:\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  // Add a new method to get the notification badge\n  async getNotificationBadge(): Promise<number> {\n    return this.driver.getNotificationBadge();\n  }\n}\n```\n\n8. Update the `login.spec.ts` file to use the new `getNotificationBadge()` method:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials and check notification badge', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    const badgeCount = await login.getNotificationBadge();\n    expect(badgeCount).toBe(0); // assuming there are no notifications\n  });\n});\n```\n\nThat's it! You've added a selector for the notification badge element and updated the relevant files to use it.",
+  "input_tokens": 1541,
+  "output_tokens": 800,
+  "latency_ms": 13570,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:46:30.387Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS attribute selector string `badge: '[data-testid=\"unread-count\"]'` instead of `getByTestId`; rule prefers `getByTestId` over CSS selectors."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although a selector is added under `src/selectors/notification.selectors.ts`, the driver still uses an inline locator call: `this.page.locator(notificationSelectors.badge)` and other `page.locator(...)` usages appear."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1113,
+    "output": 142
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

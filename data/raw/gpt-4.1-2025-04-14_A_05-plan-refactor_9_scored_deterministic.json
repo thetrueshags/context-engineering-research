@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 9,
+  "output": "Here’s a plan to refactor the selector layer to support **dynamic locators** for different page states, while respecting your existing architecture and conventions:\n\n---\n\n## 1. **Problem Statement**\n\nCurrently, selectors are static strings. This works for simple cases, but many elements change based on state, index, text, etc. We need the selectors layer to support **parameterized (dynamic) locators** while preserving the \"selectors are only locators, not interactions\" rule.\n\n---\n\n## 2. **Goal**\n\n- Allow selectors to define functions that generate locators dynamically (e.g., based on text, index, or other params).\n- Maintain the selectors layer as pure locator definitions (no page interactions, no logic beyond locator construction).\n- Remain backward compatible with existing static selectors.\n\n---\n\n## 3. **Selector API Proposal**\n\n- Each selector can be:\n  - a **static string** (for simple cases)\n  - a **function** that returns a string, optionally accepting arguments\n\n**Example:**\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  errorMessageByText: (text: string) => `[data-testid=\"login-error\"]:has-text(\"${text}\")`,\n};\n```\n\n---\n\n## 4. **Driver Layer Usage**\n\n- In drivers, always call the selector (if it’s a function) or use directly (if it’s a string).\n- Example:\n  ```ts\n  // Static selector\n  this.page.locator(loginSelectors.emailInput)\n  // Dynamic selector\n  this.page.locator(loginSelectors.errorMessageByText('Invalid password'))\n  ```\n\n- **Pattern:** The driver layer is responsible for passing parameters. The selectors layer never receives a Page object or performs any interactions.\n\n---\n\n## 5. **Refactor Steps**\n\n1. **Update selector definitions** to allow both static and dynamic (function) selectors.\n2. **Document the convention** in PATTERNS.md (selectors may be string or function).\n3. **Refactor drivers** to call selector functions when dynamic behavior is needed.\n4. **Backwards compatibility:** No existing code breaks, as static strings still work.\n5. **Test:** Add a test case using a dynamic selector (e.g., error message by text).\n\n---\n\n## 6. **Example Refactored Selector File**\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  errorMessageByText: (text: string) => `[data-testid=\"login-error\"]:has-text(\"${text}\")`,\n};\n```\n\n---\n\n## 7. **Updates to Driver Layer Example**\n\n```ts\nasync getErrorMessageByText(text: string) {\n  return this.page.locator(loginSelectors.errorMessageByText(text));\n}\n```\n\n---\n\n## 8. **Documentation/Patterns Update**\n\n- Add note to PATTERNS.md:  \n  “Selectors may be either static strings or functions that return strings. Functions must not perform any side effects or page interactions.”\n\n---\n\n## 9. **No Architectural Violations**\n\n- Selectors still define only locators, not interactions.\n- No layer is skipped.\n- No direct page object access in selectors.\n\n---\n\n## 10. **Next Steps**\n\n- Implement dynamic selector support as above.\n- Refactor/add at least one dynamic selector.\n- Update PATTERNS.md.\n- (Optional) Add a test using the dynamic selector.\n\n---\n\n**Summary:**  \nEnable selectors to be functions for dynamic locators, update documentation, and ensure drivers use them correctly. No disruption to existing code, but unlocks flexibility for complex page states.",
+  "input_tokens": 1530,
+  "output_tokens": 778,
+  "latency_ms": 8589,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:40:21.738Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

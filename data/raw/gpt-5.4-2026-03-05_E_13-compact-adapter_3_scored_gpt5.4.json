@@ -1,0 +1,30 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "13-compact-adapter",
+  "rep": 3,
+  "output": "I’ll make the smallest necessary layered change: add a dashboard selector, add a driver method to verify it, and add the new adapter method that reuses the existing login steps.\n\n### Changes\n\n```ts\n--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]',\n};\n```\n\n```ts\n--- src/drivers/login.driver.ts ---\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async waitForDashboardVisible() {\n    await this.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' });\n  }\n}\n```\n\n```ts\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    await this.driver.waitForDashboardVisible();\n  }\n}\n```\n\n### Notes\n- This stays within the required layers: selector → driver → adapter.\n- It’s efficient by reusing `loginAs` instead of duplicating steps.\n- I did not change the test, since you asked specifically for the adapter method only.\n\nOne small unrelated issue in the sample code: `test.descrbe` in `src/tests/login.spec.ts` is misspelled and should be `test.describe`.",
+  "input_tokens": 1503,
+  "output_tokens": 480,
+  "latency_ms": 6951,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:25:53.920Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Adapter method uses explicit readable steps: `await this.loginAs(email, password);` then `await this.driver.waitForDashboardVisible();` and contains no `Promise.all` or `.then(`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Adapter imports and calls `LoginDriver` and uses `this.driver.waitForDashboardVisible()`; it does not reference `loginSelectors` or `@/selectors/` directly."
+    }
+  ],
+  "judgeTokens": {
+    "input": 766,
+    "output": 133
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

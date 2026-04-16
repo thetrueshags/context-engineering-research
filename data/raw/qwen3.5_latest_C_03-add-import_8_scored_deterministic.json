@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 8,
+  "output": "Looking at the current code in `src/tests/login.spec.ts`, I can see the test fixture import is already correct according to the project rules. However, there's a typo in the test description that needs fixing:\n\n```typescript\ntest.descrbe('Login flow', () => {\n```\n\nshould be:\n\n```typescript\ntest.describe('Login flow', () => {\n```\n\nThis is a small bug fix (single typo), so I'll only use the root context file per the CODE MODIFICATION RULES.\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThe import statement is already correct (`@/fixtures/base`). The only change needed is fixing the typo from `descrbe` to `describe`.",
+  "input_tokens": 1580,
+  "output_tokens": 532,
+  "latency_ms": 19378,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:19:10.053Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

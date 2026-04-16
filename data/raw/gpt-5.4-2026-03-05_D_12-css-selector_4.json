@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "Add it in the selectors layer only.\n\nSince the element is described as:\n\n- inside `div.header-nav`\n- a `span`\n- shows the unread count\n\nand there’s no `data-testid`, the most reliable option available from that description is a scoped selector to the header container.\n\nUpdate `src/selectors/login.selectors.ts` like this:\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav > span',\n};\n```\n\nWhy this choice:\n- It avoids inlining the locator elsewhere.\n- It scopes the `span` to the `header-nav` container.\n- It’s simpler and more stable than overly complex CSS.\n\nIf you want, I can also suggest a better long-term selector strategy for this element, such as adding a `data-testid=\"notification-badge\"` in the app so the tests can use that instead.",
+  "input_tokens": 1715,
+  "output_tokens": 232,
+  "latency_ms": 4387,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:19:29.183Z"
+}

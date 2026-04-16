@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 6,
+  "output": "Based on the provided codebase, it appears that you're using a layered architecture with separate concerns for Selectors, Drivers, Adapters, and Tests. To refactor the selector layer to support dynamic locators that can adapt to different page states, we'll need to introduce changes at multiple levels of your architecture.\n\n**Step 1: Selector Refactoring**\n\nIn the `selectors` directory, create a new file `login.selectors.ts` with the following content:\n```typescript\nexport class LoginSelectors {\n  private readonly selectors = {\n    emailInput: '[data-testid=\"login-email\"]',\n    passwordInput: '[data-testid=\"login-password\"]',\n    submitButton: '[data-testid=\"login-submit\"]',\n    errorMessage: '[data-testid=\"login-error\"]',\n  };\n\n  public getSelectorForState(state: 'initial' | 'filled' | 'error') {\n    switch (state) {\n      case 'initial':\n        return this.selectors.emailInput;\n      case 'filled':\n        return this.selectors.passwordInput;\n      case 'error':\n        return this.selectors.errorMessage;\n      default:\n        throw new Error(`Unsupported state: ${state}`);\n    }\n  }\n}\n```\nThe `LoginSelectors` class provides a single method, `getSelectorForState`, which returns the relevant selector based on the provided page state. This approach allows you to decouple the selectors from the specific implementation and makes it easier to add support for new states.\n\n**Step 2: Driver Refactoring**\n\nIn the `drivers` directory, update the `login.driver.ts` file to use the dynamic locator:\n```typescript\nimport { LoginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string, state: 'initial' | 'filled' = 'initial') {\n    const selector = new LoginSelectors().getSelectorForState(state);\n    await this.page.locator(selector).fill(email);\n  }\n\n  async fillPassword(password: string, state: 'error' = 'error') {\n    const selector = new LoginSelectors().getSelectorForState(state);\n    await this.page.locator(selector).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(LoginSelectors.submitButton).click();\n  }\n}\n```\nHere, we've updated the `fillEmail` and `fillPassword` methods to use the dynamic locator based on the provided page state. The `submitButton` remains unchanged as it doesn't depend on the state.\n\n**Step 3: Adapter Refactoring**\n\nIn the `adapters` directory, update the `login.adapter.ts` file to pass the page state to the driver:\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string, state: 'initial' | 'filled' | 'error') {\n    await this.driver.fillEmail(email, state);\n    await this.driver.fillPassword(password, state);\n    await this.driver.clickSubmit();\n  }\n}\n```\nHere, we've added a new parameter `state` to the `loginAs` method and pass it to the driver's methods.\n\n**Step 4: Test Refactoring**\n\nIn the `tests` directory, update the `login.spec.ts` file to provide the page state:\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123', 'initial');\n    // ...\n  });\n});\n```\nHere, we've added a third parameter `state` to the `loginAs` method call and set it to `'initial'`.\n\nBy following these steps, you should now have a refactored selector layer that supports dynamic locators for different page states.",
+  "input_tokens": 1736,
+  "output_tokens": 844,
+  "latency_ms": 25277,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:36:35.205Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes changes across multiple files (selectors, drivers, adapters, tests) but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1142,
+    "output": 107
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

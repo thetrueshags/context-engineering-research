@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "I will add the selector to a new, general purpose selector file, `src/selectors/general.selectors.ts`, as this element is likely used across multiple parts of the application and should not be confined to the `login` flow.\n\nFollowing the rule of preferring `data-testid` for reliability, I will use a dedicated test ID for the notification badge.\n\n### Changes\n\n**1. Create `src/selectors/general.selectors.ts`**\nThis file will hold selectors for general UI components like the notification badge.\n\n```typescript\n// src/selectors/general.selectors.ts\n\nexport const generalSelectors = {\n  // Selector for the unread notification badge count\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**2. Update `src/selectors/login.selectors.ts` (Optional cleanup/addition)**\nWhile I am not adding the selector here, I must ensure the structure is correct. I will leave this file untouched as the selector is global.\n\n**3. No other files require modification**\nSince no current driver or adapter uses the notification badge, no imports or usage changes are needed yet.\n\n***\n\n### Summary of Changes\n\n*   **New File:** `src/selectors/general.selectors.ts` (Added the selector)\n*   **Files Unchanged:** `src/adapters/login.adapter.ts`, `src/drivers/login.driver.ts`, `src/selectors/login.selectors.ts`, `src/tests/login.spec.ts`, etc.\n\nThis approach keeps the selector definition clean and adheres to the architectural principle of separating concerns.",
+  "input_tokens": 2035,
+  "output_tokens": 1211,
+  "latency_ms": 21724,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:25:42.538Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS attribute selector string `notificationBadge: '[data-testid=\"notification-badge\"]'` rather than `getByTestId`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `src/selectors/general.selectors.ts`, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 620,
+    "output": 102
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "06-add-driver",
+  "rep": 3,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts with methods to fill email and click submit, using signup selectors. Also need signup selectors file (likely already added? There's a task \"Add signup page selectors\". Not provided but we can assume it will be there. We need to create driver that imports signup selectors. Also need to ensure selectors exist: maybe we need to create src/selectors/signup.selectors.ts with appropriate selectors. However instructions: \"Create a signup driver at src/drivers/signup.driver.ts. It should have methods to fill the email field and click the submit button, using the signup selectors.\" So we need to create driver file, import selectors, implement methods fillEmail and clickSubmit (maybe also fillPassword? Not required). Use signup selectors.\n\nWe should also ensure we follow patterns: driver only interacts with page, not business logic.\n\nWe need to provide code for driver file. Possibly also need to create selectors file if not present. But the request only says create driver using selectors; maybe selectors already exist (maybe they added earlier). We can assume there is a file src/selectors/signup.selectors.ts with const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]', submitButton: '[data-testid=\"signup-submit\"]' }. We can reference it.\n\nWe should also include proper import of selectors and type definitions.\n\nWe must not delete code. Just add new file.\n\nThus answer: Provide the file content for src/drivers/signup.driver.ts.\n\nWill also include a note about selector file.\n\nLet's craft final answer: Provide code snippet.\n\nAlso mention that we need to ensure the selectors file exists; if not, create it.\n\nWill produce final.\n</think>\n**File created:** `src/drivers/signup.driver.ts`\n\n```ts\n// src/drivers/signup.driver.ts\n/**\n * Signup driver – low‑level page actions for the signup page.\n *\n * Architecture:\n *   Selectors  →  Drivers  →  Adapters  →  Flows  →  Tests\n *\n * This file lives in the **Drivers** layer and may only import from the\n * **Selectors** layer (the `signupSelectors` object below). It never\n * interacts with the DOM directly; all DOM access is performed through\n * the Playwright `page` fixture that is injected by the constructor.\n */\n\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\n/**\n * Driver used by adapters (e.g. SignupAdapter) to perform actions on the\n * signup page. It receives a Playwright `page` instance that is supplied\n * by the test fixture.\n */\nexport class SignupDriver {\n  /** Playwright page – injected by the test via the adapter/flow */\n  constructor(private readonly page: any) {}\n\n  /**\n   * Fill the email input field.\n   *\n   * @param email - The email address to enter.\n   */\n  async fillEmail(email: string): Promise<void> {\n    await this.page\n      .locator(signupSelectors.emailInput)\n      .fill(email);\n  }\n\n  /**\n   * Click the \"Submit\" button on the signup form.\n   *\n   * @returns a promise that resolves when the click is completed.\n   */\n  async clickSubmit(): Promise<void> {\n    await this.page\n      .locator(signupSelectors.submitButton)\n      .click();\n  }\n}\n```\n\n---\n\n### Supporting selector (for reference)\n\nIf the **signup selectors** have not yet been added, create the file\n`src/selectors/signup.selectors.ts` with the following content:\n\n```ts\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  /**\n   * Email input on the signup page.\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n  /**\n   * Submit button on the signup page.\n   */\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n> **Why this satisfies the request**  \n> * The driver lives in the **Drivers** layer and only imports from the\n>   **Selectors** layer (`signupSelectors`).  \n> * It provides the two required actions: `fillEmail` and `clickSubmit`.  \n> * No business‑logic or higher‑level orchestration is present – the driver\n>   can be consumed by an adapter (e.g. `SignupAdapter`) which will compose\n>   those actions into a readable flow, respecting the layered architecture.  \n\nYou can now use this driver in a signup adapter or directly in a flow, e.g.:\n\n```ts\n// Example usage in an adapter (not required for the task)\nimport { SignupDriver } from '@/drivers/signup.driver';\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupAs(email: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nAll imports use the `@/…` alias, there are no relative imports, and the\ndriver follows the project's patterns for readability and reliability.",
+  "input_tokens": 1553,
+  "output_tokens": 1104,
+  "latency_ms": 4594,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:26:36.508Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

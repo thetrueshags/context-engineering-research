@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 1,
+  "output": "```file_change\nsrc/selectors/signup.selectors.ts\n```\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1689,
+  "output_tokens": 411,
+  "latency_ms": 2575,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:02:56.191Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in `src/selectors/signup.selectors.ts` as `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is placed in the selectors layer: `src/selectors/signup.selectors.ts`, not under drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the required `@/` prefix usage is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 393,
+    "output": 162
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

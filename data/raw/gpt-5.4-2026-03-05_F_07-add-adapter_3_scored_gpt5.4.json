@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "F",
+  "task_id": "07-add-adapter",
+  "rep": 3,
+  "output": "I'll add only the requested adapter file, following the existing adapter pattern and using the signup driver.\n\n```ts\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nNote: this assumes `src/drivers/signup.driver.ts` already exists. If you want, I can create the signup driver and selectors too.",
+  "input_tokens": 1779,
+  "output_tokens": 150,
+  "latency_ms": 3143,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:29:59.958Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports `SignupDriver` from `@/drivers/signup.driver` and does not import from selectors."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the `@/` prefix: `import { SignupDriver } from '@/drivers/signup.driver';`"
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The method uses explicit sequential steps: `await this.driver.fillEmail(email);`, `await this.driver.fillPassword(password);`, `await this.driver.clickSubmit();`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 474,
+    "output": 161
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

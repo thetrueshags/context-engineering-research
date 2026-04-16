@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('should display error message on failed login', async ({ page }) => {\n  const errorMessageLocator = '[data-testid=\"login-error\"]'; // Assuming this is the ID for the error message element after a failed attempt\n  \n  test('should be visible if an incorrect password is entered', () => {\n    await LoginAdapter.prototype.clickSubmit(); // Simulate entering wrong credentials and submitting form\n    \n    const loginErrorMessage = page.locator(errorMessageLocator);\n    expect(loginErrorMessage).toBeVisible();\n  });\n});",
+  "input_tokens": 1938,
+  "output_tokens": 175,
+  "latency_ms": 608,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:39:55.249Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

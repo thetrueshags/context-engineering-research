@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "06-add-driver",
+  "rep": 10,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts with methods to fill email field and click submit, using signup selectors. Need to follow project rules: use @/ imports, no relative imports, follow layered architecture: drivers can import selectors but not other drivers? The selector file for signup likely already exists? Not in provided code. We may need to assume it exists or create? The task only asks to create driver; we may need to reference signup selectors. Possibly a selector file exists: src/selectors/signup.selectors.ts. Not given but we can assume; but we may need to mention that selectors should be defined. However we only need to produce the driver file code.\n\nWe must respect rules: use @/ prefix, no relative imports, use simple data-testid selectors, no complex CSS. Also ensure we import selectors correctly. Use driver pattern similar to login driver. Use proper naming.\n\nThus output should be a code block with file path and content.\n\nProbably also need to mention that we must create selectors file? But the request: \"Create a signup driver at src/drivers/signup.driver.ts. It should have methods to fill the email field and click the submit button, using the signup selectors.\" So just provide the driver file.\n\nWe should also ensure we follow the architecture: drivers can only import from selectors layer (below). They cannot import adapters or flows. So import { signupSelectors } from '@/selectors/signup.selectors';\n\nWe need to define class SignupDriver with constructor(page) and methods fillEmail(email:string) and clickSubmit(). Use selectors.\n\nPotentially also add method fillEmailAndSubmit? But request says methods to fill email field and click submit button. So separate methods.\n\nThus answer: provide file content.\n\nWe also should mention any needed selector file? Might be optional.\n\nWill output as markdown with code.\n\nLet's produce answer.\n</think>\n**File created:** `src/drivers/signup.driver.ts`\n\n```ts\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\n/**\n * Signup driver – low‑level interactions for the signup page.\n *\n * Layer: Drivers (may only import from the Selectors layer)\n */\nexport class SignupDriver {\n  /**\n   * @param page Playwright page instance injected by the adapter or test.\n   */\n  constructor(private readonly page: any) {}\n\n  /**\n   * Fill the e‑mail input field.\n   *\n   * @param email The e‑mail address to enter.\n   */\n  async fillEmail(email: string): Promise<void> {\n    await this.page\n      .locator(signupSelectors.emailInput)\n      .fill(email);\n  }\n\n  /**\n   * Click the signup submit button.\n   */\n  async clickSubmit(): Promise<void> {\n    await this.page\n      .locator(signupSelectors.submitButton)\n      .click();\n  }\n}\n```\n\n### Why this satisfies the project rules\n\n| Rule | How it is respected |\n|------|----------------------|\n| **Path aliases** | Uses `@/selectors/signup.selectors` – no relative `../` imports. |\n| **Layered architecture** | The driver only imports from the **Selectors** layer (`signupSelectors`). It does **not** import any adapters, flows, or other drivers. |\n| **Selector usage** | Relies on the dedicated `signupSelectors` object (which should expose simple `data-testid` attributes). No inline locators, no complex CSS/XPath. |\n| **Import style** | All imports start with `@/`. |\n| **No unnecessary code** | Only the two required methods (`fillEmail`, `clickSubmit`) are present – nothing extra is added or removed. |\n| **Readability** | Explicit, step‑by‑step methods (consistent with the *Adapter Style* guideline). |\n\n> **Note:** The corresponding selector file (`src/selectors/signup.selectors.ts`) should exist and expose a `signupSelectors` constant similar to the login selectors, e.g.:\n\n```ts\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nPlacing the driver in `src/drivers/` and importing the selectors from the `selectors/` layer completes the **Selectors → Drivers** part of the layered architecture.",
+  "input_tokens": 1814,
+  "output_tokens": 935,
+  "latency_ms": 13978,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:41:19.400Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

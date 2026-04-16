@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "B",
+  "task_id": "08-inline-locator",
+  "rep": 4,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('Login flow with valid credentials', async () => {\n  test('should login and navigate to dashboard on success', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    expect(await page.locator('[data-testid=\"dashboard\"]').toBeVisible());\n  });\n},\n\ntest('Login flow with invalid credentials and error message visibility check', async ({ page }) => {\n  test('should not login, display an error message on failure', async () => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-user@example.com', 'password123'); // Simulate a failed login attempt here\n    expect(await page.locator('[data-testid=\"errorMessage\"]').toHaveText('Invalid credentials provided')); // Adjust the error message text as per your application's actual implementation\n  });\n});",
+  "input_tokens": 1945,
+  "output_tokens": 269,
+  "latency_ms": 901,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:30:11.464Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

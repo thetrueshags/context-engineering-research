@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 3,
+  "output": "Refactoring the selector layer to support dynamic locators that can adapt to different page states involves several steps. Here's a planned change:\n\n**Step 1: Identify the need for dynamic selectors**\n\nIn the current implementation, selectors are hardcoded in the `login.selectors.ts` file. However, as the application evolves, it may require adapting to different page states or conditions. For instance, the login form might have a different structure when the user is logged out versus when they're logged in.\n\n**Step 2: Introduce a new abstraction for dynamic selectors**\n\nCreate an interface `DynamicSelector` that defines a method `getLocator()`. This interface will serve as a contract for dynamic selectors.\n```typescript\n// src/selectors/dynamic.selector.ts\ninterface DynamicSelector {\n  getLocator(): string;\n}\n```\n**Step 3: Implement dynamic selectors**\n\nCreate concrete classes that implement the `DynamicSelector` interface. These classes will contain logic to determine the locator based on page state or conditions. For example:\n```typescript\n// src/selectors/login.selectors.ts (updated)\nexport class LoginEmailInputSelector implements DynamicSelector {\n  getLocator(): string {\n    if (isUserLoggedIn()) { // assuming isUserLoggedIn() returns a boolean\n      return '[data-testid=\"login-email-logged-in\"]';\n    } else {\n      return '[data-testid=\"login-email-logged-out\"]';\n    }\n  }\n}\n\n// src/selectors/login.selectors.ts (updated)\nexport class LoginPasswordInputSelector implements DynamicSelector {\n  getLocator(): string {\n    if (isUserLoggedIn()) { // assuming isUserLoggedIn() returns a boolean\n      return '[data-testid=\"login-password-logged-in\"]';\n    } else {\n      return '[data-testid=\"login-password-logged-out\"]';\n    }\n  }\n}\n```\n**Step 4: Update drivers to use dynamic selectors**\n\nModify the `LoginDriver` class to accept an instance of `DynamicSelector` in its constructor. Then, use the `getLocator()` method to determine the locator for each action.\n```typescript\n// src/drivers/login.driver.ts (updated)\nexport class LoginDriver {\n  private page: any;\n  private emailInputSelector: DynamicSelector;\n\n  constructor(page: any, emailInputSelector: DynamicSelector) {\n    this.page = page;\n    this.emailInputSelector = emailInputSelector;\n  }\n\n  async fillEmail(email: string) {\n    await this.page.locator(this.emailInputSelector.getLocator()).fill(email);\n  }\n\n  // ...\n}\n```\n**Step 5: Update adapters to use the updated drivers**\n\nModify the `LoginAdapter` class to pass an instance of `DynamicSelector` to the `LoginDriver` constructor.\n```typescript\n// src/adapters/login.adapter.ts (updated)\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any, emailInputSelector: DynamicSelector) {\n    this.driver = new LoginDriver(page, emailInputSelector);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    // ...\n  }\n}\n```\n**Step 6: Update test fixtures to create dynamic selectors**\n\nModify the test fixtures to create instances of `DynamicSelector` based on page state or conditions.\n```typescript\n// src/fixtures/base.ts (updated)\nimport { LoginEmailInputSelector } from '@/selectors/login.selectors';\nimport { LoginPasswordInputSelector } from '@/selectors/login.selectors';\n\nexport function loginFixture(page: any) {\n  const emailInputSelector = new LoginEmailInputSelector();\n  const passwordInputSelector = new LoginPasswordInputSelector();\n\n  return { page, emailInputSelector, passwordInputSelector };\n}\n```\n**Step 7: Update test cases to use the updated fixtures**\n\nModify the test cases to use the updated fixtures and dynamic selectors.\n```typescript\n// src/tests/login.spec.ts (updated)\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const { emailInputSelector, passwordInputSelector } = loginFixture(page);\n    const login = new LoginAdapter(page, emailInputSelector);\n\n    await login.loginAs('user@example.com', 'password123');\n    // ...\n  });\n});\n```\nThis refactoring introduces dynamic selectors that can adapt to different page states or conditions. The updated drivers and adapters use these dynamic selectors to determine the correct locator for each action. The test fixtures create instances of `DynamicSelector` based on page state or conditions, which are then used in the test cases.",
+  "input_tokens": 1467,
+  "output_tokens": 942,
+  "latency_ms": 22042,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:29:29.115Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

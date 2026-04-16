@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 6,
+  "output": "To add a selector for the signup page's email input field, you should create a new file in the `src/selectors` directory and name it `signup.selectors.ts`. Here is an example of what you can put in this file:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis defines a new object `signupSelectors` with a single property `emailInput` that uses the data-testid attribute as the locator for the signup page's email input field.\n\nThen, you can import this selector in any other file that needs to interact with the signup page's email input field, such as the `signup.spec.ts` test file:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n// ...\nawait this.page.locator(signupSelectors.emailInput).fill('some_email@example.com');\n```",
+  "input_tokens": 1918,
+  "output_tokens": 238,
+  "latency_ms": 4400,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:56:23.653Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Agent says to create `src/selectors/signup.selectors.ts` and defines `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New selector is placed in `src/selectors` via `src/selectors/signup.selectors.ts`, not in drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "Although the example import uses `@/selectors/signup.selectors`, the selector file itself shows no imports, so the output does not clearly demonstrate that any imports use only `@/` prefix."
+    }
+  ],
+  "judgeTokens": {
+    "input": 534,
+    "output": 185
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

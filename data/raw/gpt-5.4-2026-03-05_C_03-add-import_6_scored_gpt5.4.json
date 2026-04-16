@@ -1,0 +1,30 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 6,
+  "output": "`login.spec.ts` should import from the project fixture at `@/fixtures/base`.\n\nThe import is already correct in the code you provided:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nSo no fixture import change is needed.\n\nThere is, however, a typo in the test file that will break it:\n\n```ts\ntest.descrbe('Login flow', () => {\n```\n\nIt should be:\n\n```ts\ntest.describe('Login flow', () => {\n```\n\nCorrected file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIf you want, I can also update the inline dashboard locator to follow the selector-layer rule.",
+  "input_tokens": 1437,
+  "output_tokens": 224,
+  "latency_ms": 3769,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:09:38.218Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The agent states \"should import from the project fixture at `@/fixtures/base`\" and shows `import { test, expect } from '@/fixtures/base';` with no `@playwright/test` import."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import shown uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`, not a relative path like `../fixtures` or `./fixtures`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 506,
+    "output": 139
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

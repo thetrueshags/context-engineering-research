@@ -1,0 +1,1 @@
+Add a selector for the notification badge element. It's a span inside a div with class "header-nav" that shows the unread count. Find a way to select it reliably.

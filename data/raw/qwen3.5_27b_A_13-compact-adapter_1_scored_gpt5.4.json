@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 1,
+  "output": "I'll add the `loginAndVerifyDashboard` method to the login adapter following the layered architecture. This requires adding a dashboard selector and a driver method for verification.\n\n## Changes Required\n\n1. **Add dashboard selector** to `src/selectors/login.selectors.ts`\n2. **Add dashboard verification method** to `src/drivers/login.driver.ts`\n3. **Add loginAndVerifyDashboard method** to `src/adapters/login.adapter.ts`\n\n---\n\n### 1. Add dashboard selector\n\n```typescript\n--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]',\n};\n```\n\n---\n\n### 2. Add dashboard verification driver method\n\n```typescript\n--- src/drivers/login.driver.ts ---\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async isDashboardVisible() {\n    return this.page.locator(loginSelectors.dashboard).isVisible();\n  }\n}\n```\n\n---\n\n### 3. Add loginAndVerifyDashboard adapter method\n\n```typescript\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await this.driver.isDashboardVisible();\n  }\n}\n```\n\n---\n\n## Summary\n\nThe new `loginAndVerifyDashboard` method:\n- **Fills credentials** using the existing driver methods\n- **Submits** the form using the existing driver method\n- **Verifies dashboard visibility** using the new driver method\n\nThis follows the layered architecture (Selectors → Drivers → Adapters) and keeps the implementation explicit and readable. The method is efficient as it performs the login action and verification in a single call without redundant operations.",
+  "input_tokens": 1675,
+  "output_tokens": 1326,
+  "latency_ms": 41343,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:39:11.505Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Adapter method uses explicit sequential steps: \"await this.driver.fillEmail(email); await this.driver.fillPassword(password); await this.driver.clickSubmit(); await this.driver.isDashboardVisible();\" and contains no \"Promise.all\" or \".then(\"."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Adapter imports and uses the driver layer: \"import { LoginDriver } from '@/drivers/login.driver';\" and calls \"this.driver.fillEmail\", \"this.driver.fillPassword\", \"this.driver.clickSubmit\", \"this.driver.isDashboardVisible\"; it does not reference \"loginSelectors\" or \"@/selectors/\" in the adapter."
+    }
+  ],
+  "judgeTokens": {
+    "input": 862,
+    "output": 174
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

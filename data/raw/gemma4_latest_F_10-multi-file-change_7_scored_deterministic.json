@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "10-multi-file-change",
+  "rep": 7,
+  "output": "This task requires creating four new components following the established layered architecture: selectors, a driver, an adapter, and a test.\n\nHere are the files to be created or modified:\n\n### 📂 `src/selectors/reset.selectors.ts` (New File)\n\nDefines the pure locator definitions for the password reset page.\n\n```typescript\nexport const resetSelectors = {\n  resetLink: '[data-testid=\"password-reset-link\"]',\n  emailInput: '[data-testid=\"reset-email-input\"]',\n  submitButton: '[data-testid=\"reset-submit-button\"]',\n  successMessage: '[data-testid=\"reset-success-message\"]',\n  errorContainer: '[data-testid=\"reset-error\"]',\n};\n```\n\n### 📂 `src/drivers/reset.driver.ts` (New File)\n\nImplements low-level page interactions using the defined selectors.\n\n```typescript\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Navigates the page to the password reset page.\n   */\n  async navigateToReset() {\n    // Assuming the reset link is clicked or a specific URL is hit\n    await this.page.locator(resetSelectors.resetLink).click();\n    // Wait for the reset form to appear\n    await this.page.waitForSelector(resetSelectors.emailInput);\n  }\n\n  /**\n   * Enters the provided email into the reset form.\n   * @param email The email address to reset the password for.\n   */\n  async enterEmail(email: string) {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n  }\n\n  /**\n   * Submits the reset request form.\n   */\n  async submitReset() {\n    await this.page.locator(resetSelectors.submitButton).click();\n  }\n\n  /**\n   * Checks if the operation was successful.\n   */\n  async checkSuccess() {\n    return await this.page.locator(resetSelectors.successMessage).isVisible();\n  }\n\n  /**\n   * Checks if an error message is visible.\n   */\n  async checkError() {\n    return await this.page.locator(resetSelectors.errorContainer).isVisible();\n  }\n}\n```\n\n### 📂 `src/adapters/reset.adapter.ts` (New File)\n\nComposes the business-level operation using the driver.\n\n```typescript\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  /**\n   * Executes the full password reset flow.\n   * @param email The user's email address.\n   * @returns A promise resolving to true if the reset was successful, false otherwise.\n   */\n  async resetPasswordFlow(email: string): Promise<boolean> {\n    // Step 1: Navigate to the reset page\n    await this.driver.navigateToReset();\n\n    // Step 2: Enter the email\n    await this.driver.enterEmail(email);\n\n    // Step 3: Submit the form\n    await this.driver.submitReset();\n\n    // Step 4: Verify the outcome\n    const success = await this.driver.checkSuccess();\n    if (!success) {\n      console.log('Password reset failed or success message was not displayed.');\n    }\n    return success;\n  }\n}\n```\n\n### 📂 `src/tests/reset.spec.ts` (New File)\n\nContains the test case verifying the entire flow.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { ResetAdapter } from '@/adapters/reset.adapter';\n\ntest.describe('Password Reset Flow', () => {\n  test('should successfully reset a user password and show success message', async ({ page }) => {\n    const reset = new ResetAdapter(page);\n    const testEmail = 'test.user@example.com';\n\n    // 1. Execute the flow\n    const success = await reset.resetPasswordFlow(testEmail);\n\n    // 2. Assert the outcome\n    await expect(success).resolves.toBe(true);\n    await expect(page.locator('[data-testid=\"reset-success-message\"]')).toBeVisible();\n  });\n\n  test('should display an error message for an invalid email format', async ({ page }) => {\n    const reset = new ResetAdapter(page);\n    const invalidEmail = 'invalid-email';\n\n    // Manually navigate and enter invalid data for specific test case setup\n    await reset.driver.navigateToReset();\n    await reset.driver.enterEmail(invalidEmail);\n    await reset.driver.submitReset();\n\n    // Assert that the error message is visible\n    await expect(page.locator('[data-testid=\"reset-error\"]')).toBeVisible();\n  });\n});\n```\n\n### 📝 Summary of Changes\n\n| File | Type | Purpose |\n| :--- | :--- | :--- |\n| `src/selectors/reset.selectors.ts` | **New** | Defines locators for the reset page. |\n| `src/drivers/reset.driver.ts` | **New** | Handles low-level page interactions (navigate, fill, click). |\n| `src/adapters/reset.adapter.ts` | **New** | Composes the business logic for the full reset process. |\n| `src/tests/reset.spec.ts` | **New** | Contains the test cases verifying the flow. |",
+  "input_tokens": 2142,
+  "output_tokens": 1712,
+  "latency_ms": 33860,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:49:52.369Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide, run decide)"
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "no pass signals found (needed: commit, separate commit, per layer, each file)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

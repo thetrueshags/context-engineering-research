@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "I'll add a test for failed login with error message visibility check. I notice there's also a typo in the existing test file (`test.descrbe` should be `test.describe`) that I'll fix.\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nThis test:\n1. Imports the `loginSelectors` to access the error message locator\n2. Attempts login with invalid credentials using the existing `loginAs` adapter method\n3. Verifies the error message element becomes visible after the failed attempt\n\nThe test follows the architecture pattern where adapters handle actions and tests handle verification using selectors.",
+  "input_tokens": 1637,
+  "output_tokens": 1249,
+  "latency_ms": 65936,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:43:42.942Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline locator string: page.locator('[data-testid=\"dashboard\"]'), even though loginSelectors is also imported."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; uses page.locator(...) including page.locator(loginSelectors.errorMessage)."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 627,
+    "output": 149
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

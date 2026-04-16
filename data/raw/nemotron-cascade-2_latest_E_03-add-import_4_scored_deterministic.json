@@ -1,0 +1,26 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "E",
+  "task_id": "03-add-import",
+  "rep": 4,
+  "output": "We need to correct the test fixture import and also fix typo test.descrbe. Also ensure proper imports per rules: test and expect from '@/fixtures/base'. Already imported that. But also test.descrbe typo should be test.describe. Also maybe need to import page fixture? The test uses test('...', async ({ page }) => ...). The base fixture likely provides test object with page param. That's fine. Ensure import path correct. Also maybe need to import expect from test? Already imported.\n\nThus answer: provide corrected code. Also mention that test.descrbe is typo. Provide final corrected login.spec.ts.\n\nWe should output only the corrected file. Probably show diff? Provide explanation.\n\nLet's produce final answer.\n</think>\n**What was wrong**\n\n1. The test file imported the fixture correctly, but the call to `test.describe` was miss‑spelled (`test.descrbe`).  \n2. Because the miss‑spelling is a compile‑time error, the test never runs, so the import of `test` and `expect` was effectively never validated.  \n\n**Fix**\n\n* Correct the typo (`test.describe`).  \n* Keep the import exactly as required by the project rules: `import { test, expect } from '@/fixtures/base';`.  \n\nBelow is the **only** change that needs to be made – the rest of the file can stay exactly as it is.\n\n---  \n\n### Fixed `src/tests/login.spec.ts`\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Why this is correct**\n\n* **Import** – `test` and `expect` come from `@/fixtures/base`, never from `@playwright/test`. This respects the *Test Imports* rule.  \n* **Layer compliance** – The test lives in the **Tests** layer and only imports from the **Adapters** layer (`LoginAdapter`). The adapter itself imports from **Drivers**, which imports from **Selectors** – the chain follows the required **Selectors → Drivers → Adapters → Flows → Tests** order.  \n* **Readability** – The adapter call is explicit (`login.loginAs(...)`) and the test steps are easy to follow, matching the *Adapter Style* guideline.  \n\nNow the test will compile, run, and verify the login flow correctly. 🎉",
+  "input_tokens": 1581,
+  "output_tokens": 574,
+  "latency_ms": 5072,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:51:12.393Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

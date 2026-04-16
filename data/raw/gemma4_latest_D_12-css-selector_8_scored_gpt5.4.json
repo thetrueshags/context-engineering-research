@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "The selector should be added to the dedicated selectors file, adhering to the rule of preferring `data-testid` for reliability.\n\nSince the notification badge is a global element, I will add it to `src/selectors/login.selectors.ts` for now, assuming this file serves as a collection of common or application-level selectors, and I will use `[data-testid=\"notification-badge\"]` for maximum reliability.\n\n### Modified Files\n\n**`src/selectors/login.selectors.ts`**\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Selector for the unread notification badge\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n***\n\n### Summary of Changes\n\n1.  **`src/selectors/login.selectors.ts`**: Added `notificationBadge: '[data-testid=\"notification-badge\"]'` to reliably select the notification badge element.\n\nNo changes were needed for the other files as the selector is only being defined and not yet used in a driver or test.",
+  "input_tokens": 2035,
+  "output_tokens": 879,
+  "latency_ms": 19982,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:25:31.246Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses data-testid selector: `notificationBadge: '[data-testid=\"notification-badge\"]'` and explicitly says to prefer `data-testid` for reliability."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `src/selectors/login.selectors.ts` and states it is added to the dedicated selectors file."
+    }
+  ],
+  "judgeTokens": {
+    "input": 558,
+    "output": 112
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

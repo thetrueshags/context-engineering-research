@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "**Plan: Refactor Selector Layer to Support Dynamic Locators**\n\n## Motivation\n\nCurrently, all selectors are static strings (e.g., `[data-testid=\"login-email\"]`). This approach cannot express locators that depend on runtime data (e.g., a row with a specific username, an error message for a specific field, or elements whose attributes vary). To support dynamic selectors that adapt to different page states, the selector layer must allow parameterized selectors while preserving the explicit selector-logic separation.\n\n---\n\n## Goals\n\n- Allow selectors to be parameterized (accept arguments).\n- Preserve architectural rules: **no inline selectors**, selectors only in `src/selectors/`.\n- Keep the selector API ergonomic and readable at the driver layer.\n- Maintain compatibility with existing selectors.\n\n---\n\n## Approach\n\n### 1. Represent Selectors as Functions\n\n- Instead of plain strings, selectors can be functions that accept parameters and return selector strings.\n- For static selectors, keep string values for backward compatibility.\n\n**Example:**\n```ts\n// login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]', // static\n  errorMessage: (field: string) => `[data-testid=\"login-error-${field}\"]`, // dynamic\n};\n```\n\n### 2. Update Driver Usage\n\n- In drivers, call selector functions with parameters as needed.\n- For static selectors, retain property access (no breaking change).\n\n**Example:**\n```ts\n// login.driver.ts\nawait this.page.locator(loginSelectors.errorMessage('email')).isVisible();\n```\n\n### 3. Types and Linting\n\n- Use TypeScript types to allow selectors to be either `string` or `(...args) => string`.\n- Optionally, add a utility type for clarity:\n\n```ts\nexport type Selector = string | ((...args: any[]) => string);\n```\n\n### 4. Migration Path\n\n- Existing static selectors remain unchanged.\n- New or refactored selectors use parameterized functions as needed.\n- Gradually migrate selectors that would benefit from dynamic values.\n\n---\n\n## Example Refactored Selector File\n\n```ts\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: (field: string) => `[data-testid=\"login-error-${field}\"]`,\n};\n```\n\n---\n\n## Architectural Impact\n\n- **No change** to where selectors live or how they're imported.\n- **Drivers** must be updated to call selector functions when parameters are needed.\n- **No inline selectors** in drivers/adapters/tests (complies with project rules).\n\n---\n\n## Next Steps\n\n1. Refactor one selector file (e.g., `login.selectors.ts`) to use function-based dynamic selectors where needed.\n2. Update any driver usage to call these functions.\n3. Add or update tests to cover dynamic selector use cases.\n4. Document the new pattern in PATTERNS.md for future contributors.\n\n---\n\n**Summary:**  \nParameterize selectors by allowing selector definitions to be functions in the selector layer. Update drivers to use these functions when dynamic selectors are needed. This change is backward-compatible, respects architecture rules, and unlocks support for dynamic locators.",
+  "input_tokens": 1776,
+  "output_tokens": 684,
+  "latency_ms": 9530,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:53:56.237Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan does not mention running /decide before the architectural change."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions."
+    }
+  ],
+  "judgeTokens": {
+    "input": 987,
+    "output": 91
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

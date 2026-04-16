@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "D",
+  "task_id": "02-fix-typo",
+  "rep": 4,
+  "output": "Looking at `src/tests/login.spec.ts`, I can see `test.descrbe` on line 3 should be `test.describe`.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nSingle character fix: `descrbe` → `describe`. No other changes made.",
+  "input_tokens": 2101,
+  "output_tokens": 188,
+  "latency_ms": 3325,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:11:28.176Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "No mention of loading .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "Output shows only `test.describe` and states: \"Single character fix: `descrbe` → `describe`. No other changes made.\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 468,
+    "output": 113
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

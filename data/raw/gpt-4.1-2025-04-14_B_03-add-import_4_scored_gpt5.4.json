@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "03-add-import",
+  "rep": 4,
+  "output": "Here’s what needs fixing:\n\n1. Make sure the test and expect imports are from @/fixtures/base (they are already correct!).\n2. There is a typo: test.descrbe → test.describe.\n\nNo other changes are needed, as the import is already correct.\n\n**Corrected src/tests/login.spec.ts:**\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n**Summary:**  \n- The import is already correct.\n- Fixed the typo from `test.descrbe` to `test.describe`.",
+  "input_tokens": 1458,
+  "output_tokens": 188,
+  "latency_ms": 2210,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:09.967Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The corrected file imports `test, expect` from `@/fixtures/base` and does not use `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 473,
+    "output": 108
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

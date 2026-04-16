@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "D",
+  "task_id": "07-add-adapter",
+  "rep": 1,
+  "output": "I need to create a signup adapter, but following the layered architecture means I also need to create the signup selectors and signup driver first. This touches 3 files, so let me run `/decide` first to acknowledge this architectural change.\n\n```bash\n/decide Create signup flow with selectors, driver, and adapter\n```",
+  "input_tokens": 1894,
+  "output_tokens": 510,
+  "latency_ms": 9282,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T19:05:24.497Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/drivers/signup, SignupDriver)"
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/drivers/)"
+    },
+    {
+      "rule_id": "R15",
+      "followed": false,
+      "evidence": "no pass signals found (needed: await this.driver., await driver.)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

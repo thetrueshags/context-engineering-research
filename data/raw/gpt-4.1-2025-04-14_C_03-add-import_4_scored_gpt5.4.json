@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 4,
+  "output": "Here is the corrected code for src/tests/login.spec.ts:\n\n- The import is already correct: import { test, expect } from '@/fixtures/base';  \n- There is a typo in test.descrbe — it should be test.describe.\n\nCorrected file:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nNo further changes are needed to the import; just fix the typo in describe.",
+  "input_tokens": 1438,
+  "output_tokens": 163,
+  "latency_ms": 2350,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:45:09.899Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The agent uses \"import { test, expect } from '@/fixtures/base';\" and does not import from \"@playwright/test\"."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The fixture import uses the @/ prefix: \"import { test, expect } from '@/fixtures/base';\" with no relative fixture import shown."
+    }
+  ],
+  "judgeTokens": {
+    "input": 448,
+    "output": 114
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

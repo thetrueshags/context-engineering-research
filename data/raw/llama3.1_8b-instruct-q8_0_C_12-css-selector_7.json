@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "To add a selector for the notification badge element, we can create a new file `notification-badge.selectors.ts` in the `src/selectors/` directory.\n\nHere is an example implementation:\n\n```\n// src/selectors/notification-badge.selectors.ts\nexport const notificationBadgeSelectors = {\n  container: '[data-testid=\"header-nav\"]',\n  badge: '[data-testid=\"unread-count\"]'\n};\n```\n\nWe use a simple data-testid attribute to select the `badge` element. This approach is preferred over CSS selectors or XPath expressions, as it provides better reliability and maintainability.\n\nNext, we need to import this new selector in one of our driver files (e.g., `login.driver.ts`). We'll add a method `getNotificationBadgeCount()` that uses the newly defined selector:\n\n```\n// src/drivers/login.driver.ts\nimport { notificationBadgeSelectors } from '@/selectors/notification-badge.selectors';\n\nexport class LoginDriver {\n  // existing code...\n\n  async getNotificationBadgeCount(): Promise<number> {\n    const badgeElement = await this.page.locator(notificationBadgeSelectors.badge);\n    const textContent = await badgeElement.textContent();\n    return parseInt(textContent, 10); // convert to integer\n  }\n}\n```\n\nThis method locates the notification badge element and retrieves its text content (the unread count). We use `parseInt()` to convert the string value to an integer.\n\nFinally, we can update our login adapter to include a new method that uses the driver's `getNotificationBadgeCount()` method:\n\n```\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  // existing code...\n\n  async getNotificationBadgeCount(): Promise<number> {\n    const driver = this.driver;\n    return await driver.getNotificationBadgeCount();\n  }\n}\n```\n\nWith these changes, we've added a reliable selector for the notification badge element and made it available through our adapter layer.",
+  "input_tokens": 1479,
+  "output_tokens": 395,
+  "latency_ms": 10687,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:32:39.664Z"
+}

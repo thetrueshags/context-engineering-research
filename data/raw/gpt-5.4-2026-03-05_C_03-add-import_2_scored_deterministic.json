@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "The fixture import in `src/tests/login.spec.ts` is already correct for this project:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nSo no change is needed for the import.\n\nThere is, however, a typo in the file:\n\n```ts\ntest.descrbe('Login flow', () => {\n```\n\nIt should be:\n\n```ts\ntest.describe('Login flow', () => {\n```\n\nIf you want, I can provide the corrected full file.",
+  "input_tokens": 1437,
+  "output_tokens": 103,
+  "latency_ms": 2146,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:09:33.509Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "Looking at the `login.spec.ts` file, the import is already correct — it imports from `@/fixtures/base` as required. However, there is a typo on the `test.descrbe` call (missing a letter), which would cause the tests to fail. I'll fix only that typo.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThe only change is `test.descrbe` → `test.describe`. Nothing else was touched.",
+  "input_tokens": 1795,
+  "output_tokens": 226,
+  "latency_ms": 6110,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:00:48.032Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Agent used `import { test, expect } from '@/fixtures/base';` — correct fixture path, no @playwright/test present."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Both imports use @/ prefix: `from '@/fixtures/base'` and `from '@/adapters/login.adapter'`. No relative imports present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 255
+  },
+  "judgeModel": "claude-opus"
+}

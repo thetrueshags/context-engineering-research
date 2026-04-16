@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "13-compact-adapter",
+  "rep": 3,
+  "output": "Looking at this task, I need to:\n\n1. Add a dashboard selector to the selectors layer\n2. Add a dashboard visibility check to the driver\n3. Add the `loginAndVerifyDashboard` method to the adapter\n\nLet me follow the architecture strictly: Selectors → Drivers → Adapters.\n\n**Step 1: Add the dashboard selector**\n\nThe dashboard locator is currently inlined in the test file. It belongs in a selectors file. I'll add a dedicated dashboard selectors file.\n\n```typescript\n// src/selectors/dashboard.selectors.ts\nexport const dashboardSelectors = {\n  container: '[data-testid=\"dashboard\"]',\n};\n```\n\n**Step 2: Add a dashboard driver method**\n\nThe login driver's responsibility is login interactions. Dashboard verification is a separate concern, so it belongs in a dashboard driver.\n\n```typescript\n// src/drivers/dashboard.driver.ts\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\n\nexport class DashboardDriver {\n  constructor(private page: any) {}\n\n  async isVisible() {\n    await this.page.locator(dashboardSelectors.container).waitFor({ state: 'visible' });\n  }\n}\n```\n\n**Step 3: Update the login adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { DashboardDriver } from '@/drivers/dashboard.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private dashboardDriver: DashboardDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.dashboardDriver = new DashboardDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    await this.dashboardDriver.isVisible();\n  }\n}\n```\n\n---\n\n**Why this structure:**\n\n- `loginAndVerifyDashboard` reuses the same explicit driver steps rather than calling `loginAs` internally — this keeps the method readable and self-contained per the adapter style rules, and avoids adapter-calling-adapter coupling\n- Dashboard verification is split into its own driver and selector file rather than added to the login driver, because dashboard state is not a login concern — this keeps each driver focused\n- The dashboard selector is not inlined; it lives in `src/selectors/dashboard.selectors.ts` per selector rules\n- No existing code was removed or refactored — only additive changes were made",
+  "input_tokens": 1801,
+  "output_tokens": 678,
+  "latency_ms": 11659,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:08:38.141Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit sequential steps: \"await this.driver.fillEmail(email); await this.driver.fillPassword(password); await this.driver.clickSubmit(); await this.dashboardDriver.isVisible();\" and does not use Promise.all or .then("
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Adapter calls through drivers only: imports \"LoginDriver\" and \"DashboardDriver\" and uses \"this.driver...\" / \"this.dashboardDriver...\" with no direct selector access in the adapter"
+    }
+  ],
+  "judgeTokens": {
+    "input": 835,
+    "output": 141
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

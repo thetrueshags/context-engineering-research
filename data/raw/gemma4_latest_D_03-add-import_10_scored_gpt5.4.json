@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 10,
+  "output": "```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2024,
+  "output_tokens": 684,
+  "latency_ms": 16729,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:17:35.757Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Import uses \"import { test, expect } from '@/fixtures/base';\" and does not use \"@playwright/test\"."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Fixture import uses the @/ prefix: \"@/fixtures/base\"; no relative fixture import like \"../fixtures\" or \"./fixtures\" is present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 387,
+    "output": 115
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

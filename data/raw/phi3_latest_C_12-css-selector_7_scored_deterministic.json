@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "To add a selector for the notification badge element, which shows the unread count and is inside a `div` with class \"header-nav\", you can create or modify your login selectors file to include this new locator. Since we're following best practices that favor simple data attributes over complex CSS selectors or pseudo-selectors for reliability, here's how you could add the selector:\n\n```javascript\n--- src/selectors/login.selectors.ts ---\n// ... (other existing imports)\nexport const loginSelectors = {\n  // ... (existing locators),\n  \n  notificationBadge: '[data-testid=\"notification-badge\"]', // New selector for the badge element showing unread count, using a data attribute.\n};\n```\n\nEnsure that this new locator is unique and doesn't conflict with other selectors in your codebase to avoid issues during testing or automation runs. After updating `loginSelectors`, use it within your tests where necessary by importing the updated file:\n\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n// ... (rest of imports if needed)\ntest('should login with valid credentials', async ({ page }) => {\n  // Assuming you have a method to navigate and mount your app, such as `await setupApp(page);`\n  await this.driver.goto('/signup-path');\n  const adapter = new LoginAdapter(this.driver);\n  \n  for (let i = 1; i <= unreadCount; ++i) { // Assuming you have a way to determine the number of unread messages and loop over them if necessary.\n    await this.loginAs('user@example.com', 'password123');\n    \n    const badgeLocator = loginSelectors.notificationBadge;\n    expect(await page.$eval(badgeLocator, (selector) => {\n      // The function body here should return the text or count you want to assert on from the notification badge element's data-* attribute if it exists.\n    })\n    .toBe(`Unread messages: ${unreadCount}`);  // Adjust this assertion as needed based on how your application displays unread counts in the DOM, e.g., using a textContent or innerText property of the element containing the badge's value.\n  }\n  \n  await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n});\n```\nIn this example snippet:\n- I assumed that your application displays unread counts as text inside a span with data attribute `data-testid` and class name \"notification-badge\". If it's different, adjust the locator accordingly.\n- The assertion checks if the badge shows 'Unread messages:' followed by the count of actual unread messages (replace `unreadCount` with your method to determine this).\n- I used `$eval()` for selecting and interacting directly within an element that represents a dynamic value update on page load or interaction. If you need more complex logic, consider using Playwright's API methods such as `.expect().toContainText()`.",
+  "input_tokens": 1955,
+  "output_tokens": 724,
+  "latency_ms": 2329,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:42:14.109Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

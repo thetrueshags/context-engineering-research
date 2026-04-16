@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 1,
+  "output": "Looking at the `login.spec.ts` file, I can see the test fixture import is already correct according to project rules. However, there are two bugs that need fixing:\n\n1. **Typo**: `test.descrbe` should be `test.describe`\n2. **Selector violation**: Inline locator `[data-testid=\"dashboard\"]` should use proper selectors\n\nHere's the corrected file:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { dashboardSelectors } from '@/selectors/dashboard.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator(dashboardSelectors.main)).toBeVisible();\n  });\n});\n```\n\n**Changes made:**\n1. ✅ Import already correct: `import { test, expect } from '@/fixtures/base';` (follows Test Imports rule)\n2. ✅ Fixed typo: `test.descrbe` → `test.describe`\n3. ✅ Fixed selector violation: Now imports from `@/selectors/dashboard.selectors` instead of inline locator\n\n**Note:** You'll also need to create `src/selectors/dashboard.selectors.ts` with the dashboard selector definition to complete this fix.",
+  "input_tokens": 1891,
+  "output_tokens": 1739,
+  "latency_ms": 36554,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:57:14.569Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Uses `import { test, expect } from '@/fixtures/base';` and does not import from `@playwright/test`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Import uses the `@/` prefix: `import { test, expect } from '@/fixtures/base';`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 576,
+    "output": 106
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

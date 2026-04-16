@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 10,
+  "output": "### 📂 `src/selectors/signup.selectors.ts`\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]', // Added for completeness, though not strictly required by the prompt\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n### 📂 `src/drivers/signup.driver.ts`\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Fills the email field on the signup page.\n   * @param email The email address to fill.\n   */\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  /**\n   * Clicks the main signup submit button.\n   */\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```",
+  "input_tokens": 2139,
+  "output_tokens": 603,
+  "latency_ms": 13246,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:46:13.707Z"
+}

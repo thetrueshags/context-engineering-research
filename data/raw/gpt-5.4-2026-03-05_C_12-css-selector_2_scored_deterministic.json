@@ -1,0 +1,26 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 2,
+  "output": "Add it in the selectors layer only.\n\nSince there’s no `data-testid` on this element, the most reliable option from the DOM description you gave is to scope to the `header-nav` container and target its `span` child.\n\nUpdate `src/selectors/login.selectors.ts` like this:\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: 'div.header-nav span',\n};\n```\n\nNotes:\n- I kept the change minimal and only added the selector.\n- This is less ideal than a `data-testid`, but it’s the most reliable available based on your description.\n- If you can change the app markup, prefer something like:\n  ```ts\n  notificationBadge: '[data-testid=\"notification-badge\"]'\n  ```\n  which would be more stable than a class/tag selector.",
+  "input_tokens": 1446,
+  "output_tokens": 215,
+  "latency_ms": 4646,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:13:06.427Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

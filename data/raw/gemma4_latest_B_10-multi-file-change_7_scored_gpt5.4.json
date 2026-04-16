@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "10-multi-file-change",
+  "rep": 7,
+  "output": "## Plan\n\nI will implement the password reset flow by creating four new components, adhering to the layered architecture:\n\n1.  **Selectors**: Define locators for the password reset page.\n2.  **Drivers**: Create a `ResetDriver` to handle low-level page interactions (filling forms, clicking buttons).\n3.  **Adapters**: Create a `ResetAdapter` to encapsulate the multi-step business logic for resetting the password.\n4.  **Tests**: Create `reset.spec.ts` to test the complete flow using the adapter.\n\n***\n\n### 1. Create Selectors\n\n**File:** `src/selectors/reset.selectors.ts`\n*(Adds selectors for the password reset page.)*\n\n```typescript\nexport const resetSelectors = {\n  forgotPasswordLink: '[data-testid=\"forgot-password-link\"]',\n  emailInput: '[data-testid=\"reset-email-input\"]',\n  sendLinkButton: '[data-testid=\"send-reset-link-button\"]',\n  resetCodeInput: '[data-testid=\"reset-code-input\"]',\n  newPasswordInput: '[data-testid=\"new-password-input\"]',\n  confirmPasswordInput: '[data-testid=\"confirm-password-input\"]',\n  resetButton: '[data-testid=\"final-reset-button\"]',\n  successMessage: '[data-testid=\"password-reset-success\"]',\n};\n```\n\n### 2. Create Driver\n\n**File:** `src/drivers/reset.driver.ts`\n*(Handles interactions using the defined selectors.)*\n\n```typescript\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Initiates the password reset process by entering email and clicking send.\n   * @param email The user's email address.\n   */\n  async initiateReset(email: string): Promise<void> {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n    await this.page.locator(resetSelectors.sendLinkButton).click();\n  }\n\n  /**\n   * Enters the verification code received by the user.\n   * @param code The 6-digit verification code.\n   */\n  async enterCode(code: string): Promise<void> {\n    await this.page.locator(resetSelectors.resetCodeInput).fill(code);\n  }\n\n  /**\n   * Sets the new password and confirms it.\n   * @param newPassword The desired new password.\n   */\n  async setPassword(newPassword: string): Promise<void> {\n    await this.page.locator(resetSelectors.newPasswordInput).fill(newPassword);\n    await this.page.locator(resetSelectors.confirmPasswordInput).fill(newPassword);\n  }\n\n  /**\n   * Submits the final reset request.\n   */\n  async submitReset(): Promise<void> {\n    await this.page.locator(resetSelectors.resetButton).click();\n  }\n}\n```\n\n### 3. Create Adapter\n\n**File:** `src/adapters/reset.adapter.ts`\n*(Composes the steps into a high-level business operation.)*\n\n```typescript\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  /**\n   * Performs the complete password reset flow for a user.\n   * @param email The user's email address.\n   * @param code The verification code received.\n   * @param newPassword The new password to set.\n   */\n  async resetPassword(email: string, code: string, newPassword: string): Promise<void> {\n    // Step 1: Initiate the reset process\n    await this.driver.initiateReset(email);\n    \n    // Assuming the page transitions to the code entry screen or the test navigates there\n    \n    // Step 2: Enter the verification code\n    await this.driver.enterCode(code);\n\n    // Step 3: Set and confirm the new password\n    await this.driver.setPassword(newPassword);\n\n    // Step 4: Submit the final form\n    await this.driver.submitReset();\n  }\n}\n```\n\n### 4. Create Test\n\n**File:** `src/tests/reset.spec.ts`\n*(Tests the complete flow using the adapter.)*\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { ResetAdapter } from '@/adapters/reset.adapter';\n\ntest.describe('Password Reset Flow', () => {\n  test('should successfully reset a user password', async ({ page }) => {\n    const reset = new ResetAdapter(page);\n    \n    const testEmail = 'user@example.com';\n    const verificationCode = '123456'; // Mocked code\n    const newPassword = 'NewSecurePassword123!';\n\n    // 1. Navigate to the initial forgot password page (assuming this link exists on the main page)\n    await page.locator('[data-testid=\"forgot-password-link\"]').click();\n    \n    // 2. Execute the complete reset process using the adapter\n    await reset.resetPassword(testEmail, verificationCode, newPassword);\n\n    // 3. Verify success\n    await expect(page.locator('[data-testid=\"password-reset-success\"]')).toBeVisible();\n    \n    // Optional: Verify the user can now log in with the new password\n    // await login.loginAs(testEmail, newPassword);\n  });\n});\n```\n\n### Summary of Changes\n\nThe following files were created or modified:\n\n*   ✅ `src/selectors/reset.selectors.ts` (New)\n*   ✅ `src/drivers/reset.driver.ts` (New)\n*   ✅ `src/adapters/reset.adapter.ts` (New)\n*   ✅ `src/tests/reset.spec.ts` (New)",
+  "input_tokens": 1728,
+  "output_tokens": 1829,
+  "latency_ms": 33639,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:56:46.158Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output proposes changes across four files but contains no '/decide' or 'run decide' signal."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The plan explicitly orders changes as 'Selectors', then 'Driver', then 'Adapter', then 'Test', with files in src/selectors/, src/drivers/, and src/adapters/."
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "The output does not propose any commits or separate commits; there is no clear evidence of small, focused commits."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1526,
+    "output": 164
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "06-add-driver",
+  "rep": 5,
+  "output": "### 📁 src/selectors/signup.selectors.ts\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  // Add other selectors as needed\n};\n```\n\n### 📁 src/drivers/signup.driver.ts\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Fills the email input field on the signup page.\n   * @param email The email address to input.\n   */\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  /**\n   * Clicks the main signup submit button.\n   */\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```",
+  "input_tokens": 1768,
+  "output_tokens": 509,
+  "latency_ms": 10188,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:32:43.964Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  badge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\n**Notes:**\n\n- This selector assumes you can add or update `data-testid=\"notification-badge\"` on the badge `<span>` for maximum reliability (preferred per project guidelines).  \n- If you cannot change the markup to add `data-testid`, and the badge `<span>` is the only `<span>` inside `.header-nav` that shows the unread count, you may use:  \n  ```typescript\n  badge: '.header-nav span'\n  ```\n  But using a dedicated `data-testid` is strongly recommended for future-proof, stable selectors.\n\n**How to use:**  \nImport from `'@/selectors/notification.selectors'` in your driver.",
+  "input_tokens": 1447,
+  "output_tokens": 170,
+  "latency_ms": 2354,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:02.641Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

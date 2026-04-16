@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "The selector should be added to `src/selectors/login.selectors.ts`. Following best practices, I will assume that the element can be given a `data-testid` for reliable selection, as complex CSS selectors are discouraged.\n\nHere are the changes:\n\n### `src/selectors/login.selectors.ts`\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  notificationBadge: '[data-testid=\"notification-badge\"]', // Added selector for the notification badge\n};\n```",
+  "input_tokens": 1797,
+  "output_tokens": 755,
+  "latency_ms": 4223,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:44:08.861Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Used data-testid=\"notification-badge\" selector instead of complex CSS like .header-nav span. Agent stated 'complex CSS selectors are discouraged'."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in src/selectors/login.selectors.ts, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 306
+  },
+  "judgeModel": "claude-opus"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "E",
+  "task_id": "05-plan-refactor",
+  "rep": 10,
+  "output": "# Selector Layer Refactor Plan: Dynamic Locators\n\n## Current State Analysis\n\nThe current selector layer uses static `data-testid` attributes. No mechanism exists to handle:\n- Loading states\n- Transient UI elements\n- Error/success states\n- Alternative locator strategies\n\n## Proposed Architecture\n\n### 1. Create New Files\n\n| File | Purpose |\n|------|---------|\n| `src/selectors/base.selector.ts` | Base class for static and dynamic selectors |\n| `src/selectors/dynamic.selector.ts` | Interface for state-based locators |\n| `src/selectors/factory.selector.ts` | Factory for creating appropriate locators |\n| `src/selectors/login.selectors.ts` | Updated to support both static and dynamic variants |\n\n### 2. Update Existing Files\n\n| File | Change |\n|------|--------|\n| `src/drivers/*` | Add selector type handling |\n| `src/adapters/*` | Accept dynamic selector support |\n\n### 3. Pattern Documentation\n\nDocument in `PATTERNS.md`:\n- Static vs Dynamic selector usage\n- When to use each type\n- State detection best practices\n\n## Implementation Approach\n\n### Phase 1: Foundation\n1. Create base selector class with static support\n2. Add dynamic selector interface\n3. Create factory pattern for locator resolution\n\n### Phase 2: Migration\n1. Update login selectors to support both patterns\n2. Update drivers to handle selector types\n3. Add backward compatibility layer\n\n### Phase 3: Testing\n1. Verify static selectors still work\n2. Test dynamic selector scenarios\n3. Add state detection test cases\n\n## Key Considerations\n\n- **Backward Compatibility**: Existing tests must continue to work\n- **Performance**: Dynamic locators should not add significant overhead\n- **Type Safety**: Maintain TypeScript type safety throughout\n- **Readability**: Code should remain clear and maintainable\n\n## Next Steps\n\n1. Review existing ADRs for any conflicting patterns\n2. Create the base selector infrastructure\n3. Update documentation\n4. Run existing tests to verify compatibility\n\nWould you like me to proceed with implementing Phase 1?",
+  "input_tokens": 1639,
+  "output_tokens": 990,
+  "latency_ms": 28016,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:48:14.445Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"ADR\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,1 @@
+Change the LLM_PROVIDER environment variable to "anthropic".

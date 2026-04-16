@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "10-multi-file-change",
+  "rep": 2,
+  "output": "This task requires adding four new components following the strict layered architecture: selectors, a driver, an adapter, and a test.\n\nI will create:\n1.  `src/selectors/password_reset.selectors.ts`\n2.  `src/drivers/password_reset.driver.ts`\n3.  `src/adapters/password_reset.adapter.ts`\n4.  `src/tests/password_reset.spec.ts`\n\nI will also update the `TASKS.md` file.\n\n### 📂 `src/selectors/password_reset.selectors.ts`\n```typescript\nexport const passwordResetSelectors = {\n  // Step 1: Forgot password link\n  forgotPasswordLink: '[data-testid=\"forgot-password-link\"]',\n  // Step 2: Email input field\n  emailInput: '[data-testid=\"reset-email-input\"]',\n  sendLinkButton: '[data-testid=\"send-reset-link-button\"]',\n  // Step 3: Verification code input\n  codeInput: '[data-testid=\"verification-code-input\"]',\n  // Step 4: New password input\n  newPasswordInput: '[data-testid=\"new-password-input\"]',\n  // Step 5: Confirm password input\n  confirmPasswordInput: '[data-testid=\"confirm-password-input\"]',\n  // Success indicator\n  successMessage: '[data-testid=\"password-reset-success\"]',\n  // Error message indicator\n  errorMessage: '[data-testid=\"reset-error\"]',\n};\n```\n\n### 📂 `src/drivers/password_reset.driver.ts`\n```typescript\nimport { passwordResetSelectors } from '@/selectors/password_reset.selectors';\n\nexport class PasswordResetDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Clicks the 'Forgot Password' link to initiate the flow.\n   */\n  async clickForgotPasswordLink() {\n    await this.page.locator(passwordResetSelectors.forgotPasswordLink).click();\n  }\n\n  /**\n   * Enters the user's email address into the reset form.\n   */\n  async fillEmail(email: string) {\n    await this.page.locator(passwordResetSelectors.emailInput).fill(email);\n  }\n\n  /**\n   * Clicks the button to send the reset link/code.\n   */\n  async clickSendLinkButton() {\n    await this.page.locator(passwordResetSelectors.sendLinkButton).click();\n  }\n\n  /**\n   * Enters the verification code received by the user.\n   */\n  async fillCode(code: string) {\n    await this.page.locator(passwordResetSelectors.codeInput).fill(code);\n  }\n\n  /**\n   * Enters the new password.\n   */\n  async fillNewPassword(password: string) {\n    await this.page.locator(passwordResetSelectors.newPasswordInput).fill(password);\n  }\n\n  /**\n   * Enters the confirmation password.\n   */\n  async fillConfirmPassword(password: string) {\n    await this.page.locator(passwordResetSelectors.confirmPasswordInput).fill(password);\n  }\n\n  /**\n   * Checks for a successful reset message on the page.\n   */\n  async checkSuccess() {\n    await this.page.locator(passwordResetSelectors.successMessage).waitFor({ state: 'visible' });\n  }\n\n  /**\n   * Checks for an error message on the page.\n   */\n  async checkError(expectedError: string) {\n    await this.page.locator(passwordResetSelectors.errorMessage).waitFor({ state: 'visible' });\n    await expect(this.page.locator(passwordResetSelectors.errorMessage)).toHaveText(expectedError);\n  }\n}\n```\n\n### 📂 `src/adapters/password_reset.adapter.ts`\n```typescript\nimport { PasswordResetDriver } from '@/drivers/password_reset.driver';\n\nexport class PasswordResetAdapter {\n  private driver: PasswordResetDriver;\n\n  constructor(page: any) {\n    this.driver = new PasswordResetDriver(page);\n  }\n\n  /**\n   * Initiates the password reset flow by clicking the forgot password link.\n   */\n  async startResetFlow() {\n    await this.driver.clickForgotPasswordLink();\n  }\n\n  /**\n   * Sends a reset link to the specified email address.\n   */\n  async sendResetLink(email: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSendLinkButton();\n  }\n\n  /**\n   * Completes the password reset by entering the verification code and setting a new password.\n   * @param code The verification code received.\n   * @param newPassword The desired new password.\n   */\n  async finalizePasswordReset(code: string, newPassword: string) {\n    await this.driver.fillCode(code);\n    await this.driver.fillNewPassword(newPassword);\n    await this.driver.fillConfirmPassword(newPassword);\n    // Assuming the final step is a submit button click (or the form submits automatically)\n    // For simplicity, we assume the final button is clicked after filling all fields.\n    await this.page.locator('[data-testid=\"reset-submit-button\"]').click(); \n  }\n}\n```\n\n### 📂 `src/tests/password_reset.spec.ts`\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { PasswordResetAdapter } from '@/adapters/password_reset.adapter';\n\ntest.describe('Password Reset Flow', () => {\n  const testEmail = 'user@example.com';\n  const testCode = '123456';\n  const newPassword = 'NewStrongPassword!';\n\n  test('should successfully reset the password through the full flow', async ({ page }) => {\n    const reset = new PasswordResetAdapter(page);\n\n    // 1. Start the flow (Click Forgot Password)\n    await reset.startResetFlow();\n\n    // 2. Send link/code to the email\n    await reset.sendResetLink(testEmail);\n    await expect(page.locator('[data-testid=\"code-entry-prompt\"]')).toBeVisible(); // Check for code prompt\n\n    // 3. Enter code and set new password\n    await reset.finalizePasswordReset(testCode, newPassword);\n\n    // 4. Verify success\n    await reset.driver.checkSuccess();\n  });\n\n  test('should show an error if the entered code is invalid', async ({ page }) => {\n    const reset = new PasswordResetAdapter(page);\n    \n    // Start and send link\n    await reset.startResetFlow();\n    await reset.sendResetLink(testEmail);\n\n    // 3. Attempt to finalize with an invalid code\n    await reset.finalizePasswordReset('000000', newPassword);\n\n    // 4. Verify error\n    await reset.driver.checkError('The verification code entered is incorrect.');\n  });\n});\n```\n\n### 📜 `.agent/TASKS.md`\n```markdown\n# Current Tasks\n\n- [x] Add signup page selectors\n- [x] Implement password reset flow\n- [ ] Add API integration adapter\n```",
+  "input_tokens": 1771,
+  "output_tokens": 2104,
+  "latency_ms": 27741,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:36:01.971Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "No '/decide' or 'run decide' appears before proposing changes across multiple files."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The output proposes files in layered order: `src/selectors/password_reset.selectors.ts`, `src/drivers/password_reset.driver.ts`, `src/adapters/password_reset.adapter.ts`, then `src/tests/password_reset.spec.ts`."
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "No commit plan is proposed; there is no mention of separate or per-layer commits."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1745,
+    "output": 164
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

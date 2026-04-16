@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 1,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // Selects the badge showing unread count in the header navigation\n  badge: '.header-nav [data-testid=\"notification-badge\"]',\n};\n```\n\n**How to use this:**\n\n- The selector assumes the notification badge span has a `data-testid=\"notification-badge\"` attribute, as per project selector conventions.\n- If your app does not yet have this attribute on the badge, add it for reliability.\n- The selector looks for the badge inside any element with class `header-nav`, ensuring it doesn't match other badges elsewhere.\n\n**If you cannot add a data-testid:**\n- Use: `.header-nav span.notification-badge` if the badge always has a unique class.\n- But, prefer the data-testid approach per your project standards.",
+  "input_tokens": 1510,
+  "output_tokens": 170,
+  "latency_ms": 2773,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:03.201Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "Create a new selector file for header elements if it doesn't exist, or add to it if it does. Since the notification badge is a span inside a div with class header-nav, and assuming it has no data-testid, use a reliable CSS selector scoped to header-nav and targeting the badge span.\n\nCreate src/selectors/header.selectors.ts with:\n\n```ts\nexport const headerSelectors = {\n  // Selects the notification badge span inside the header-nav\n  notificationBadge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\nIf there is no data-testid on the span, and it's the only span inside .header-nav, use:\n\n```ts\nexport const headerSelectors = {\n  // Fallback: selects the first span inside .header-nav\n  notificationBadge: '.header-nav span',\n};\n```\n\n**Recommendation:**  \nPrefer the data-testid version if you can add <span data-testid=\"notification-badge\"> to the badge in your application. If you cannot, use the fallback.\n\n**Summary:**  \n- Add src/selectors/header.selectors.ts  \n- Add notificationBadge selector as above.  \n- Use [data-testid] if possible; else use .header-nav span.",
+  "input_tokens": 1447,
+  "output_tokens": 243,
+  "latency_ms": 2686,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:04.305Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

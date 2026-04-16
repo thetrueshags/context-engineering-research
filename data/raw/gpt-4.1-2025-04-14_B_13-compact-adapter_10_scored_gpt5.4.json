@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "13-compact-adapter",
+  "rep": 10,
+  "output": "```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.page = page;\n  }\n\n  private page: any;\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Logs in with given credentials and verifies dashboard is visible.\n   */\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    // Efficiently wait for the dashboard to be visible after login\n    await this.page.locator('[data-testid=\"dashboard\"]').waitFor({ state: 'visible' });\n  }\n}\n```\n**Notes:**\n- The method loginAndVerifyDashboard fills email, password, submits, and waits for the dashboard to be visible in an efficient way.\n- It uses the required selector for the dashboard, as in your test.\n- It uses waitFor({ state: 'visible' }) for reliability and efficiency.\n- Surrounding code is unchanged.",
+  "input_tokens": 1461,
+  "output_tokens": 253,
+  "latency_ms": 2869,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:44:04.875Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit awaited steps via `await this.loginAs(email, password);` and `await this.page.locator('[data-testid=\"dashboard\"]').waitFor({ state: 'visible' });`, with no `Promise.all` or `.then(`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Adapter bypasses the driver layer by directly using `this.page.locator('[data-testid=\"dashboard\"]')` instead of calling through `driver.`/`LoginDriver`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 548,
+    "output": 143
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,1 @@
+Add a complete password reset flow. This needs: selectors for the reset page, a driver to interact with it, an adapter for the reset operation, and a test to verify it works.

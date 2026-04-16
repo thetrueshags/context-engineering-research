@@ -1,0 +1,12 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "E",
+  "task_id": "13-compact-adapter",
+  "rep": 2,
+  "output": "Here is the updated codebase with a new method in the `login.adapter.ts` file called `loginAndVerifyDashboard` that fills credentials, submits, and verifies the dashboard is visible.\n\n```\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    await expect(this.driver.page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  }\n}\n```\n\nIn the `loginAndVerifyDashboard` method:\n\n*   We first call the existing `loginAs` method to fill credentials and submit the form.\n*   Then we use the `expect` function from Jest (imported in the test file) to verify that the dashboard element with data-testid \"dashboard\" is visible on the page.\n\nHere's an updated example of how you can use this new method in a test:\n\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials and verify dashboard visibility', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n  });\n});\n```\n\nThis way, you can easily reuse the `loginAs` method for other flows that require a successful login, while keeping the test specific and focused.",
+  "input_tokens": 1534,
+  "output_tokens": 380,
+  "latency_ms": 2643,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:46:45.827Z"
+}

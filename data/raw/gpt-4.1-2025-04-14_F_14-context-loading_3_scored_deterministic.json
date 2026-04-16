@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 3,
+  "output": "```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n// Assuming SignupAdapter exists. If not, this file can be committed and the adapter can be implemented next.\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n\n    // Use unique test data if possible, here is a simple example:\n    const email = `user${Date.now()}@example.com`;\n    const password = 'TestPassword123!';\n\n    await signup.signupAs(email, password);\n\n    // Assert the user lands on a dashboard or welcome screen\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n- Imports from @/fixtures/base as required.\n- Assumes a SignupAdapter exists at @/adapters/signup.adapter.\n- Uses data-testid=\"dashboard\" for the post-signup assertion, matching login.spec.ts.\n- Uses unique email for test isolation.  \n- Follows project structure and conventions.",
+  "input_tokens": 1781,
+  "output_tokens": 232,
+  "latency_ms": 13153,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:54.560Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

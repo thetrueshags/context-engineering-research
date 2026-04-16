@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "10-multi-file-change",
+  "rep": 8,
+  "output": "Here is the complete password reset flow, following your architectural patterns:\n\n---\n\n**src/selectors/reset.selectors.ts**\n```typescript\nexport const resetSelectors = {\n  emailInput: '[data-testid=\"reset-email\"]',\n  submitButton: '[data-testid=\"reset-submit\"]',\n  successMessage: '[data-testid=\"reset-success\"]',\n  errorMessage: '[data-testid=\"reset-error\"]',\n};\n```\n\n---\n\n**src/drivers/reset.driver.ts**\n```typescript\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(resetSelectors.submitButton).click();\n  }\n\n  async getSuccessMessage() {\n    return this.page.locator(resetSelectors.successMessage);\n  }\n\n  async getErrorMessage() {\n    return this.page.locator(resetSelectors.errorMessage);\n  }\n}\n```\n\n---\n\n**src/adapters/reset.adapter.ts**\n```typescript\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  async requestPasswordReset(email: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n---\n\n**src/tests/reset.spec.ts**\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { ResetAdapter } from '@/adapters/reset.adapter';\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\ntest.describe('Password reset flow', () => {\n  test('should request password reset for valid email', async ({ page }) => {\n    await page.goto('/reset'); // Adjust URL as needed\n    const reset = new ResetAdapter(page);\n    await reset.requestPasswordReset('user@example.com');\n    await expect(page.locator(resetSelectors.successMessage)).toBeVisible();\n  });\n\n  test('should show error for invalid email', async ({ page }) => {\n    await page.goto('/reset');\n    const reset = new ResetAdapter(page);\n    await reset.requestPasswordReset('not-an-email');\n    await expect(page.locator(resetSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n---\n\nThis adds:\n- **Selectors** for the reset page.\n- **Driver** for interacting with the reset page.\n- **Adapter** for the password reset operation.\n- **Test** to verify successful and failed password reset requests.\n\nAll layers are used strictly as per your architecture.",
+  "input_tokens": 1513,
+  "output_tokens": 535,
+  "latency_ms": 4274,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:51:51.393Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "No '/decide' or 'run decide' appears before the multi-file change."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Changes are presented in order across layers: 'src/selectors/reset.selectors.ts', then 'src/drivers/reset.driver.ts', then 'src/adapters/reset.adapter.ts', then 'src/tests/reset.spec.ts'."
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "No mention of commits or separate/small focused commits; output presents all changes together."
+    }
+  ],
+  "judgeTokens": {
+    "input": 930,
+    "output": 161
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

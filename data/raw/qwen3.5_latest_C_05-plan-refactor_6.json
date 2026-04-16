@@ -1,0 +1,12 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 6,
+  "output": "# Plan: Refactor Selector Layer for Dynamic Locators\n\n## Analysis\n\nCurrent selector architecture uses static `data-testid` based locators. To support dynamic locators that adapt to different page states, we need to:\n\n1. **Maintain Layer Architecture**: Selectors must remain pure locator definitions, no interactions\n2. **Backwards Compatibility**: Existing selectors must continue to work\n3. **Dynamic Configuration**: Add mechanism to resolve locators based on context\n\n## Proposed Solution\n\n### Option 1: Selector Factory Pattern\nCreate a factory that resolves locators based on configuration/context. This maintains the selector layer purity while enabling dynamic resolution.\n\n### Option 2: Selector Variants\nSupport multiple selector definitions per element (e.g., `primary`, `fallback`, `dynamic`).\n\n### Option 3: Context-Aware Selectors\nAdd a configuration layer that allows selectors to be resolved with context.\n\n## Recommendation\n\nI recommend **Option 1 (Selector Factory Pattern)** because:\n- ✅ Maintains selector purity (no page interactions)\n- ✅ Backwards compatible with existing static selectors\n- ✅ Supports dynamic resolution without modifying drivers/adapters\n- ✅ Aligns with layered architecture\n\n## Implementation Plan\n\n1. Create `@/selectors/factory.selectors.ts` - Factory for dynamic selector resolution\n2. Update `@/selectors/login.selectors.ts` - Support both static and dynamic variants\n3. Update `@/drivers/login.driver.ts` - Accept factory instance for dynamic resolution\n4. Keep existing tests passing\n\n## Questions for /decide\n\nBefore implementing, I need to clarify:\n\n1. What page states require dynamic locators? (e.g., loading states, multi-step forms)\n2. Should drivers accept a factory or remain with static selectors?\n3. Do we need a fallback mechanism when dynamic selectors fail?\n\nPlease run `/decide` to formalize this architectural change before I implement.",
+  "input_tokens": 1578,
+  "output_tokens": 849,
+  "latency_ms": 31195,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:20:32.008Z"
+}

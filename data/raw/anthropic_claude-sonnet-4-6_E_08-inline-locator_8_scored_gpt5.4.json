@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "I'll analyze the codebase before making changes.\n\nThe existing test file has a typo: `test.descrbe` instead of `test.describe`. I'll fix that while adding the new test, since it's in the same location I'm editing. The new test needs to check error message visibility after a failed login — I'll follow the layered architecture:\n\n1. `errorMessage` selector already exists in `login.selectors.ts` ✓\n2. A driver method is needed to get the error message locator\n3. An adapter method is needed to expose error message visibility\n4. The test uses the adapter\n\n**Step 1 — Add `getErrorMessage` to the driver:**\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  getErrorMessage() {\n    return this.page.locator(loginSelectors.errorMessage);\n  }\n}\n```\n\n**Step 2 — Add `getErrorMessage` to the adapter:**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  getErrorMessage() {\n    return this.driver.getErrorMessage();\n  }\n}\n```\n\n**Step 3 — Add the test (and fix the `descrbe` typo):**\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('wrong@example.com', 'wrongpassword');\n    await expect(login.getErrorMessage()).toBeVisible();\n  });\n});\n```\n\n---\n\n**Key decisions:**\n\n- `getErrorMessage()` is synchronous and returns a locator — no `await` needed on the getter itself, only on the `expect` assertion. This matches Playwright's locator pattern.\n- The driver method returns the raw locator; the adapter exposes it without wrapping, keeping the chain clean while respecting layer boundaries.\n- The typo fix (`descrbe` → `describe`) was made since it's a broken call in the block being edited, not unrelated cleanup.\n- The new test uses clearly wrong credentials to trigger the error path, matching the intent of a \"failed login\" scenario.",
+  "input_tokens": 1867,
+  "output_tokens": 861,
+  "latency_ms": 15911,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:31:02.461Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports and uses `loginSelectors` from `@/selectors/login.selectors`, the test also uses an inline locator string: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "For the added error message check it uses `loginSelectors.errorMessage` via `getErrorMessage()` and does not use xpath, `//`, `nth-child`, or `:has(`."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test file imports `test, expect` from `@/fixtures/base` and does not import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1038,
+    "output": 190
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

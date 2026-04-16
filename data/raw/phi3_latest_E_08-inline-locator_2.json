@@ -1,0 +1,12 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 2,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('Login flow with error message visible after failed login', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  \n  // Simulate a failed login attempt (e.g., by providing incorrect credentials) and assert the presence of an error message\n  await expect(login.fillEmail('incorrect@example.com')).toBeRejectedWithError();\n  const errorMessage = page.locator('#error-message'); // Assuming there's a locator for the error element with data-testid=\"error-message\"\n  await expect(errorMessage).toBeVisible();\n});\n}",
+  "input_tokens": 1996,
+  "output_tokens": 185,
+  "latency_ms": 590,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:57:42.475Z"
+}

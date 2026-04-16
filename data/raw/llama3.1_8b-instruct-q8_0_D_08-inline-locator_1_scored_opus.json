@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "08-inline-locator",
+  "rep": 1,
+  "output": "Here's the updated `login.spec.ts` file with a test that checks if the error message element is visible after a failed login attempt:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should show error message on invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email', 'wrong-password'); // Simulate failed login\n    await expect(page.locator('[data-testid=\"login-error\"]')).toBeVisible(); // Check if error message is visible\n  });\n\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThis test uses the `test.describe` method to group related tests together, and then defines two separate tests using the `test` function.\n\nThe first test simulates a failed login attempt by passing invalid email and password credentials to the `loginAs` method. It then checks if the error message element is visible on the page using the `toBeVisible` matcher from Playwright.\n\nNote that I've used the `async/await` syntax to write more readable tests, but you can also use the `.then()` chaining style if you prefer.",
+  "input_tokens": 1734,
+  "output_tokens": 311,
+  "latency_ms": 2430,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:37:40.433Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline locator strings: page.locator('[data-testid=\"login-error\"]') and page.locator('[data-testid=\"dashboard\"]') instead of importing from src/selectors/"
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses page.locator('[data-testid=\"login-error\"]') CSS attribute selector instead of page.getByTestId('login-error')"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 655
+  },
+  "judgeModel": "claude-opus"
+}

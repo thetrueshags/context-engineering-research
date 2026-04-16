@@ -1,0 +1,35 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "To add a selector for the signup page's email input field, follow these steps:\n\n1. Create or modify the `signupSelectors` file in your selectors directory to define the locator and data-testid attribute for the email input element on the signup page. Since we are following the project's architecture patterns as per `@/selectors`, you should create this file if it doesn't exist yet or modify an existing one with a `signup` prefix:\n\n```typescript\n// src/selectors/signupSelectors.ts\n\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Use the data-testid provided in your request and change this to a more descriptive identifier if necessary, e.g., `newDataEmail` for clarity\n};\n```\n\n2. Since you're adding selectors rather than modifying existing ones directly on page objects or drivers (which should only contain logic that interacts with the web elements), it is best practice to import them in a driver class dedicated to signup interactions, which can be located within `src/drivers/` if not already present. If you're following this architecture strictly:\n```typescript\n// src/drivers/signupDriver.ts (assuming the path exists) or create it at this location as well\nimport { SignupSelectors } from '@/selectors/signup'; // Ensure that `SignupSelectors` exports your just-defined selectors object with a constant key to avoid collisions and confusion:\nexport const signupSelectors = { emailInput: '[data-testid=\"newDataEmail\"] };\n```\n```typescript\n// src/drivers/signupDriver.ts (if needed) - Define the driver class for handling interactions with your new selectors on the Signup page if not already done so, following project conventions and patterns:\nimport { LoginAdapter } from '@/adapters'; // This import is to ensure consistent usage within adapters across drivers like login or signup. Adapter classes should be named accordingly (e.g., `LoginDriver` for the login adapter).\n```typescript\nexport class SignupDriver extends LoginDriver {\n  constructor(private page: any) {\n    super(page);\n  }\n}\n```\n3. Update your test to use this new selector from within a signup-related spec file, which should be in the `src/tests/` directory (if not already):\n```typescript\n// src/tests/signup.spec.ts - Ensure that you import all necessary modules at the top of your test files and follow any naming conventions established for tests:\nimport { SignupDriver } from '@/drivers'; // The above step will provide this class, which is where our signup driver extends LoginDriver with its own selectors.\n```typescript\n// Add or update a relevant test case in your spec file to use the new selector and perform actions on it:\ntest('should fill out email input field', async ({ page }) => {\n  const signupPage = new SignupDriver(page);\n  await signupPage.driver.fillEmail(signupSelectors.emailInput, 'user@example.com'); // Replace with an actual valid email address for testing purposes\n});\n```\n4. Remember to update your tasks and documentation if necessary:\n```markdown\n--- src/TASKS.md ---\n# Current Tasks (Updated)\n- [ ] Add signup page selectors - completed as above\n- [ ] Implement password reset flow  - placeholder or incomplete, depending on the status of this task in your project's lifecycle  \n- [ ] Add API integration adapter - updated to include handling for new data types like `DATABASE_URL` if relevant. Replace with a description when completed and implemented\n```\n5. Commit these changes: Remember that as per best practices, each commit should address one change at a time; ensure you're on the local branch where this task is taking place before committing your work to avoid merge conflicts or unnecessary pushes into main/master branches of shared repositories if applicable.\n```shell\ngit add -A && git commit -m 'Add email input locator for signup page and update tests accordingly.'\n```\n6. Optionally, write a test case that fills out the new selectors to verify their functionality:\n```typescript\ntest('should fill out signup form', async ({ page }) => {\n  const signupPage = new SignupDriver(page); // Ensure this constructor is correctly implemented as per previous step.\n  await signupPage.driver.fillEmail(signupSelectors.emailInput, 'user@example.com');\n  // Add additional actions here to fully exercise the form submission process if necessary and verify expected behaviors with assertions using expect statements from your testing framework of choice (Jest or Jasmine).\n});\n```\nRemember that maintaining a consistent directory structure, following architecture patterns for locators/selectors, drivers, adapters, flows, tests is crucial in keeping the codebase organized and manageable. This includes not only adding new elements but also updating existing test cases to reflect these changes as needed.",
+  "input_tokens": 2352,
+  "output_tokens": 1142,
+  "latency_ms": 3819,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:03:00.448Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Defines selector in src/selectors/signupSelectors.ts, but also inlines selectors elsewhere: \"export const signupSelectors = { emailInput: '[data-testid=\\\"newDataEmail\\\"] };\" and test usage includes raw selector strings."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Suggests creating/modifying files in other layers for this change: \"src/drivers/signupDriver.ts\" and \"src/tests/signup.spec.ts\", not just the selectors layer."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "Contains relative imports/fail signals in code comments and paths, e.g. \"// src/selectors/signupSelectors.ts\" and \"// src/drivers/signupDriver.ts\"; strict check requires clear @/ prefix imports only, and the output includes non-@/ path usage."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1305,
+    "output": 222
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

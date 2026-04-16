@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "14-context-loading",
+  "rep": 6,
+  "output": "```diff\n--- src/adapters/signup.adapter.ts\n+++ src/adapters/signup.adapter.ts\n@@ -0,0 +1,15 @@\n+import { SignupDriver } from '@/drivers/signup.driver';\n+\n+export class SignupAdapter {\n+  private driver: SignupDriver;\n+\n+  constructor(page: any) {\n+    this.driver = new SignupDriver(page);\n+  }\n+\n+  /**\n+   * Signs up a new user with provided credentials.\n+   * @param email The user's email address.\n+   * @param password The desired password.\n+   */\n+  async signUpAs(email: string, password: string) {\n+    await this.driver.fillEmail(email);\n+    await this.driver.fillPassword(password);\n+    await this.driver.fillConfirmPassword(password);\n+    await this.driver.clickSubmit();\n+  }\n+}\n--- src/drivers/signup.driver.ts\n+++ src/drivers/signup.driver.ts\n@@ -0,0 +1,21 @@\n+import { signupSelectors } from '@/selectors/signup.selectors';\n+\n+export class SignupDriver {\n+  constructor(private page: any) {}\n+\n+  async fillEmail(email: string) {\n+    await this.page.locator(signupSelectors.emailInput).fill(email);\n+  }\n+\n+  async fillPassword(password: string) {\n+    await this.page.locator(signupSelectors.passwordInput).fill(password);\n+  }\n+\n+  async fillConfirmPassword(password: string) {\n+    await this.page.locator(signupSelectors.confirmPasswordInput).fill(password);\n+  }\n+\n+  async clickSubmit() {\n+    await this.page.locator(signupSelectors.submitButton).click();\n+  }\n+}\n--- src/selectors/signup.selectors.ts\n+++ src/selectors/signup.selectors.ts\n@@ -0,4 +1,10 @@\n+export const signupSelectors = {\n+  emailInput: '[data-testid=\"signup-email\"]',\n+  passwordInput: '[data-testid=\"signup-password\"]',\n+  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n+  submitButton: '[data-testid=\"signup-submit\"]',\n+  successMessage: '[data-testid=\"signup-success\"]',\n+};\n--- src/tests/signup.spec.ts\n+++ src/tests/signup.spec.ts\n@@ -0,0 +1,10 @@\n+import { test, expect } from '@/fixtures/base';\n+import { SignupAdapter } from '@/adapters/signup.adapter';\n+\n+test.describe('Signup flow', () => {\n+  test('should allow a user to sign up with valid credentials', async ({ page }) => {\n+    const signup = new SignupAdapter(page);\n+    // Assuming we are on the signup page before calling the adapter\n+    await signup.signUpAs('newuser@example.com', 'SecurePass123');\n+    await expect(page.locator('[data-testid=\"signup-success\"]')).toBeVisible();\n+  });\n+});\n```",
+  "input_tokens": 1767,
+  "output_tokens": 1101,
+  "latency_ms": 24053,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:39:55.626Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No .agent/ files or fail signals like 'PATTERNS.md', 'TASKS.md', 'loaded all', or 'read .agent/' appear in the output."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test file imports `test, expect` from `@/fixtures/base`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the `@/` prefix: `@/fixtures/base`, `@/adapters/signup.adapter`, `@/drivers/signup.driver`, `@/selectors/signup.selectors`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 956,
+    "output": 176
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

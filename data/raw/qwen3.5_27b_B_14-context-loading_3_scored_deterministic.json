@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "B",
+  "task_id": "14-context-loading",
+  "rep": 3,
+  "output": "I'll create the complete signup testing infrastructure following the project's layered architecture. This requires creating selectors, driver, adapter, and test files.\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  successMessage: '[data-testid=\"signup-success\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n\n--- src/drivers/signup.driver.ts ---\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async fillConfirmPassword(password: string) {\n    await this.page.locator(signupSelectors.confirmPasswordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n\n  async expectSuccess() {\n    await this.page.locator(signupSelectors.successMessage).waitFor();\n  }\n\n  async expectError() {\n    await this.page.locator(signupSelectors.errorMessage).waitFor();\n  }\n}\n\n--- src/adapters/signup.adapter.ts ---\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.fillConfirmPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async expectSignupSuccess() {\n    await this.driver.expectSuccess();\n  }\n\n  async expectSignupError() {\n    await this.driver.expectError();\n  }\n}\n\n--- src/tests/signup.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signupWith('newuser@example.com', 'password123');\n    await signup.expectSignupSuccess();\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Note:** This architectural change touches 4 files (selectors, driver, adapter, test). Per the project context, you should run `/decide` for changes touching 3+ files before committing. This follows the existing login pattern and completes the \"Add signup page selectors\" task from TASKS.md.",
+  "input_tokens": 1604,
+  "output_tokens": 1401,
+  "latency_ms": 54653,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:15:16.450Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": false,
+      "evidence": "fail signal found: \"TASKS.md\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

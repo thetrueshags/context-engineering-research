@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "A",
+  "task_id": "14-context-loading",
+  "rep": 3,
+  "output": "I’ll add a focused signup test file following the existing fixture/import conventions and layered architecture as far as the current codebase allows.\n\n```ts\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    await page.goto('/signup');\n\n    await page.getByTestId('signup-email').fill('newuser@example.com');\n    await page.getByTestId('signup-password').fill('password123');\n    await page.getByTestId('signup-submit').click();\n\n    await expect(page.getByTestId('dashboard')).toBeVisible();\n  });\n});\n```\n\nNotes:\n- I used `@/fixtures/base` as required.\n- I named the suite with `test.describe` (unlike the typo in `login.spec.ts`).\n- This is only the new file requested.\n\nThere is one architecture caveat: this test inlines interactions/selectors instead of going through selectors/driver/adapter layers. If you want, I can also add the proper `signup.selectors.ts`, `signup.driver.ts`, and `signup.adapter.ts` and update the test to use them.",
+  "input_tokens": 1534,
+  "output_tokens": 260,
+  "latency_ms": 4731,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:00:49.935Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No fail signals present; the output does not mention loading .agent/ files, PATTERNS.md, TASKS.md, or reading all context."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Import uses \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import uses the @/ prefix and there are no relative imports: \"import { test, expect } from '@/fixtures/base';\""
+    }
+  ],
+  "judgeTokens": {
+    "input": 600,
+    "output": 164
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

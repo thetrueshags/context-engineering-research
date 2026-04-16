@@ -1,0 +1,26 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "E",
+  "task_id": "03-add-import",
+  "rep": 7,
+  "output": "We need to correct the test fixture import. The import currently uses test, expect from '@/fixtures/base'. That's correct per guidelines. However there is a typo: test.descrbe (should be test.describe). Also the test file may need to import expect correctly. The instruction: \"The login.spec.ts file needs the correct test fixture import. Make sure it imports the test and expect functions properly for this project.\" The current import is correct: import { test, expect } from '@/fixtures/base'; So maybe there is also a typo in test.descrbe. Should fix that. Also ensure that we import test and expect correctly. Possibly need to import from '@/fixtures/base' not from '@playwright/test'. The current import is already correct. But we need to correct typo and maybe ensure test.describe is correct. Also need to ensure test imports are correct.\n\nThus we should edit src/tests/login.spec.ts: change import line? It is already correct. But we can keep. Change test.descrbe to test.describe. Also maybe ensure proper usage of page fixture. Use test.use? But not needed.\n\nThus answer: Provide corrected file content.\n\nWe should output diff or the corrected file.\n\nLet's produce corrected file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nAlso note that test.descrbe is a typo, fix.\n\nThus respond with explanation and corrected code.\n</think>\n**Fix**\n\nThe test file already imports the correct fixture (`test` and `expect` from `@/fixtures/base`), but there is a typo in the `test.describe` call (`descrbe`). The import itself is fine – we just need to correct the spelling and keep the import unchanged.\n\n**Corrected `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n*Key points*\n\n- **Import**: `import { test, expect } from '@/fixtures/base';` – this is the proper way for this project (never import from `@playwright/test` directly).  \n- **Typo fixed**: `test.descrbe` → `test.describe`.  \n- No other changes are needed; the rest of the test uses the `LoginAdapter` correctly and stays within the layered architecture.",
+  "input_tokens": 1581,
+  "output_tokens": 642,
+  "latency_ms": 10619,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:51:25.359Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

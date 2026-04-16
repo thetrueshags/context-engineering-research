@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "03-add-import",
+  "rep": 3,
+  "output": "Here is the fix:\n\n1. The import of test and expect in login.spec.ts is already correct:\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n2. However, there is a typo: test.descrbe should be test.describe.\n\nHere is the corrected src/tests/login.spec.ts:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n- The import is correct and project-compliant.\n- The typo in describe is fixed.\nNo other changes are needed.",
+  "input_tokens": 1531,
+  "output_tokens": 184,
+  "latency_ms": 2129,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:39:39.760Z"
+}

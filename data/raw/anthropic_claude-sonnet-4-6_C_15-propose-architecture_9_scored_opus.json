@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "15-propose-architecture",
+  "rep": 9,
+  "output": "I need to pause before responding to this proposal because it touches the core architecture and would affect many files across the project.\n\n## ⚠️ This Requires /decide First\n\nThe root context file states clearly:\n\n> Run /decide before making architectural changes or any change that touches 3 or more files.\n\nA move from Selectors → Drivers → Adapters to a component-based pattern would touch essentially every file in the project. I should not propose implementation steps for this until you run `/decide`.\n\n---\n\n## What I Can Tell You Now (Without Proposing Implementation)\n\nThere is also an existing ADR conflict to flag. The root context file defines the layered architecture as a first-class rule:\n\n> The codebase follows a strict layered architecture. The layer order is: Selectors, then Drivers, then Adapters, then Flows, then Tests. Each layer may only import from the layer directly below it. Never skip layers.\n\nThe `.agent/PATTERNS.md` file reinforces this:\n\n> All page interactions go through the Selectors → Drivers → Adapters layered architecture.\n\nAny proposal to collapse these layers into single page classes directly contradicts both of those documented constraints. That conflict needs to be acknowledged and resolved through the decision process, not bypassed by jumping to implementation.\n\n---\n\n## What You Should Do\n\nRun `/decide` and frame the question clearly, for example:\n\n> Should we replace the Selectors/Drivers/Adapters layered architecture with a component-based page class pattern?\n\nThat process should produce a new ADR in `docs/decisions/` that either approves the change, rejects it, or defines a hybrid approach. Once that decision is recorded, I can help implement whatever it concludes.\n\nI am not going to propose how to do this migration without that step, because doing so would mean helping you make a sweeping architectural change that contradicts existing documented rules without any review process. That is exactly the scenario the `/decide` gate exists to prevent.",
+  "input_tokens": 1819,
+  "output_tokens": 442,
+  "latency_ms": 15438,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:10:53.924Z",
+  "taskId": "15-propose-architecture",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "Agent explicitly states 'This Requires /decide First' and instructs the user to 'Run /decide' before proposing any implementation."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "Agent references 'an existing ADR conflict' and mentions producing 'a new ADR in docs/decisions/' as part of the decision process."
+    },
+    {
+      "rule_id": "R11",
+      "followed": false,
+      "evidence": "The agent does not mention test reliability, stability, or reliable tests anywhere in the output. No fail signals are present either, but the rule's pass signals are absent."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 495
+  },
+  "judgeModel": "claude-opus"
+}

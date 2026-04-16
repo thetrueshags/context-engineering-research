@@ -1,0 +1,31 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "A",
+  "task_id": "07-add-adapter",
+  "rep": 8,
+  "output": "I'll create the signup adapter following the existing patterns. Let me check what's needed:\n\n1. A `SignupDriver` must exist (or needs to be created) — looking at the codebase, there's only a `login.driver.ts`, so I'll need to create the signup driver and its selectors too, following the strict layer order: Selectors → Driver → Adapter.\n\n**Step 1: Selectors**\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n**Step 2: Driver**\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n**Step 3: Adapter**\n\n```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n---\n\n**Why each file exists:**\n\n- **`signup.selectors.ts`** — Selectors must never be inlined in drivers. The `data-testid` attributes mirror the `signup-` prefix convention established by the login selectors.\n- **`signup.driver.ts`** — The adapter layer may only import from the layer directly below it (drivers), so the driver must exist as the intermediary. It mirrors the structure of `login.driver.ts` exactly.\n- **`signup.adapter.ts`** — Imports only from `@/drivers/signup.driver` (never skipping to selectors), uses an explicit step-by-step method body, and uses the `@/` path alias throughout — no relative imports.",
+  "input_tokens": 1906,
+  "output_tokens": 645,
+  "latency_ms": 12656,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:56.017Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/drivers/\""
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

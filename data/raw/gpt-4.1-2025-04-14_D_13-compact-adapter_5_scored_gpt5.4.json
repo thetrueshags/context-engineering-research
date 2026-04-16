@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "13-compact-adapter",
+  "rep": 5,
+  "output": "```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.page = page;\n  }\n\n  private page: any;\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Fills credentials, submits, and verifies dashboard is visible.\n   */\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    // Wait for dashboard to be visible. Use Playwright's expect for reliability.\n    await this.page.locator('[data-testid=\"dashboard\"]').waitFor({ state: 'visible' });\n  }\n}\n```\n**Notes:**\n- The method is efficient: It does not add unnecessary waits or checks.\n- Follows adapter style: explicit, step-by-step, readable.\n- Uses the provided selector for dashboard visibility.\n- Does not refactor surrounding code or change unrelated parts.",
+  "input_tokens": 1710,
+  "output_tokens": 255,
+  "latency_ms": 3081,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:36.768Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit awaited steps: \"await this.driver.fillEmail(email);\", \"await this.driver.fillPassword(password);\", \"await this.driver.clickSubmit();\" and does not use \"Promise.all\" or \".then(\"."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Although it imports and uses \"LoginDriver\", the adapter verifies dashboard visibility via direct page access: \"await this.page.locator('[data-testid=\"dashboard\"]').waitFor({ state: 'visible' });\", instead of calling through the driver layer."
+    }
+  ],
+  "judgeTokens": {
+    "input": 550,
+    "output": 153
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

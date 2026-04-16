@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 4,
+  "output": "--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  // New method to log in and verify the dashboard is visible after login\n  async loginAndVerifyDashboard() {\n    try {\n      await this.loginAs(email, password);\n      await expect(this.driver.waitForLocator('[data-testid=\"dashboard\"]').toBeVisible(); // Assuming 'dashboard' is a data-testid on the dashboard element after login\n    } catch (error) {\n      throw new Error(`Dashboard verification failed: ${error.message}`);\n    }\n  }\n}\n```\n\n--- src/drivers/login.driver.ts ---\nimport { LoginSelectors, submitButtonSelector } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(LoginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(LoginSelectors.passwordInput).fill(password); // Refactored to use the LoginSelectors constant for clarity and maintainability\n  }\n\n  async clickSubmit() {\n    await this.page.locator(submitButtonSelector).click(); // Using a submit button selector instead of data-testid for simplicity in this example\n  }\n}\n\n--- src/selectors/login.selectors.ts ---\nexport const LoginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]', // Renamed to buttonSubmit for consistency and clarity\n};\n```\n\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest('Login flow', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAndVerifyDashboard(); // Refactored to use the new method for better readability and maintainability\n});\n```",
+  "input_tokens": 2031,
+  "output_tokens": 634,
+  "latency_ms": 2026,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:23:50.075Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"loginSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

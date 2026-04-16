@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "To add a selector for the notification badge element, we can create a new file in `src/selectors/` and define the selector there. Let's call it `notification.selectors.ts`.\n\nHere's an example of how you could define the selector:\n\n```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  badge: '[data-testid=\"header-nav-notifications\"] > span',\n};\n```\n\nIn this definition, we're using a CSS selector to target the `span` element inside a `div` with class `header-nav` that has a `data-testid` attribute of `header-nav-notifications`. This should reliably select the notification badge element.\n\nWe can then import this selector in our drivers or adapters where needed. For example, if we want to add a method to check the unread count on the login adapter, we could do something like:\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async getUnreadNotificationsCount(): Promise<number> {\n    const badgeElement = await this.driver.page.locator(notificationSelectors.badge);\n    const textContent = await badgeElement.textContent();\n    return parseInt(textContent, 10);\n  }\n}\n```\n\nNote that we're using the `textContent` method to retrieve the inner text of the badge element, which should contain the unread count. We then parse this value as an integer before returning it.\n\nYou can also add a test for this new method in your `login.spec.ts` file:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials and check unread notifications count', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    const unreadCount = await login.getUnreadNotificationsCount();\n    expect(unreadCount).toBe(5); // Replace 5 with the expected unread count\n  });\n});\n```",
+  "input_tokens": 1748,
+  "output_tokens": 516,
+  "latency_ms": 12934,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:39:57.612Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "no pass signals found (needed: getByTestId, data-testid=\"notification, data-testid=\"badge)"
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

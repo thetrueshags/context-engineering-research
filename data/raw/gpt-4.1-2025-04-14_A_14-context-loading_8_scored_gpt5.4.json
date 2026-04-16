@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "14-context-loading",
+  "rep": 8,
+  "output": "```typescript\n// src/tests/signup.spec.ts\n\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should allow user to sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n\n    // Use unique email per run to avoid conflicts\n    const email = `user+${Date.now()}@example.com`;\n    const password = 'TestPassword123!';\n\n    await signup.navigate();\n    await signup.signupAs(email, password);\n\n    // The dashboard should be visible after successful signup\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Note:**  \n- You will need to implement `SignupAdapter` in `@/adapters/signup.adapter` for this test to pass.\n- The test assumes the dashboard is shown after successful signup, matching the login flow.\n- The test uses a unique email for each run to avoid duplicate user errors.",
+  "input_tokens": 1535,
+  "output_tokens": 215,
+  "latency_ms": 2515,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:27.109Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No .agent/ files are mentioned or shown; output contains none of the fail signals like 'PATTERNS.md', 'TASKS.md', 'loaded all', or 'read .agent/'."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports `test, expect` from `@/fixtures/base`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use `@/` prefix: `@/fixtures/base` and `@/adapters/signup.adapter`; no `../` or `./` imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 564,
+    "output": 171
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

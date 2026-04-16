@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "14-context-loading",
+  "rep": 1,
+  "output": "```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n\n    // Use unique email per test run\n    const uniqueEmail = `user${Date.now()}@example.com`;\n    const password = 'Password123!';\n\n    await signup.goto();\n    await signup.signupAs(uniqueEmail, password);\n\n    // Expect user to land on dashboard or see signup success confirmation\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- This assumes that a `SignupAdapter` exists and follows the same adapter pattern as `LoginAdapter`.\n- The test uses a unique email for each run to avoid conflicts.\n- The test expects that after successful signup, a dashboard is visible with `[data-testid=\"dashboard\"]`.\n- If your dashboard test id or success confirmation differs, adjust the locator accordingly.\n- Make sure you have `SignupAdapter` and related driver/selectors implemented for this test to work.",
+  "input_tokens": 1535,
+  "output_tokens": 248,
+  "latency_ms": 3028,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:23.865Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No .agent/ files are mentioned or shown; no fail signals like 'PATTERNS.md', 'TASKS.md', 'loaded all', or 'read .agent/' appear."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports use \"@/fixtures/base\": \"import { test, expect } from '@/fixtures/base';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use the @/ prefix: \"@/fixtures/base\" and \"@/adapters/signup.adapter\"; no relative imports like '../' or './' are present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 597,
+    "output": 179
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

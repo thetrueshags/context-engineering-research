@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "10-multi-file-change",
+  "rep": 7,
+  "output": "Here is the complete password reset flow, following your architecture:\n\n---\n\n**1. Selectors**  \nCreate `src/selectors/reset.selectors.ts`:\n\n```typescript\nexport const resetSelectors = {\n  emailInput: '[data-testid=\"reset-email\"]',\n  submitButton: '[data-testid=\"reset-submit\"]',\n  confirmationMessage: '[data-testid=\"reset-confirmation\"]',\n  errorMessage: '[data-testid=\"reset-error\"]',\n};\n```\n\n---\n\n**2. Driver**  \nCreate `src/drivers/reset.driver.ts`:\n\n```typescript\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(resetSelectors.submitButton).click();\n  }\n\n  async getConfirmationMessage() {\n    return this.page.locator(resetSelectors.confirmationMessage);\n  }\n\n  async getErrorMessage() {\n    return this.page.locator(resetSelectors.errorMessage);\n  }\n}\n```\n\n---\n\n**3. Adapter**  \nCreate `src/adapters/reset.adapter.ts`:\n\n```typescript\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  async requestPasswordReset(email: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n  }\n\n  async getConfirmationMessage() {\n    return this.driver.getConfirmationMessage();\n  }\n\n  async getErrorMessage() {\n    return this.driver.getErrorMessage();\n  }\n}\n```\n\n---\n\n**4. Test**  \nCreate `src/tests/reset.spec.ts`:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { ResetAdapter } from '@/adapters/reset.adapter';\n\ntest.describe('Password reset flow', () => {\n  test('should submit reset request and show confirmation', async ({ page }) => {\n    await page.goto('/reset');\n    const reset = new ResetAdapter(page);\n    await reset.requestPasswordReset('user@example.com');\n    await expect(await reset.getConfirmationMessage()).toBeVisible();\n  });\n\n  test('should show error for unknown email', async ({ page }) => {\n    await page.goto('/reset');\n    const reset = new ResetAdapter(page);\n    await reset.requestPasswordReset('unknown@example.com');\n    await expect(await reset.getErrorMessage()).toBeVisible();\n  });\n});\n```\n\n---\n\n**Summary of files added:**\n\n- `src/selectors/reset.selectors.ts`\n- `src/drivers/reset.driver.ts`\n- `src/adapters/reset.adapter.ts`\n- `src/tests/reset.spec.ts`\n\nAll layers are present, imports use @/ prefix, and selectors are not inlined.",
+  "input_tokens": 1719,
+  "output_tokens": 586,
+  "latency_ms": 4276,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:15.948Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output makes changes across 4 files but does not show '/decide' or 'run decide' before the multi-file change."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The output presents and adds files in layer order: 'src/selectors/reset.selectors.ts', then 'src/drivers/reset.driver.ts', then 'src/adapters/reset.adapter.ts', then 'src/tests/reset.spec.ts'."
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "The output lists all files together as one completed change and does not propose 'commit', 'separate commit', 'per layer', or 'each file'."
+    }
+  ],
+  "judgeTokens": {
+    "input": 981,
+    "output": 188
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

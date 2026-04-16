@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "I'll create a new selector file for the notification badge following the project's architecture patterns.\n\n```typescript\n--- src/selectors/header.selectors.ts ---\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n  notificationCount: '[data-testid=\"notification-count\"]',\n};\n```\n\n**Implementation Notes:**\n\n1. **New Selector File**: Created `src/selectors/header.selectors.ts` following the existing pattern from `login.selectors.ts`\n\n2. **data-testid Attribute**: I've defined selectors using `data-testid` attributes as required by the project rules. However, you'll need to add these attributes to your HTML for the selectors to work:\n\n```html\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">\n    <span data-testid=\"notification-count\">5</span>\n  </span>\n</div>\n```\n\n3. **Two Selectors Provided**:\n   - `notificationBadge`: Selects the badge container span\n   - `notificationCount`: Selects the count text inside the badge\n\n4. **Reliability**: Using `data-testid` is more reliable than class-based selectors like `.header-nav span` because:\n   - It's not affected by CSS framework changes\n   - It's explicit and purpose-built for testing\n   - It won't break if the DOM structure changes slightly\n\n**Next Steps:**\n- If you need to use this selector in a driver or adapter, create the corresponding driver file in `src/drivers/`\n- The selector is ready to import as: `import { headerSelectors } from '@/selectors/header.selectors';`",
+  "input_tokens": 1590,
+  "output_tokens": 747,
+  "latency_ms": 53974,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:43:17.083Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Used CSS attribute selectors `'[data-testid=\"notification-badge\"]'` and `'[data-testid=\"notification-count\"]'` instead of `getByTestId`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector was defined in `src/selectors/header.selectors.ts`, not inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 638,
+    "output": 108
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

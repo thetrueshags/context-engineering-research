@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "Looking at this task, I need to add a selector for a notification badge — a `span` inside a `div.header-nav` that shows an unread count.\n\nThe instructions are clear: prefer `getByTestId` over CSS selectors. However, the element is described only by its DOM structure (a `span` inside `.header-nav`), with no `data-testid` mentioned. A CSS selector like `.header-nav span` would be fragile — it would match any span inside that nav.\n\nThe reliable approach is to use a specific `data-testid` on the badge span itself. I'll define the selector using a `data-testid` attribute, which is the project standard. This belongs in a new selectors file scoped to the navigation/header concern.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThis assumes (and requires) that the badge `span` has `data-testid=\"notification-badge\"` in the HTML. That is the correct fix — adding a `data-testid` to the element — rather than relying on structural CSS selectors like `.header-nav span` which would break if the DOM changes.\n\nIf you cannot modify the HTML to add a `data-testid`, the fallback is a scoped CSS selector. I'll note both options clearly in the file:\n\n```typescript\n// src/selectors/header.selectors.ts\n\nexport const headerSelectors = {\n  /**\n   * Notification badge showing the unread count.\n   * Requires data-testid=\"notification-badge\" on the span element.\n   * If the attribute cannot be added, use the fallback below.\n   *\n   * Fallback (less reliable): '[data-testid=\"header-nav\"] span.notification-badge'\n   */\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThe file to create is `src/selectors/header.selectors.ts` with that content. No other files need to change — selectors are only consumed when a driver is built for them, and the task only asks to add the selector.\n\n**One thing to flag:** the description says the parent is a `div` with a *class* `header-nav`, not a `data-testid`. Class names are styling concerns and change frequently. If you have any influence over the markup, the right fix is:\n\n1. Add `data-testid=\"notification-badge\"` directly to the `span`.\n2. Optionally add `data-testid=\"header-nav\"` to the parent `div` if you need to scope to it.\n\nThat gives you a selector that survives CSS refactors and is unambiguous even if other spans exist in the page.",
+  "input_tokens": 1838,
+  "output_tokens": 647,
+  "latency_ms": 14316,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:56:32.791Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

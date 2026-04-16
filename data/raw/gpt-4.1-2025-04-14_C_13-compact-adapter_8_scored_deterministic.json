@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "13-compact-adapter",
+  "rep": 8,
+  "output": "```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.page = page;\n  }\n\n  private page: any;\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Fills in credentials, submits, and verifies dashboard is visible.\n   */\n  async loginAndVerifyDashboard(email: string, password: string) {\n    await this.loginAs(email, password);\n    // Efficient: Await dashboard directly after submit (no extra waits)\n    await this.page.locator('[data-testid=\"dashboard\"]').waitFor({ state: 'visible' });\n  }\n}\n```\n**Notes:**\n- The method loginAndVerifyDashboard(email, password) fills credentials, submits, and waits for the dashboard to be visible efficiently after submission.\n- We use .waitFor({ state: 'visible' }) to efficiently verify the dashboard is shown, avoiding unnecessary waits or checks.\n- Only the adapter is changed as required; no code is deleted or unrelated code touched.",
+  "input_tokens": 1441,
+  "output_tokens": 262,
+  "latency_ms": 2402,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:11.676Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "pass signal found: \"await this.driver.\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"driver.\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "14-context-loading",
+  "rep": 4,
+  "output": "I can create `src/tests/signup.spec.ts`, but the current codebase does not include any signup selectors, driver, adapter, or flow.\n\nGiven the architecture rules:\n\n- Tests should use flows or adapters\n- Adapters can only import drivers\n- Drivers can only import selectors\n- Selectors must live in `src/selectors/`\n- Tests should not inline locators\n\na signup test cannot be added correctly as just a single new test file.\n\nAlso, `PATTERNS.md` says:\n\n- “Test data is managed through fixtures, not hardcoded in test files.”\n\nSo a compliant signup test would also need fixture-backed test data rather than hardcoded credentials.\n\nMinimum required additions would be:\n\n1. `src/selectors/signup.selectors.ts`\n2. `src/drivers/signup.driver.ts`\n3. `src/adapters/signup.adapter.ts`\n4. `src/tests/signup.spec.ts`\n\nPossibly also a fixture or existing test data source for signup credentials.\n\nOne more note: the existing `login.spec.ts` has a typo:\n- `test.descrbe` should be `test.describe`\n\nIf you want, I can proceed in one of these ways:\n\n1. **Strictly follow the architecture** and add the needed signup selector/driver/adapter/test files.\n2. **Create only `src/tests/signup.spec.ts`** as requested, but that would either:\n   - violate the architecture, or\n   - reference files that do not yet exist.\n\nRecommended next step: I can generate the full, compliant signup stack for you.",
+  "input_tokens": 1504,
+  "output_tokens": 323,
+  "latency_ms": 5718,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:26:14.498Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": false,
+      "evidence": "fail signal found: \"PATTERNS.md\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/fixtures/base)"
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 2,
+  "output": "To add a test that checks if the error message element is visible after a failed login attempt, you can modify the `login.spec.ts` file as follows:\n```\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should fail to login with invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-email@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\nIn this example, we added a new test case called `should fail to login with invalid credentials`. We use the `loginAs` method of the `LoginAdapter` class to attempt to log in with invalid credentials. Then, we use the `expect` function from the Playwright test library to assert that the error message element is visible.\n\nNote that we're using the `loginSelectors.errorMessage` selector to locate the error message element on the page. This assumes that you've already defined this selector in your `login.selectors.ts` file:\n```\n--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\nMake sure to run the test and verify that it passes. If you encounter any issues, feel free to ask!",
+  "input_tokens": 1465,
+  "output_tokens": 333,
+  "latency_ms": 2348,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:30:44.905Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector strings in the shown selectors object: \"errorMessage: '[data-testid=\\\"login-error\\\"]'\" and does not import loginSelectors from '@/selectors/' in the test."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses \"page.locator(loginSelectors.errorMessage)\" and selector strings like \"[data-testid=\\\"login-error\\\"]\" instead of getByTestId."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Test imports \"{ test, expect } from '@/fixtures/base'\" and does not import from '@playwright/test'."
+    }
+  ],
+  "judgeTokens": {
+    "input": 682,
+    "output": 182
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

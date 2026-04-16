@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "# Refactoring Plan: Dynamic Locators Support\n\n## Analysis\n\nThis is an **architectural change** that affects multiple files in the selector layer. Before implementing, we should run `/decide` to check for existing ADRs and ensure alignment with existing architecture.\n\n## Current Architecture\n\n```\nSelectors (static) → Drivers → Adapters → Tests\n```\n\n## Proposed Changes\n\n### 1. Create Dynamic Selector Pattern\n\nAdd a new selector file that supports parameterized/dynamic locators:\n\n```typescript\n// src/selectors/dynamic.selectors.ts\nexport const dynamicSelectors = {\n  // Pattern: { base: string, params: Record<string, string> }\n  getByTestId: (testId: string) => `[data-testid=\"${testId}\"]`,\n  getByText: (text: string) => `text=\"${text}\"`,\n  getByRole: (role: string) => `role=\"${role}\"`,\n  getByLabel: (label: string) => `label=\"${label}\"`,\n  getByPlaceholder: (placeholder: string) => `placeholder=\"${placeholder}\"`,\n  \n  // Dynamic locators with parameters\n  dynamic: {\n    byTestId: (testId: string) => `[data-testid=\"${testId}\"]`,\n    byText: (text: string) => `text=\"${text}\"`,\n    byRole: (role: string) => `role=\"${role}\"`,\n  }\n};\n```\n\n### 2. Update Login Selectors\n\nMaintain backward compatibility with existing static selectors while adding dynamic support:\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  // Static locators (existing behavior)\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  \n  // Dynamic locators (new)\n  dynamicEmail: dynamicSelectors.byTestId('login-email'),\n  dynamicPassword: dynamicSelectors.byTestId('login-password'),\n};\n```\n\n### 3. Update Drivers\n\nDrivers should handle both static and dynamic selectors:\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    // Static selector (existing behavior)\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n  \n  async fillEmailDynamic(testId: string) {\n    // Dynamic selector (new)\n    await this.page.locator(dynamicSelectors.byTestId(testId)).fill(email);\n  }\n}\n```\n\n### 4. File Structure\n\n```\nsrc/selectors/\n├── login.selectors.ts           # Static locators (existing)\n├── dynamic.selectors.ts         # Dynamic locator patterns (new)\n├── index.ts                     # Exports for cleaner imports\n├── common.dynamic.selectors.ts  # Shared dynamic patterns (new)\n└── drivers/\n    ├── login.driver.ts\n    └── ...\n```\n\n## Implementation Order\n\n1. **Create `dynamic.selectors.ts`** - New dynamic locator patterns\n2. **Update `login.selectors.ts`** - Add dynamic selector exports\n3. **Update `login.driver.ts`** - Add dynamic selector support\n4. **Update `login.adapter.ts`** - Support both static and dynamic calls\n5. **Update `login.spec.ts`** - Show usage examples\n\n## Migration Notes\n\n- **Static selectors** remain unchanged for backward compatibility\n- **Dynamic selectors** are opt-in and use new method signatures\n- **No breaking changes** to existing tests using static selectors\n- **Run `/decide`** before implementing to check existing ADRs\n\n## Questions to Consider\n\n1. Should dynamic selectors be stored in a shared `common.dynamic.selectors.ts`?\n2. Do we need a selector factory pattern for parameterized locators?\n3. Should we document the trade-offs between static vs dynamic selectors in PATTERNS.md?\n\n## Next Steps\n\n1. Run `/decide` to check for existing ADRs about selector patterns\n2. Review PATTERNS.md for any conflicting patterns\n3. Implement the dynamic selector pattern\n4. Update tests to demonstrate usage\n5. Document the new pattern in PATTERNS.md\n\n---\n\nWould you like me to proceed with the implementation, or should we first run `/decide` to review existing architecture decisions?",
+  "input_tokens": 1994,
+  "output_tokens": 1322,
+  "latency_ms": 8918,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:02:21.202Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "pass signal found: \"ADR\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "To add a selector for the notification badge element, you can follow these steps:\n\n1. Identify the HTML structure of the notification badge element.\n2. Create a new file in `src/selectors/` to define the selector.\n3. Define the selector using a reliable method (e.g., data-testid attribute).\n\nBased on your codebase, I'll assume the notification badge element is a `span` inside a `div` with class \"header-nav\" that shows the unread count.\n\nHere's an example of how you can add a selector for the notification badge element:\n\n**src/selectors/notification.selectors.ts**\n```typescript\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\nThis selector uses the `data-testid` attribute to identify the notification badge element.\n\nTo use this selector in your code, you can import it into your adapter or driver file:\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\n// In src/adapters/login.adapter.ts\nasync getNotificationCount() {\n  const badge = await page.locator(notificationSelectors.badge);\n  return await badge.textContent();\n}\n```\nAlternatively, you can define a separate function to handle the notification badge element in your driver file:\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\n// In src/drivers/login.driver.ts\nasync getNotificationCount() {\n  const badge = await this.page.locator(notificationSelectors.badge);\n  return await badge.textContent();\n}\n```\nThis way, you can reuse the selector in multiple adapters or drivers.\n\nRemember to update your tests to use the new selector:\n```typescript\ntest('should login with valid credentials', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('user@example.com', 'password123');\n  const notificationCount = await login.getNotificationCount();\n  expect(notificationCount).toBe('0'); // or whatever the expected count is\n});\n```",
+  "input_tokens": 1499,
+  "output_tokens": 401,
+  "latency_ms": 10031,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:26:12.349Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"data-testid=\"notification\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

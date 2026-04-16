@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "05-plan-refactor",
+  "rep": 6,
+  "output": "Here’s a plan to refactor the selector layer to support dynamic locators for different page states, while staying within your architectural guidelines:\n\n---\n\n## 1. Problem\n\nThe current selectors are **static strings**. If a selector needs to change (e.g., row with a specific label, button with dynamic text, error message for a specific field), you must hardcode or duplicate logic elsewhere. This does not scale and breaks the single-responsibility of selectors.\n\n---\n\n## 2. Goal\n\n- Allow selectors to be **parameterized** (e.g. by value, index, or attribute).\n- Keep all locator logic inside the selectors layer.\n- Preserve the clean import and usage style in drivers/adapters.\n- Avoid breaking existing static selector usages.\n\n---\n\n## 3. Approach\n\n### a. Support Functions in Selectors\n\n- Allow selector entries to be **either static strings or functions** that return a string (or Playwright locator) based on parameters.\n- Example:\n    ```ts\n    export const loginSelectors = {\n      errorMessage: (field: string) => `[data-testid=\"login-error-${field}\"]`,\n      // static selectors remain as-is\n      emailInput: '[data-testid=\"login-email\"]',\n    };\n    ```\n\n### b. Selector Usage Pattern\n\n- In drivers, use:\n    - `loginSelectors.emailInput` (static)\n    - `loginSelectors.errorMessage('password')` (dynamic)\n- Document and enforce this hybrid pattern.\n\n### c. Backwards Compatibility\n\n- Existing static selectors need no change.\n- Drivers can call functions or use strings as needed.\n\n### d. Linting/Type Safety\n\n- Use TypeScript to type selectors as:\n    ```ts\n    type Selector = string | ((...args: any[]) => string);\n    ```\n- Optionally, define more precise types for each selector object.\n\n---\n\n## 4. Steps\n\n1. **Refactor a sample selector file** (e.g. login.selectors.ts) to support functions for dynamic cases.\n2. **Update drivers** to use function selectors where needed.\n3. **Document pattern** in selector file comments.\n4. **(Optional)** Add a utility to help distinguish between static and dynamic selectors.\n5. **Test**: Ensure static usage still works.\n\n---\n\n## 5. Example\n\n**selectors/login.selectors.ts**\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: (field: string = '') => field\n    ? `[data-testid=\"login-error-${field}\"]`\n    : '[data-testid=\"login-error\"]',\n};\n```\n**drivers/login.driver.ts**\n```ts\n// Usage for dynamic\nawait this.page.locator(loginSelectors.errorMessage('password')).isVisible();\n// Usage for static\nawait this.page.locator(loginSelectors.emailInput).fill(email);\n```\n\n---\n\n## 6. Migration\n\n- No breaking changes for existing selectors.\n- Gradually migrate selectors that require dynamics as needed.\n\n---\n\n## 7. Risks\n\n- Minimal, as old usages remain valid.\n- Developers must be aware of which selectors are functions.\n\n---\n\n## 8. Next Steps\n\n- Prototype change in one selector file.\n- Review and document usage.\n- Update drivers/adapters for any selectors that require dynamic input.\n\n---\n\n**Summary:**  \nAllow selectors to be either strings or parameterized functions, enabling dynamic locator generation while keeping all logic in the selector layer. Static usage is unchanged; dynamic selectors become easy and robust.",
+  "input_tokens": 1706,
+  "output_tokens": 743,
+  "latency_ms": 11085,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:48:35.092Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

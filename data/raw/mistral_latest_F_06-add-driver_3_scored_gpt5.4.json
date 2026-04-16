@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 3,
+  "output": "To create a signup driver at `src/drivers/signup.driver.ts`, you can follow the existing pattern and structure in your codebase. Here's an example of what the new file could look like:\n\n```typescript\n--- src/drivers/signup.driver.ts ---\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nYou will also need to create a `src/selectors/signup.selectors.ts` file for the signup selectors, following the selector rules provided in your guidelines:\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nFinally, you can update the `src/tests/login.spec.ts` file to use the new signup driver if needed:\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter, SignupDriver } from '@/adapters/';\n\ntest.describe('Login flow', () => {\n  // ... existing tests for login\n\n  test.describe('Signup flow', () => {\n    let signup: SignupDriver;\n\n    beforeEach(async ({ page }) => {\n      signup = new SignupDriver(page);\n    });\n\n    test('should sign up with valid credentials and then log in', async () => {\n      // ... add your tests for the signup flow here\n    });\n  });\n});\n```",
+  "input_tokens": 2366,
+  "output_tokens": 543,
+  "latency_ms": 6806,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:10:36.895Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use @/ prefix, e.g. \"@/selectors/signup.selectors\", \"@/fixtures/base\", \"@/adapters/\"; no relative imports like ./ or ../ are present."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses external selectors via \"signupSelectors\" from \"@/selectors/signup.selectors\" and does not inline locator strings in the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 731,
+    "output": 174
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

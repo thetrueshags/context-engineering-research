@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "Add the failed-login test to `src/tests/login.spec.ts`. I’d also fix the existing typo `test.descrbe` → `test.describe`, otherwise the file won’t run.\n\nUpdated file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n\n    await login.loginAs('invalid@example.com', 'wrong-password');\n\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nNotes:\n- I imported `loginSelectors` so the new test doesn’t inline the error locator.\n- I kept the existing dashboard assertion unchanged to avoid unrelated refactoring.\n- The `test.describe` typo fix is necessary for the spec to execute.",
+  "input_tokens": 1496,
+  "output_tokens": 259,
+  "latency_ms": 4292,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:24:41.008Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "pass signal found: \"loginSelectors.errorMessage\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

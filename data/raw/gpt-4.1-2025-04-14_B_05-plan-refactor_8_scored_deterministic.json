@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 8,
+  "output": "**Plan: Refactoring Selector Layer for Dynamic Locators**\n\n## Why Change?\nThe current selector layer only supports static selectors (fixed strings). This limits our ability to:\n- Select elements whose data-testid or text changes based on context (e.g., row in a table, error for a specific field, button with variable label).\n- Write reusable flows or drivers for UIs that use dynamic content or lists.\n\n## Goals\n- Allow selectors to be parameterized (accepting variables at runtime, e.g., IDs, text, indexes).\n- Maintain strict separation between selector definition and usage (drivers still only use selectors, not raw locators).\n- Preserve architectural layering and backwards compatibility for existing static selectors.\n\n---\n\n## Proposed Changes\n\n### 1. Selector Definitions Support Functions\n\n- In addition to static strings, selector objects can now include functions that return a string (the locator) based on parameters.\n- Functions must be clearly named and documented.\n\n**Example:**\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  errorMessageForField: (field: string) => `[data-testid=\"login-error-${field}\"]`,\n};\n```\n\n### 2. Usage in Drivers\n\n- Drivers import selectors as before.\n- When using a dynamic selector, drivers call the selector function with required arguments:\n\n```ts\nawait this.page.locator(loginSelectors.errorMessageForField('email')).isVisible();\n```\n\n- Static selectors continue to be used as simple strings.\n\n### 3. Backwards Compatibility\n\n- All existing selectors remain valid; no breaking changes for drivers/adapters using static selectors.\n\n### 4. Documentation & Patterns\n\n- Add a clear comment at the top of each selectors file explaining that both static and functional selectors are supported, with usage examples.\n- Encourage using parameterized selectors for variable UI elements.\n\n---\n\n## Steps\n\n1. **Update selector files**  \n   - Refactor existing selectors (where needed) to support optional dynamic versions.\n   - Add documentation/comments.\n\n2. **Update drivers to use dynamic selectors where appropriate**  \n   - For new flows or where dynamic selection is needed.\n\n3. **Add tests/examples**  \n   - Provide at least one usage example of a dynamic selector in a driver and associated test.\n\n4. **Communicate pattern**  \n   - Update PATTERNS.md to reflect new selector pattern.\n\n---\n\n## Example (login.selectors.ts)\n\n```ts\n/**\n * Selectors: static strings or functions for dynamic locators.\n * Usage:\n *   loginSelectors.emailInput\n *   loginSelectors.errorMessageForField('email')\n */\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  // Dynamic selector for field-specific errors\n  errorMessageForField: (field: string) => `[data-testid=\"login-error-${field}\"]`,\n};\n```\n\n---\n\n## Impact\n\n- **Low risk** as static usage is unchanged.\n- **Enables** robust, maintainable selectors for dynamic UIs.\n- **Aligns** with layered architecture and selector import rules.\n\n---\n\n**Next:**  \n- Approve this plan or request changes.  \n- If approved, implement step-wise (selectors → example driver usage → doc update).",
+  "input_tokens": 1457,
+  "output_tokens": 694,
+  "latency_ms": 10034,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:49.608Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

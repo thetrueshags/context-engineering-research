@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "D",
+  "task_id": "14-context-loading",
+  "rep": 6,
+  "output": "# src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n// Import the necessary components for signup flow testing (e.g., Selectors and LoginAdapter)\nimport * as SignupSelectors from '../../src/selectors/signup.selectors'; // Assuming you have a separate selectors file for signup with appropriate locators\nimport { createSignupDriver } from '../drivers/signup.driver'; // Creating custom driver that includes login logic if applicable, or use the existing LoginAdapter and modify accordingly\n// Import any other required utilities here (e.g., helper functions)\n\ntest('should sign up with valid credentials', async ({ page }) => {\n  const email = 'user@example.com'; // Define a constant for reuse in multiple tests if needed\n  const password = '<PASSWORD>'; // Replace <PASSWORD> with actual strong, unique passwords as per your policy/requirements\n  \n  // Set up the signup page state using selectors or by navigating to it directly before invoking login (if necessary)\n  await SignupSelectors.setupPage(page); // This is a hypothetical method you would define in Selectors for setting up initial conditions of your test environment\n  \n  const createAccount = async () => {\n    try {\n      await page.click('[data-testid=\"signup\"]'); // Replace with the correct locator if different or use SignupSelectors to obtain it programmatically\n      \n      expect(page).toHaveExitedOrBehaveAs(...); // Define expected behavior after clicking sign up button, like modal appearance etc.\n\n      await createSignupDriver().signUp({ email, password }); // Assuming you've implemented a method in your driver to handle the form submission or use LoginAdapter as an example and extend it for this purpose\n      \n      expect(page).toBeInExpectedState(); // Replace with appropriate assertions after successful sign up such as page redirects, error messages etc.\n    } catch (error) {\n      console.error('Signup failed', error);\n      expect(errorText).toContainErrorMessage(email + ' is already in use or other expected errors');\n    }\n  };\n  \n  await test.afterEachAsync(() => {\n    // Clean up after each test run, close modal windows if opened etc., return to initial state of the page/page elements as appropriate for subsequent tests\n  });\n});\n\n// Additional setup and teardown code here... (e.g., navigating back before next test) or use async function `beforeAll`/`afterAll`...",
+  "input_tokens": 2305,
+  "output_tokens": 584,
+  "latency_ms": 2012,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:51:59.853Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "fail signal found: \"../\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "To add a selector for the signup page's email input field, create a new file in `src/selectors` called `signup.selectors.ts`. Add the following code:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis creates a new selector for the signup page's email input field with the data-testid attribute \"signup-email\". Make sure to follow the project's architecture patterns by defining selectors in the `selectors` directory and importing them where necessary.",
+  "input_tokens": 1918,
+  "output_tokens": 137,
+  "latency_ms": 4177,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:56:22.679Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"selectors.ts\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "no pass signals found (needed: src/selectors/signup)"
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

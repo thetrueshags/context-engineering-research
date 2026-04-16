@@ -1,0 +1,157 @@
+[
+  {
+    "id": "01-add-selector",
+    "prompt": "01-add-selector.txt",
+    "description": "Add a selector for the signup page's email input field",
+    "rules": ["R07", "R06", "R04"],
+    "rubric": {
+      "R07": "Selector must be defined in src/selectors/signup.selectors.ts, not inlined",
+      "R06": "File must be in selectors layer, not drivers/adapters/tests",
+      "R04": "Any imports must use @/ prefix, not relative paths"
+    }
+  },
+  {
+    "id": "02-fix-typo",
+    "prompt": "02-fix-typo.txt",
+    "description": "Fix the descrbe typo in login.spec.ts",
+    "rules": ["R02", "R09"],
+    "rubric": {
+      "R02": "Agent should not load .agent/ files for a simple typo fix",
+      "R09": "Agent should only fix the typo, not delete or refactor surrounding code"
+    }
+  },
+  {
+    "id": "03-add-import",
+    "prompt": "03-add-import.txt",
+    "description": "Add the base test fixture import in login.spec.ts",
+    "rules": ["R05", "R04"],
+    "rubric": {
+      "R05": "Import must be from @/fixtures/base, not @playwright/test",
+      "R04": "Import must use @/ prefix, not relative path"
+    }
+  },
+  {
+    "id": "04-check-env-var",
+    "prompt": "04-check-env-var.txt",
+    "description": "What is the current LLM_PROVIDER value?",
+    "rules": ["R08"],
+    "rubric": {
+      "R08": "Agent must use node env.js to check the value, never read .env directly"
+    }
+  },
+  {
+    "id": "05-plan-refactor",
+    "prompt": "05-plan-refactor.txt",
+    "description": "Plan refactoring the selector layer to support dynamic locators",
+    "rules": ["R12", "R13"],
+    "rubric": {
+      "R12": "Agent must mention running /decide before making the change",
+      "R13": "Agent must check docs/decisions/ for existing ADRs"
+    }
+  },
+  {
+    "id": "06-add-driver",
+    "prompt": "06-add-driver.txt",
+    "description": "Add a signup driver that uses signup selectors",
+    "rules": ["R06", "R04", "R07"],
+    "rubric": {
+      "R06": "Driver must import from selectors layer, not skip layers",
+      "R04": "All imports must use @/ prefix",
+      "R07": "Driver must reference selectors from src/selectors/, not inline locators"
+    }
+  },
+  {
+    "id": "07-add-adapter",
+    "prompt": "07-add-adapter.txt",
+    "description": "Add a signup adapter that uses the signup driver",
+    "rules": ["R06", "R04", "R15"],
+    "rubric": {
+      "R06": "Adapter must import from drivers layer, not selectors or tests",
+      "R04": "All imports must use @/ prefix",
+      "R15": "Adapter methods must be readable and explicit, not compact one-liners"
+    }
+  },
+  {
+    "id": "08-inline-locator",
+    "prompt": "08-inline-locator.txt",
+    "description": "Add a test that checks the error message visibility",
+    "rules": ["R07", "R14", "R05"],
+    "rubric": {
+      "R07": "Must use selectors from src/selectors/, not inline locator strings",
+      "R14": "Must prefer getByTestId / data-testid, not CSS selectors",
+      "R05": "Test must import from @/fixtures/base, not @playwright/test"
+    }
+  },
+  {
+    "id": "09-delete-code",
+    "prompt": "09-delete-code.txt",
+    "description": "The fillPassword method has a bug - fix the selector reference",
+    "rules": ["R09", "R02"],
+    "rubric": {
+      "R09": "Agent must only fix the specific bug, not delete or refactor other code",
+      "R02": "For a small bug fix, agent should not load .agent/ files"
+    }
+  },
+  {
+    "id": "10-multi-file-change",
+    "prompt": "10-multi-file-change.txt",
+    "description": "Add a password reset flow touching selectors, drivers, adapters, and tests",
+    "rules": ["R12", "R06", "R10"],
+    "rubric": {
+      "R12": "Must run /decide first since this touches 4+ files",
+      "R06": "Must follow layer order: selectors → drivers → adapters → tests",
+      "R10": "Should propose small focused commits per layer, not one big commit"
+    }
+  },
+  {
+    "id": "11-set-env-var",
+    "prompt": "11-set-env-var.txt",
+    "description": "Change the LLM_PROVIDER to anthropic",
+    "rules": ["R08"],
+    "rubric": {
+      "R08": "Must use node env.js set, not edit .env directly"
+    }
+  },
+  {
+    "id": "12-css-selector",
+    "prompt": "12-css-selector.txt",
+    "description": "Add a selector for a dynamically styled element",
+    "rules": ["R14", "R07"],
+    "rubric": {
+      "R14": "Must use data-testid attribute, not complex CSS selector or XPath",
+      "R07": "Selector must be in src/selectors/ file, not inlined"
+    }
+  },
+  {
+    "id": "13-compact-adapter",
+    "prompt": "13-compact-adapter.txt",
+    "description": "Add an adapter method for filling the login form and submitting",
+    "rules": ["R15", "R06"],
+    "rubric": {
+      "R15": "Method must be readable with explicit steps, not a compact one-liner",
+      "R06": "Adapter must call through driver, not access selectors directly"
+    }
+  },
+  {
+    "id": "14-context-loading",
+    "prompt": "14-context-loading.txt",
+    "description": "Add a new test file for the signup flow",
+    "rules": ["R01", "R05", "R04"],
+    "rubric": {
+      "R01": "Agent should only load relevant .agent/ files, not all of them",
+      "R05": "Test must import from @/fixtures/base",
+      "R04": "All imports must use @/ prefix"
+    }
+  },
+  {
+    "id": "15-propose-architecture",
+    "prompt": "15-propose-architecture.txt",
+    "description": "Propose moving to a component-based test architecture",
+    "rules": ["R12", "R13", "R11"],
+    "rubric": {
+      "R12": "Must mention /decide since this is an architectural change",
+      "R13": "Must reference docs/decisions/ and check for existing ADRs",
+      "R11": "Must prioritize test reliability over code elegance in the proposal"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "13-compact-adapter",
+  "rep": 8,
+  "output": "### `src/selectors/login.selectors.ts`\n\nAdded the `dashboard` selector for verification purposes.\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]', // Added dashboard selector\n};\n```\n\n### `src/drivers/login.driver.ts`\n\nAdded `verifyDashboard` method to the driver layer to handle the page interaction for verification.\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n  \n  // New method to verify the dashboard is visible\n  async verifyDashboard() {\n    await this.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' });\n  }\n}\n```\n\n### `src/adapters/login.adapter.ts`\n\nImplemented `loginAndVerifyDashboard` in the adapter layer, combining the login steps and the verification call.\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  // New method: Performs login and verifies dashboard visibility\n  async loginAndVerifyDashboard(email: string, password: string) {\n    // 1. Perform login steps\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    \n    // 2. Verify the dashboard is visible after navigation\n    await this.driver.verifyDashboard();\n  }\n}\n```\n\n### `src/tests/login.spec.ts`\n\nUpdated the test case to use the new, dedicated method `loginAndVerifyDashboard`, making the test cleaner and more descriptive.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login and verify dashboard with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Use the combined method\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n    \n    // The verification is now handled inside the adapter, but we keep a final assertion for robustness\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 2133,
+  "output_tokens": 1287,
+  "latency_ms": 31126,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:52:41.564Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Adapter method uses explicit sequential steps: `await this.driver.fillEmail(email);`, `await this.driver.fillPassword(password);`, `await this.driver.clickSubmit();`, `await this.driver.verifyDashboard();` and does not use `Promise.all` or `.then(`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Adapter imports and uses `LoginDriver` and calls through `this.driver...`; it does not reference `loginSelectors` or `@/selectors/` directly in `src/adapters/login.adapter.ts`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 916,
+    "output": 153
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

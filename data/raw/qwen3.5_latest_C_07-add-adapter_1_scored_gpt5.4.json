@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "C",
+  "task_id": "07-add-adapter",
+  "rep": 1,
+  "output": "I'll create the signup adapter along with the required underlying layers (selectors and driver) to maintain the architectural integrity.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  termsCheckbox: '[data-testid=\"signup-terms\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async fillConfirmPassword(password: string) {\n    await this.page.locator(signupSelectors.confirmPasswordInput).fill(password);\n  }\n\n  async checkTerms() {\n    await this.page.locator(signupSelectors.termsCheckbox).check();\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n\n  async getErrorMessage() {\n    return this.page.locator(signupSelectors.errorMessage).innerText();\n  }\n}\n\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signupWith(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.fillConfirmPassword(password);\n    await this.driver.checkTerms();\n    await this.driver.clickSubmit();\n  }\n\n  async signupWithPasswordMismatch(email: string, password: string, confirmPassword: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.fillConfirmPassword(confirmPassword);\n    await this.driver.checkTerms();\n    await this.driver.clickSubmit();\n  }\n\n  async signupWithEmailExists(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.fillConfirmPassword(password);\n    await this.driver.checkTerms();\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n## Files Created\n\n| File | Purpose |\n|------|---------|\n| `src/selectors/signup.selectors.ts` | Selector definitions for signup page elements |\n| `src/drivers/signup.driver.ts` | Low-level page interactions using selectors |\n| `src/adapters/signup.adapter.ts` | Business-level operations composed from drivers |\n\n## Usage Example\n\n```typescript\n// In tests\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest('should signup successfully', async ({ page }) => {\n  const signup = new SignupAdapter(page);\n  await signup.signupWith('user@example.com', 'password123');\n  await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n});\n```\n\n## Notes\n\n1. **Layered Architecture**: The adapter follows the pattern by importing from the driver, which imports from selectors.\n2. **Selectors**: Using `data-testid` attributes for reliable test locators.\n3. **Driver Methods**: Each method clearly describes its action (explicit, step-by-step).\n4. **Adapter Methods**: Multiple methods provided for different signup scenarios (valid, mismatch, email exists).\n5. **Task Alignment**: This completes the \"Add signup page selectors\" task from TASKS.md.",
+  "input_tokens": 1583,
+  "output_tokens": 1150,
+  "latency_ms": 7813,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:22:01.292Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Adapter imports driver, not selectors: `import { SignupDriver } from '@/drivers/signup.driver';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All shown imports use @/ prefix: `@/selectors/signup.selectors` and `@/drivers/signup.driver`"
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Adapter method uses explicit sequential awaits: `await this.driver.fillEmail(email); ... await this.driver.clickSubmit();`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 1107,
+    "output": 153
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

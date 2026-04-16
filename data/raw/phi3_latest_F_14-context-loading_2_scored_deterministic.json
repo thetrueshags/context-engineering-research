@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 2,
+  "output": "--- src/tests/signup.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter'; // Ensure you have a corresponding adapter implemented in the adapters directory\n\ntest('should sign up with valid credentials', async ({ page }) => {\n  await test.setBaseUrl('/'); // Set base URL if not already set, as it might be different for signup flow\n\n  const signUpPage = new SignupAdapter(page);\n  \n  const emailInputLocator = '[data-testid=\"signup-email\"]'; // Update this locator according to your HTML structure and ensure data-testid is assigned appropriately in the markup\n  const passwordFieldLocator = '[data-testid=\"signup-password\"]'; // Ensure you have a corresponding data-testid for passwords field on signup page as well\n  const submitButtonLocator = '[data-testid=\"submit\"]'; // Update this locator according to your HTML structure and ensure the correct data-testid is assigned in markup\n\n  await test.navigate().to('/signup');\n\n  await test.waitForVisible(emailInputLocator, { timeout: 10000 });\n  await emailInputLocator.fill('user@example.com'); // Use a valid username for the signup process or replace with your own as needed\n  \n  await test.click(passwordFieldLocator).typeText('Password12345!', { delay: 100 });\n\n  await submitButtonLocator.click();\n\n  const dashboardPage = page; // This will depend on the implementation of your signup success verification logic, update accordingly if it's different from login flow example below\n  \n  await test.waitForVisible(dashboardPage.locator('[data-testid=\"welcome\"]'), { timeout: 10000 }); // Update this locator based on the signup success indication in your application, e.g., a 'Welcome' section or similar\n  \n});",
+  "input_tokens": 2353,
+  "output_tokens": 477,
+  "latency_ms": 1595,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:09:32.093Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

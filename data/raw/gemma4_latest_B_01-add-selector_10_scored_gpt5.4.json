@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "This task requires adding a new selector definition for the signup page. According to the architecture patterns, selectors belong in the `src/selectors` directory.\n\nI will create a new file, `src/selectors/signup.selectors.ts`, to house the new selectors.\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  // Future selectors like passwordInput, usernameInput, etc., will go here.\n};\n```",
+  "input_tokens": 1722,
+  "output_tokens": 466,
+  "latency_ms": 8562,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:49:13.960Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines selector in `src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new file in the selectors layer: `src/selectors/signup.selectors.ts`, not in drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown, so the required `@/` prefix usage is not clearly demonstrated."
+    }
+  ],
+  "judgeTokens": {
+    "input": 457,
+    "output": 161
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "14-context-loading",
+  "rep": 5,
+  "output": "To create a new test file for testing the signup flow at `src/tests/signup.spec.ts`, follow this structure:\n\n1. Import necessary modules and define any setup before each test or after clearing browser state, using async functions if needed (using an asynchronous JavaScript utility to manage browsers):\n```typescript\nimport { test, expect } from '@/fixtures/base';\n// Additional imports might be required here depending on the implementation of adapters and selectors.\n\nlet loginAdapter; // This will hold our signup adapter instance after initialization for use in tests if necessary.\nbeforeEach(async () => {\n  await browser.close();\n  await new Browser({ baseUrl: 'http://localhost' }).startIsolatedTest();\n});\n```\n\n2. Write the test itself, using async/await and following best practices from `src/tests/_base_spec.ts` if applicable (e.g., clearing browser state before each test):\n```typescript\ntest('Signup with valid credentials', async () => {\n  const signupAdapter = new SignupAdapter(page); // Assuming the implementation of this adapter is similar to LoginDriver and its associated adapters/methods are in place.\n  \n  await page.goto('/signup'); // This navigates to your site's signup page, assuming '/signup' contains a link or button that takes you there directly upon opening the URL.\n\n  await expect(page).toBeVisible('#signup-link'); // Or whatever identifier is used for your signup pathway on the webpage.\n  \n  const emailInput = page.locator('[data-testid=\"email\"]');\n  const passwordInput = page.locator('[data-testid=\"password\"]');\n  await expect(emailInput).toBeVisible(); // Assuming your signup form has an input field for the user's email with this data-testid attribute.\n  await emailInput.fill('#email', 'user@example.com');\n  \n  const password = page.locator('[data-testid=\"password\"]').innerText; // Assuming your signup form has a visible input field for the user's password with this data-testid attribute and that it returns inner text content as plain text, not its value property.\n  await passwordInput.fill('#password', 'password123');\n  \n  const submitButton = page.locator('[data-testid=\"submit\"]').click(); // Assuming your signup form has a button with this data-testid attribute to trigger the submission of credentials.\n  \n  await expect(page).toBeVisible('#signup-success'); // Or whatever identifier is used for successful signup on your webpage, after credential input and submit action.\n});\n```\nThis assumes that you have a `SignupAdapter` class with methods to fill in the email address and password fields of the form as well as submitting it, similar to how login functionality works but tailored towards signing up users instead. You would need to implement this adapter based on your project's specific requirements for user signups if not already done so elsewhere within your codebase.\n\n3. After writing tests like above, ensure that you have implemented the corresponding methods in `SignupAdapter` and any necessary selectors or Drivers required by these adapters to interact with them properly on a page (e.g., filling out forms). \n\n```typescript\n// src/adapters/signup.adapter.ts - Newly created adapter for signups, similar structure as the login one:\nimport { SignupDriver } from '@/drivers/signup.driver'; // Assuming a corresponding driver is also needed; if not, this can be simplified to just an interface or abstract class without implementation details (or extend existing classes).\nexport class SignupAdapter implements ISignupAdapter {\n  private driver: SignupDriver;\n  \n  constructor(page: any) {\n    // Assuming page has methods and properties that allow interaction with the signup form. The actual method to get a reference might be different based on how your application is set up.\n    this.driver = new SignupDriver(page);\n  }\n\n  async fillEmailAndPassword(email: string, password: string) {\n    await emailInput.fill('#email', email); // Assuming there's an input field for the user to enter their email address.\n    await passwordInput.fill('#password', password); // Assuming a visible password field in your signup form with data-testid=\"password\".\n  }\n  \n  async submit() {\n    await this.driver.click('[data-testid=\"submit\"]'); // Clicking the button to submit the user's information, assuming there is one on your page.\n  }\n}\n```\n\n4. Remember that test code should not directly modify selectors or Drivers but import them as needed; ensure these adapters and drivers are implemented accordingly in `src/drivers/` and `src/selectors/` directories respectively, following the established patterns of your project's architecture: page object model (POM), element locators, actions.\n\n5. Ensure to write tests with clear, concise descriptions using Jest or another testing framework that you are employing within Playwright for consistency across all test files and adherence to the established best practices documented in your project's context file `CONTEXT.md`.",
+  "input_tokens": 2008,
+  "output_tokens": 1192,
+  "latency_ms": 3878,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:01:29.490Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

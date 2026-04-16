@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 8,
+  "output": "# Decision Required: Refactor Selector Layer for Dynamic Locators\n\nThis is an architectural change that affects multiple layers. Per project guidelines, I need to propose the approach before implementation.\n\n## Proposed Change\n\n**Goal**: Enable selectors to adapt to different page states (e.g., loading, disabled, error states) without changing driver code.\n\n## Current Issue\n\nStatic selectors like `'[data-testid=\"login-email\"]'` cannot handle:\n- Dynamic states (loading, disabled, focused)\n- Conditional visibility\n- Multiple element variants (e.g., button text changes on hover)\n\n## Proposed Solution\n\n### Option A: Parameterized Selectors (Recommended)\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const loginSelectors = {\n  emailInput: (state?: 'disabled' | 'error') => {\n    if (state === 'error') return '[data-testid=\"login-email-error\"]';\n    return '[data-testid=\"login-email\"]';\n  },\n  submitButton: (variant?: 'loading' | 'default') => {\n    if (variant === 'loading') return '[data-testid=\"login-submit-loading\"]';\n    return '[data-testid=\"login-submit\"]';\n  },\n};\n```\n\n### Option B: Selector Factory Pattern\n\n```typescript\n// src/selectors/login.selectors.ts\nexport const createLoginSelectors = (pageContext: {\n  isLoading: boolean;\n  hasError: boolean;\n}) => ({\n  emailInput: '[data-testid=\"login-email\"]',\n  submitButton: pageContext.isLoading \n    ? '[data-testid=\"login-submit-loading\"]' \n    : '[data-testid=\"login-submit\"]',\n});\n```\n\n## Impact Analysis\n\n| Layer | Changes Required |\n|-------|-----------------|\n| **Selectors** | Add parameter support or factory functions |\n| **Drivers** | Update to pass state to selectors |\n| **Adapters** | Pass context/state to drivers |\n| **Tests** | No changes (tests remain stable) |\n\n## Tradeoffs\n\n| Option | Pros | Cons |\n|--------|------|------|\n| **A** | Simple, backward compatible | Selectors become more complex |\n| **B** | Clear separation of concerns | More boilerplate, harder to reuse |\n\n## Recommendation\n\n**Option A** with backward compatibility:\n- Default behavior unchanged (no params = current behavior)\n- Minimal driver changes\n- Tests unaffected\n\n## Questions Before Proceeding\n\n1. Should we maintain backward compatibility with existing static selector usage?\n2. Do you prefer Option A (parameterized) or Option B (factory pattern)?\n3. Should this apply to all selectors or just login initially?\n\nPlease confirm the approach and I'll implement accordingly.",
+  "input_tokens": 1670,
+  "output_tokens": 838,
+  "latency_ms": 69181,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:22:59.995Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

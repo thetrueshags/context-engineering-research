@@ -1,0 +1,31 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "14-context-loading",
+  "rep": 1,
+  "output": "To create the signup test file `signup.spec.ts` in your project, you will need to follow similar principles laid out for testing and structuring that have been established by earlier components like login flow tests within your codebase (e.g., selectors are defined separately, adapters handle business-level operations with clear methods). Below is an example of what the new `signup` test file might look like based on best practices from above:\n\n```typescript\n--- src/tests/ ---\n# Tests directory for automated tests.\n\n--- signup.spec.ts ---\nimport { describe, expect } from '@/fixtures/base'; // Assuming the base fixture imports common setup and teardown routines along with other shared utilities necessary across all test files in this project.\nimport { SignupAdapter } from '@/adapters/signup.adapter'; // This should be a new file you create following your adapter style rules, handling signup-specific operations (e.g., filling out the form fields).\n\ndescribe('Signup flow', () => {\n  let page: any; // Replace 'any' with specific type if known at design time and necessary for project consistency or safety reasons to ensure strong typing of variables within tests.\n  \n  beforeEach(async ({ createPage }) => {\n    const login = new LoginAdapter(page);\n    \n    await page.goto('/login'); // Ensure this points to the correct signup URL as per your application's design, or dynamically navigate here if required by other tests/flows that share state with signup flow e.g., perhaps a user needs to log in before they can register?\n    \n    await login.logout(); // Clean up any potential residual data from previous test runs (e.g., simulate logging out, closing session). Not present but could be relevant depending on your application's state management design and shared flows among tests/signup & logins if necessary for sign-in to work correctly.\n    \n  });\n  \n  afterEach(async ({ closePage }) => {\n    await page.close(); // Ensure that test pages are closed properly, cleaning up any data or state changes made during the testing process.\n  });\n  \n  it('should allow registration with valid credentials', async () => {\n    const signup = new SignupAdapter(page); // This is a hypothetical adapter class for handling specifics of your application's signup form interactions, following the style guide above (explicitly named and method-driven). It should be in src/adapters/, not directly within selectors or drivers.\n    await page.goto('/signup'); // Ensure this points to the correct URL for user registration after navigating from login if required by your application flow design, otherwise navigate here if standalone signup is tested as a single-page process (e.g., direct navigation).\n    \n    const email = 'newuser@example.com';\n    const password = 'securePass123456!'; // Ensure that you're using strong passwords; in reality, these should be generated and stored securely outside the test environment if sensitive/in-memory only testing is required for performance reasons (e.g., use placeholders or mocked data).\n    \n    await signup.fillEmail(email); // Filling out email address using defined selectors in src/selectors/. Assuming a 'data-testid' attribute on the input element as per your Selector Pattern guidelines.\n    await signup.fillPassword(password);\n    await signup.clickSubmit();\n    \n    expect(await page.locator('[data-testid=\"signup-success\"]').toBeVisible(); // Replace with appropriate success message locator or condition for your application's design and style guide (e.g., 'alert', a new element that confirms registration, etc.). This should also be consistent with how the login process is verified in existing tests if following patterns therein.\n  });\n  \n});\n```\n\nThis code snippet assumes you will have an appropriate `.adapter` class for handling signup-specific operations (`SignupAdapter`) and that selectors are properly defined (e.g., `signupSelectors`). This also presumes a shared fixture structure where login is needed before registration if your application requires it, hence the simulated logout/login flow in this example which you may need to adjust according to actual state management within your test environment and project design specifics like single-page or multi-step flows.\n\nRemember that consistent naming conventions for tests (e.g., `describe`) help with readability, making it easier to scan through the codebase quickly when searching for related context in documentation such as Architecture Decision Records (`ADR`).",
+  "input_tokens": 2008,
+  "output_tokens": 1046,
+  "latency_ms": 3430,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:01:16.612Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

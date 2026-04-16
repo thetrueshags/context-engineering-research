@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 8,
+  "output": "```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1722,
+  "output_tokens": 455,
+  "latency_ms": 7921,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:49:09.858Z"
+}

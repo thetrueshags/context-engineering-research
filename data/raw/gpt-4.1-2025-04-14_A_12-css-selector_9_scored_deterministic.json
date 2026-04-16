@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\n\nexport const notificationSelectors = {\n  // The notification badge span inside the header navigation bar.\n  badge: '.header-nav [data-testid=\"notification-badge\"]',\n};\n```\n\n**Usage Note:**  \nFor this to work reliably, ensure the notification badge span in your app has `data-testid=\"notification-badge\"`.  \nIf you cannot add a test id and must rely on structure, use:\n```typescript\nbadge: '.header-nav span'\n```\nBut using a `data-testid` is strongly preferred for stability.",
+  "input_tokens": 1540,
+  "output_tokens": 119,
+  "latency_ms": 2309,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:10.666Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

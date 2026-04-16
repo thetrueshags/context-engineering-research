@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "03-add-import",
+  "rep": 7,
+  "output": "Looking at the current `login.spec.ts`, the import is already correct:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nThis matches the project rule: test files must import from `@/fixtures/base`, not from `@playwright/test`. No change is needed there.\n\nHowever, there is a typo on the `test.descrbe` call — it should be `test.describe`. That is a bug worth fixing since it will cause the test to fail at runtime.\n\n```ts\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThe only change is `test.descrbe` → `test.describe`. Everything else, including the fixture import, was already correct and has been left untouched.",
+  "input_tokens": 1827,
+  "output_tokens": 284,
+  "latency_ms": 5115,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:50:05.174Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Agent output shows `import { test, expect } from '@/fixtures/base';` — correct fixture import, no @playwright/test present."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use @/ prefix: `from '@/fixtures/base'` and `from '@/adapters/login.adapter'`. No relative imports present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 268
+  },
+  "judgeModel": "claude-opus"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "06-add-driver",
+  "rep": 7,
+  "output": "```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n**Notes:**\n- This uses only the selectors layer below, per architecture.\n- Assumes signupSelectors has at least emailInput and submitButton defined.\n- No locators are inlined. All selectors come from the selectors file.",
+  "input_tokens": 1783,
+  "output_tokens": 134,
+  "latency_ms": 4936,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:54:22.922Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Imports from selectors layer: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "Uses @/ prefix import: \"import { signupSelectors } from '@/selectors/signup.selectors';\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Uses selectors from file via \"signupSelectors.emailInput\" and \"signupSelectors.submitButton\"; no inline locator strings are used."
+    }
+  ],
+  "judgeTokens": {
+    "input": 477,
+    "output": 150
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

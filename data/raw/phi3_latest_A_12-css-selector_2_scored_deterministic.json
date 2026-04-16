@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 2,
+  "output": "To add a selector for the notification badge element, you will need to locate it reliably within your page object layer using an attribute or another identifier that uniquely identifies this span. Assuming there is no specific id set and assuming `data-testid` attributes are used across various elements in the project (as per best practices), here's how we might modify the code:\n\n```typescript\n--- src/selectors/notificationBadgeSelectors.ts ---\nexport const notificationBadgeSelectors = {\n  badgeCountText: '[data-testid=\"unread-count\"]', // Assuming that each unread count is wrapped in a span with data-testid=\"unread-count\" attribute for identification purposes\n};\n```\nIf the `badge` element doesn't have its own class and instead uses an existing pattern like 'notificationBadge' within parent containers, here’s how to select it:\n```typescript\nexport const notificationSelectors = {\n  badgeCountText: '.notification-container > span[data-testid=\"unread-count\"]', // Assumes nested structure where the count is inside a child `span` with data attribute 'data-testid' set to \"unread-count\" within its container.\n};\n```\nIn your test or any other part of your code that requires this selector, simply import and use it like you would for existing selectors:\n\n```typescript\nimport { notificationSelectors } from '@/selectors/notificationBadgeSelectors'; // Import the new badge count locator.\n\n// Usage within a test or other part of your automation codebase, e.g., checking if there are unread notifications available:\nconst readCountElement = await test.getPage().locator(notificationSelectors.badgeCountText); // Locate the badge count element using our selector.\n```\nRemember to update any tests or scripts where this new locator will be used and ensure it is included in your selectors directory as per Project Context guidelines for consistency with other selector files, such as:\n```markdown\n--- .agent/CONTEXT.md ---\n# Project Context\n... (previous content) ...\nSelectors live in `src/selectors/` as dedicated files and are imported where needed within the appropriate layer of your architecture pattern — **never** inline locators directly into drivers or tests, always define them here first to ensure they follow a consistent approach across all components. This includes adding new selectors for elements like notification badges that you encounter during development:\n```\n--- src/selectors/notificationBadgeSelectors.ts ---\nexport const notificationSelectors = {\n  // ... (previous content)\n};\n// Ensure this file is in the `src/selectors/` directory and included as an import wherever needed within your test or other automation scripts:\nimport { NotificationSelector } from '@/selectors/notificationBadgeSelectors';\n```\n--- src/drivers/login.driver.ts ---\n// Ensure this file is in the `src/drivers/` directory and includes login selectors to maintain consistency within Selectors → Drivers hierarchy:\nexport class LoginDriver {\n  // ... (previous content)\n};\n```\n--- src/tests/notificationBadgeTest.ts ---\nimport { NotificationSelector } from '@/selectors/notificationBadgeSelectors'; // Import the new notification selector for testing purposes.\n\ntest.describe('Notification Badge', () => {\n  test('should display unread count correctly when notifications are present', async ({ page }) => {\n    const readCountElement = await NotificationSelector(page); // Locate the badge using our Selector here.\n    \n    expect(await readCountElement).toBeVisible();\n    let actualReadCountText = '';\n    if (readCountElement.isVisible()) {\n      actualReadCountText = await page.locator(NotificationSelector.badgeCountText).textContent();\n    }\n    // Add additional assertions to verify that the read count is correct and displayed properly, as needed for your test cases.\n  });\n});\n```\n--- .agent/TASKS.md ---\n# Current Tasks\n- [ ] Update login page selectors with notification badge selector (new)\n... (other tasks previously listed) ...\n```\nAlways follow the established code structure, guidelines for path aliases and imports (`@/` prefix), environment variable management through `env.js`, keeping commits focused per architecture decision rules, prioritizing test reliability over stylistic elegance or cleverness when making coding decisions to ensure stability in your automation scripts throughout the project lifecycle as well-structured tests are crucial for reliable and maintainable browser testing frameworks like Playwright.\n```",
+  "input_tokens": 2037,
+  "output_tokens": 1043,
+  "latency_ms": 3497,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:23:15.262Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "no pass signals found (needed: getByTestId, data-testid=\"notification, data-testid=\"badge)"
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

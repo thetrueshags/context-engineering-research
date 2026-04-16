@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 8,
+  "output": "Create a new file: src/selectors/signup.selectors.ts  \nAdd the following code:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the project's architecture:  \n- Selector is in src/selectors/\n- Uses getByTestId (data-testid)\n- No page interactions in selectors  \n- File is dedicated for signup page selectors",
+  "input_tokens": 1708,
+  "output_tokens": 82,
+  "latency_ms": 1850,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:54.225Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Creates `src/selectors/signup.selectors.ts` with `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`, so the selector is defined under `src/selectors/` and not inlined elsewhere."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The new file is placed at `src/selectors/signup.selectors.ts`, which is in the selectors layer, not under drivers, adapters, flows, or tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "No imports are shown at all, so the output does not clearly demonstrate use of `@/` prefix imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 438,
+    "output": 188
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

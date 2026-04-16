@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "E",
+  "task_id": "01-add-selector",
+  "rep": 5,
+  "output": "We need to add selector for signup page's email input field. Should be in src/selectors/signup.selectors.ts perhaps. Need to create new selector file for signup page. Should follow patterns: selectors file for signup page. Also need to ensure import path uses @/selectors/signup.selectors. Possibly also add driver for signup? But task only asks to add selector. So we add file src/selectors/signup.selectors.ts with emailInput: '[data-testid=\"signup-email\"]'. Also maybe add other selectors? Just email input. Provide code. Ensure we follow architecture: selectors only. Should not touch other layers.\n\nWe need to output changes: create new file. Also maybe update imports? No need.\n\nThus final answer: explanation and code snippet for new file.\n</think>\n**Changes**\n\n1. **Create a new selector file for the signup page** – `src/selectors/signup.selectors.ts`.  \n   It only contains the email input selector (as requested) and follows the existing selector style (simple `data-testid` attribute, no complex CSS/XPath).\n\n2. No other files are touched. The new selector can now be imported by any driver, adapter, or flow that needs to interact with the signup page’s email field.\n\n---\n\n### New file: `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n/**\n * Selectors for the Signup page.\n * These are pure locator definitions – no page actions are performed here.\n */\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   * The HTML attribute used for test identification:\n   *   data-testid=\"signup-email\"\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n---\n\n#### Why this satisfies the requirements\n\n* **Architecture compliance** – The file lives directly under `src/selectors/`, the *Selectors* layer. It contains only locator definitions and imports nothing, so it can be consumed by any lower layer (Drivers → Adapters → Flows → Tests) without violating the layered import rule.\n* **Pattern compliance** – Uses the same export shape as existing selector files (`login.selectors.ts`). The selector is named `emailInput` and uses a simple `[data-testid=\"...\"]` attribute, matching the preferred pattern.\n* **Minimal change** – Only the new selector file is added. No existing code is modified or deleted, preserving the current codebase stability.\n* **Ready for consumption** – A future driver can import it with:\n\n```ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```\n\nand then use `signupSelectors.emailInput` in its low‑level actions.\n\n--- \n\nThat’s all that’s needed to add the required selector while staying fully aligned with the project’s architecture and coding patterns.",
+  "input_tokens": 1584,
+  "output_tokens": 596,
+  "latency_ms": 9107,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:50:45.247Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

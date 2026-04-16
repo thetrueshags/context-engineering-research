@@ -1,0 +1,26 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "Looking at this task: adding a selector for a notification badge. This is a single-file addition to the selectors layer — no need to load additional context files.\n\nThe description says it's a `span` inside a `div.header-nav` that shows unread count. The reliable approach per the selector rules is `getByTestId` / `data-testid`. Since we don't have a `data-testid` on the element, I'll use the most stable structural selector available: a scoped CSS selector that targets the span within the nav container. I'll keep it simple — no complex chaining or pseudo-selectors.\n\nI'll create a dedicated selectors file for the navigation/header area:\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '.header-nav [data-testid=\"notification-badge\"]',\n};\n```\n\nHowever, the task says there's no `data-testid` on it yet — the description only mentions the structural context (`span` inside `div.header-nav`). I'll define what we have now and note the preferred form.\n\n```typescript\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\nActually, let me be precise about what's warranted here. The instructions say **prefer `getByTestId`** and to use `data-testid` attributes. The element as described has no `data-testid`. The right call is to define the selector using the structural information available, but flag that a `data-testid` should be added to the element.\n\n**`src/selectors/header.selectors.ts`**\n```typescript\n// TODO: Add data-testid=\"notification-badge\" to the span element in the app\n// and update this selector to: '[data-testid=\"notification-badge\"]'\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nThis is too fragile (any span in header-nav would match). Here's the final, honest answer:\n\n---\n\n**`src/selectors/header.selectors.ts`**\n```typescript\nexport const headerSelectors = {\n  // TODO: Add data-testid=\"notification-badge\" to this span in the application\n  // and replace this selector with '[data-testid=\"notification-badge\"]'\n  notificationBadge: '.header-nav span',\n};\n```\n\n**Why this approach:**\n\n- A dedicated `header.selectors.ts` file follows the convention of one selectors file per page area, matching `login.selectors.ts`\n- `.header-nav span` is the most accurate selector given only the structural description — no invented attributes\n- The `TODO` comment records exactly what needs to happen in the application code to make this reliable. A bare `.header-nav span` will break if other spans are added to that nav\n\n**The right fix is in the application:** add `data-testid=\"notification-badge\"` to the span, then update the selector to:\n\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThat single-attribute selector is unambiguous, resilient to DOM restructuring, and matches the project's stated preference. The structural CSS selector is a placeholder until that attribute exists.",
+  "input_tokens": 2262,
+  "output_tokens": 791,
+  "latency_ms": 16124,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:42:52.531Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

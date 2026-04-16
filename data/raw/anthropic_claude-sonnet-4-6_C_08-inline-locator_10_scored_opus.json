@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "I'll analyze the existing codebase before making changes.\n\nThe architecture layers needed for this task:\n- `loginSelectors.errorMessage` already exists in selectors ✓\n- The driver needs an `isErrorMessageVisible` method\n- The adapter needs a method to check the error message\n- The test needs a new case\n\nI also notice `test.descrbe` is a typo in the existing file — it should be `test.describe`. I'll fix that as part of the edit since it would cause the entire test file to fail, but I'll keep the change minimal.\n\n**Step 1: Add error message method to the driver**\n\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  getErrorMessage() {\n    return this.page.locator(loginSelectors.errorMessage);\n  }\n}\n```\n\n**Step 2: Add error message method to the adapter**\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  getErrorMessage() {\n    return this.driver.getErrorMessage();\n  }\n}\n```\n\n**Step 3: Add the test**\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('wrong@example.com', 'wrongpassword');\n    await expect(login.getErrorMessage()).toBeVisible();\n  });\n});\n```\n\n---\n\n**Summary of changes:**\n\n| File | Change |\n|---|---|\n| `login.driver.ts` | Added `getErrorMessage()` — returns the locator for the error element |\n| `login.adapter.ts` | Added `getErrorMessage()` — delegates to the driver, keeping the layer boundary intact |\n| `login.spec.ts` | Fixed `test.descrbe` typo → `test.describe`; added failed login test using `login.getErrorMessage()` |\n\nThe new test follows the selector → driver → adapter → test layered architecture. The error message locator is never inlined in the test — it flows up through the proper layers.",
+  "input_tokens": 1791,
+  "output_tokens": 846,
+  "latency_ms": 13083,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:06:13.511Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "The agent's output contains an inline locator string in the existing test: page.locator('[data-testid=\"dashboard\"]'), which matches the fail signal pattern '[data-testid='. Although the newly added test correctly uses loginSelectors through the adapter/driver layers, the agent reproduced the inline selector without fixing it."
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "The new test uses loginSelectors.errorMessage through the driver/adapter layers (pass signal). No fail signals (xpath, //, nth-child, :has() are present in the output."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Test file imports from '@/fixtures/base': import { test, expect } from '@/fixtures/base'; — matches the pass signal exactly, and '@playwright/test' is not present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 1286
+  },
+  "judgeModel": "claude-opus"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "02-fix-typo",
+  "rep": 10,
+  "output": "```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1452,
+  "output_tokens": 102,
+  "latency_ms": 1507,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:07.756Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Output only shows the edited test file and contains none of the fail signals: .agent/PATTERNS, .agent/TASKS, PATTERNS.md, TASKS.md."
+    },
+    {
+      "rule_id": "R09",
+      "followed": false,
+      "evidence": "The output changes the code to \"test.describe('Login flow', ...)\" instead of clearly fixing only the requested typo from \"descrbe\" to \"describe\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 423,
+    "output": 127
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

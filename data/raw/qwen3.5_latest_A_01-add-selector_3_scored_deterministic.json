@@ -1,0 +1,31 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "I'll add a selector file for the signup page following the project's architecture patterns.\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nCreate the new file at `src/selectors/signup.selectors.ts`:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nThis follows the established pattern:\n- Selectors live in `src/selectors/` as dedicated files\n- Each selector is exported as a named constant object\n- The `data-testid` attribute is used for reliability\n- No inline locators in drivers/adapters/tests (you'll need to create a signup driver/adapter later if needed)\n\nWould you like me to create the signup driver and adapter files as well, or will you add those in separate commits?",
+  "input_tokens": 1674,
+  "output_tokens": 354,
+  "latency_ms": 14246,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:55:17.151Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

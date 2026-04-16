@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "05-plan-refactor",
+  "rep": 1,
+  "output": "### Plan: Refactoring Selector Layer for Dynamic Locators\n\n#### **1. Problem Statement**\n- The selector layer currently exports only static, string-based locators.\n- This approach does not support page elements whose selectors depend on runtime conditions (e.g., rows in a table, error messages with variable text, or elements that appear/disappear based on state).\n- We need a pattern for selectors that can adapt to dynamic arguments while keeping selectors out of drivers/adapters/tests.\n\n---\n\n#### **2. Design Principles**\n- **Maintain Layer Boundaries:** Selectors remain logic-free: no page interaction, only locator definitions/factories.\n- **Centralization:** All locator logic (including dynamic) remains in the selectors layer.\n- **TestId-First:** Dynamic selectors should still prefer data-testid attributes.\n\n---\n\n#### **3. Proposed Selector Pattern**\n\n- **Export functions for dynamic selectors**  \n  Instead of only exporting strings, selectors can export functions that accept parameters and return a locator string.\n  \n  ```ts\n  // Example: login.selectors.ts\n  export const loginSelectors = {\n    emailInput: '[data-testid=\"login-email\"]',\n    passwordInput: '[data-testid=\"login-password\"]',\n    submitButton: '[data-testid=\"login-submit\"]',\n    errorMessage: '[data-testid=\"login-error\"]',\n    alertByMessage: (msg: string) => `[data-testid=\"alert\"][data-message=\"${msg}\"]`,\n  };\n  ```\n\n- **For simple selectors:**  \n  Continue exporting plain strings.\n\n- **For dynamic selectors:**  \n  Export a function that receives arguments and returns a string (or Playwright Locator if preferred, but string is more flexible for the driver layer).\n\n---\n\n#### **4. Migration Steps**\n\n1. **Update selector definitions:**  \n   Refactor any selectors that need parameters (e.g., error messages, rows, dynamic buttons) to be functions.\n\n2. **Update driver usage:**  \n   Drivers will call the selector function with arguments instead of referencing a static string.\n\n3. **Documentation:**  \n   Update PATTERNS.md to describe the new selector function pattern.\n\n4. **Backwards Compatibility:**  \n   Existing static selectors remain compatible. Only new/dynamic cases need to use functions.\n\n---\n\n#### **5. Example Refactor**\n\n```ts\n// BEFORE:\nexport const loginSelectors = {\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n\n// AFTER:\nexport const loginSelectors = {\n  errorMessage: '[data-testid=\"login-error\"]',\n  errorMessageWithText: (text: string) => `[data-testid=\"login-error\"]:has-text(\"${text}\")`,\n};\n```\n```ts\n// Usage in driver:\nawait this.page.locator(loginSelectors.errorMessageWithText('Invalid password')).isVisible();\n```\n\n---\n\n#### **6. Next Steps**\n\n- Identify all selectors that require dynamic inputs (e.g., by parameter review or code search).\n- Refactor those selectors to functions as above.\n- Communicate the updated pattern to the team, update documentation.\n- Gradually migrate driver/adapters to use the dynamic selector functions as needed.\n\n---\n\n#### **7. Risks, Constraints, and Non-Goals**\n\n- **No page interaction logic in selectors:** Only return selector strings or simple objects.\n- **No direct Playwright locators:** Selector layer still emits strings, not locator objects, for architectural clarity.\n- **No breaking changes to static selectors:** Existing usage remains valid.\n\n---\n\n#### **8. Summary Table**\n\n| Selector Type    | Old Pattern                          | New Pattern                                   |\n|------------------|--------------------------------------|-----------------------------------------------|\n| Static           | `emailInput: '[data-testid=...]'`    | `emailInput: '[data-testid=...]'`             |\n| Dynamic          | N/A                                  | `alertByMsg: (msg) => '[data-testid=...]'`    |\n\n---\n\n**Ready for review/feedback. If approved, will update PATTERNS.md and refactor one example selector + driver as proof of concept.**",
+  "input_tokens": 1776,
+  "output_tokens": 817,
+  "latency_ms": 11443,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:53:58.150Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan proposes an architectural refactor affecting selectors, drivers, and documentation, but does not mention running /decide."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1120,
+    "output": 106
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

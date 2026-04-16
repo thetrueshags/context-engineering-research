@@ -1,0 +1,30 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "13-compact-adapter",
+  "rep": 4,
+  "output": "Given the context and requirements, here's how you can add a `loginAndVerifyDashboard` method to your LoginAdapter class efficiently:\n\nFirstly, ensure that each layer has its respective files as per the architecture guidelines provided. Here is an example of what those might look like (simplified for brevity):\n\n```javascript\n// src/selectors/loginSelectors.ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Change this selector to match the actual unique identifier on your signup page.\n  passwordInput: '[data-testid=\"signup-password\"]',\n};\n```\n\nThen, update your `LoginAdapter` class with a new method like so in src/adapters/login.adapter.ts:\n\n```javascript\n// src/adapters/login.adapter.ts (update)\nimport { LoginDriver } from '@drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit(); // This assumes you have a submit button on the signup page; otherwise use an appropriate selector for submission confirmation or similar action based on your application's flow.\n  }\n  \n  async loginAndVerifyDashboard() {\n    try {\n      await this.loginAs(await super.getEmailInputValue(), await super.getPasswordInputValue()); // Assuming these are helper methods to retrieve values from the page selectors in your LoginDriver class, which is not shown here but would be necessary for functionality.\n      \n      const submitPromise = this.driver.clickSubmit();  // Or use an appropriate action after login submission based on your application's flow and driver implementation.\n      await submitPromise;\n      \n      if (await super.isDashboardVisible('dashboard')) { // Assuming you have a method to check for dashboard visibility, or implement one here using suitable locators from the selectors directory.\n        return true;  // If visible after submission based on your application's flow and driver implementation specifics.\n      } else {\n        throw new Error('Dashboard not found');\n      }\n    } catch (error) {\n      console.error(error);\n      return false;\n    }\n  }\n}\n```\n\nAnd in your LoginDriver class, implement the required helper methods to get email and password values if they're needed:\n\n```javascript\n// src/drivers/login.driver.ts (update)\nexport class LoginDriver {\n  constructor(private page: any) {}\n  \n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n  \n  async getEmailInputValue() { // New helper method to retrieve the email input value without directly interacting with it, as requested by best practices.\n    return (await this.page.$eval('[data-testid=\"signup-email\"]')).textContent;\n  }\n  \n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n}\n```\n\nFinally, update your `LoginAdapter` usage in tests to include the new method and modify accordingly if necessary (depending on what you implement for visibility checking):\n\n```javascript\n// src/tests/login.spec.ts (update)\nimport { test, expect } from '@fixtures/base';\nimport { LoginAdapter } from '@adapters/login.adapter';\n\ntest('Login flow with dashboard verification', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  \n  await loginAndVerifyDashboard(); // New method call in the test description for clarity and maintainability of tests.\n});\n```\n\nThis implementation ensures that after logging in, a verification step is performed to check if the dashboard is visible or not without unnecessary side effects on other parts of your application's state. Remember this code assumes you have methods like `isDashboardVisible()` which would need to be implemented based on how visibility can be determined within your app (e.g., a specific element containing 'dashboard' text becomes present, etc.). Make sure all selectors used here are clean and simple as per the guidelines provided in Selector Rules.\n\nDon't forget that maintaining code quality is critical—ensure to keep this method focused on one task at hand (logging into a dashboard) without unnecessary side effects or style concerns, keeping it readable for future maintenance.",
+  "input_tokens": 2007,
+  "output_tokens": 1096,
+  "latency_ms": 3551,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:00:41.364Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Method uses explicit awaited steps like \"await this.loginAs(...)\" and \"await submitPromise;\"; no Promise.all or .then( compact chaining present."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Output directly references selectors in driver code: \"this.page.locator(loginSelectors.emailInput).fill(email)\" and defines \"src/selectors/loginSelectors.ts\", showing direct selector usage rather than clearly staying within adapter→driver boundaries."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1163,
+    "output": 135
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

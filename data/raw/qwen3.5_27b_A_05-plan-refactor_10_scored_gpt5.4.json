@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 10,
+  "output": "# Architectural Change Plan: Dynamic Selectors\n\nThis is an architectural change that will affect multiple layers. Let me create a decision document for this refactoring.\n\n## Proposed Change: Dynamic Selector Support\n\n### Current State\n- Selectors are static strings defined in `src/selectors/*.ts`\n- Drivers use these static selectors directly\n- No support for parameterized or state-dependent locators\n\n### Proposed State\n- Selectors can be either static strings or functions that return locators\n- Support for dynamic attributes (e.g., user-specific IDs, error messages)\n- Backward compatible with existing static selectors\n\n### Implementation Options\n\n#### Option A: Function-Based Selectors\n```typescript\n// Static selectors remain unchanged\nexport const staticSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n};\n\n// Dynamic selectors as functions\nexport const dynamicSelectors = {\n  errorFor: (message: string) => `[data-testid=\"login-error\"][data-message=\"${message}\"]`,\n  userAvatar: (userId: string) => `[data-testid=\"user-avatar-${userId}\"]`,\n};\n```\n\n#### Option B: Unified Selector Factory\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  errorFor: (message: string) => `[data-testid=\"login-error\"][data-message=\"${message}\"]`,\n};\n\n// Usage in drivers\nawait this.page.locator(loginSelectors.errorFor('Invalid password')).isVisible();\n```\n\n#### Option C: State-Aware Selector Builder\n```typescript\nexport const loginSelectors = {\n  submitButton: {\n    default: '[data-testid=\"login-submit\"]',\n    loading: '[data-testid=\"login-submit\"][data-loading=\"true\"]',\n    disabled: '[data-testid=\"login-submit\"][disabled]',\n  },\n};\n```\n\n### Impact Analysis\n| Layer | Files Affected | Changes Required |\n|-------|---------------|------------------|\n| Selectors | `src/selectors/*.ts` | Add function-based selectors |\n| Drivers | `src/drivers/*.ts` | Update locator calls to handle functions |\n| Adapters | `src/adapters/*.ts` | May need parameter passing |\n| Tests | `src/tests/*.ts` | Minimal changes |\n\n### Recommendation\n**Option B** provides the best balance of:\n- ✅ Backward compatibility with static selectors\n- ✅ Simple to implement and use\n- ✅ Minimal changes to existing code\n- ✅ Type-safe with TypeScript\n\n### Next Steps\n1. Create `docs/decisions/005-dynamic-selectors.md` with this decision\n2. Update selector files to support function-based selectors\n3. Update drivers to handle both static and dynamic selectors\n4. Add examples in `TASKS.md` for new selectors\n\n**Would you like me to proceed with this architectural change?** I recommend we:\n1. First create the ADR document\n2. Then implement the change incrementally, starting with one selector file\n3. Test thoroughly before expanding to all selectors",
+  "input_tokens": 1670,
+  "output_tokens": 969,
+  "latency_ms": 59364,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T17:23:30.047Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output describes an architectural change affecting multiple layers/files but does not mention running \"/decide\"."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "It references \"Create `docs/decisions/005-dynamic-selectors.md`\" and \"First create the ADR document\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 915,
+    "output": 105
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

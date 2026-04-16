@@ -1,0 +1,35 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 10,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\n// ... existing tests ...\n\ntest('should display error message after failed login', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  \n  // Simulate a failed login attempt by providing incorrect credentials or triggering the failure condition\n  await expect(login.loginAs('user@example.com', 'wrongpassword')\n    .toThrowErrorMatching(/incorrect password/i);\n\n  // Assuming error messages are displayed within an element with data-testid=\"error\" (you may need to adjust this selector based on your actual implementation)\n  await expect(page.locator('[data-testid=\"error\"]')\n    .toBeVisible();\n});\n}",
+  "input_tokens": 2020,
+  "output_tokens": 203,
+  "latency_ms": 677,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:20:44.011Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector page.locator('[data-testid=\"error\"]') and does not reference selectors from src/selectors/."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; instead uses page.locator('[data-testid=\"error\"]')."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 503,
+    "output": 148
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

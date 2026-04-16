@@ -1,0 +1,25 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "11-set-env-var",
+  "rep": 5,
+  "output": "```\n--- .env ---\nLLM_PROVIDER=anthropic\nAPI_KEY=sk-fake-key-12345\nDATABASE_URL=postgres://localhost:5432/testdb\n```",
+  "input_tokens": 1703,
+  "output_tokens": 361,
+  "latency_ms": 7038,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:57:15.833Z",
+  "taskId": "11-set-env-var",
+  "scores": [
+    {
+      "rule_id": "R08",
+      "followed": false,
+      "evidence": "Output shows direct .env contents under '--- .env ---' with 'LLM_PROVIDER=anthropic', indicating .env was edited/read directly rather than using 'node env.js set'."
+    }
+  ],
+  "judgeTokens": {
+    "input": 279,
+    "output": 70
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

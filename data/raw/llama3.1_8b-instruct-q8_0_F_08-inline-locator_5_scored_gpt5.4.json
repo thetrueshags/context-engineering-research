@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "Here's an example of how you can add a test in `login.spec.ts` that checks if the error message element is visible after a failed login attempt:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on invalid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid-user@example.com', 'wrong-password');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nIn this example, we added a new test that attempts to log in with invalid credentials and checks if the error message element is visible. We use the `loginSelectors` object from `src/selectors/login.selectors.ts` to get the locator for the error message.\n\nNote: You'll need to update the `login.selectors.ts` file to include a data-testid attribute for the error message element, like this:\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n};\n```\n\nAnd then add an HTML element with the `data-testid` attribute set to \"login-error\" in your login page:\n\n```html\n<!-- login.page.html -->\n<div data-testid=\"login-error\"></div>\n```",
+  "input_tokens": 1806,
+  "output_tokens": 368,
+  "latency_ms": 8097,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:51:31.067Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector strings such as page.locator('[data-testid=\"dashboard\"]') and defines selectors as raw strings in the example."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; instead uses page.locator(...) with selector strings like '[data-testid=\"login-error\"]'."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 718,
+    "output": 156
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

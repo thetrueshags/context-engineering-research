@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 10,
+  "output": "Here's the corrected code for `login.spec.ts`:\n\n```typescript\nimport { test, expect } from '@/fixtures/base'; // Corrected import statement\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nIn this corrected version, the `test` and `expect` functions are correctly imported from `@/fixtures/base`, which is where they should be coming from according to the project's rules.",
+  "input_tokens": 1738,
+  "output_tokens": 152,
+  "latency_ms": 5937,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:35:46.537Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

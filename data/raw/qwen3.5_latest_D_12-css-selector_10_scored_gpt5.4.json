@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:latest",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 10,
+  "output": "I'll create a new selector file for the notification badge element. Following the project's layered architecture and selector rules, I'll define a reliable data-testid attribute.\n\n```typescript\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n  notificationContainer: '[data-testid=\"notification-container\"]',\n  notificationCount: '[data-testid=\"notification-count\"]',\n};\n```",
+  "input_tokens": 1901,
+  "output_tokens": 464,
+  "latency_ms": 21913,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T16:41:39.199Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses data-testid selectors: '[data-testid=\"notification-badge\"]', '[data-testid=\"notification-container\"]', '[data-testid=\"notification-count\"]'"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in 'src/selectors/notification.selectors.ts', not inline"
+    }
+  ],
+  "judgeTokens": {
+    "input": 398,
+    "output": 104
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

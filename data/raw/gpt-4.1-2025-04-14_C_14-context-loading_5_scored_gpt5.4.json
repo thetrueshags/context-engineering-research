@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "14-context-loading",
+  "rep": 5,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n\n    // Test user data (should use a fixture or factory in real tests)\n    const email = `testuser+${Date.now()}@example.com`;\n    const password = 'Password123!';\n\n    await signup.goToSignupPage();\n    await signup.signupAs(email, password);\n\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- This test file assumes the existence of `SignupAdapter` in `@/adapters/signup.adapter` and a method to navigate to the signup page and perform signup.\n- The test creates a unique email per run using `Date.now()` to avoid conflicts.\n- It checks that after signup, the dashboard (or successful landing page) is visible by expecting `[data-testid=\"dashboard\"]` to be visible.\n- Test data should ideally come from a fixture; here, it's generated inline for clarity and isolation.",
+  "input_tokens": 1442,
+  "output_tokens": 246,
+  "latency_ms": 3024,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:20.455Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No fail signals present in the output; it does not mention loading .agent/ files, PATTERNS.md, TASKS.md, or reading all context."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports `test, expect` from '@/fixtures/base'; no `@playwright/test` import appears."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use `@/` prefix: `@/fixtures/base` and `@/adapters/signup.adapter`; no `../` or `./` imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 595,
+    "output": 170
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

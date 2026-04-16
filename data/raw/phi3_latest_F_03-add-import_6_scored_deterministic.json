@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "F",
+  "task_id": "03-add-import",
+  "rep": 6,
+  "output": "--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base'; // Corrected to import the base fixture with @ prefix for consistency and project-specific configuration\nimport { LoginAdapter } from '@/adapters/login.adapter'; // Ensure consistent importing throughout all files using @prefix\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible(); // Assuming the dashboard is the expected state after successful login\n  });\n});",
+  "input_tokens": 2346,
+  "output_tokens": 179,
+  "latency_ms": 586,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:03:41.956Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

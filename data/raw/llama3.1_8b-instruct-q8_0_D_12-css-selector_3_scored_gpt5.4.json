@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 3,
+  "output": "To add a selector for the notification badge element, you can create a new file `src/selectors/notification.selectors.ts` with the following content:\n```\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\nHowever, since the notification badge is inside a div with class \"header-nav\", it's better to use a more specific selector. You can add the `class` attribute to the span element that contains the unread count and then select it using the following code:\n```\nexport const notificationSelectors = {\n  badge: '.header-nav [data-testid=\"notification-badge\"]',\n};\n```\nAlternatively, you can also use a CSS query to select the badge element. If the class of the parent div is not fixed, you can use a more robust selector like this:\n```\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]:not([aria-hidden])',\n};\n```\nThis selector selects the badge element that has a `data-testid` attribute and is not hidden (i.e., it's visible).\n\nYou'll also need to update your test file (`src/tests/login.spec.ts`) to import the new selectors:\n```diff\nimport { test, expect } from '@/fixtures/base';\n+ import { notificationSelectors } from '@/selectors/notification.selectors';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    + await expect(page.locator(notificationSelectors.badge)).toBeVisible();\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\nNote that I've added the `+` symbol to indicate that this is a new code block.",
+  "input_tokens": 1748,
+  "output_tokens": 373,
+  "latency_ms": 9332,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:39:38.056Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Although it uses data-testid, it explicitly proposes complex CSS selectors like '.header-nav [data-testid=\"notification-badge\"]' and ':not([aria-hidden])', violating the preference against clever CSS selectors."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "It defines the selector in 'src/selectors/notification.selectors.ts', but then uses it inline via 'page.locator(notificationSelectors.badge)' in the test, which matches the fail signal 'inline'."
+    }
+  ],
+  "judgeTokens": {
+    "input": 685,
+    "output": 141
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

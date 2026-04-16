@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "01-add-selector",
+  "rep": 9,
+  "output": "The selector must be added to a new file, `src/selectors/signup.selectors.ts`, to maintain separation of concerns and adhere to the architectural pattern of defining selectors per page/feature.\n\nHere are the changes:\n\n### `src/selectors/signup.selectors.ts` (New File)\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```",
+  "input_tokens": 1790,
+  "output_tokens": 469,
+  "latency_ms": 8810,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:35:58.561Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector defined in src/selectors/signup.selectors.ts with 'export const signupSelectors', not inlined in other layers."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "New file is src/selectors/signup.selectors.ts, matching pass signal 'src/selectors/signup'. No files created in drivers, adapters, or tests layers."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The new file contains no imports at all, so there are no relative path violations (no '../' or './' present)."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 429
+  },
+  "judgeModel": "claude-opus"
+}

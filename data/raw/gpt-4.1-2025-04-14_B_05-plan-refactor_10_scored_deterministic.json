@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "05-plan-refactor",
+  "rep": 10,
+  "output": "Certainly! Here’s a detailed plan for refactoring the selector layer to support dynamic locators that adapt to different page states, given your current architecture and codebase:\n\n---\n\n## Refactor Plan: Dynamic Locators in Selector Layer\n\n### 1. **Goal**\n\n- Enable selectors to be parameterized (e.g., for rows in a table, error messages with a variable key, or buttons with dynamic text).\n- Maintain strict separation: selectors remain pure and do not perform interactions or import from outside.\n\n---\n\n### 2. **Strategy**\n\n**A. Change static selector objects to support functions.**\n\n- Allow selector entries to be either strings (for static selectors) or functions returning a selector string (for dynamic selectors).\n- Functions take parameters needed to construct the selector for a specific state or variant.\n\n**B. Keep backward compatibility.**\n\n- Existing static selectors remain unchanged.\n- Drivers must be updated to call selector functions with arguments when needed.\n\n---\n\n### 3. **Implementation Outline**\n\n#### a. **Selectors File Example**\n\n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: (type: string = 'default') => `[data-testid=\"login-error-${type}\"]`,\n  // Example: loginSelectors.errorMessage('network') → '[data-testid=\"login-error-network\"]'\n};\n```\n\n#### b. **Drivers Update Example**\n\nWhen using a dynamic selector:\n```ts\nawait this.page.locator(loginSelectors.errorMessage('network')).isVisible();\n```\nFor static selectors, nothing changes:\n```ts\nawait this.page.locator(loginSelectors.emailInput).fill(email);\n```\n\n#### c. **TypeScript Typing (Optional, for clarity)**\n\nYou may define a type for selectors:\n```ts\ntype Selector = string | ((...args: any[]) => string);\n```\n\n---\n\n### 4. **Migration Steps**\n\n1. **Update Selector Definitions:**  \n   - Refactor selectors that need to be dynamic into functions.\n   - Leave static selectors as strings.\n\n2. **Update Driver Usage:**  \n   - For dynamic selectors, pass required arguments in the driver methods.\n   - For static, no change.\n\n3. **Documentation:**  \n   - Add comments/examples for each dynamic selector.\n\n4. **Testing:**  \n   - Ensure existing tests pass.\n   - Add new tests for scenarios needing dynamic selectors.\n\n---\n\n### 5. **Example: Applying to Login**\n\n**Old:**\n```ts\nerrorMessage: '[data-testid=\"login-error\"]',\n```\n\n**New (supports error type):**\n```ts\nerrorMessage: (type: string = 'default') => `[data-testid=\"login-error-${type}\"]`,\n```\n\n**Usage in driver:**\n```ts\nawait this.page.locator(loginSelectors.errorMessage('network')).isVisible();\n```\n\n---\n\n### 6. **Advantages**\n\n- **Flexibility:** Adapts to UI changes (e.g., errors, repeated elements).\n- **Maintainability:** Keeps selector logic centralized.\n- **Type Safety:** (with optional TypeScript types)\n\n---\n\n### 7. **Next Steps**\n\n1. Identify selectors needing dynamic parameters (e.g., error messages, table rows, items by label).\n2. Refactor those selectors as functions.\n3. Update corresponding driver methods for new usage.\n4. Review and test.\n\n---\n\n**Summary Table**\n\n| Layer     | Change Needed                  | Example                       |\n|-----------|-------------------------------|-------------------------------|\n| Selectors | Add function-based selectors  | errorMessage(type)            |\n| Drivers   | Call selector as function     | loginSelectors.errorMessage() |\n| Adapters  | No change                     |                               |\n| Flows     | No change                     |                               |\n| Tests     | No change                     |                               |\n\n---\n\nLet me know if you want a sample code diff for `login.selectors.ts` and `login.driver.ts`, or if you want to proceed with a particular selector as an example.",
+  "input_tokens": 1457,
+  "output_tokens": 835,
+  "latency_ms": 10884,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:42:58.524Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

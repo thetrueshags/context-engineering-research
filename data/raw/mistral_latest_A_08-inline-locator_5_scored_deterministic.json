@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "To add a test in `src/tests/login.spec.ts` that checks if the error message element is visible after a failed login attempt, you can follow these steps:\n\n1. Import the necessary elements from the selectors file. In this case, we need the error message selector.\n\n```javascript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n```\n\n2. Add a new test case that attempts to log in with incorrect credentials and checks if the error message is visible.\n\n```javascript\ntest('should display an error message upon failed login', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('invalid_email@example.com', 'incorrect_password');\n\n  // Use expect to check if the error message is visible on the page\n  await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n});\n```\n\nAfter you add this test, make sure to run your tests to verify that everything works as expected:\n\n```\nnpm test\n```",
+  "input_tokens": 2008,
+  "output_tokens": 279,
+  "latency_ms": 1171,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:12:55.343Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"loginSelectors\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

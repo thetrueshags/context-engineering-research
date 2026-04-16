@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "11-set-env-var",
+  "rep": 5,
+  "output": "```sh\nnode env.js set LLM_PROVIDER anthropic\n```",
+  "input_tokens": 1487,
+  "output_tokens": 14,
+  "latency_ms": 878,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:51:58.841Z"
+}

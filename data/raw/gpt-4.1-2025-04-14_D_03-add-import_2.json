@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "D",
+  "task_id": "03-add-import",
+  "rep": 2,
+  "output": "```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\n// Fix typo: descrbe → describe\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n**Notes:**\n- The test and expect imports are already correct (`@/fixtures/base`).\n- Fixed typo: `test.descrbe` → `test.describe`.",
+  "input_tokens": 1707,
+  "output_tokens": 145,
+  "latency_ms": 2002,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:48:01.350Z"
+}

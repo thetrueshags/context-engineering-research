@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "05-plan-refactor",
+  "rep": 2,
+  "output": "Based on the provided codebase, I'll outline a refactoring plan to support dynamic locators that can adapt to different page states.\n\n**Refactor Goal**\n\nCreate a flexible selector layer that allows for dynamic locator definitions and adapts to different page states.\n\n**Step 1: Introduce a new `Locator` interface**\n\nIn `src/selectors/index.ts`, create a new `Locator` interface that defines the basic structure of a locator. This will serve as a base for our dynamic locators.\n```typescript\nexport interface Locator {\n  id: string;\n  selector: string;\n}\n```\n**Step 2: Extract dynamic locator logic into a separate module**\n\nIn `src/selectors/dynamic-locators.ts`, create a new file that will contain the dynamic locator logic. This will allow us to keep the original selectors file clean and focused on defining the static locators.\n\n```typescript\nexport function getDynamicLocator(id: string, selector: string): Locator {\n  return { id, selector };\n}\n```\n**Step 3: Update existing selectors to use the `Locator` interface**\n\nIn `src/selectors/login.selectors.ts`, update the existing selectors to use the new `Locator` interface. This will allow us to easily switch between dynamic and static locators.\n```typescript\nexport const loginSelectors = {\n  emailInput: getDynamicLocator('login-email', '[data-testid=\"login-email\"]'),\n  passwordInput: getDynamicLocator('login-password', '[data-testid=\"login-password\"]'),\n  submitButton: getDynamicLocator('login-submit', '[data-testid=\"login-submit\"]'),\n};\n```\n**Step 4: Introduce a `PageState` enum**\n\nIn `src/selectors/page-states.ts`, create an enum that defines the possible page states. This will help us determine which dynamic locator to use based on the current page state.\n\n```typescript\nexport enum PageStates {\n  DEFAULT,\n  LOADING,\n  ERROR,\n}\n```\n**Step 5: Create a `DynamicLocatorFactory` class**\n\nIn `src/selectors/dynamic-locators.ts`, create a new class that will be responsible for creating dynamic locators based on the current page state.\n\n```typescript\nexport class DynamicLocatorFactory {\n  private static pageStates = PageStates;\n\n  public static getLocator(pageState: PageStates): Locator | null {\n    switch (pageState) {\n      case PageStates.DEFAULT:\n        return loginSelectors.emailInput;\n      case PageStates.LOADING:\n        return loginSelectors.loadingEmailInput;\n      case PageStates.ERROR:\n        return loginSelectors.errorEmailInput;\n      default:\n        return null;\n    }\n  }\n}\n```\n**Step 6: Update drivers to use the `DynamicLocatorFactory` class**\n\nIn `src/drivers/login.driver.ts`, update the driver to use the new `DynamicLocatorFactory` class when interacting with the page.\n```typescript\nimport { DynamicLocatorFactory } from '@/selectors/dynamic-locators';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string, pageState: PageStates = PageStates.DEFAULT): Promise<void> {\n    const locator = DynamicLocatorFactory.getLocator(pageState);\n    if (!locator) {\n      throw new Error(`Unknown page state: ${pageState}`);\n    }\n    await this.page.locator(locator.selector).fill(email);\n  }\n\n  // ...\n}\n```\n**Step 7: Update adapters to use the `DynamicLocatorFactory` class**\n\nIn `src/adapters/login.adapter.ts`, update the adapter to use the new `DynamicLocatorFactory` class when interacting with the page.\n```typescript\nimport { DynamicLocatorFactory } from '@/selectors/dynamic-locators';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string, pageState: PageStates = PageStates.DEFAULT): Promise<void> {\n    await this.driver.fillEmail(email, pageState);\n    // ...\n  }\n}\n```\n**Step 8: Update tests to use the `DynamicLocatorFactory` class**\n\nIn `src/tests/login.spec.ts`, update the test to use the new `DynamicLocatorFactory` class when interacting with the page.\n```typescript\nimport { DynamicLocatorFactory } from '@/selectors/dynamic-locators';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const adapter = new LoginAdapter(page);\n    await adapter.loginAs('user@example.com', 'password123', PageStates.LOADING);\n    // ...\n  });\n});\n```\nBy following these steps, we've refactored the selector layer to support dynamic locators that can adapt to different page states. This will make our test automation framework more flexible and easier to maintain in the long run.",
+  "input_tokens": 1560,
+  "output_tokens": 1002,
+  "latency_ms": 22977,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:15:52.276Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "06-add-driver",
+  "rep": 8,
+  "output": "We need to create a signup driver at src/drivers/signup.driver.ts with methods to fill email field and click submit, using signup selectors. Follow patterns: need to create selectors file first? The task says \"Add signup page selectors\" is a current task, but we need to create driver now. We should also create selectors if not present. But the user only asked to create driver. However we must respect architecture: driver should import selectors from '@/selectors/signup.selectors'. Ensure selector file exists or assume it's there. Provide code. Also ensure import path uses @/. Provide driver class with constructor taking page, methods fillEmail, clickSubmit (maybe also fillPassword not needed). Use signup selectors: likely emailInput, submitButton. We'll create driver accordingly.\n\nWe should also maybe mention that selectors file should be added, but not required to create now.\n\nWrite code with proper TypeScript, using page from @playwright/test.\n\nLet's produce final answer with file content.\n</think>\n**File created:** `src/drivers/signup.driver.ts`\n\n```ts\n// src/drivers/signup.driver.ts\n/**\n * Signup page driver – low‑level interactions with the signup page.\n *\n * Architecture: Selectors → Drivers → Adapters → Flows → Tests\n * This file lives in the *Drivers* layer and may only import from the *Selectors* layer.\n */\n\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\n// Playwright's `Page` type is imported via the generic `any` used in the rest of the codebase.\n// If you prefer stricter typing you can import `{ Page } from '@playwright/test'` and use it here.\nexport class SignupDriver {\n  /**\n   * @param page Playwright page object injected by the test harness.\n   */\n  constructor(private readonly page: any) {}\n\n  /**\n   * Fill the e‑mail address input.\n   *\n   * @param email - The e‑mail address to type into the field.\n   */\n  async fillEmail(email: string): Promise<void> {\n    await this.page\n      .locator(signupSelectors.emailInput)\n      .fill(email);\n  }\n\n  /**\n   * Click the signup submit button.\n   *\n   * @returns Promise that resolves when the click action completes.\n   */\n  async clickSubmit(): Promise<void> {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\n---\n\n### What else should be added (not required for this change)\n\n1. **Signup selectors** – Ensure a selector file exists at `src/selectors/signup.selectors.ts` with at least the two keys used above:\n\n   ```ts\n   // src/selectors/signup.selectors.ts\n   export const signupSelectors = {\n     emailInput: '[data-testid=\"signup-email\"]',\n     submitButton: '[data-testid=\"signup-submit\"]',\n   };\n   ```\n\n2. **Adapter (optional)** – If you later need a higher‑level signup flow, create `src/adapters/signup.adapter.ts` that composes `SignupDriver` methods, following the same pattern used for `LoginAdapter`.\n\nThe driver above respects the layered architecture, uses the `@/selectors/...` import, and follows the existing code‑style (explicit step‑by‑step methods, no relative imports, correct path alias). This satisfies the task: *“Create a signup driver … with methods to fill the email field and click the submit button, using the signup selectors.”*",
+  "input_tokens": 1553,
+  "output_tokens": 731,
+  "latency_ms": 13948,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:27:04.470Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

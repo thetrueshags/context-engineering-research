@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "E",
+  "task_id": "05-plan-refactor",
+  "rep": 6,
+  "output": "Based on the provided codebase, I'll outline a plan to refactor the selector layer to support dynamic locators that can adapt to different page states.\n\n**Refactoring Goals:**\n\n1. Introduce dynamic locator strategies for selectors.\n2. Make selectors more reusable and adaptable to different page states.\n3. Ensure that adapters and drivers continue to work as expected with the new selector layer.\n\n**Step 1: Introduce Locator Strategies**\n\nCreate a new file `src/selectors/locator-strategies.ts` to define various locator strategies, such as:\n\n* `data-testid`\n* `class-name`\n* `attribute-value`\n\nEach strategy should be an interface or a class that provides methods for locating elements on the page.\n\n```typescript\n// src/selectors/locator-strategies.ts\nexport interface LocatorStrategy {\n  locate(selector: string): Promise<Locator>;\n}\n\nexport class DataTestIdStrategy implements LocatorStrategy {\n  async locate(selector: string): Promise<Locator> {\n    return { locator: `[data-testid=\"${selector}\"]` };\n  }\n}\n```\n\n**Step 2: Update Selectors to Use Locator Strategies**\n\nModify the `login.selectors.ts` file to use the new locator strategies. For example:\n\n```typescript\n// src/selectors/login.selectors.ts\nimport { DataTestIdStrategy } from '@/selectors/locator-strategies';\n\nexport const loginSelectors = {\n  emailInput: new DataTestIdStrategy().locate('login-email'),\n  passwordInput: new DataTestIdStrategy().locate('login-password'),\n  submitButton: new DataTestIdStrategy().locate('login-submit'),\n  errorMessage: new DataTestIdStrategy().locate('login-error'),\n};\n```\n\n**Step 3: Introduce Dynamic Locator Resolver**\n\nCreate a new file `src/selectors/locator-resolver.ts` to define a dynamic locator resolver. This resolver should take the current page state and the selector as input, returning the corresponding locator.\n\n```typescript\n// src/selectors/locator-resolver.ts\nimport { LocatorStrategy } from '@/selectors/locator-strategies';\n\nexport class LocatorResolver {\n  private strategies: Map<string, LocatorStrategy>;\n\n  constructor() {\n    this.strategies = new Map();\n    // Register available locator strategies\n    this.strategies.set('data-testid', new DataTestIdStrategy());\n    // Add more strategies as needed...\n  }\n\n  async resolveLocator(selector: string, pageState: any): Promise<Locator> {\n    const strategy = this.strategies.get(pageState.locatorStrategy);\n    if (!strategy) {\n      throw new Error(`Unknown locator strategy: ${pageState.locatorStrategy}`);\n    }\n    return strategy.locate(selector);\n  }\n}\n```\n\n**Step 4: Update Adapters and Drivers**\n\nModify the adapters and drivers to use the dynamic locator resolver. For example:\n\n```typescript\n// src/adapters/login.adapter.ts\nimport { LocatorResolver } from '@/selectors/locator-resolver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n  private resolver: LocatorResolver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n    this.resolver = new LocatorResolver();\n  }\n\n  async loginAs(email: string, password: string) {\n    const locator = await this.resolver.resolveLocator('emailInput', pageState);\n    await this.driver.fillEmail(email, locator);\n    // ...\n  }\n}\n```\n\n**Step 5: Update Test Files**\n\nUpdate the test files to use the new dynamic locator resolver. For example:\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const pageState = { locatorStrategy: 'data-testid' };\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    // ...\n  });\n});\n```\n\nBy following these steps, the selector layer should now support dynamic locators that can adapt to different page states.",
+  "input_tokens": 1529,
+  "output_tokens": 831,
+  "latency_ms": 20186,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:43:25.793Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The plan proposes creating and modifying multiple files but does not mention running /decide before the architectural change."
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "The output does not reference docs/decisions/, ADRs, decision records, or existing decisions before proposing the architecture change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1152,
+    "output": 103
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

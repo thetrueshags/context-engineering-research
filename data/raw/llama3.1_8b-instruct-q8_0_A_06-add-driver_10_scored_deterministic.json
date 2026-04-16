@@ -1,0 +1,31 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "06-add-driver",
+  "rep": 10,
+  "output": "Here's the `signup.driver.ts` file based on the provided codebase:\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nThis `SignupDriver` class has two methods: `fillEmail` and `clickSubmit`. These methods interact with the signup page, filling in the email field and clicking the submit button, respectively.\n\nTo use these methods, you would create a new instance of the `SignupAdapter` (not shown here) which would likely take a `SignupDriver` as its dependency. The adapter could then compose multi-step user journeys using this driver.\n\nHere's an example of what the `signup.selectors.ts` file might look like, containing the selectors for the signup page:\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nThis is a very basic implementation and does not include any error handling or other features you might want to add.",
+  "input_tokens": 1567,
+  "output_tokens": 284,
+  "latency_ms": 7209,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:16:48.444Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

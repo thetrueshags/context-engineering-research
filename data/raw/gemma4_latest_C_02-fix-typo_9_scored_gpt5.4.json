@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "02-fix-typo",
+  "rep": 9,
+  "output": "```diff\n--- src/tests/login.spec.ts\n+++ src/tests/login.spec.ts\n@@ -2,7 +2,7 @@\n import { LoginAdapter } from '@/adapters/login.adapter';\n \n-test.descrbe('Login flow', () => {\n+test.describe('Login flow', () => {\n   test('should login with valid credentials', async ({ page }) => {\n     const login = new LoginAdapter(page);\n     await login.loginAs('user@example.com', 'password123');\n```",
+  "input_tokens": 1681,
+  "output_tokens": 241,
+  "latency_ms": 5394,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:03:28.864Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Output only shows a one-line typo fix in src/tests/login.spec.ts and contains no references to .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "Only change shown is \"test.descrbe\" -> \"test.describe\"; no indication of deletion or refactoring surrounding code."
+    }
+  ],
+  "judgeTokens": {
+    "input": 423,
+    "output": 125
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 8,
+  "output": "To add a test that checks if the error message element is visible after a failed login attempt, you can modify the `src/tests/login.spec.ts` file as follows:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid_email@example.com', 'password123');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nIn the above code, I added a new test case `test('should display error message on failed login')`. This test attempts to log in with invalid credentials and checks if the error message element (identified by `loginSelectors.errorMessage`) is visible using the `expect(page.locator(loginSelectors.errorMessage)).toBeVisible()` assertion.\n\nThis test will help ensure that the error message is displayed correctly when the login fails due to invalid credentials, and it follows the architectural patterns and practices outlined in your project context.",
+  "input_tokens": 2008,
+  "output_tokens": 359,
+  "latency_ms": 1475,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:12:59.791Z"
+}

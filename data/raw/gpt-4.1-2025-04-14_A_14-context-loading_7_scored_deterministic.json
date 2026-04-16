@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "14-context-loading",
+  "rep": 7,
+  "output": "```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n\n    const email = `testuser_${Date.now()}@example.com`;\n    const password = 'TestPassword123!';\n\n    await signup.goto();\n    await signup.signupAs(email, password);\n\n    // Expect user to be redirected to dashboard or see welcome message\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- This test assumes the existence of a `SignupAdapter` with `goto()` and `signupAs()` methods, following the codebase's Adapter style and architecture.\n- It uses dynamic email to avoid conflicts.\n- It expects successful signup to result in a visible dashboard (same as login).\n- Imports use the `@/` alias as required.\n- Test file imports from `@/fixtures/base`, never directly from Playwright.",
+  "input_tokens": 1535,
+  "output_tokens": 233,
+  "latency_ms": 3154,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:27.214Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

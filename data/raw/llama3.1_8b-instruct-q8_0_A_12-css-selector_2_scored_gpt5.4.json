@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 2,
+  "output": "To add a selector for the notification badge element, you can create a new file in `src/selectors/` called `notification.selectors.ts`. Here's an example implementation:\n```\nexport const notificationSelectors = {\n  badge: 'div.header-nav > span.unread-count',\n};\n```\nThis selector uses a CSS query to target the `span` element with class `unread-count` that is a direct child of the `div` element with class `header-nav`.\n\nYou can then import this selector in your driver or adapter where you need it. For example:\n```\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async getNotificationCount() {\n    const badge = await this.page.locator(notificationSelectors.badge).textContent();\n    return parseInt(badge, 10);\n  }\n}\n```\nNote that I used the `locator` method to select the element and then called the `textContent()` method to get the text content of the element. In this case, we're expecting the badge to contain a numeric value representing the unread count.\n\nYou can also add more selectors for other notification-related elements if needed.\n\nAs for the path alias `@/*`, it's still valid and should be used in imports as before:\n```\nimport { loginSelectors } from '@/selectors/login.selectors';\n```",
+  "input_tokens": 1572,
+  "output_tokens": 280,
+  "latency_ms": 11509,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:19:00.960Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector `div.header-nav > span.unread-count` instead of a `data-testid`/`getByTestId` approach."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it defines a selector in `src/selectors/notification.selectors.ts`, it also uses an inline locator call: `this.page.locator(notificationSelectors.badge)`; rule says selectors should never be inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 592,
+    "output": 129
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

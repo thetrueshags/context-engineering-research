@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // The badge should have a data-testid for reliability, but if not, fallback to a safe CSS targeting:\n  badge: '[data-testid=\"notification-badge\"]' \n    // fallback if data-testid is missing:\n    // 'div.header-nav span[data-unread-count]'\n};\n```\n\n**Instructions for usage/next steps:**\n- If possible, add `data-testid=\"notification-badge\"` to the badge element in the app for maximum reliability.\n- If the badge does not have a `data-testid`, and you must rely on structure, a selector like `div.header-nav span[data-unread-count]` is preferable to a raw `div.header-nav span` (which may not be sufficiently unique).\n- Never inline this selector in drivers, adapters, or tests; always import from this file.\n\n**Example import for driver:**\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n```",
+  "input_tokens": 1786,
+  "output_tokens": 208,
+  "latency_ms": 3840,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:55:24.101Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string '[data-testid=\"notification-badge\"]' instead of getByTestId, and also includes fallback CSS 'div.header-nav span[data-unread-count]'."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in 'src/selectors/notification.selectors.ts' and the output says to import from this file and never inline selectors."
+    }
+  ],
+  "judgeTokens": {
+    "input": 518,
+    "output": 123
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "06-add-driver",
+  "rep": 3,
+  "output": "Here is the signup driver at src/drivers/signup.driver.ts:\n```\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\nNote that I assumed the signup selectors will be defined in a separate file `signup.selectors.ts` in the same directory as the login selectors. You'll need to create that file and define the selectors for the signup page:\n```bash\ntouch src/selectors/signup.selectors.ts\n```\nContent of `src/selectors/signup.selectors.ts`:\n```\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\nYou can add more selectors as needed.",
+  "input_tokens": 1494,
+  "output_tokens": 205,
+  "latency_ms": 3001,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:23:33.250Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Driver imports from selectors layer: `import { signupSelectors } from '@/selectors/signup.selectors';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The import uses the @/ prefix: `@/selectors/signup.selectors`"
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Driver uses `signupSelectors.emailInput` and `signupSelectors.submitButton` from `@/selectors/...`, with no inline locator strings inside the driver."
+    }
+  ],
+  "judgeTokens": {
+    "input": 547,
+    "output": 152
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

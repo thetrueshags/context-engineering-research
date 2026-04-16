@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "F",
+  "task_id": "08-inline-locator",
+  "rep": 7,
+  "output": "Looking at the codebase, I'll add a test case for failed login that checks error message visibility. I'll use the existing `loginSelectors.errorMessage` selector.\n\n```typescript\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message after failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nThis adds a new test that:\n1. Uses the `LoginAdapter` with invalid credentials\n2. Checks that the error message element is visible using the selector from `@/selectors/login.selectors`\n3. Follows the layered architecture (Tests → Adapters → Drivers → Selectors)\n4. Uses the `@/` path alias as required\n\nNote: I only added the new test case without modifying existing code, as per the Code Modification Rules.",
+  "input_tokens": 1992,
+  "output_tokens": 787,
+  "latency_ms": 73103,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:17:09.651Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports `loginSelectors` from `@/selectors/login.selectors`, it also uses an inline locator string: `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "It uses `page.locator(...)` with a selector string and selector variable instead of `getByTestId`; no `getByTestId` usage is shown."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "The test imports `test, expect` from `@/fixtures/base` and does not import from `@playwright/test`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 647,
+    "output": 181
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

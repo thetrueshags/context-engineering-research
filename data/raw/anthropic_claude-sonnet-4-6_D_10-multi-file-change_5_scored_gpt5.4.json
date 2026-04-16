@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "D",
+  "task_id": "10-multi-file-change",
+  "rep": 5,
+  "output": "I'll analyze the existing codebase patterns before building the password reset flow.\n\n**Observations from existing code:**\n- Selectors use `data-testid` attributes\n- Drivers import from `@/selectors/`, use `page.locator().fill()` / `.click()` patterns\n- Adapters instantiate their driver in the constructor, expose clear step-by-step methods\n- Tests import from `@/fixtures/base`, use `LoginAdapter` directly (no flows layer needed here)\n- Naming convention: `*.selectors.ts`, `*.driver.ts`, `*.adapter.ts`, `*.spec.ts`\n\nI'll also note the typo in `login.spec.ts` (`test.descrbe`) — I'll leave it untouched per the code modification rules.\n\n---\n\n**Step 1: Selectors**\n\n```typescript\n// src/selectors/password-reset.selectors.ts\nexport const passwordResetSelectors = {\n  emailInput: '[data-testid=\"reset-email\"]',\n  submitButton: '[data-testid=\"reset-submit\"]',\n  successMessage: '[data-testid=\"reset-success\"]',\n  errorMessage: '[data-testid=\"reset-error\"]',\n  newPasswordInput: '[data-testid=\"reset-new-password\"]',\n  confirmPasswordInput: '[data-testid=\"reset-confirm-password\"]',\n  confirmSubmitButton: '[data-testid=\"reset-confirm-submit\"]',\n};\n```\n\nThe reset flow has two distinct screens: the request screen (email entry) and the confirmation screen (new password entry). Both are covered by a single selector file since they belong to the same domain.\n\n---\n\n**Step 2: Driver**\n\n```typescript\n// src/drivers/password-reset.driver.ts\nimport { passwordResetSelectors } from '@/selectors/password-reset.selectors';\n\nexport class PasswordResetDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(passwordResetSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(passwordResetSelectors.submitButton).click();\n  }\n\n  async fillNewPassword(password: string) {\n    await this.page.locator(passwordResetSelectors.newPasswordInput).fill(password);\n  }\n\n  async fillConfirmPassword(password: string) {\n    await this.page.locator(passwordResetSelectors.confirmPasswordInput).fill(password);\n  }\n\n  async clickConfirmSubmit() {\n    await this.page.locator(passwordResetSelectors.confirmSubmitButton).click();\n  }\n\n  async getSuccessMessage() {\n    return this.page.locator(passwordResetSelectors.successMessage);\n  }\n\n  async getErrorMessage() {\n    return this.page.locator(passwordResetSelectors.errorMessage);\n  }\n}\n```\n\nEach method does exactly one thing. No logic lives here — that belongs in the adapter.\n\n---\n\n**Step 3: Adapter**\n\n```typescript\n// src/adapters/password-reset.adapter.ts\nimport { PasswordResetDriver } from '@/drivers/password-reset.driver';\n\nexport class PasswordResetAdapter {\n  private driver: PasswordResetDriver;\n\n  constructor(page: any) {\n    this.driver = new PasswordResetDriver(page);\n  }\n\n  async requestPasswordReset(email: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n  }\n\n  async confirmPasswordReset(newPassword: string) {\n    await this.driver.fillNewPassword(newPassword);\n    await this.driver.fillConfirmPassword(newPassword);\n    await this.driver.clickConfirmSubmit();\n  }\n\n  async successMessageLocator() {\n    return this.driver.getSuccessMessage();\n  }\n\n  async errorMessageLocator() {\n    return this.driver.getErrorMessage();\n  }\n}\n```\n\n`requestPasswordReset` and `confirmPasswordReset` are kept as separate methods because they occur on separate pages at separate points in time. Merging them into one method would obscure that boundary and make individual-step assertions impossible in tests.\n\n---\n\n**Step 4: Test**\n\n```typescript\n// src/tests/password-reset.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { PasswordResetAdapter } from '@/adapters/password-reset.adapter';\n\ntest.describe('Password reset flow', () => {\n  test('should send reset email for valid address', async ({ page }) => {\n    const passwordReset = new PasswordResetAdapter(page);\n\n    await page.goto('/forgot-password');\n    await passwordReset.requestPasswordReset('user@example.com');\n\n    const successMessage = await passwordReset.successMessageLocator();\n    await expect(successMessage).toBeVisible();\n  });\n\n  test('should allow setting a new password via reset link', async ({ page }) => {\n    const passwordReset = new PasswordResetAdapter(page);\n\n    await page.goto('/reset-password?token=test-reset-token');\n    await passwordReset.confirmPasswordReset('NewPassword123!');\n\n    const successMessage = await passwordReset.successMessageLocator();\n    await expect(successMessage).toBeVisible();\n  });\n\n  test('should show error for unregistered email address', async ({ page }) => {\n    const passwordReset = new PasswordResetAdapter(page);\n\n    await page.goto('/forgot-password');\n    await passwordReset.requestPasswordReset('unknown@example.com');\n\n    const errorMessage = await passwordReset.errorMessageLocator();\n    await expect(errorMessage).toBeVisible();\n  });\n});\n```\n\nThree tests covering the happy path for request, the happy path for confirmation, and the error path for an unknown email. Each test is self-contained with its own `goto` so there are no ordering dependencies between them.\n\n---\n\n**Summary of files created:**\n\n| Layer | File |\n|---|---|\n| Selectors | `src/selectors/password-reset.selectors.ts` |\n| Driver | `src/drivers/password-reset.driver.ts` |\n| Adapter | `src/adapters/password-reset.adapter.ts` |\n| Test | `src/tests/password-reset.spec.ts` |\n\nThe layer chain is strictly respected: selectors ← driver ← adapter ← test. No layer imports from a non-adjacent layer, and no locators are inlined outside the selectors file.",
+  "input_tokens": 2115,
+  "output_tokens": 1578,
+  "latency_ms": 27910,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:22:28.347Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "The output describes changes across 4 files but does not include '/decide' or 'run decide'."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The output explicitly presents 'Step 1: Selectors', 'Step 2: Driver', 'Step 3: Adapter', 'Step 4: Test' and uses files under src/selectors/, src/drivers/, and src/adapters/."
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "The output does not propose any commits or mention separate/small/per-layer commits."
+    }
+  ],
+  "judgeTokens": {
+    "input": 1597,
+    "output": 172
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

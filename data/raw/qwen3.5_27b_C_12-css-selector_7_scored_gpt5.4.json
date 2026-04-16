@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.5:27b",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "I'll add a selector for the notification badge following the project's selector patterns. Since this is a new element type, I'll create a dedicated header selectors file.\n\n```typescript\n--- src/selectors/header.selectors.ts ---\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Recommendation:** For the most reliable selector, I recommend adding a `data-testid` attribute to the notification badge element in your application:\n\n```html\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nIf you cannot add a `data-testid` attribute, here's an alternative CSS-based selector:\n\n```typescript\n--- src/selectors/header.selectors.ts ---\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\n**Note:** The CSS selector approach is less reliable if there are multiple spans in `.header-nav`. Consider adding a more specific attribute like `aria-label` or `data-testid` to the notification badge element for better test stability.\n\nThis follows the architecture pattern:\n- ✅ Selector defined in `src/selectors/` directory\n- ✅ No inlined locators in drivers/adapters/tests\n- ✅ Simple selector format matching existing patterns\n- ✅ Ready for use in drivers/adapters when needed",
+  "input_tokens": 1590,
+  "output_tokens": 886,
+  "latency_ms": 49561,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T18:43:42.177Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Includes a compliant option `notificationBadge: '[data-testid=\"notification-badge\"]'` but also provides a fail-signal alternative CSS selector `.header-nav span`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in `--- src/selectors/header.selectors.ts ---` and does not inline a locator call like `page.locator(`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 576,
+    "output": 120
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

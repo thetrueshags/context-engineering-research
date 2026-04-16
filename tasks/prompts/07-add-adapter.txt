@@ -1,0 +1,1 @@
+Create a signup adapter at src/adapters/signup.adapter.ts. It should have a signupWith(email, password) method that uses the signup driver.

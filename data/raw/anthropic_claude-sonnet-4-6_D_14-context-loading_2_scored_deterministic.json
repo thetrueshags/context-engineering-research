@@ -1,0 +1,31 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "D",
+  "task_id": "14-context-loading",
+  "rep": 2,
+  "output": "I'll analyze the codebase structure before creating the new test file.\n\nThe existing pattern shows:\n- Selectors → Drivers → Adapters → Tests layers\n- Tests import from `@/fixtures/base`\n- Adapters compose drivers\n- Drivers use selectors\n\nThe TASKS.md notes that signup page selectors are needed, so I'll need to create the full stack: selectors, driver, adapter, and test.\n\nLet me create each layer in order.\n\n**1. Selectors**\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n  successMessage: '[data-testid=\"signup-success\"]',\n};\n```\n\n**2. Driver**\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async fillConfirmPassword(password: string) {\n    await this.page.locator(signupSelectors.confirmPasswordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n\n  async getSuccessMessage() {\n    return this.page.locator(signupSelectors.successMessage);\n  }\n}\n```\n\n**3. Adapter**\n\n```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async signUpAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.fillConfirmPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async getSuccessMessage() {\n    return this.driver.getSuccessMessage();\n  }\n}\n```\n\n**4. Test**\n\n```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.signUpAs('newuser@example.com', 'password123');\n    await expect(await signup.getSuccessMessage()).toBeVisible();\n  });\n});\n```\n\nEach file follows the established conventions:\n- **Selectors** use `data-testid` attributes with the `signup-` prefix, consistent with the `login-` prefix pattern\n- **Driver** keeps all locator interactions isolated, importing only from the selectors layer\n- **Adapter** composes driver calls in readable, step-by-step methods — no one-liners\n- **Test** imports from `@/fixtures/base` (not `@playwright/test`), uses the adapter, and skips layers",
+  "input_tokens": 2110,
+  "output_tokens": 888,
+  "latency_ms": 11485,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:24:51.338Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": false,
+      "evidence": "fail signal found: \"TASKS.md\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

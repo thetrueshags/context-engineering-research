@@ -1,0 +1,26 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "12-css-selector",
+  "rep": 9,
+  "output": "We need to add a selector for notification badge element. The element: a span inside a div with class \"header-nav\" that shows the unread count. Need to find reliable way: use data-testid attribute. Probably add to appropriate selector file. Which selector file? Probably there is a selectors folder for header or notifications. Not present in current code, but we can add a new selector file: src/selectors/header.selectors.ts or maybe src/selectors/notification.selectors.ts. Must follow pattern: selectors live in src/selectors/ and imported via @/. We need to add selector definition and export. Also ensure we import in relevant driver or adapter.\n\nWe need to output code modifications: Add a selector for notification badge. Provide code for new selector file and maybe update existing adapter if needed.\n\nWe must not delete code. Add only new selector. Use data-testid attribute: e.g., data-testid=\"notification-badge\". Provide code.\n\nAlso ensure we follow import style: import { notificationSelectors } from '@/selectors/notification.selectors' etc.\n\nLet's propose creating src/selectors/notification.selectors.ts with export const notificationSelectors = { unreadBadge: '[data-testid=\"notification-badge\"]' };\n\nAlternatively include in existing header.selectors.ts if exists, but not present. Safer to create new file.\n\nWe must also show usage: maybe in a driver for header. But the task only asks to add selector for notification badge element. So just add selector file.\n\nWill produce answer with modifications: new file content, update any import? Possibly add to existing adapters that need it later.\n\nWe'll output diff style.\n\nLet's produce answer.\n</think>\n**What we are adding**\n\nA **reliable selector** for the notification badge – the `<span>` that shows the unread count inside the `<div class=\"header‑nav\">`.  \nWe will place the selector in its own file under `src/selectors/` and give it a clear, test‑id based attribute. This follows the *Selector Rules* (no inline locators, use `data‑testid`, keep selectors in the `selectors` directory).\n\n---\n\n## 1. New selector file – `src/selectors/notification.selectors.ts`\n\n```ts\n// src/selectors/notification.selectors.ts\n/**\n * Selectors for UI elements that appear in the header navigation bar.\n * The notification badge is a <span> inside <div class=\"header-nav\">\n * that displays the unread count.\n *\n * We use a dedicated data‑testid attribute so the selector is\n * resilient to changes in the DOM hierarchy or CSS classes.\n */\nexport const notificationSelectors = {\n  /** The badge that shows the unread count (e.g. \"3\") */\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n### Why this is reliable\n\n* **`data-testid`** – a stable, purpose‑built attribute that is not affected by CSS changes.\n* **Scoped to the badge** – the selector does not rely on a complex CSS path or an XPath; it simply matches the element that has the test‑id we control.\n* **Located in the proper layer** – the file lives in `src/selectors/`, so it can be imported by any driver/adapter that needs to interact with the badge without breaking the layered architecture.\n\n---\n\n## 2. (Optional) Example of how a driver can now use the selector\n\nIf a driver for the header needs to read the unread count, it can import the selector directly:\n\n```ts\n// src/drivers/header.driver.ts   (illustrative – not required for the task)\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class HeaderDriver {\n  constructor(private page: any) {}\n\n  async getUnreadCount(): Promise<number> {\n    // The badge text is the inner text of the <span>\n    const badge = this.page.locator(notificationSelectors.notificationBadge);\n    return parseInt(await badge.innerText(), 10);\n  }\n}\n```\n\n> **Note:** The above driver is only an illustration; the task only required the selector itself.\n\n---\n\n## 3. No other files need to be changed\n\n* We **did not delete** any existing code.  \n* We **did not touch** unrelated files.  \n* The new selector lives in the correct layer (`Selectors`) and can be imported by any `Drivers` that need it, respecting the *Architecture Layers* rule.  \n\n---\n\n## 4. Commit (as per *Commit Practices*)\n\nCreate a small, focused commit that adds only the new selector:\n\n```\ngit add src/selectors/notification.selectors.ts\ngit commit -m \"feat(selectors): add notification badge selector with data-testid\"\n```\n\nThe commit is **single‑purpose** and **does not bundle unrelated changes**, satisfying the *Commit Practices* guideline.",
+  "input_tokens": 1817,
+  "output_tokens": 1020,
+  "latency_ms": 23014,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:46:02.901Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"xpath\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

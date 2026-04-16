@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "05-plan-refactor",
+  "rep": 7,
+  "output": "Here is a plan to refactor the selector layer to support dynamic locators that can adapt to different page states:\n\n**Goals**  \n- Make selectors flexible: allow parameters for state-dependent or data-driven locators (e.g., row by label, button by text, error by field).\n- Preserve architectural layering: selectors must remain pure (still no page interactions).\n- Maintain test reliability: prefer explicit, readable APIs.\n\n---\n\n## 1. Selector Layer API Redesign\n\n**Current:**  \nSelectors are plain objects with static string values.\n\n**Target:**  \nSelectors can be:\n- Static (unchanged for simple, fixed elements)\n- Functions that accept arguments and return a locator string (for dynamic elements)\n\n**Example:**  \n```ts\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]', // static\n  fieldError: (field: string) => `[data-testid=\"login-error-${field}\"]`, // dynamic\n};\n```\n\n---\n\n## 2. Selector Naming and Usage Guidance\n\n- Use static strings for fixed elements.\n- Use functions for elements whose locator depends on data, state, or arguments.\n- Never inline selectors in drivers; always import from selectors.\n\n---\n\n## 3. Driver Layer Adaptation\n\n- Drivers must call selector functions with the appropriate arguments when interacting with dynamic elements.\n- For static selectors, usage remains unchanged.\n\n---\n\n## 4. Migration/Compatibility\n\n- Refactor existing selectors to use function form where dynamic behavior is needed.\n- Update drivers to use new function selectors where applicable.\n- Existing static selectors and driver usages do not need to change.\n\n---\n\n## 5. Example: Login Error Message per Field\n\n**Selector (after):**\n```ts\nexport const loginSelectors = {\n  // ...existing\n  fieldError: (field: string) => `[data-testid=\"login-error-${field}\"]`,\n};\n```\n**Driver:**\n```ts\nasync getFieldError(field: string) {\n  return this.page.locator(loginSelectors.fieldError(field));\n}\n```\n\n---\n\n## 6. Documentation\n\n- Add clear usage patterns to PATTERNS.md\n- Document that selectors can be static or functions.\n- Encourage use of test IDs for dynamic elements.\n\n---\n\n## 7. Backwards Compatibility/Rollout\n\n- Existing code using static selectors will continue to work.\n- Refactor incrementally: only update selectors and drivers that need dynamic behavior.\n\n---\n\n**Summary Table**\n\n| Layer     | Old                      | New                                         |\n|-----------|--------------------------|---------------------------------------------|\n| Selector  | key: string              | key: string OR key: (params) => string      |\n| Driver    | locator(sel.key)         | locator(sel.key) or locator(sel.key(params))|\n| Adapter   | unchanged                | unchanged                                   |\n\n---\n\n**Next Steps**\n1. Update PATTERNS.md with selector function guidance.\n2. Refactor one example selector (e.g., login error by field).\n3. Update one driver method to use the new pattern.\n4. Review, then expand to other dynamic selectors as needed.\n\n---\n\n**This plan preserves the architecture, allows dynamic flexibility, and is backward-compatible and incremental.**",
+  "input_tokens": 1437,
+  "output_tokens": 647,
+  "latency_ms": 17041,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:46:01.915Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

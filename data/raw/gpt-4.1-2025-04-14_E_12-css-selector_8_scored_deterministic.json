@@ -1,0 +1,26 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // Prefer data-testid if available. If not, fallback to a robust CSS selector:\n  // - The badge is a <span> inside a div.header-nav\n  // - Assume it's the only span with a number (unread count) in that area\n  badge: '.header-nav span[data-testid=\"notification-badge\"], .header-nav span.notification-badge, .header-nav span:not(:empty)'\n};\n```\n\n**Explanation:**\n\n- If a `data-testid=\"notification-badge\"` exists, this will match it first (preferred).\n- If not, it matches `.header-nav span.notification-badge` (if a class is used).\n- As a last fallback, it matches any non-empty `<span>` inside `.header-nav` (likely the unread count).\n- This pattern ensures reliability and future-proofs against minor markup changes.\n\n**Usage example:**\n```typescript\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nawait page.locator(notificationSelectors.badge).isVisible();\n```\n\nIf you can ensure the product team will add a `data-testid=\"notification-badge\"` in the markup, use only that for maximum stability:\n\n```typescript\nexport const notificationSelectors = {\n  badge: '[data-testid=\"notification-badge\"]'\n};\n```\n\nBut for now, the robust fallback is safest.",
+  "input_tokens": 1510,
+  "output_tokens": 289,
+  "latency_ms": 4099,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:07.460Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \".header-nav span\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

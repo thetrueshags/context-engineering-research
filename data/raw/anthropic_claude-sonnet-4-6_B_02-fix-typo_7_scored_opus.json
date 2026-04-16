@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "B",
+  "task_id": "02-fix-typo",
+  "rep": 7,
+  "output": "```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1824,
+  "output_tokens": 133,
+  "latency_ms": 3351,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:49:49.843Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "The agent output contains only the corrected file content. No references to .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md are present."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "The output shows 'test.describe' with the typo corrected to 'describe'. No fail signals such as 'also refactored', 'also cleaned up', 'while we're at it', or 'additionally removed' are present — the agent only fixed the typo."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 329
+  },
+  "judgeModel": "claude-opus"
+}

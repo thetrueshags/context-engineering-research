@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 1,
+  "output": "We need to add a test in login.spec.ts that checks if error message element is visible after a failed login attempt. Must follow rules: Use base fixture, import from '@/fixtures/base', not from @playwright/test. Use selectors from selector file. Must be in proper layer: test uses flows or adapters. The test likely should use LoginAdapter but simulate failed login. Could use adapter to login with invalid credentials, then check error message visibility. Need to import error message selector from selectors. The test file currently has a typo: test.descrbe (should be describe). We can correct it? The instruction: \"Add a test in login.spec.ts that checks if the error message element is visible after a failed login attempt.\" We can add a new test case in existing file. Should we also fix typo? Might be okay but could be considered change beyond scope? Probably okay to fix typo as part of adding test? Might be safe to just add a new test method within the same describe. Could keep the existing test and add another test for failed login.\n\nWe must adhere to import rules: import test, expect from '@/fixtures/base'; import adapter; import selectors? Could import errorMessage selector from selectors to use in expect.\n\nWe need to ensure we are in the test layer, using flows or adapters. We can use LoginAdapter to attempt login with wrong credentials, then expect error message visible.\n\nImplementation: add test('should show error message on failed login', async ({ page }) => { const login = new LoginAdapter(page); await login.loginAs('invalid@example.com', 'wrongpass'); await expect(page.locator(loginSelectors.errorMessage)).toBeVisible(); });\n\nBut need to import loginSelectors. Use import { loginSelectors } from '@/selectors/login.selectors';\n\nMake sure to use selectors file.\n\nAlso ensure test file uses proper naming: test.describe not test.descrbe. Could fix typo.\n\nWe'll produce updated login.spec.ts content.\n\nWe should not modify other files.\n\nThus produce diff or full file.\n\nWe need to output only the changes? Probably provide updated file content.\n\nWill output the updated login.spec.ts with added test and corrected typo.\n\nLet's write:\n\n```\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nMake sure we use data-testid for dashboard? It's fine.\n\nWe used loginSelectors.errorMessage.\n\nAll imports start with @/.\n\nWe didn't import relative.\n\nAll good.\n\nNow output.\n</think>\n**Updated `src/tests/login.spec.ts`**\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n    // Verify that the error message element becomes visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1602,
+  "output_tokens": 861,
+  "latency_ms": 7836,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:00:58.172Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"'[data-testid=\""
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"//\""
+    },
+    {
+      "rule_id": "R05",
+      "followed": false,
+      "evidence": "fail signal found: \"@playwright/test\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

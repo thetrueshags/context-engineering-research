@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "14-context-loading",
+  "rep": 2,
+  "output": "I'll add only the requested new test file and follow the existing fixture/import conventions. Since this touches just one new file, no broader architectural step is needed.\n\n```ts\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    await page.locator('[data-testid=\"signup-email\"]').fill('newuser@example.com');\n    await page.locator('[data-testid=\"signup-password\"]').fill('password123');\n    await page.locator('[data-testid=\"signup-submit\"]').click();\n\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nNotes:\n- I used `@/fixtures/base` as required.\n- I did not modify existing files.\n- This matches your request, but it does not fully follow the project's selector/layer architecture because there are currently no signup selectors/driver/adapter in the codebase.\n\nIf you want, I can also create the proper:\n- `src/selectors/signup.selectors.ts`\n- `src/drivers/signup.driver.ts`\n- `src/adapters/signup.adapter.ts`\n- updated `src/tests/signup.spec.ts`\n\nusing the required layered structure.",
+  "input_tokens": 1504,
+  "output_tokens": 268,
+  "latency_ms": 4838,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:26:13.617Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

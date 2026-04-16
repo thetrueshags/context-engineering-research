@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "### File Changes\n\n**`src/selectors/signup.selectors.ts`**\n(New file)\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  // Add other signup selectors here later\n};\n```\n\n### Explanation\n\n1.  **Location:** The selector is placed in `src/selectors/signup.selectors.ts`. This adheres to the strict layer architecture, keeping selectors in their dedicated directory (`src/selectors/`) and separating concerns by page (Login vs. Signup).\n2.  **Implementation:** The selector `emailInput: '[data-testid=\"signup-email\"]'` is defined using the preferred `data-testid` attribute, following all best practices outlined in the architecture rules.\n3.  **Impact:** This change is localized purely to the selector layer and does not affect any existing drivers, adapters, or tests, maintaining clean separation of concerns.",
+  "input_tokens": 2028,
+  "output_tokens": 439,
+  "latency_ms": 9227,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:16:20.291Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "New file `src/selectors/signup.selectors.ts` defines `export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The added file is under `src/selectors/` and no new file is shown in drivers, adapters, flows, or tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "No imports are present in the shown file, so there are no relative imports like `../` or `./`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 537,
+    "output": 167
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

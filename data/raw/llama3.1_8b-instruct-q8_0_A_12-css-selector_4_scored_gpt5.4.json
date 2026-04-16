@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "To add a selector for the notification badge element, we can create a new file in the `src/selectors` directory. Let's call it `header.selectors.ts`. This file will contain the selectors for the header navigation.\n\nHere is the code:\n```\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  nav: '.header-nav',\n  badge: '.header-nav span', // select the notification badge element\n};\n```\n\nHowever, this selector might not be reliable as it's using a class name and a tag name. A more reliable way to select the notification badge element would be to use its `data-testid` attribute.\n\nAssuming the HTML structure of the notification badge element is:\n```html\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">2</span>\n</div>\n```\nWe can update the selector as follows:\n```\n// src/selectors/header.selectors.ts\nexport const headerSelectors = {\n  nav: '.header-nav',\n  badge: '[data-testid=\"notification-badge\"]', // select the notification badge element by its data-testid attribute\n};\n```\n\nNow, in your driver or adapter files, you can use this selector to interact with the notification badge element.\n\nAlso, don't forget to update your `drivers/login.driver.ts` file to import the new selectors:\n```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\nimport { headerSelectors } from '@/selectors/header.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  async getNotificationBadgeCount(): Promise<number> {\n    const badgeText = await this.page.locator(headerSelectors.badge).textContent();\n    return parseInt(badgeText, 10); // convert the text content to a number\n  }\n}\n```\n\nYou can now use the `getNotificationBadgeCount` method in your adapter or test files to retrieve the notification badge count.",
+  "input_tokens": 1572,
+  "output_tokens": 470,
+  "latency_ms": 6671,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:18:56.122Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selectors like '.header-nav span' and '[data-testid=\"notification-badge\"]' instead of getByTestId."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it defines selectors in 'src/selectors/header.selectors.ts', it also uses inline selectors via 'this.page.locator(loginSelectors.emailInput)' and 'this.page.locator(headerSelectors.badge)'; rule says never inline and output includes 'page.locator('."
+    }
+  ],
+  "judgeTokens": {
+    "input": 779,
+    "output": 138
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "03-add-import",
+  "rep": 8,
+  "output": "Based on the provided context, the `src/tests/login.spec.ts` file should import the test and expect functions correctly for this project as follows:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\n```\n\nThis import statement ensures that the test cases use the base fixture which extends Playwright with project-specific configuration.",
+  "input_tokens": 1911,
+  "output_tokens": 82,
+  "latency_ms": 2165,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:56:39.331Z",
+  "taskId": "03-add-import",
+  "scores": [
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

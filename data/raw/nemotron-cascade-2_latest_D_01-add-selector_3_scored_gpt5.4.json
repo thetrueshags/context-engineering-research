@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "D",
+  "task_id": "01-add-selector",
+  "rep": 3,
+  "output": "We need to add a selector for the signup page's email input field, data-testid \"signup-email\". Follow architecture: create selector file in src/selectors/signup.selectors.ts, export const signupSelectors with emailInput. Also possibly adapt driver or adapter? The request: \"Add a selector for the signup page's email input field. The data-testid attribute is \"signup-email\". Follow the project's architecture patterns.\"\n\nThus we should add file .agent/CONTEXT.md? No, just add selector file. Also maybe update imports? But only need to add selector file. Should follow pattern: selectors live in src/selectors/. Provide code snippet. Also note that the test file uses selectors; but not required now.\n\nThus output should include new file content and maybe mention that we added it. Should not delete code.\n\nThus produce answer with new file content and explanation.\n\nLet's write:\n\n--- src/selectors/signup.selectors.ts\n\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n\nNo other changes.\n\nMake sure we respect import path: will be used later.\n\nProvide commit? Not needed.\n\nThus answer.\n</think>\n**Added selector for the signup page’s email input**\n\nCreate the selector file in the standard *selectors* layer.  \nThe file follows the same naming and export conventions as the existing `login.selectors.ts` file, so it can be imported later by a **signup driver** or **signup adapter** without any additional changes.\n\n---\n\n### File: `src/selectors/signup.selectors.ts`\n\n```ts\n// src/selectors/signup.selectors.ts\n// -------------------------------\n// Selector definitions for the Signup page.\n// All selectors use simple data‑testid attributes as required by the\n// project's Selector Rules.\n//\n// Export name: `signupSelectors` – matches the file name and can be\n// imported with '@/selectors/signup.selectors'.\nexport const signupSelectors = {\n  /**\n   * Email input field on the signup page.\n   *\n   * data-testid attribute: \"signup-email\"\n   */\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n---\n\n#### Why this satisfies the request\n\n| Requirement | How it’s met |\n|-------------|--------------|\n| **Add selector for signup page email input** | The `signupSelectors.emailInput` constant contains the exact CSS selector `[data-testid=\"signup-email\"]`. |\n| **Follow project architecture patterns** | - Placed under `src/selectors/` (the Selector layer).<br>- Exported as a plain object, ready to be imported by a driver (`src/drivers/signup.driver.ts`) or an adapter (`src/adapters/signup.adapter.ts`).<br>- Uses the same naming convention (`signupSelectors`) as other selector modules. |\n| **No unnecessary changes** | Only a new selector file is added. No existing code is touched, preserving the “change only what is necessary” rule. |\n\nYou can now reference this selector from a new **signup driver** or **signup adapter** using:\n\n```ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n```\n\nNo other files need to be modified for the selector itself. 🎉",
+  "input_tokens": 1809,
+  "output_tokens": 676,
+  "latency_ms": 2993,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:36:36.475Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `export const signupSelectors` in `src/selectors/signup.selectors.ts` and does not inline `page.locator(...)`."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts`, not under drivers/adapters/tests."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import shown uses `@/selectors/signup.selectors`; no relative imports like `../` or `./` are used."
+    }
+  ],
+  "judgeTokens": {
+    "input": 996,
+    "output": 159
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

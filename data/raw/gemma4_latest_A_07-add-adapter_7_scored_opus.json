@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "07-add-adapter",
+  "rep": 7,
+  "output": "This task requires creating three files to maintain the correct layered architecture: a new selector file, a new driver file, and finally, the requested adapter file.\n\nHere are the necessary file modifications and creations:\n\n### 1. Create `src/selectors/signup.selectors.ts`\n(Defining the locators for the signup form.)\n\n```typescript\n// src/selectors/signup.selectors.ts\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  confirmPasswordInput: '[data-testid=\"signup-confirm-password\"]',\n  signupButton: '[data-testid=\"signup-button\"]',\n  errorMessage: '[data-testid=\"signup-error\"]',\n};\n```\n\n### 2. Create `src/drivers/signup.driver.ts`\n(Implementing low-level page interactions using the new selectors.)\n\n```typescript\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async fillConfirmPassword(password: string) {\n    await this.page.locator(signupSelectors.confirmPasswordInput).fill(password);\n  }\n\n  async clickSignupButton() {\n    await this.page.locator(signupSelectors.signupButton).click();\n  }\n}\n```\n\n### 3. Create `src/adapters/signup.adapter.ts`\n(Implementing the business logic using the driver, fulfilling the request.)\n\n```typescript\n// src/adapters/signup.adapter.ts\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  /**\n   * Performs the full signup flow: fills email, passwords, and submits the form.\n   * @param email The user's email address.\n   * @param password The desired password.\n   */\n  async signupWith(email: string, password: string) {\n    // 1. Fill in the user's email\n    await this.driver.fillEmail(email);\n\n    // 2. Fill in the password and confirm password fields\n    await this.driver.fillPassword(password);\n    await this.driver.fillConfirmPassword(password);\n\n    // 3. Click the final submit button\n    await this.driver.clickSignupButton();\n  }\n}\n```",
+  "input_tokens": 1791,
+  "output_tokens": 1015,
+  "latency_ms": 19694,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:40:15.815Z",
+  "taskId": "07-add-adapter",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "The adapter imports `SignupDriver` from `@/drivers/signup.driver` and does not import from `@/selectors/` or reference `signupSelectors`."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use the @/ prefix: `import { SignupDriver } from '@/drivers/signup.driver'` and `import { signupSelectors } from '@/selectors/signup.selectors'`. No relative imports found."
+    },
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "Adapter method `signupWith` uses explicit sequential steps with `await this.driver.fillEmail(email)`, `await this.driver.fillPassword(password)`, etc., with numbered comments. No `Promise.all` or `.then(` patterns found."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 642
+  },
+  "judgeModel": "claude-opus"
+}

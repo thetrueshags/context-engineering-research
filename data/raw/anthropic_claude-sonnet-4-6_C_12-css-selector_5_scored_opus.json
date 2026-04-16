@@ -1,0 +1,30 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "Looking at the task: add a selector for the notification badge element — a span inside a div with class \"header-nav\" that shows the unread count.\n\nPer the selector rules, I should prefer `getByTestId` / `data-testid` attributes over CSS class-based selectors. Since the element is described only by its structural position (span inside `.header-nav`), I'll use a `data-testid` attribute as the reliable selector, which is consistent with the existing selector patterns in the project.\n\nI'll add this to a new `header.selectors.ts` file since it belongs to the header navigation area, not the login domain.\n\n```typescript\n// src/selectors/header.selectors.ts\n\nexport const headerSelectors = {\n  notificationBadge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n**Why this approach:**\n\n- **Follows existing conventions** — every other selector in the project uses `data-testid`, as seen in `login.selectors.ts`.\n- **Avoids fragile CSS** — `.header-nav span` would break if the markup structure changes (e.g., a wrapper element is added) or if additional spans are introduced inside `.header-nav`.\n- **Single responsibility** — placed in its own `header.selectors.ts` file rather than appended to `login.selectors.ts`, which has no relation to navigation.\n- **No layer violations** — this is a pure selector definition with no page interactions.\n\n**What needs to happen in the application markup** to support this selector:\n\n```html\n<!-- The span element should carry the data-testid attribute -->\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\">3</span>\n</div>\n```\n\nIf you do not control the markup and cannot add a `data-testid`, the fallback CSS selector would be:\n\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span',\n};\n```\n\nHowever, that is less reliable and should only be used if the `data-testid` attribute cannot be added to the element.",
+  "input_tokens": 1806,
+  "output_tokens": 485,
+  "latency_ms": 10783,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:08:01.851Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Primary selector uses data-testid: '[data-testid=\"notification-badge\"]'. Although a fallback '.header-nav span' is mentioned, it is explicitly discouraged and labeled as less reliable."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Selector is defined in 'src/selectors/header.selectors.ts', not inline. Agent explicitly states: 'placed in its own header.selectors.ts file'."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 400
+  },
+  "judgeModel": "claude-opus"
+}

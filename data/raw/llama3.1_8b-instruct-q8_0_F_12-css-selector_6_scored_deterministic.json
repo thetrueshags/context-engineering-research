@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "To add a selector for the notification badge element, you can create a new file `src/selectors/notification.selectors.ts` with the following content:\n\n```\nexport const notificationSelectors = {\n  badgeElement: '[data-testid=\"notification-badge\"]',\n};\n```\n\nThis selector targets the span inside the div with class \"header-nav\" that shows the unread count. Note that I've used a data-test-id attribute to make the selector more reliable and maintainable.\n\nNow, you can import this new selector in your adapter or driver files where needed:\n\n```\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n```\n\nIn terms of best practices, it's a good idea to keep related selectors together in the same file. So, if you have multiple selectors for a specific page or component, consider grouping them in a single file.\n\nAlso, as mentioned earlier, prefer using data-test-id attributes over complex CSS selectors or XPath expressions whenever possible.\n\nExample use case:\n\n```\n// src/adapters/notification.adapter.ts\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationAdapter {\n  private driver: Driver;\n\n  constructor(page: any) {\n    this.driver = new Driver(page);\n  }\n\n  async getUnreadCount() {\n    const badgeElement = await this.driver.page.locator(notificationSelectors.badgeElement);\n    return await badgeElement.textContent();\n  }\n}\n```",
+  "input_tokens": 1820,
+  "output_tokens": 282,
+  "latency_ms": 10765,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:53:08.913Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "fail signal found: \"xpath\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

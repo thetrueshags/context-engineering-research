@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 10,
+  "output": "The required change is to add a new selector file in the `src/selectors` directory, as per the architecture rules.\n\nHere are the files to modify:\n\n### `src/selectors/signup.selectors.ts` (New File)\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  // Add other signup selectors here later\n};\n```\n\n**Reasoning:**\nFollowing the **Selector Rules** and **Architecture Layers**, selectors must be defined in dedicated files within `src/selectors/`. Since this selector relates to the signup page, it belongs in a dedicated `signup.selectors.ts` file.",
+  "input_tokens": 2136,
+  "output_tokens": 462,
+  "latency_ms": 9250,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:42:25.581Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": false,
+      "evidence": "no pass signals found (needed: @/)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

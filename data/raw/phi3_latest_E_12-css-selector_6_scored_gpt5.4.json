@@ -1,0 +1,30 @@
+{
+  "model": "phi3:latest",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 6,
+  "output": "--- src/selectors/login.selectors.ts ---\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]', // Updated selector for signup page, assuming the input is on a different page with test IDs starting with \"signup\"\n  passwordInput: '@/src/selectors/@/login.selectors/#passwordInput' as PasswordInput, // Aliased to avoid confusion and ensure uniqueness across pages\n  submitButton: '[data-testid=\"submit\"]', // Updated selector for the common submit button\n  errorMessage: '@/src/selectors/@/errorMessages/#errorMessage' as ErrorMessage, // Assuming there is a dedicated file for error messages with test IDs starting with \"error\"\n  unreadCountBadge: '[data-testid=\"unread-count\"]', // New selector added to target the notification badge element reliably\n};\n\n--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { PasswordInput, ErrorMessage } from '@/selectors/@/password-input'; // Importing with @ to ensure uniqueness and avoid conflicts across pages\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    // Using aliases to distinguish between different pages' input fields when necessary\n    if (/* condition for signup page */) {\n      const emailInput = new EmailInput('signup-email', '[data-testid=\"login-email\"]');\n      await emailInput.fill(email);\n    } else {\n      this.driver.fillEmail(email);\n    }\n    \n    // Repeat for password with appropriate selector based on the page type (signup or login)\n    const passwordInput = new PasswordInput('password-input', '[data-testid=\"login-password\"]');\n    await passwordInput.fill(password);\n    \n    await this.driver.clickSubmit();\n  }\n}\n\n--- src/tests/login.spec.ts ---\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { EmailInput, PasswordInput, ErrorMessage } from '@/selectors/@/password-input'; // Importing with @ for uniqueness and avoid conflicts across pages\n\ntest('Login flow', () => {\n  test('should login without errors', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    // Additional assertions can be made here if needed, such as checking for the absence of an error message or confirming successful redirection to a dashboard/dashboards page\n    expect(await page.$eval('.unread-count')).toContain('0'); // Assuming there's CSS that targets elements with class \"unread-count\" showing unread count, update as necessary based on actual implementation details\n  });\n});",
+  "input_tokens": 2013,
+  "output_tokens": 730,
+  "latency_ms": 2330,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:00:15.900Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Although it adds `unreadCountBadge: '[data-testid=\"unread-count\"]'`, the test uses an inline CSS selector: `page.$eval('.unread-count')`."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Selector is defined in `src/selectors/login.selectors.ts`, but the output also uses inline selectors such as `page.$eval('.unread-count')` and `new PasswordInput('password-input', '[data-testid=\"login-password\"]')`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 888,
+    "output": 146
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

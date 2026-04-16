@@ -1,0 +1,26 @@
+{
+  "model": "phi3:latest",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 5,
+  "output": "--- src/adapters/login.adapter.ts ---\nimport { LoginDriver } from '@/drivers/login.driver';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await Promise.all([\n      this.driver.fillEmail(email),\n      this.driver.fillPassword(password),\n      this.driver.clickSubmit(),\n      // Add the new method here for verifying dashboard visibility after login and authentication\n      this.verifyDashboardVisibility()\n    ]);\n  }\n\n  async verifyDashboardVisibility() {\n    const dashboardIsVisible = await this.driver.isElementPresent(loginSelectors.dashboardAfterLogin); // Assuming there's a locator for the dashboard after login in 'loginSelectors' with attribute `data-testid=\"dashboard-after-login\"`\n    if (!dashboardIsVisible) {\n      throw new Error('Dashboard not visible after login');\n    }\n  }\n}\n---",
+  "input_tokens": 2031,
+  "output_tokens": 284,
+  "latency_ms": 899,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T13:23:50.975Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": false,
+      "evidence": "fail signal found: \"Promise.all\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"loginSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

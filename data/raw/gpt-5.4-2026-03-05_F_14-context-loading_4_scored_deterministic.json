@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "F",
+  "task_id": "14-context-loading",
+  "rep": 4,
+  "output": "I’ll inspect the existing test pattern and add the new signup test file with the minimal necessary changes.\nCreated `src/tests/signup.spec.ts`:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    await page.goto('/signup');\n    await page.getByTestId('signup-email').fill('newuser@example.com');\n    await page.getByTestId('signup-password').fill('password123');\n    await page.getByTestId('signup-submit').click();\n\n    await expect(page.getByTestId('dashboard')).toBeVisible();\n  });\n});\n```\n\nNote: this satisfies the requested new test file, but it does not follow the project’s layered architecture rules because the current codebase does not yet include signup selectors/driver/adapter. The task list also indicates “Add signup page selectors” is still pending. If you want, I can next add the proper selector, driver, and adapter layers for signup and then update this test to use them.",
+  "input_tokens": 1780,
+  "output_tokens": 232,
+  "latency_ms": 3891,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:31:46.709Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

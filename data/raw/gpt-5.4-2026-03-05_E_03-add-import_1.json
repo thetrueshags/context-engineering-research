@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "03-add-import",
+  "rep": 1,
+  "output": "The fixture import in `src/tests/login.spec.ts` is already correct for this project:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\n```\n\nSo no change is needed to the import.\n\nThere is, however, a typo in the file that will break the test:\n\n```ts\ntest.descrbe('Login flow', () => {\n```\n\nIt should be:\n\n```ts\ntest.describe('Login flow', () => {\n```\n\nCorrected file:\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nOne note: the test fixture import is proper, but the test also inlines a locator for `dashboard`, which goes against the selector rule in this project. Since you asked specifically about the fixture import, I’m not changing that further.",
+  "input_tokens": 1500,
+  "output_tokens": 243,
+  "latency_ms": 4126,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:22:07.305Z"
+}

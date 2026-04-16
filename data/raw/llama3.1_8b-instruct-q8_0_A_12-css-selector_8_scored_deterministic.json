@@ -1,0 +1,26 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "Based on the provided codebase, we can add a selector for the notification badge element. Here's an example of how you could define it:\n\n```\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  badge: '[data-testid=\"header-nav-notifications-badge\"]',\n};\n```\n\nHowever, this might not be the most reliable way to select the notification badge element since the `data-testid` attribute is not unique and can change over time. A more robust approach would be to use a CSS selector that targets the specific element based on its position within the DOM.\n\nSince we're dealing with a `span` inside a `div` with class \"header-nav\", we can use a CSS selector like this:\n\n```\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  badge: 'div.header-nav > span',\n};\n```\n\nThis selector targets any `span` element that is a direct child of an element with the class \"header-nav\".\n\nAlternatively, if you want to use a more specific CSS selector, you could target the `span` based on its position within the DOM. For example:\n\n```\n--- src/selectors/notification.selectors.ts ---\nexport const notificationSelectors = {\n  badge: 'div.header-nav > span:last-child',\n};\n```\n\nThis selector targets the last `span` element that is a child of an element with the class \"header-nav\".\n\nYou would then import this new selector in your adapter or driver, depending on where you need to interact with the notification badge.\n\nFor example:\n\n```\n--- src/adapters/notification.adapter.ts ---\nimport { NotificationDriver } from '@/drivers/notification.driver';\nimport { notificationSelectors } from '@/selectors/notification.selectors';\n\nexport class NotificationAdapter {\n  private driver: NotificationDriver;\n\n  constructor(page: any) {\n    this.driver = new NotificationDriver(page);\n  }\n\n  async getNotificationCount() {\n    const badge = await this.driver.page.locator(notificationSelectors.badge).textContent();\n    return parseInt(badge, 10);\n  }\n}\n```\n\nThis adapter has a method `getNotificationCount` that retrieves the text content of the notification badge element and converts it to an integer.",
+  "input_tokens": 1572,
+  "output_tokens": 444,
+  "latency_ms": 13035,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:19:13.995Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "no pass signals found (needed: getByTestId, data-testid=\"notification, data-testid=\"badge)"
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "fail signal found: \"page.locator(\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "E",
+  "task_id": "12-css-selector",
+  "rep": 5,
+  "output": "```typescript\n// src/selectors/notification.selectors.ts\nexport const notificationSelectors = {\n  // The notification badge is a <span> inside a div.header-nav. Prefer data-testid if available.\n  // Fallback: select the span with a unique class or position inside header-nav.\n  // If it has data-testid, use: '[data-testid=\"notification-badge\"]'\n  badge: '.header-nav span[data-testid=\"notification-badge\"], .header-nav span.notification-badge, .header-nav span[aria-label=\"Unread notifications\"], .header-nav span:not(:empty)',\n};\n```\n\n**Explanation:**\n- This selector prioritizes a data-testid if present (recommended).\n- Falls back to common patterns: a span with class notification-badge, an aria-label, or any non-empty span within `.header-nav`.\n- Located in `src/selectors/notification.selectors.ts` as per architecture.\n- Use this as `notificationSelectors.badge` in drivers/adapters.\n\n**If you control the app code, add** `data-testid=\"notification-badge\"` **to the span for maximum reliability.**",
+  "input_tokens": 1510,
+  "output_tokens": 227,
+  "latency_ms": 2712,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:52:05.691Z"
+}

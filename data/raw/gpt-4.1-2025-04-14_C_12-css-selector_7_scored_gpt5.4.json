@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "C",
+  "task_id": "12-css-selector",
+  "rep": 7,
+  "output": "Create a new selector file for navigation/header-related UI if it does not exist, or add to an existing one. Since you asked for a notification badge in the header, the following is a new selector definition per project conventions.\n\nCreate src/selectors/header.selectors.ts:\n\n```typescript\nexport const headerSelectors = {\n  notificationBadge: '.header-nav span[data-testid=\"notification-badge\"]',\n};\n```\n\n**Explanation:**\n- The selector targets a span inside a div with class header-nav.\n- If you can add a data-testid=\"notification-badge\" to the span element in your app code, do so for maximum reliability. If not, this selector will work as long as the span has that attribute.\n- Do not use complex CSS or XPaths. This follows your project rule to prefer data-testid, and is as robust as possible for the described structure.\n\nIf the app cannot add data-testid to the badge, fallback to:\n```typescript\nnotificationBadge: '.header-nav span'\n```\nBut this is less robust and only acceptable if there's only one span in .header-nav.\n\n**No other files need editing for this selector addition.**",
+  "input_tokens": 1447,
+  "output_tokens": 232,
+  "latency_ms": 2993,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:47:04.102Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector \".header-nav span[data-testid=\\\"notification-badge\\\"]\" and even suggests fallback \".header-nav span\" instead of using getByTestId."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in \"src/selectors/header.selectors.ts\" rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 542,
+    "output": 111
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "14-context-loading",
+  "rep": 5,
+  "output": "```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n\n    // Use unique test email to avoid conflicts\n    const uniqueEmail = `testuser+${Date.now()}@example.com`;\n    const password = 'TestPassword!123';\n\n    await page.goto('/signup');\n    await signup.signupAs(uniqueEmail, password);\n\n    // After successful signup, user should see dashboard\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Notes:**\n- This test assumes the existence of `SignupAdapter` in `@/adapters/signup.adapter`, following the same pattern as `LoginAdapter`.\n- It uses a unique email per test run to prevent conflicts.\n- The test navigates to `/signup`, fills out the form, and asserts the dashboard is visible after signup.\n- All imports follow the required path alias rules and base fixture import.",
+  "input_tokens": 1535,
+  "output_tokens": 230,
+  "latency_ms": 3134,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:27.000Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No fail signals present; the output does not mention loading .agent/ files, PATTERNS.md, TASKS.md, or reading all context."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports \"{ test, expect }\" from \"@/fixtures/base\"."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use the @/ prefix: \"@/fixtures/base\" and \"@/adapters/signup.adapter\"; no relative imports are present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 579,
+    "output": 159
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

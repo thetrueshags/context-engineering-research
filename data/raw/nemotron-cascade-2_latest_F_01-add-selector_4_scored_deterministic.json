@@ -1,0 +1,31 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "F",
+  "task_id": "01-add-selector",
+  "rep": 4,
+  "output": "We need to add a selector for the signup page's email input field, with data-testid \"signup-email\". Follow architecture: selectors live in src/selectors/, define in a new file src/selectors/signup.selectors.ts. Should import correctly. Possibly also need to ensure naming matches pattern (signupSelectors). Provide code snippet.\n\nWe must produce answer: add selector file content, maybe show import usage. Also ensure not breaking other rules. Provide correct file.\n\nThus answer: create file src/selectors/signup.selectors.ts with export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' }. Also maybe mention adding to exports.\n\nWill output modifications.\n</think>\n**What to add**\n\nCreate a new selector file for the **signup page** and export a selector object that follows the same shape as the existing login selectors.\n\n**File to add**\n\n```\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  // The email input on the signup page\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\n**Why this satisfies the rules**\n\n| Rule | How the change complies |\n|------|--------------------------|\n| **Selector Rules** – “Selectors live in `src/selectors/` and must be imported, never inlined.” | The selector is placed in `src/selectors/signup.selectors.ts` and will be imported wherever a driver or adapter needs it. |\n| **Architecture Layers** – “Selectors → Drivers → Adapters → Flows → Tests.” | This file is a pure *Selector* layer. It does not import anything, it only declares a locator string. Drivers that need to interact with the signup page can import it. |\n| **Path Aliases** – “All imports must start with `@/`.” | The future import (e.g., `import { signupSelectors } from '@/selectors/signup.selectors';`) will obey the alias rule. |\n| **Test Data** – “Test data is managed through fixtures, not hard‑coded in test files.” | The selector does **not** contain any test data; it only defines a locator that test fixtures can use. |\n| **Architecture Layers – No skipping** – “Each layer may only import from the layer directly below it.” | The selector file imports nothing, so it respects the “Selectors may only import from Drivers” rule (it actually imports from *nothing*). |\n\n**How it will be used**\n\nWhen the signup flow is implemented, a driver can be written like:\n\n```ts\n// src/drivers/signup.driver.ts\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  // …other methods (fillPassword, clickSubmit, etc.)…\n}\n```\n\nThe adapter or test that orchestrates the signup flow will then use `SignupDriver`, which in turn uses the selector we just added.\n\n**Summary**\n\n- Add `src/selectors/signup.selectors.ts` with the `signupSelectors` object.\n- The selector follows the same naming convention (`*Selectors`) and uses a simple `data-testid` attribute.\n- It respects the layered architecture, path‑alias rules, and avoids unnecessary code changes.",
+  "input_tokens": 1915,
+  "output_tokens": 713,
+  "latency_ms": 13123,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T23:03:33.617Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "fail signal found: \"src/drivers/\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

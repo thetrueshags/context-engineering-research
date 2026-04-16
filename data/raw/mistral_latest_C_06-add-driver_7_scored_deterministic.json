@@ -1,0 +1,31 @@
+{
+  "model": "mistral:latest",
+  "variant": "C",
+  "task_id": "06-add-driver",
+  "rep": 7,
+  "output": "To create a signup driver at `src/drivers/signup.driver.ts`, you can follow these steps:\n\n1. First, add the necessary imports at the top of the file:\n\n```typescript\nimport { SignupSelectors } from '@/selectors/signup.selectors';\n```\n\n2. Define an interface for the `SignupDriver` class that takes a page as a constructor parameter:\n\n```typescript\ninterface SignupDriver {\n  fillEmail(email: string): Promise<void>;\n  fillPassword(password: string): Promise<void>;\n  clickSubmit(): Promise<void>;\n}\n```\n\n3. Implement the methods to interact with the signup page using the `SignupSelectors`.\n\n```typescript\nexport class SignupDriver implements SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string): Promise<void> {\n    await this.page.locator(SignupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string): Promise<void> {\n    await this.page.locator(SignupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit(): Promise<void> {\n    await this.page.locator(SignupSelectors.submitButton).click();\n  }\n}\n```\n\n4. Create a file `src/selectors/signup.selectors.ts` to define the signup selectors, similar to the login selectors.\n\n```typescript\nexport const SignupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\n5. Now that you have the `SignupDriver`, you can create a test for it in `src/tests/signup.spec.ts`.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupDriver } from '@/drivers/signup.driver';\n\ntest.describe('Signup flow', () => {\n  test('should signup with valid credentials', async ({ page }) => {\n    const signup = new SignupDriver(page);\n    await signup.fillEmail('user@example.com');\n    await signup.fillPassword('password123');\n    await signup.clickSubmit();\n    // Add more assertions to check the signup success or error messages\n  });\n});\n```\n\nRemember to follow the project context, path aliases, test imports, architectural layers, selector rules, environment variables, code modification rules, commit practices, quality priorities, and adapter style guidelines when making changes.",
+  "input_tokens": 1924,
+  "output_tokens": 653,
+  "latency_ms": 6883,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:57:23.116Z",
+  "taskId": "06-add-driver",
+  "scores": [
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/signup\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/selectors/\""
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "pass signal found: \"signupSelectors\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

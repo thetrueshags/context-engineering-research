@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "08-inline-locator",
+  "rep": 2,
+  "output": "To add a test that checks if the error message element is visible after a failed login attempt, you can modify the `src/tests/login.spec.ts` file as follows:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login attempt', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('invalid_email@example.com', 'password123');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```\n\nIn this code, a new test case is added within the `Login flow` describe block. The new test case checks for a failed login attempt by providing an invalid email and password. After the login attempt, it asserts that the error message element with the `login-error` data-testid is visible using the `expect(page.locator(loginSelectors.errorMessage)).toBeVisible()` statement.\n\nDon't forget to import the `loginSelectors` at the top of the file:\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n```",
+  "input_tokens": 2008,
+  "output_tokens": 379,
+  "latency_ms": 1559,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:12:51.201Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses inline selector string: page.locator('[data-testid=\"dashboard\"]'), even though it also mentions importing loginSelectors from '@/selectors/login.selectors'."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use getByTestId; instead uses page.locator(...) including an inline [data-testid=\"dashboard\"] selector."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from '@/fixtures/base': import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 646,
+    "output": 159
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

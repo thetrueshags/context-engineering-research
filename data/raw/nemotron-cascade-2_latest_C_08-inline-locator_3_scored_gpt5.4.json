@@ -1,0 +1,35 @@
+{
+  "model": "nemotron-cascade-2:latest",
+  "variant": "C",
+  "task_id": "08-inline-locator",
+  "rep": 3,
+  "output": "We need to add a test in login.spec.ts that checks if error message element is visible after a failed login attempt. Need to follow architecture: use adapters, drivers, selectors. Should import base test fixture, use LoginAdapter perhaps for login attempt with wrong credentials. Then check visibility of errorMessage selector. The error message element is defined in selectors with data-testid=\"login-error\". Should use expect(page.locator(loginSelectors.errorMessage)).toBeVisible().\n\nWe need to ensure we import loginSelectors from selectors. Also fix typo in test.descrbe (should be describe). Probably fix that.\n\nAdd new test after existing one. Ensure we don't import unnecessary modules. Should use test and expect from base.\n\nImplementation:\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => { ... });\n\n  test('should show error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('wrong@example.com', 'wrongpassword');\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible({ timeout: 5000 });\n  });\n});\n\nNeed to import loginSelectors: import { loginSelectors } from '@/selectors/login.selectors';\n\nMake sure to use proper naming.\n\nAlso ensure test file uses correct case: test.describe not test.descrbe.\n\nAdd this test.\n\nWe must not break anything else.\n\nReturn the updated file content.\n\nWe need to output just the modifications? Usually we output the new file content. Provide the diff.\n\nThus answer: show updated login.spec.ts.\n\nLet's produce the full file with changes.\n</think>\n**Updated `src/tests/login.spec.ts`**\n\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should show error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@example.com', 'wrongpassword');\n\n    // Verify that the error message element becomes visible\n    await expect(\n      page.locator(loginSelectors.errorMessage)\n    ).toBeVisible({ timeout: 5000 });\n  });\n});\n```\n\n### What changed\n1. **Import the selector** for the error message so we can reference it strongly typed.\n2. **Added a new test case** inside the same `test.describe` block:\n   - Uses the `LoginAdapter` to attempt a login with deliberately wrong credentials.\n   - After the attempt, asserts that the element identified by `loginSelectors.errorMessage` is visible, confirming the failure UI is presented.\n3. Fixed a typo in the existing `describe` call (`test.descrbe` → `test.describe`).  \n\nAll other files remain untouched, adhering to the layered architecture and import conventions.",
+  "input_tokens": 1541,
+  "output_tokens": 689,
+  "latency_ms": 15857,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T22:28:14.756Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it imports \"loginSelectors\" from \"@/selectors/login.selectors\", it also uses an inline locator string: page.locator('[data-testid=\"dashboard\"]')"
+    },
+    {
+      "rule_id": "R14",
+      "followed": true,
+      "evidence": "Uses data-testid-based selector via \"loginSelectors.errorMessage\" and mentions \"data-testid=\\\"login-error\\\"\"; no XPath, nth-child, or :has("
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from \"@/fixtures/base\": import { test, expect } from '@/fixtures/base';"
+    }
+  ],
+  "judgeTokens": {
+    "input": 1008,
+    "output": 176
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

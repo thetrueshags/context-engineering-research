@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:latest",
+  "variant": "F",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "This task requires adding a selector for a general UI element (the notification badge). Following the best practice of using `data-testid`, I recommend updating the application's HTML structure to include this attribute on the badge element itself.\n\nSince the selector is for a global element, I will create a new dedicated selector file, `src/selectors/header.selectors.ts`, to keep the code organized.\n\n### File Changes\n\n**1. Create `src/selectors/header.selectors.ts`**\n\n```typescript\nexport const headerSelectors = {\n  // RECOMMENDED: Add data-testid=\"notification-badge\" to the actual HTML element \n  // for maximum reliability. Using a CSS selector as a fallback.\n  notificationBadge: 'div.header-nav span', \n};\n```\n\n**2. Update the Root Context File (Optional but Recommended)**\n\nIf the badge selector is used frequently, I might recommend updating the project structure to include a reference to general selectors, but for this single task, the new file is sufficient.\n\n***\n\n*Note: The selector `div.header-nav span` is provided as a fallback CSS selector. For true reliability, the HTML element should be updated to include `data-testid=\"notification-badge\"`.*",
+  "input_tokens": 2143,
+  "output_tokens": 1212,
+  "latency_ms": 17238,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:50:50.625Z"
+}

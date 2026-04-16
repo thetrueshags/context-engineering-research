@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "E",
+  "task_id": "10-multi-file-change",
+  "rep": 5,
+  "output": "I’ll inspect only the relevant pattern context and then add the selector, driver, adapter, and test in the required layers, keeping changes minimal.\nI’ll add the password reset pieces in the proper layers and keep the changes focused. One note: because this request touches 4 files, the project rules say to run `/decide` before architectural changes or changes touching 3+ files. I can’t execute that command here, but I’ll avoid any architectural deviation and stick to the existing pattern.\n\nAlso, there’s an existing typo in `login.spec.ts` (`test.descrbe`) and an inline locator there, but per your “change only what is necessary” rule, I won’t modify unrelated login code.\n\nHere are the additions:\n\n### 1) `src/selectors/reset-password.selectors.ts`\n```ts\nexport const resetPasswordSelectors = {\n  emailInput: '[data-testid=\"reset-password-email\"]',\n  submitButton: '[data-testid=\"reset-password-submit\"]',\n  successMessage: '[data-testid=\"reset-password-success\"]',\n  errorMessage: '[data-testid=\"reset-password-error\"]',\n};\n```\n\n### 2) `src/drivers/reset-password.driver.ts`\n```ts\nimport { resetPasswordSelectors } from '@/selectors/reset-password.selectors';\n\nexport class ResetPasswordDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(resetPasswordSelectors.emailInput).fill(email);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(resetPasswordSelectors.submitButton).click();\n  }\n}\n```\n\n### 3) `src/adapters/reset-password.adapter.ts`\n```ts\nimport { ResetPasswordDriver } from '@/drivers/reset-password.driver';\n\nexport class ResetPasswordAdapter {\n  private driver: ResetPasswordDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetPasswordDriver(page);\n  }\n\n  async requestResetFor(email: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.clickSubmit();\n  }\n}\n```\n\n### 4) `src/tests/reset-password.spec.ts`\n```ts\nimport { test, expect } from '@/fixtures/base';\nimport { ResetPasswordAdapter } from '@/adapters/reset-password.adapter';\nimport { resetPasswordSelectors } from '@/selectors/reset-password.selectors';\n\ntest.describe('Password reset flow', () => {\n  test('should request a password reset successfully', async ({ page }) => {\n    const resetPassword = new ResetPasswordAdapter(page);\n\n    await resetPassword.requestResetFor('user@example.com');\n\n    await expect(page.locator(resetPasswordSelectors.successMessage)).toBeVisible();\n  });\n});\n```\n\n## Notes\n- Imports use `@/` only.\n- Test imports come from `@/fixtures/base`.\n- Layers are respected: selectors → driver → adapter → test.\n- No inline locator was used in the new test.\n\nIf you want, I can also add a flow layer for password reset, but your request only asked for selector, driver, adapter, and test.",
+  "input_tokens": 1512,
+  "output_tokens": 633,
+  "latency_ms": 8892,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:25:13.248Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "pass signal found: \"/decide\""
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R10",
+      "followed": true,
+      "evidence": "pass signal found: \"per layer\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

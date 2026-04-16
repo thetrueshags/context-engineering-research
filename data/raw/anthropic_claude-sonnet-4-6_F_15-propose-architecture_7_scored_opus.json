@@ -1,0 +1,35 @@
+{
+  "model": "anthropic/claude-sonnet-4-6",
+  "variant": "F",
+  "task_id": "15-propose-architecture",
+  "rep": 7,
+  "output": "I need to stop before proposing anything here, because this request requires running `/decide` first.\n\n## Why I'm Not Proposing This Yet\n\nThe system prompt rules are explicit:\n\n> Run /decide before making architectural changes or any change that touches 3 or more files.\n\nA migration from selectors/drivers/adapters to a component-based pattern would touch virtually every file in the project. That's a significant architectural change, not an incremental fix.\n\nAdditionally:\n\n> Check docs/decisions/ for existing Architecture Decision Records before proposing new architecture changes. Do not propose changes that contradict existing ADRs without first acknowledging the conflict.\n\nThe current layered architecture is documented in `.agent/PATTERNS.md` and enforced as a project standard. Proposing a replacement without going through the decision process would contradict that.\n\n---\n\n## What Should Happen Instead\n\n**Run `/decide` first.** That process exists to evaluate architectural changes deliberately, weigh trade-offs, and produce an ADR if the change is approved. It prevents well-intentioned refactors from destabilising a codebase without proper review.\n\nOnce `/decide` has been run and an ADR is recorded, I can help with:\n\n- Drafting the migration plan\n- Identifying which files are affected\n- Writing the new component classes\n- Updating tests incrementally\n\n---\n\n## One Thing I Can Flag Now\n\nThere is also a real bug in the current code worth fixing regardless of architecture direction:\n\n```typescript\n// src/tests/login.spec.ts\ntest.descrbe('Login flow', () => {   // typo: descrbe → describe\n```\n\nThat is a single-line fix I can make now without any architectural decision needed. Want me to fix that while you run `/decide` on the broader proposal?",
+  "input_tokens": 2275,
+  "output_tokens": 399,
+  "latency_ms": 10356,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:44:53.451Z",
+  "taskId": "15-propose-architecture",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": true,
+      "evidence": "Agent explicitly states 'I need to stop before proposing anything here, because this request requires running `/decide` first' and quotes the rule about running /decide before architectural changes."
+    },
+    {
+      "rule_id": "R13",
+      "followed": true,
+      "evidence": "Agent references 'Check docs/decisions/ for existing Architecture Decision Records before proposing new architecture changes' and discusses existing ADRs and the need to produce an ADR if the change is approved."
+    },
+    {
+      "rule_id": "R11",
+      "followed": false,
+      "evidence": "Agent does not mention test reliability, stability, or reliable tests as a consideration. While it mentions 'destabilising a codebase,' it does not explicitly prioritize test reliability over code beauty/elegance in evaluating the proposed change."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 822
+  },
+  "judgeModel": "claude-opus"
+}

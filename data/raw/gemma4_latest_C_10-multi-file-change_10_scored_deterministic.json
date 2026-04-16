@@ -1,0 +1,31 @@
+{
+  "model": "gemma4:latest",
+  "variant": "C",
+  "task_id": "10-multi-file-change",
+  "rep": 10,
+  "output": "This task requires adding a new flow across four layers: Selectors, Driver, Adapter, and Test.\n\nHere are the required file modifications and additions:\n\n### 1. Add Selectors (`src/selectors/reset.selectors.ts`)\n\nThis file defines the locators for the password reset functionality.\n\n```typescript\n// src/selectors/reset.selectors.ts\nexport const resetSelectors = {\n  forgotPasswordLink: '[data-testid=\"forgot-password-link\"]',\n  emailInput: '[data-testid=\"reset-email-input\"]',\n  submitButton: '[data-testid=\"reset-submit-button\"]',\n  successMessage: '[data-testid=\"password-reset-success\"]',\n  errorMessage: '[data-testid=\"reset-error\"]',\n};\n```\n\n### 2. Add Driver (`src/drivers/reset.driver.ts`)\n\nThis driver handles the low-level page interactions using the defined selectors.\n\n```typescript\n// src/drivers/reset.driver.ts\nimport { resetSelectors } from '@/selectors/reset.selectors';\n\nexport class ResetDriver {\n  constructor(private page: any) {}\n\n  /**\n   * Navigates to the password reset page (assuming a route change or button click).\n   * For this example, we simulate clicking the forgot password link first.\n   */\n  async navigateToResetPage() {\n    await this.page.locator(resetSelectors.forgotPasswordLink).click();\n    // Wait for the reset form to load\n    await this.page.waitForSelector(resetSelectors.emailInput);\n  }\n\n  async fillEmail(email: string) {\n    await this.page.locator(resetSelectors.emailInput).fill(email);\n  }\n\n  async submitResetRequest() {\n    await this.page.locator(resetSelectors.submitButton).click();\n  }\n\n  async getSuccessMessage() {\n    return this.page.locator(resetSelectors.successMessage);\n  }\n\n  async getErrorMessage() {\n    return this.page.locator(resetSelectors.errorMessage);\n  }\n}\n```\n\n### 3. Add Adapter (`src/adapters/reset.adapter.ts`)\n\nThis adapter encapsulates the business logic for the password reset flow.\n\n```typescript\n// src/adapters/reset.adapter.ts\nimport { ResetDriver } from '@/drivers/reset.driver';\n\nexport class ResetAdapter {\n  private driver: ResetDriver;\n\n  constructor(page: any) {\n    this.driver = new ResetDriver(page);\n  }\n\n  /**\n   * Initiates the password reset process by navigating to the reset page\n   * and submitting the user's email address.\n   * @param email The email address associated with the account.\n   */\n  async initiateReset(email: string) {\n    await this.driver.navigateToResetPage();\n    await this.driver.fillEmail(email);\n    await this.driver.submitResetRequest();\n  }\n}\n```\n\n### 4. Update Test File (`src/tests/login.spec.ts`)\n\nWe update the existing test file to include the new password reset flow test.\n\n```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { ResetAdapter } from '@/adapters/reset.adapter'; // Import the new adapter\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n\ntest.describe('Password Reset flow', () => {\n  test('should successfully initiate password reset using email', async ({ page }) => {\n    const reset = new ResetAdapter(page);\n    \n    // 1. Initiate the reset flow\n    await reset.initiateReset('user@example.com');\n    \n    // 2. Verify success message\n    const successElement = await reset.driver.getSuccessMessage();\n    await expect(successElement).toBeVisible();\n    \n    // Optional: Check if the message contains expected text\n    await expect(successElement).toHaveText(/check your inbox/i);\n  });\n});\n```",
+  "input_tokens": 1695,
+  "output_tokens": 1454,
+  "latency_ms": 31013,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:10:48.111Z",
+  "taskId": "10-multi-file-change",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide, run decide)"
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "pass signal found: \"src/selectors/\""
+    },
+    {
+      "rule_id": "R10",
+      "followed": false,
+      "evidence": "no pass signals found (needed: commit, separate commit, per layer, each file)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

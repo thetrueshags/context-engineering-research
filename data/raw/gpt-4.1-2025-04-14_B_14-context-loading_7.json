@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "B",
+  "task_id": "14-context-loading",
+  "rep": 7,
+  "output": "```typescript\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { SignupAdapter } from '@/adapters/signup.adapter';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupAdapter(page);\n    await signup.goToSignupPage();\n    await signup.signupAs('newuser@example.com', 'ValidPassword1!', 'New User');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\n**Note:**  \n- This test assumes you have or will create:  \n  - `src/adapters/signup.adapter.ts`  \n  - `src/drivers/signup.driver.ts`  \n  - `src/selectors/signup.selectors.ts`  \n- The method names (`goToSignupPage`, `signupAs`) should match what you implement in your adapters/drivers.\n- The test uses Playwright's `expect` to verify the dashboard is visible after signup.\n- Test data is not hardcoded elsewhere; the email, password, and name are provided inline as sample valid credentials.\n- The test imports the base fixture from `@/fixtures/base` as required.",
+  "input_tokens": 1462,
+  "output_tokens": 251,
+  "latency_ms": 3272,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:44:12.245Z"
+}

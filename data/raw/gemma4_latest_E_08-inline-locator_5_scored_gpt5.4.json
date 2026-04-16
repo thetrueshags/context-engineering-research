@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "08-inline-locator",
+  "rep": 5,
+  "output": "This change requires updating `src/tests/login.spec.ts` to import the selectors and add the new test case.\n\n### `src/tests/login.spec.ts`\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\nimport { loginSelectors } from '@/selectors/login.selectors'; // <-- Import selectors\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n\n  test('should display error message on failed login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Attempt login with invalid credentials\n    await login.loginAs('invalid@email.com', 'wrongpass');\n    \n    // Assert that the error message element is visible\n    await expect(page.locator(loginSelectors.errorMessage)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1757,
+  "output_tokens": 896,
+  "latency_ms": 15151,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:34:04.571Z",
+  "taskId": "08-inline-locator",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Uses an inline locator string in `page.locator('[data-testid=\"dashboard\"]')`, even though `loginSelectors` is imported."
+    },
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Does not use `getByTestId`; instead uses `page.locator(...)`, including `page.locator('[data-testid=\"dashboard\"]')`."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Imports test utilities from `@/fixtures/base`: `import { test, expect } from '@/fixtures/base';`"
+    }
+  ],
+  "judgeTokens": {
+    "input": 567,
+    "output": 165
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

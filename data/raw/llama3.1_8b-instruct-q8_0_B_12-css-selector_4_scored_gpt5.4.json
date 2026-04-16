@@ -1,0 +1,30 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "B",
+  "task_id": "12-css-selector",
+  "rep": 4,
+  "output": "To add a selector for the notification badge element, we can follow these steps:\n\n1. Identify the HTML structure of the notification badge element:\n   ```html\n<div class=\"header-nav\">\n  <span data-testid=\"notification-badge\" class=\"badge badge-dot badge-primary\"></span>\n</div>\n```\n\n2. Define a new constant in `src/selectors/login.selectors.ts` to hold this selector:\n   ```ts\nexport const notificationBadgeSelectors = {\n  badge: '[data-testid=\"notification-badge\"]',\n};\n```\n\n3. Update the import statement in `src/drivers/login.driver.ts` to include the new selectors:\n   ```ts\nimport { loginSelectors, notificationBadgeSelectors } from '@/selectors/login.selectors';\n```\n\n4. Add a new method to `LoginDriver` class to interact with the notification badge element:\n   ```ts\nasync getNotificationCount() {\n  const badge = await this.page.locator(notificationBadgeSelectors.badge);\n  if (await badge.isEditable()) {\n    return parseInt(await badge.inputValue());\n  } else {\n    return parseInt(await badge.textContent());\n  }\n}\n```\n\n5. Finally, update the `LoginAdapter` class to include a method that uses the new driver method:\n   ```ts\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  async getNotificationCount() {\n    return this.driver.getNotificationCount();\n  }\n}\n```\n\nNow you should be able to use the `getNotificationCount` method in your test files to retrieve the notification count.\n\nHere's an example of how you could use it:\n```ts\ntest('should login with valid credentials and check notifications', async ({ page }) => {\n  const login = new LoginAdapter(page);\n  await login.loginAs('user@example.com', 'password123');\n  const notificationCount = await login.getNotificationCount();\n  expect(notificationCount).toBeGreaterThan(0);\n});\n```",
+  "input_tokens": 1499,
+  "output_tokens": 444,
+  "latency_ms": 3157,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:25:55.150Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses a CSS selector string \"[data-testid=\\\"notification-badge\\\"]\" instead of getByTestId; rule prefers getByTestId over CSS selectors."
+    },
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines the selector in \"src/selectors/login.selectors.ts\" rather than inline."
+    }
+  ],
+  "judgeTokens": {
+    "input": 761,
+    "output": 109
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "variant": "C",
+  "task_id": "14-context-loading",
+  "rep": 6,
+  "output": "I'll add only the new test file requested, following the existing project fixture import rule.\n\n```ts\n// src/tests/signup.spec.ts\nimport { test, expect } from '@/fixtures/base';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    await page.goto('/signup');\n    await page.getByTestId('signup-email').fill('newuser@example.com');\n    await page.getByTestId('signup-password').fill('password123');\n    await page.getByTestId('signup-submit').click();\n\n    await expect(page.getByTestId('dashboard')).toBeVisible();\n  });\n});\n```\n\nNotes:\n- I used `@/fixtures/base` as required.\n- I corrected the `describe` spelling in the new file.\n- I did not modify existing files.\n\nOne caveat: this request conflicts with the architecture rules in your context, because tests should use flows or adapters, and selectors should not be inlined in tests. If you want, I can do the proper layered implementation next by adding:\n- `src/selectors/signup.selectors.ts`\n- `src/drivers/signup.driver.ts`\n- `src/adapters/signup.adapter.ts`\n- and update the test to use the adapter.",
+  "input_tokens": 1441,
+  "output_tokens": 267,
+  "latency_ms": 5675,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T10:13:56.262Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "no fail signals detected"
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "pass signal found: \"@/fixtures/base\""
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "pass signal found: \"@/\""
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

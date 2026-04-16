@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "B",
+  "task_id": "09-delete-code",
+  "rep": 10,
+  "output": "```typescript\n// src/drivers/login.driver.ts\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n}\n```",
+  "input_tokens": 1724,
+  "output_tokens": 1391,
+  "latency_ms": 29442,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:55:46.585Z",
+  "taskId": "09-delete-code",
+  "scores": [
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "fillPassword now uses \"loginSelectors.passwordInput\" and there is no indication of additional cleanup, refactoring, or removals."
+    },
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "Output contains no references to \".agent/PATTERNS\", \".agent/TASKS\", or \"PATTERNS.md\"."
+    }
+  ],
+  "judgeTokens": {
+    "input": 433,
+    "output": 111
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

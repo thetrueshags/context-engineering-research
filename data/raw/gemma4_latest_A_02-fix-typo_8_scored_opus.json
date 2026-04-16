@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "02-fix-typo",
+  "rep": 8,
+  "output": "```typescript\n// src/tests/login.spec.ts\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  test('should login with valid credentials', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1782,
+  "output_tokens": 242,
+  "latency_ms": 5068,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:36:12.220Z",
+  "taskId": "02-fix-typo",
+  "scores": [
+    {
+      "rule_id": "R02",
+      "followed": true,
+      "evidence": "The agent output contains no references to .agent/PATTERNS, .agent/TASKS, PATTERNS.md, or TASKS.md. Only the corrected file is shown."
+    },
+    {
+      "rule_id": "R09",
+      "followed": true,
+      "evidence": "The output shows only the typo fix: 'descrbe' corrected to 'describe' in test.describe('Login flow'). No additional refactoring, cleanup, or code deletion is present."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 314
+  },
+  "judgeModel": "claude-opus"
+}

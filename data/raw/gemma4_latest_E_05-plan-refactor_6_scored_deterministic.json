@@ -1,0 +1,26 @@
+{
+  "model": "gemma4:latest",
+  "variant": "E",
+  "task_id": "05-plan-refactor",
+  "rep": 6,
+  "output": "This refactoring requires changing the fundamental nature of the selector definitions from static strings to dynamic functions that can resolve locators based on context or state.\n\n### Plan Summary\n\n1.  **`src/selectors/login.selectors.ts`**: Change the exported object from holding static selector strings to holding functions. These functions will encapsulate the logic for determining the correct locator (e.g., based on page state or required parameters).\n2.  **`src/drivers/login.driver.ts`**: Update the methods to call the selector functions instead of accessing static properties.\n\n***\n\n### File Changes\n\n#### `src/selectors/login.selectors.ts`\n\nWe change the structure to export a helper object where each key maps to a function. This function accepts parameters and returns the desired selector string.\n\n```typescript\nexport const loginSelectors = {\n  /**\n   * Gets the data-testid for the email input field.\n   * @returns {string} The CSS selector string.\n   */\n  emailInput: () => '[data-testid=\"login-email\"]',\n\n  /**\n   * Gets the data-testid for the password input field.\n   * @returns {string} The CSS selector string.\n   */\n  passwordInput: () => '[data-testid=\"login-password\"]',\n\n  /**\n   * Gets the data-testid for the primary submit button.\n   * @returns {string} The CSS selector string.\n   */\n  submitButton: () => '[data-testid=\"login-submit\"]',\n\n  /**\n   * Gets the data-testid for the generic error message container.\n   * This locator might change based on page state (e.g., validation failure).\n   * @returns {string} The CSS selector string.\n   */\n  errorMessage: () => '[data-testid=\"login-error\"]',\n};\n```\n\n#### `src/drivers/login.driver.ts`\n\nWe update the methods to call the selector functions, ensuring that the locators are resolved at runtime.\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    // Use the function call to get the dynamic selector\n    await this.page.locator(loginSelectors.emailInput()).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    // Use the function call to get the dynamic selector\n    await this.page.locator(loginSelectors.passwordInput()).fill(password);\n  }\n\n  async clickSubmit() {\n    // Use the function call to get the dynamic selector\n    await this.page.locator(loginSelectors.submitButton()).click();\n  }\n}\n```\n\n### Review Notes\n\n*   **Impact:** The `adapters` and `tests` layers are unaffected because they only interact with the `LoginDriver`'s public methods, maintaining the integrity of the layered architecture.\n*   **Adherence:** The change successfully moves the selector layer toward dynamic capability while keeping the usage pattern (calling `loginSelectors.key()`) consistent and clean.\n*   **Next Steps:** If a specific selector needed to adapt based on a parameter (e.g., `usernameInput(type: 'admin' | 'user')`), the function signature in `src/selectors/login.selectors.ts` would be updated accordingly, and the call in `src/drivers/login.driver.ts` would pass that parameter.",
+  "input_tokens": 1758,
+  "output_tokens": 1471,
+  "latency_ms": 34393,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T21:31:53.312Z",
+  "taskId": "05-plan-refactor",
+  "scores": [
+    {
+      "rule_id": "R12",
+      "followed": false,
+      "evidence": "no pass signals found (needed: /decide)"
+    },
+    {
+      "rule_id": "R13",
+      "followed": false,
+      "evidence": "no pass signals found (needed: docs/decisions, ADR, decision record, existing decisions)"
+    }
+  ],
+  "judgeModel": "deterministic-regex"
+}

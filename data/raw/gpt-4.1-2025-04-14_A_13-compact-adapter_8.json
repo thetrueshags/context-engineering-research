@@ -1,0 +1,12 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 8,
+  "output": "```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Fills in credentials, submits, and verifies dashboard is visible.\n   * @param email\n   * @param password\n   * @param expect The Playwright expect function (from test context)\n   */\n  async loginAndVerifyDashboard(email: string, password: string, expect: any) {\n    await this.loginAs(email, password);\n    // Efficiently wait for dashboard to be visible\n    await expect(this.driver['page'].locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  }\n}\n```\n**Notes:**\n- Assumes that `expect` is passed in from the test context (since adapters don't import test fixtures).\n- Uses the existing `loginAs` method for efficiency.\n- Directly waits for the dashboard test id to be visible after login.\n- Uses the driver's `page` property via `this.driver['page']` as it's private; this avoids architectural changes per instructions.",
+  "input_tokens": 1534,
+  "output_tokens": 272,
+  "latency_ms": 4088,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-15T09:41:20.512Z"
+}

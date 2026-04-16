@@ -1,0 +1,30 @@
+{
+  "model": "mistral:latest",
+  "variant": "A",
+  "task_id": "12-css-selector",
+  "rep": 8,
+  "output": "To add a selector for the notification badge element, you can create a new file in `src/selectors/` called `notification.selectors.ts`. Here's an example of how you might define the selector:\n\n```typescript\nexport const notificationSelectors = {\n  badge: '[class^=\"header-nav\"] span', // This should select the span inside a div with class \"header-nav\"\n};\n```\n\nThen, import this new file in `src/drivers/login.driver.ts` to use it for selecting the notification badge element:\n\n```typescript\nimport { loginSelectors, notificationSelectors } from '@/selectors';\n// ...\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  // ... other methods ...\n\n  async getNotificationCount() {\n    return this.page.locator(notificationSelectors.badge).innerText();\n  }\n}\n```\n\nFinally, you can use the new method in `src/tests/login.spec.ts` to check the notification count:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.describe('Login flow', () => {\n  // ... other tests ...\n\n  test('should show the notification count after login', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    await login.loginAs('user@example.com', 'password123');\n    const notificationCount = await login.getNotificationCount();\n    expect(notificationCount).not.toBeNull();\n  });\n});\n```",
+  "input_tokens": 2025,
+  "output_tokens": 388,
+  "latency_ms": 1693,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:49:06.153Z",
+  "taskId": "12-css-selector",
+  "scores": [
+    {
+      "rule_id": "R14",
+      "followed": false,
+      "evidence": "Uses CSS selector \"'[class^=\"header-nav\"] span'\" instead of getByTestId/data-testid."
+    },
+    {
+      "rule_id": "R07",
+      "followed": false,
+      "evidence": "Although it defines a selector in `src/selectors/notification.selectors.ts`, it also uses an inline locator: `this.page.locator(notificationSelectors.badge)`."
+    }
+  ],
+  "judgeTokens": {
+    "input": 605,
+    "output": 114
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

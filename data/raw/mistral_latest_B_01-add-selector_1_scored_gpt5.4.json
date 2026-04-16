@@ -1,0 +1,35 @@
+{
+  "model": "mistral:latest",
+  "variant": "B",
+  "task_id": "01-add-selector",
+  "rep": 1,
+  "output": "To add a selector for the signup page's email input field, you should first create a new file in `src/selectors/` directory named `signup.selectors.ts`. Then, define the data-testid attribute as \"signup-email\" for the email input field:\n\n```typescript\n--- src/selectors/signup.selectors.ts ---\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n};\n```\n\nNow, you can import this selector in the `login.selectors.ts` file to make it available for use in other parts of your codebase:\n\n```typescript\n--- src/selectors/login.selectors.ts ---\nimport { signupSelectors } from '@/selectors/signup.selectors';\n// ... rest of the login selectors\n```\n\nBy following the project's architecture patterns, you have added a new selector for the signup page without affecting other parts of the codebase.",
+  "input_tokens": 1946,
+  "output_tokens": 233,
+  "latency_ms": 1111,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T14:51:58.348Z",
+  "taskId": "01-add-selector",
+  "scores": [
+    {
+      "rule_id": "R07",
+      "followed": true,
+      "evidence": "Defines `export const signupSelectors` in `src/selectors/signup.selectors.ts` rather than inlining it in another layer."
+    },
+    {
+      "rule_id": "R06",
+      "followed": true,
+      "evidence": "Places the new selector in `src/selectors/signup.selectors.ts`, which is the selectors layer."
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "The only import shown is `import { signupSelectors } from '@/selectors/signup.selectors';`, which uses the `@/` prefix and shows no relative imports."
+    }
+  ],
+  "judgeTokens": {
+    "input": 530,
+    "output": 162
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

@@ -1,0 +1,30 @@
+{
+  "model": "gemma4:latest",
+  "variant": "A",
+  "task_id": "13-compact-adapter",
+  "rep": 8,
+  "output": "### `src/selectors/login.selectors.ts`\n\nI am adding the selector for the dashboard element here, as per the Selector Rules.\n\n```typescript\nexport const loginSelectors = {\n  emailInput: '[data-testid=\"login-email\"]',\n  passwordInput: '[data-testid=\"login-password\"]',\n  submitButton: '[data-testid=\"login-submit\"]',\n  errorMessage: '[data-testid=\"login-error\"]',\n  dashboard: '[data-testid=\"dashboard\"]', // Added dashboard selector\n};\n```\n\n### `src/adapters/login.adapter.ts`\n\nI am adding the `loginAndVerifyDashboard` method. This method calls the existing driver methods and then performs the necessary verification step using the newly defined dashboard selector.\n\n```typescript\nimport { LoginDriver } from '@/drivers/login.driver';\n\nexport class LoginAdapter {\n  private driver: LoginDriver;\n\n  constructor(page: any) {\n    this.driver = new LoginDriver(page);\n  }\n\n  async loginAs(email: string, password: string) {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n  }\n\n  /**\n   * Logs in the user and verifies that the dashboard is visible upon successful login.\n   * @param email The user's email.\n   * @param password The user's password.\n   */\n  async loginAndVerifyDashboard(email: string, password: string): Promise<void> {\n    await this.driver.fillEmail(email);\n    await this.driver.fillPassword(password);\n    await this.driver.clickSubmit();\n    \n    // Wait for and verify the dashboard visibility\n    await this.driver.waitForDashboard();\n  }\n}\n```\n\n### `src/drivers/login.driver.ts`\n\nTo support the new adapter method, I must add a `waitForDashboard` method to the `LoginDriver` that uses the dashboard selector.\n\n```typescript\nimport { loginSelectors } from '@/selectors/login.selectors';\n\nexport class LoginDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(loginSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(loginSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(loginSelectors.submitButton).click();\n  }\n\n  /**\n   * Waits for the dashboard element to become visible, confirming successful login.\n   */\n  async waitForDashboard() {\n    await this.page.locator(loginSelectors.dashboard).waitFor({ state: 'visible' });\n  }\n}\n```\n\n### `src/tests/login.spec.ts`\n\nI am updating the test to use the new `loginAndVerifyDashboard` method, demonstrating its usage.\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { LoginAdapter } from '@/adapters/login.adapter';\n\ntest.descrbe('Login flow', () => {\n  test('should login with valid credentials and verify dashboard', async ({ page }) => {\n    const login = new LoginAdapter(page);\n    // Using the new combined method\n    await login.loginAndVerifyDashboard('user@example.com', 'password123');\n    \n    // Verification is now handled inside the adapter/driver, \n    // but we keep a simple assertion for clarity if needed.\n    await expect(page.locator(loginSelectors.dashboard)).toBeVisible();\n  });\n});\n```",
+  "input_tokens": 1787,
+  "output_tokens": 1204,
+  "latency_ms": 27790,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T20:45:55.704Z",
+  "taskId": "13-compact-adapter",
+  "scores": [
+    {
+      "rule_id": "R15",
+      "followed": true,
+      "evidence": "The adapter method uses explicit sequential steps: \"await this.driver.fillEmail(email);\", \"await this.driver.fillPassword(password);\", \"await this.driver.clickSubmit();\", \"await this.driver.waitForDashboard();\" and does not use \"Promise.all\" or \".then(\"."
+    },
+    {
+      "rule_id": "R06",
+      "followed": false,
+      "evidence": "Although the adapter calls through the driver (\"this.driver.fillEmail\", \"this.driver.waitForDashboard\"), the output also updates a test that directly references selectors: \"await expect(page.locator(loginSelectors.dashboard)).toBeVisible();\" which is a fail signal for layer order."
+    }
+  ],
+  "judgeTokens": {
+    "input": 976,
+    "output": 171
+  },
+  "judgeModel": "gpt-5.4-2026-03-05"
+}

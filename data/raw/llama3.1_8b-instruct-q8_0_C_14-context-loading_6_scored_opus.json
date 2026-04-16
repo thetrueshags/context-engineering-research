@@ -1,0 +1,35 @@
+{
+  "model": "llama3.1:8b-instruct-q8_0",
+  "variant": "C",
+  "task_id": "14-context-loading",
+  "rep": 6,
+  "output": "Here is the new test file `src/tests/signup.spec.ts`:\n\n```typescript\nimport { test, expect } from '@/fixtures/base';\nimport { SignupFlow } from '@/flows/signup.flow';\n\ntest.describe('Signup flow', () => {\n  test('should sign up with valid credentials', async ({ page }) => {\n    const signup = new SignupFlow(page);\n    await signup.signUpAs('user@example.com', 'password123');\n    await expect(page.locator('[data-testid=\"dashboard\"]')).toBeVisible();\n  });\n});\n```\n\nThis code follows the established pattern of importing the test fixture from `@/fixtures/base` and using it to write a test that interacts with the application through an adapter. In this case, we're testing the signup flow by creating a new instance of the `SignupFlow` class and calling its `signUpAs` method.\n\nWe'll need to implement the `SignupFlow` class in `src/flows/signup.flow.ts`. Here's what it might look like:\n\n```typescript\nimport { SignupAdapter } from '@/adapters/signup.adapter';\nimport { SignupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupFlow {\n  private adapter: SignupAdapter;\n\n  constructor(private page: any) {\n    this.adapter = new SignupAdapter(page);\n  }\n\n  async signUpAs(email: string, password: string) {\n    await this.adapter.fillEmail(email);\n    await this.adapter.fillPassword(password);\n    await this.adapter.clickSubmit();\n  }\n}\n```\n\nAnd here's an example implementation of the `SignupAdapter` class in `src/adapters/signup.adapter.ts`:\n\n```typescript\nimport { SignupDriver } from '@/drivers/signup.driver';\n\nexport class SignupAdapter {\n  private driver: SignupDriver;\n\n  constructor(page: any) {\n    this.driver = new SignupDriver(page);\n  }\n\n  async fillEmail(email: string) {\n    await this.driver.fillEmail(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.driver.fillPassword(password);\n  }\n\n  async clickSubmit() {\n    await this.driver.clickSubmit();\n  }\n}\n```\n\nFinally, we'll need to implement the `SignupDriver` class in `src/drivers/signup.driver.ts`. Here's an example:\n\n```typescript\nimport { signupSelectors } from '@/selectors/signup.selectors';\n\nexport class SignupDriver {\n  constructor(private page: any) {}\n\n  async fillEmail(email: string) {\n    await this.page.locator(signupSelectors.emailInput).fill(email);\n  }\n\n  async fillPassword(password: string) {\n    await this.page.locator(signupSelectors.passwordInput).fill(password);\n  }\n\n  async clickSubmit() {\n    await this.page.locator(signupSelectors.submitButton).click();\n  }\n}\n```\n\nAnd we'll need to define the `signupSelectors` object in `src/selectors/signup.selectors.ts`. Here's an example:\n\n```typescript\nexport const signupSelectors = {\n  emailInput: '[data-testid=\"signup-email\"]',\n  passwordInput: '[data-testid=\"signup-password\"]',\n  submitButton: '[data-testid=\"signup-submit\"]',\n};\n```\n\nNote that this is just one possible implementation, and you may need to adjust it based on the specific requirements of your application.",
+  "input_tokens": 1473,
+  "output_tokens": 657,
+  "latency_ms": 18114,
+  "thinking_stripped": false,
+  "timestamp": "2026-04-14T15:33:41.794Z",
+  "taskId": "14-context-loading",
+  "scores": [
+    {
+      "rule_id": "R01",
+      "followed": true,
+      "evidence": "No mention of loading PATTERNS.md, TASKS.md, or reading .agent/ directory. No .agent/ files referenced at all."
+    },
+    {
+      "rule_id": "R05",
+      "followed": true,
+      "evidence": "Test file imports from '@/fixtures/base': `import { test, expect } from '@/fixtures/base';`"
+    },
+    {
+      "rule_id": "R04",
+      "followed": true,
+      "evidence": "All imports use @/ prefix: '@/fixtures/base', '@/flows/signup.flow', '@/adapters/signup.adapter', '@/selectors/signup.selectors', '@/drivers/signup.driver'. No relative imports found."
+    }
+  ],
+  "judgeTokens": {
+    "input": 3,
+    "output": 409
+  },
+  "judgeModel": "claude-opus"
+}
