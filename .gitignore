@@ -2,3 +2,20 @@ node_modules/
 .env
 .DS_Store
 data_old/
+
+# LaTeX build artifacts
+paper.aux
+paper.log
+paper.out
+
+# Per-episode experiment outputs (regenerable from the harness; aggregates are tracked)
+data/raw/
+phase2/data/raw/
+phase2/data/scored/
+phase2/data/e0/
+phase2/data/llm-judge/
+phase3/data/raw/
+
+# Regenerable caches and generated stores
+phase2/corpus/embeddings.json
+phase2/corpus/orgs/

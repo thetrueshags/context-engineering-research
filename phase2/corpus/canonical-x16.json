@@ -1,0 +1,2735 @@
+{
+  "comment": "Machine-generated (kimi-k2.6) scale-16 distractors. Validated: unique ids, leakage guard, length bounds.",
+  "notes": [
+    {
+      "id": "jwt-key-rotation",
+      "title": "JWT signing key rotation",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "jwt",
+        "rotation",
+        "jwk",
+        "signing"
+      ],
+      "links": [],
+      "summary": "Quarterly rotation of asymmetric signing keys for token issuance.",
+      "body": "Auth service rotates RS256 keys every 90 days via the key-service repo. New keys are published to the JWKS endpoint 24 hours before activation. The old key remains valid for a seven-day grace period. Rotation is triggered by a scheduled GitHub Actions workflow that updates the KMS alias and invalidates the CDN cache."
+    },
+    {
+      "id": "oauth-token-lifetimes",
+      "title": "Access and refresh token lifetimes",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "oauth",
+        "tokens",
+        "ttl",
+        "expiration"
+      ],
+      "links": [
+        "jwt-key-rotation"
+      ],
+      "summary": "Token expiry values and refresh policies for the authorization server.",
+      "body": "Access tokens expire after fifteen minutes and refresh tokens after thirty days. The token endpoint in the auth-api enforces a sliding window for refresh tokens with a maximum absolute lifetime of ninety days. Clients must store tokens in the vault-backed session store. Offline-access tokens carry a scope hash and are bound to the client_id."
+    },
+    {
+      "id": "mfa-enrollment-flow",
+      "title": "MFA enrollment and recovery",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "mfa",
+        "totp",
+        "recovery",
+        "enrollment"
+      ],
+      "links": [],
+      "summary": "Guidelines for enrolling users in multi-factor authentication.",
+      "body": "Enrollment generates ten backup codes stored as bcrypt hashes in the identity-db. TOTP secrets are encrypted at rest with AES-256 and only returned during the initial QR scan. The verify endpoint allows three consecutive failures before a 30-minute cooldown. Recovery code redemption burns the code permanently and triggers an audit event."
+    },
+    {
+      "id": "session-cookie-flags",
+      "title": "Session cookie security attributes",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "cookies",
+        "session",
+        "secure",
+        "samesite"
+      ],
+      "links": [
+        "oauth-token-lifetimes"
+      ],
+      "summary": "Required flags for browser session cookies in web clients.",
+      "body": "All session cookies must set Secure, HttpOnly, and SameSite=Lax flags. The __Host- prefix is mandatory for the session-id cookie name. Max-Age is set exactly to the refresh token lifetime of thirty days. Cross-domain applications use the partitioned cookie attribute when running inside third-party contexts, and the value is scoped to the auth subdomain."
+    },
+    {
+      "id": "scim-provider-sync",
+      "title": "SCIM user provisioning sync",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "scim",
+        "provisioning",
+        "sync",
+        "users"
+      ],
+      "links": [],
+      "summary": "Conventions for syncing directory users via the SCIM 2.0 API.",
+      "body": "The scim-gateway service polls the corporate IdP every five minutes for group and user deltas. Inbound requests are validated against the SCIM schema in jsonschema/v2. Deprovisions are soft-deleted for ninety days before hard deletion occurs. All service-to-service calls use a dedicated mTLS client certificate issued by the internal CA and rotated monthly."
+    },
+    {
+      "id": "rbac-policy-engine",
+      "title": "RBAC policy engine conventions",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "rbac",
+        "permissions",
+        "policy",
+        "roles"
+      ],
+      "links": [],
+      "summary": "Role modeling and permission evaluation rules for identity services.",
+      "body": "Permissions are granted via roles stored in the policy-engine service. Role assignments are cached in Redis with a TTL of five minutes for performance. The engine evaluates policies using a concrete inheritance model; no cycles are permitted. Admin-level roles require an explicit justification ticket and dual approval from a senior engineer before assignment."
+    },
+    {
+      "id": "api-key-format",
+      "title": "API key generation and storage",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "api-key",
+        "secrets",
+        "storage",
+        "hashing"
+      ],
+      "links": [],
+      "summary": "Format and lifecycle rules for machine-to-machine API keys.",
+      "body": "API keys use a ak_live_ or ak_sandbox_ prefix followed by 32 bytes from CSPRNG. Only the BLAKE2b hash is persisted in the creds table; the plaintext is shown once on creation. Keys are scoped to a service account and carry an expiration of one year. Revocation updates the hash to NULL and flushes the CDN edge cache."
+    },
+    {
+      "id": "idp-failover-runbook",
+      "title": "Identity provider failover runbook",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "idp",
+        "failover",
+        "runbook",
+        "sso"
+      ],
+      "links": [
+        "session-cookie-flags"
+      ],
+      "summary": "Steps to redirect SSO traffic when the primary IdP is degraded.",
+      "body": "When the primary IdP latency exceeds two seconds for five consecutive health checks, activate the secondary provider by updating the route53 weighted record. Update the sso_config table to point discovery URLs to the standby tenant. Notify the identity-oncall channel and create a severity-2 incident. Rollback requires invalidating the distributed session cache."
+    },
+    {
+      "id": "password-hash-algo",
+      "title": "Password hashing parameters",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "password",
+        "hashing",
+        "argon2",
+        "security"
+      ],
+      "links": [],
+      "summary": "Algorithm and cost parameters for stored user passwords.",
+      "body": "New passwords are hashed with Argon2id using a memory cost of 64 MiB, three iterations, and parallelism of two. Legacy bcrypt hashes with a cost of twelve are rehashed on successful authentication. The auth-service stores the result in the passwords table with a format tag and salt. Never compare passwords in constant-time yourself; use the provided hasher library."
+    },
+    {
+      "id": "saml-assertion-validation",
+      "title": "SAML assertion validation",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "saml",
+        "assertion",
+        "xml",
+        "validation"
+      ],
+      "links": [],
+      "summary": "Strict validation rules for inbound SAML assertions.",
+      "body": "The SAML parser rejects assertions missing an InResponseTo attribute or containing a future NotBefore value. XML signatures must reference a certificate published in the partner metadata XML. Clock skew tolerance is capped at thirty seconds. Encrypted assertions use AES-256-CBC and are decrypted with the service provider's private key stored in Vault."
+    },
+    {
+      "id": "rate-limit-auth-endpoints",
+      "title": "Rate limiting for authentication",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "rate-limit",
+        "auth",
+        "nginx",
+        "redis"
+      ],
+      "links": [
+        "idp-failover-runbook"
+      ],
+      "summary": "Per-IP and per-user rate limits on login and token endpoints.",
+      "body": "Nginx applies a burst limit of ten requests per minute per IP to /login and /token. Behind the gateway, the auth-api enforces a stricter limit of five attempts per minute per username. Exceeding either returns a 429 with a Retry-After header. Redis counters use a sliding window and expire after two minutes to prevent memory bloat."
+    },
+    {
+      "id": "audit-log-auth-events",
+      "title": "Audit logging for identity events",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "audit",
+        "logging",
+        "identity",
+        "compliance"
+      ],
+      "links": [
+        "rbac-policy-engine"
+      ],
+      "summary": "Immutable audit trail requirements for authentication and authorization.",
+      "body": "Every login, logout, role change, and token grant writes a row to the auth_audit stream. Events include actor_id, action, ip_address, and user_agent. Logs are buffered in Kafka for up to one hour before landing in the datalake in Parquet format. Retention is seven years with encryption at rest. No service may delete or modify audit rows."
+    },
+    {
+      "id": "mobile-biometric-auth",
+      "title": "Mobile biometric authentication",
+      "dir": "mobile",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "biometric",
+        "mobile",
+        "keychain",
+        "attestation"
+      ],
+      "links": [],
+      "summary": "Standards for using platform biometrics in mobile identity flows.",
+      "body": "The mobile SDK stores a device-bound private key in the Secure Enclave or Keystore. Biometric prompts must use the platform APIs with a lockout after three failed attempts. Attestation certificates are verified server-side against Apple and Google root chains. Tokens retrieved after biometric success are bound to the device_id and stored in encrypted shared preferences."
+    },
+    {
+      "id": "idp-reconciliation-job",
+      "title": "Nightly identity reconciliation",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "reconciliation",
+        "etl",
+        "identity",
+        "sync"
+      ],
+      "links": [
+        "scim-provider-sync"
+      ],
+      "summary": "Daily batch job to reconcile identity records across systems.",
+      "body": "The reconcile pipeline runs at 02:00 UTC via the identity-etl repo. It compares the auth-db user table against the latest HRIS extract and flags orphaned accounts. Differences are staged in the reconciliation_delta table for manual review. Automated deactivations require a threshold of ninety days of inactivity and no active resource assignments across any system."
+    },
+    {
+      "id": "sso-discovery-config",
+      "title": "OIDC discovery and client registration",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "oidc",
+        "discovery",
+        "registration",
+        "clients"
+      ],
+      "links": [
+        "oauth-token-lifetimes"
+      ],
+      "summary": "Process for onboarding new OIDC relying parties.",
+      "body": "New clients submit a registration ticket with redirect_uris and requested scopes. The identity team validates the uris against an allow-list and issues a client_id and client_secret via the admin portal. Secrets are delivered through the internal secret-sharing tool only. Clients must implement PKCE for all public flows and rotate secrets at least once annually to remain compliant."
+    },
+    {
+      "id": "partner-oauth-rotation",
+      "title": "Partner OAuth token rotation",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "oauth",
+        "token",
+        "rotation",
+        "partner",
+        "credentials"
+      ],
+      "links": [],
+      "summary": "Rotate partner OAuth tokens before expiry without dropping requests.",
+      "body": "Every partner integration must refresh access tokens at 80% of their TTL. Store tokens in Redis with a five-minute buffer. If a refresh fails, retry once after two seconds, then alert the on-call channel. Never hard-code client secrets in application code or environment files. Rotation logs are retained for ninety days in the security audit bucket."
+    },
+    {
+      "id": "partner-secret-vault",
+      "title": "Partner API secret storage",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "secrets",
+        "vault",
+        "partner",
+        "api-key",
+        "credentials"
+      ],
+      "links": [
+        "partner-oauth-rotation"
+      ],
+      "summary": "Store partner credentials in our centralized secrets manager.",
+      "body": "All partner API keys and client secrets live in HashiCorp Vault under the partner-secrets mount. Applications fetch them at startup and cache them in memory for ten minutes. Rotate keys quarterly via the vault-rotation pipeline. Local development uses the dev-vault instance; never commit secrets to Git or any configuration repository. Auditors review access monthly."
+    },
+    {
+      "id": "partner-rate-limiting",
+      "title": "Partner API rate limiting",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "rate-limit",
+        "throttle",
+        "partner",
+        "quota",
+        "backpressure"
+      ],
+      "links": [],
+      "summary": "Enforce outbound rate limits to respect partner quotas.",
+      "body": "Use a token-bucket filter per partner endpoint. Default is 100 requests per minute unless the partner contract specifies otherwise. When the bucket empties, queue the request for up to thirty seconds, then fail with a 429 to the caller. Log every throttled event to the partner-metrics index with the partner name and exact timestamp included."
+    },
+    {
+      "id": "partner-circuit-breaker",
+      "title": "Circuit breaker for partner calls",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "circuit-breaker",
+        "resilience",
+        "partner",
+        "failure",
+        "retry"
+      ],
+      "links": [
+        "partner-rate-limiting"
+      ],
+      "summary": "Trip circuits when partner error rates exceed thresholds.",
+      "body": "Configure circuit breakers with a failure threshold of five errors in sixty seconds and a cooldown of ninety seconds. While open, return a cached stale response if available, else fail fast. Record state transitions in Datadog metrics under partner.circuit.state. Review thresholds weekly during partner onboarding and adjust based on their reliability reports."
+    },
+    {
+      "id": "partner-webhook-signatures",
+      "title": "Partner webhook signature verification",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "webhook",
+        "signature",
+        "hmac",
+        "partner",
+        "security"
+      ],
+      "links": [],
+      "summary": "Verify all incoming partner webhooks before processing.",
+      "body": "Reject webhooks that lack a valid HMAC-SHA256 signature in the X-Partner-Signature header. Use a constant-time comparison function. Rotate signing secrets by accepting both the current and previous secret for seventy-two hours. Log verification failures as security events in the SIEM with the remote IP and expected key identifier included for analysis."
+    },
+    {
+      "id": "partner-schema-validation",
+      "title": "Partner payload schema validation",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "schema",
+        "validation",
+        "json",
+        "partner",
+        "strict"
+      ],
+      "links": [
+        "partner-webhook-signatures"
+      ],
+      "summary": "Reject partner payloads that deviate from agreed schemas.",
+      "body": "Define partner request schemas in JSON Schema Draft 7 and validate before business logic. Disallow unknown properties unless the partner contract explicitly permits extras. When validation fails, return a 400 with an error code from the partner-error catalog. Keep schemas in the partner-contracts repo and version them alongside the service release tags."
+    },
+    {
+      "id": "partner-pii-redaction",
+      "title": "Partner payload PII redaction",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "pii",
+        "redaction",
+        "partner",
+        "logging",
+        "privacy"
+      ],
+      "links": [
+        "partner-schema-validation"
+      ],
+      "summary": "Strip sensitive fields before logging partner payloads.",
+      "body": "Apply a field-level redaction map to every partner payload written to Kafka or S3. Redact email, phone, and government-id fields by default. Use the central taxonomy service to tag sensitive keys. Audit redaction rules monthly against the latest privacy policy. Never persist raw partner payloads to long-term storage or analytics lakes."
+    },
+    {
+      "id": "partner-queue-callbacks",
+      "title": "Async partner callback processing",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "queue",
+        "callback",
+        "async",
+        "partner",
+        "sqs"
+      ],
+      "links": [
+        "partner-rate-limiting"
+      ],
+      "summary": "Process partner callbacks via durable queues.",
+      "body": "Ingest partner callbacks into an SQS queue with a visibility timeout of five minutes and max receives of three. Workers must ack only after successful database commit. Use a dead-letter queue after three failures. Scale workers based on queue depth alarms at one thousand messages. Replays from the dead-letter queue require manager approval."
+    },
+    {
+      "id": "partner-idempotency-keys",
+      "title": "Idempotency keys for partner requests",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "idempotency",
+        "keys",
+        "partner",
+        "dedup",
+        "requests"
+      ],
+      "links": [
+        "partner-queue-callbacks"
+      ],
+      "summary": "Generate idempotency keys for all mutating partner calls.",
+      "body": "Attach an Idempotency-Key header using a UUID v4 prefixed with the service name to every POST, PATCH, and DELETE sent to a partner. Cache partner responses keyed by idempotency key for twenty-four hours in Redis. Return the cached response on duplicate keys without re-calling the partner. Include the key in all observability traces for debugging."
+    },
+    {
+      "id": "partner-sandbox-provisioning",
+      "title": "Partner sandbox environment provisioning",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "sandbox",
+        "partner",
+        "environment",
+        "staging",
+        "vpc"
+      ],
+      "links": [],
+      "summary": "Isolate partner sandbox traffic in dedicated VPCs.",
+      "body": "Create a dedicated sandbox VPC per partner with egress filtering through the proxy tier. Sandbox endpoints must mirror production URL paths but use the sandbox DNS zone. Tear down sandboxes automatically after ninety days of inactivity. Tag all resources with PartnerName and Environment. Provision these via Terraform modules in the partner-infra repository."
+    },
+    {
+      "id": "partner-mirror-stubs",
+      "title": "Partner stub services for local dev",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "stub",
+        "mock",
+        "partner",
+        "local",
+        "wiremock"
+      ],
+      "links": [
+        "partner-sandbox-provisioning",
+        "partner-schema-validation"
+      ],
+      "summary": "Run WireMock containers to simulate partner APIs locally.",
+      "body": "The partner-stubs repo contains WireMock mappings for every integrated partner. Docker Compose mounts these under the stubs directory. Stubs must return payloads that pass the same schema validation as real partners. Update stubs within two business days of a partner contract change. Pull requests need approval from the integrations team."
+    },
+    {
+      "id": "partner-health-probes",
+      "title": "Partner integration health probes",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "health",
+        "probe",
+        "partner",
+        "monitoring",
+        "uptime"
+      ],
+      "links": [
+        "partner-circuit-breaker"
+      ],
+      "summary": "Synthetic probes verify partner endpoint reachability.",
+      "body": "Run a synthetic canary every sixty seconds against each partner health endpoint from three regions. A partner is considered down if two of three regions fail for two consecutive minutes. Publish results to the partner-status dashboard. Escalate to the integrations on-call after five minutes of sustained unavailability. Include traceroute diagnostics in the incident ticket."
+    },
+    {
+      "id": "partner-sla-alerts",
+      "title": "Partner SLA breach alerting",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "sla",
+        "alert",
+        "partner",
+        "latency",
+        "error-rate"
+      ],
+      "links": [
+        "partner-health-probes"
+      ],
+      "summary": "Alert when partner latency or error rates breach SLA.",
+      "body": "Track p99 latency and error ratio per partner integration in Datadog. Alert if p99 exceeds 500 ms for five minutes or error ratio exceeds 1% for three minutes. Open a severity-3 incident ticket automatically. Include the partner ticket template and last ten trace IDs in the alert body. Page the on-call engineer for severity-2 thresholds."
+    },
+    {
+      "id": "partner-changelog-review",
+      "title": "Partner API changelog review process",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "changelog",
+        "partner",
+        "review",
+        "deprecation",
+        "version"
+      ],
+      "links": [
+        "partner-schema-validation",
+        "partner-sandbox-provisioning"
+      ],
+      "summary": "Review partner changelogs every sprint for breaking changes.",
+      "body": "The integrations team reviews published partner changelogs on the first Monday of each sprint. Deprecations with less than ninety days notice require escalation to the product owner. Document impact assessments in the partner-impact doc. Schedule sandbox tests for any endpoint marked for deprecation. Update the integration roadmap and notify dependent service owners within forty-eight hours."
+    },
+    {
+      "id": "partner-contract-versioning",
+      "title": "Partner contract versioning",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "versioning",
+        "contract",
+        "partner",
+        "api",
+        "compatibility"
+      ],
+      "links": [
+        "partner-changelog-review",
+        "partner-schema-validation"
+      ],
+      "summary": "Version partner integration contracts independently.",
+      "body": "Assign a semantic version to every partner contract stored in the partner-contracts repo. Bump the minor version for additive changes and major for breaking ones. Services declare a compatible version range in their config. Maintain backward compatibility for at least two major versions or six months, whichever is longer. Deprecate fields with thirty days notice."
+    },
+    {
+      "id": "payment-card-tokenization",
+      "title": "PCI card tokenization service",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "pci",
+        "tokenization",
+        "vault",
+        "cards",
+        "encryption"
+      ],
+      "links": [],
+      "summary": "Handling and storage of sensitive card data.",
+      "body": "The vault-service runs in a PCI-scoped subnet and generates SPAN-12 tokens for all card numbers. Encryption uses AES-256-GCM with HSM-backed keys rotated every 90 days. The token map is stored in a separate Aurora cluster with TLS enforced and audit logging to the siem-bus topic. Engineers never access plaintext PANs."
+    },
+    {
+      "id": "checkout-session-lifecycle",
+      "title": "Checkout session state machine",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "checkout",
+        "state-machine",
+        "sessions",
+        "redis",
+        "idempotency"
+      ],
+      "links": [
+        "payment-card-tokenization"
+      ],
+      "summary": "Managing checkout session transitions and expiry.",
+      "body": "checkout-service implements a finite state machine with states: created, payment_pending, authorized, captured, failed, expired. State transitions emit events to kafka-checkout-events. Sessions expire after 30 minutes of inactivity, cleaned by a scheduled worker every 5 minutes. Idempotency keys are mandatory for POST /v1/checkout/sessions."
+    },
+    {
+      "id": "checkout-webhooks",
+      "title": "Webhook delivery and retries",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "webhooks",
+        "retry",
+        "signatures",
+        "hmac",
+        "delivery"
+      ],
+      "links": [
+        "checkout-session-lifecycle"
+      ],
+      "summary": "Reliable webhook event delivery to merchants.",
+      "body": "The webhook-delivery-service signs every payload with HMAC-SHA256 using merchant-specific secrets. Retries follow exponential backoff: 5s, 25s, 125s, 625s, then dead-letter. Each merchant gets a dedicated queue with a max concurrency of 10. Delivery attempts are logged to postgres for 90-day reconciliation."
+    },
+    {
+      "id": "payment-gateway-routing",
+      "title": "Gateway routing and failover",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "gateway",
+        "routing",
+        "failover",
+        "acquirer",
+        "latency"
+      ],
+      "links": [
+        "payment-card-tokenization"
+      ],
+      "summary": "Intelligent routing across payment acquirers.",
+      "body": "router-service selects acquirers based on BIN ranges, merchant preferences, and real-time latency percentiles. Health checks run every 10 seconds against each gateway; three consecutive failures trigger automatic failover. Circuit breaker thresholds: 50% error rate or 5-second p99 latency. Fallback ordering is configurable per merchant in dynamo-merchant-config."
+    },
+    {
+      "id": "checkout-fraud-scoring",
+      "title": "Real-time fraud scoring integration",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "fraud",
+        "risk",
+        "scoring",
+        "ml",
+        "rules-engine"
+      ],
+      "links": [
+        "payment-gateway-routing",
+        "checkout-session-lifecycle"
+      ],
+      "summary": "Pre-authorization risk evaluation pipeline.",
+      "body": "Every checkout session passes through risk-engine with sub-100ms SLAs. The ensemble model combines device fingerprinting, velocity checks, and merchant-specific rules. Scores above 0.85 trigger step-up authentication via 3DS2. Decline decisions are sent to kafka-risk-decisions for model retraining. Rule changes deploy via config-service without restarts."
+    },
+    {
+      "id": "payment-ledger-posting",
+      "title": "Double-entry ledger postings",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "ledger",
+        "accounting",
+        "double-entry",
+        "immutable",
+        "reconciliation"
+      ],
+      "links": [],
+      "summary": "Immutable financial event recording.",
+      "body": "ledger-service maintains append-only entries with SHA-256 chain hashes linking each row. Every transaction generates at least two entries: debit and credit. The posting_date is immutable once set; corrections use reversal entries. Daily sums are materialized to bigquery-ledger-daily for reporting. Ledger tables are backed by CockroachDB for serializability."
+    },
+    {
+      "id": "settlement-batch-processing",
+      "title": "Settlement batch generation",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "settlement",
+        "batch",
+        "nacha",
+        "sepa",
+        "funding"
+      ],
+      "links": [
+        "payment-ledger-posting"
+      ],
+      "summary": "End-of-day settlement file creation.",
+      "body": "The nightly batch-processor aggregates captured transactions by merchant and settlement currency. US merchants receive NACHA-formatted ACH files; EU merchants get SEPA-XML. Cutoff is 23:00 UTC with files uploaded to SFTP endpoints by 02:00 UTC. Exception reports are emailed to treasury-ops@ for manual review before funding."
+    },
+    {
+      "id": "checkout-mobile-sdk",
+      "title": "iOS and Android SDK conventions",
+      "dir": "mobile",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "sdk",
+        "ios",
+        "android",
+        "pci-sprint",
+        "native"
+      ],
+      "links": [],
+      "summary": "Native integration patterns for merchant apps.",
+      "body": "The checkout-mobile-sdk uses native UI components with PCI-sprint certified input fields on both platforms. iOS targets Swift 5.9+ with SPM distribution; Android requires minSdk 26 via Maven Central. SDK sessions are isolated from host app memory. Version telemetry is sent on initialization with opt-out via CheckoutConfig.disableTelemetry."
+    },
+    {
+      "id": "checkout-frontend-performance",
+      "title": "Checkout widget performance budgets",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "performance",
+        "widget",
+        "bundle",
+        "fcp",
+        "tti"
+      ],
+      "links": [],
+      "summary": "Load time constraints for embedded checkout.",
+      "body": "The checkout-widget must stay under 180KB gzipped and achieve FCP under 1.2s on 4G connections. Core JS loads from cdn.checkout-corp.com with immutable cache headers. Payment fields render inside an iframe from payments-origin.corp for isolation. Bundle analysis runs in CI with fail gates at 200KB. Lazy-load locale files and polyfills only."
+    },
+    {
+      "id": "checkout-sdk-versioning",
+      "title": "SDK and widget versioning policy",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "versioning",
+        "semver",
+        "deprecation",
+        "breaking",
+        "support"
+      ],
+      "links": [
+        "checkout-frontend-performance"
+      ],
+      "summary": "Lifecycle and support window for public SDKs.",
+      "body": "All public SDKs follow SemVer with a minimum 12-month support window for major versions. Deprecated versions receive security patches only for 6 months. Migration guides are mandatory for any breaking change. The compatibility matrix is published to developers.checkout-corp.com and updated within 24 hours of release. Sunset notices must be 90 days minimum."
+    },
+    {
+      "id": "payments-observability",
+      "title": "Payments platform observability",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "metrics",
+        "tracing",
+        "slos",
+        "alerting",
+        "dashboards"
+      ],
+      "links": [
+        "payment-gateway-routing",
+        "checkout-session-lifecycle"
+      ],
+      "summary": "Unified monitoring for payment flows.",
+      "body": "Every service in the payments platform exports OpenTelemetry traces to collector-payments with a 30-day retention. Golden signals are: authorization rate, p99 authorize latency, and settlement delay. SLO dashboards live in grafana-payments with burn-rate alerts paging sre-oncall. Critical path services maintain 99.99% availability; non-critical at 99.9%."
+    },
+    {
+      "id": "checkout-config-service",
+      "title": "Dynamic merchant configuration",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "config",
+        "feature-flags",
+        "merchant",
+        "caching",
+        "consistency"
+      ],
+      "links": [
+        "checkout-fraud-scoring"
+      ],
+      "summary": "Runtime configuration without deployments.",
+      "body": "config-service serves merchant-specific settings from DynamoDB with a 5-minute Redis cache. Feature flags support percentage and per-merchant targeting. Changes propagate via DynamoDB streams with eventual consistency bounded at 30 seconds. Config schemas are validated in CI against json-schema definitions in the config-schemas repo."
+    },
+    {
+      "id": "payments-network-isolation",
+      "title": "Network segmentation for payment zones",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "networking",
+        "vpc",
+        "pci-dss",
+        "segmentation",
+        "peering"
+      ],
+      "links": [
+        "payment-card-tokenization"
+      ],
+      "summary": "VPC boundaries and traffic rules.",
+      "body": "Production payments infrastructure spans three VPCs: app-tier, data-tier, and pci-scoped. Only the api-gateway in app-tier accepts public internet traffic. PCI-scoped subnets have no NAT gateway; all egress routes through a proxy to approved endpoints. VPC peering is denied by default; authorized flows use AWS PrivateLink with endpoint policies."
+    },
+    {
+      "id": "refund-processing-workflow",
+      "title": "Refund workflow and constraints",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "refund",
+        "dispute",
+        "chargeback",
+        "workflow",
+        "limits"
+      ],
+      "links": [
+        "payment-ledger-posting"
+      ],
+      "summary": "Rules governing refund execution and limits.",
+      "body": "refund-service validates against original payment age and merchant balance before execution. Full refunds allowed within 180 days; partial refunds within 365 days. Amounts exceeding $10,000 require manual approval in the admin portal. Refunds to expired cards route to the original funding instrument via the acquirer's fallback API. All refunds are idempotent by merchant refund id."
+    },
+    {
+      "id": "payments-incident-response",
+      "title": "Payments incident response playbook",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "incident",
+        "sev1",
+        "communication",
+        "rollback",
+        "postmortem"
+      ],
+      "links": [
+        "payments-observability"
+      ],
+      "summary": "Severity classification and response procedures.",
+      "body": "Sev-1 incidents in payments require a bridge within 5 minutes and executive notification within 15. The incident commander has exclusive authority to initiate a gateway failover or disable new checkouts. Communications post to #payments-incidents with 30-minute updates. Postmortems are due within 3 business days with action items tracked in JIRA project PAYINC."
+    },
+    {
+      "id": "admin-portal-auth",
+      "title": "Admin portal authentication",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "admin",
+        "sso",
+        "mfa",
+        "session"
+      ],
+      "links": [],
+      "summary": "Authentication flow for internal admin tools.",
+      "body": "All admin portals use SSO via Okta with mandatory MFA. Sessions expire after 4 hours of inactivity or 8 hours absolute. The session refresh endpoint is /api/admin/auth/refresh. Store tokens in httpOnly cookies; never in localStorage. New hires must request admin access through the access-request tool."
+    },
+    {
+      "id": "rbac-permissions-model",
+      "title": "RBAC permissions model",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "rbac",
+        "permissions",
+        "roles",
+        "authorization"
+      ],
+      "links": [
+        "admin-portal-auth"
+      ],
+      "summary": "Role-based access control for admin operations.",
+      "body": "Permissions are granted via roles stored in the permissions-service database. Roles: viewer, operator, admin, super-admin. Each role maps to a set of resource-action pairs. The middleware checks permissions at the API gateway layer, not in individual services. Role changes propagate within 30 seconds via Redis pub/sub."
+    },
+    {
+      "id": "audit-log-schema",
+      "title": "Audit log schema",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "audit",
+        "compliance",
+        "immutable",
+        "retention"
+      ],
+      "links": [
+        "rbac-permissions-model",
+        "admin-portal-auth"
+      ],
+      "summary": "Standardized audit logging for admin actions.",
+      "body": "Every admin action generates an immutable audit event with actor, action, resource, timestamp, and before/after state. Events flow to Kafka topic admin-audit-v1, then to ClickHouse for 90 days and Glacier for 7 years. The schema version is 2.3; never drop fields, only add optional ones."
+    },
+    {
+      "id": "cron-job-registry",
+      "title": "Cron job registry",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "cron",
+        "scheduled",
+        "jobs",
+        "maintenance"
+      ],
+      "links": [],
+      "summary": "Centralized registration for scheduled admin tasks.",
+      "body": "All cron jobs register in the cron-registry repo with a YAML manifest specifying schedule, owner team, and alert channel. Jobs run on the admin-workers cluster, not production app servers. Maximum frequency is 5 minutes; use a looped worker for anything tighter. Failed jobs alert the owning team via PagerDuty after 2 consecutive failures."
+    },
+    {
+      "id": "alerting-rules",
+      "title": "Alerting rules for admin tools",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "alerts",
+        "slos",
+        "oncall",
+        "severity"
+      ],
+      "links": [
+        "cron-job-registry"
+      ],
+      "summary": "Alert thresholds and routing for internal tooling.",
+      "body": "Admin tool alerts use severity labels: page, ticket, or log-only. Page triggers for 99.9% error rate over 5 minutes or complete job failure. Ticket for elevated error rates or latency p99 above 2 seconds. All alerts include a runbook link; alerts without runbooks route to the platform on-call by default."
+    },
+    {
+      "id": "feature-flag-lifecycle",
+      "title": "Feature flag lifecycle",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "flags",
+        "launchdarkly",
+        "cleanup",
+        "rollout"
+      ],
+      "links": [
+        "admin-portal-auth"
+      ],
+      "summary": "Managing feature flags in admin tools.",
+      "body": "Flags are created in LaunchDarkly with owner, creation ticket, and target removal date. Admin flags use the project admin-tools with environment segregation. Flags older than 30 days in production require justification. Cleanup is enforced quarterly; unowned flags are automatically archived. Never leave a flag at 100% rollout without a removal plan."
+    },
+    {
+      "id": "database-migrations",
+      "title": "Database migration standards",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "migrations",
+        "postgres",
+        "schema",
+        "rollback"
+      ],
+      "links": [],
+      "summary": "Safe schema change practices for admin databases.",
+      "body": "Migrations use Flyway in the admin-db-migrations repo. Each migration is timestamp-prefixed and idempotent. Backward-compatible changes only in the same release; destructive changes require a two-release cycle. Migrations run automatically on deploy; failed migrations block the pipeline. Never edit a deployed migration file."
+    },
+    {
+      "id": "zendeck-api-client",
+      "title": "Zendesk API client configuration",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "zendesk",
+        "api",
+        "rate-limit",
+        "client"
+      ],
+      "links": [],
+      "summary": "Backend conventions for Zendesk API integration.",
+      "body": "The zendesk-client package in support-tools/ enforces a 700 req/min rate limit with token bucket enforcement. All requests retry with exponential backoff: 1s, 2s, 4s, 8s, then dead-letter. Use the batch ticket update endpoint for changes exceeding 50 records. OAuth tokens rotate every 90 days via the secrets manager."
+    },
+    {
+      "id": "ticket-routing-rules",
+      "title": "Ticket routing engine rules",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "routing",
+        "tickets",
+        "priority",
+        "queues"
+      ],
+      "links": [
+        "zendeck-api-client"
+      ],
+      "summary": "How incoming tickets are classified and assigned.",
+      "body": "The routing engine in support-core/ evaluates 12 criteria in order: plan tier, SLA, language, product area, sentiment score, wait time, agent skill tags, current queue depth, time zone, escalation flag, partner status, and random tie-break. Rules live in YAML under config/routing/ and hot-reload without deploy."
+    },
+    {
+      "id": "macro-expansion-service",
+      "title": "Macro expansion microservice",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "macros",
+        "templates",
+        "variables",
+        "expansion"
+      ],
+      "links": [
+        "ticket-routing-rules"
+      ],
+      "summary": "Renders support macros with customer context.",
+      "body": "The macro-svc handles template expansion with a sandboxed Lua runtime. Maximum macro depth is 3 nested includes. Variable resolution order: ticket fields, customer profile, org settings, global defaults, then literal fallback. Render timeout is 500ms; exceeding returns unexpanded with a warning flag. Cache warming runs every 15 minutes."
+    },
+    {
+      "id": "macro-editor-ui",
+      "title": "Macro editor frontend patterns",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "editor",
+        "macros",
+        "react",
+        "validation"
+      ],
+      "links": [
+        "macro-expansion-service"
+      ],
+      "summary": "Frontend patterns for the macro authoring interface.",
+      "body": "The macro editor uses a custom ProseMirror schema with inline variable nodes rendered as chips. Autocomplete triggers on {{ with a 150ms debounce fetching valid variables from /api/v1/macro/variables. Real-time preview hits the expansion endpoint on a 2-second idle timer. Draft autosaves every 30 seconds to localStorage with a server sync on explicit save."
+    },
+    {
+      "id": "support-dashboard-perf",
+      "title": "Support dashboard performance budgets",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "performance",
+        "dashboard",
+        "metrics",
+        "budgets"
+      ],
+      "links": [
+        "macro-editor-ui"
+      ],
+      "summary": "Performance constraints for support tooling UIs.",
+      "body": "Support dashboard routes have a 2.5s LCP budget on simulated 4G. The ticket list virtualizes at 200 rows with 50px row height and overscan of 5. WebSocket updates batch to 100ms to prevent layout thrashing. Bundle split by route; common chunks under 150kB gzipped. Core Web Vitals are checked in CI with a 5% regression threshold."
+    },
+    {
+      "id": "ticket-queue-widget",
+      "title": "Real-time ticket queue widget",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "websocket",
+        "queues",
+        "real-time",
+        "updates"
+      ],
+      "links": [
+        "support-dashboard-perf",
+        "zendeck-api-client"
+      ],
+      "summary": "Live ticket queue display implementation.",
+      "body": "The queue widget maintains a WebSocket connection to support-ws.internal with automatic reconnect backing off to 30s max. Incoming diff payloads update an Immer-managed state tree. Optimistic assignment claims show pending state for 3s before reverting if unconfirmed. Sound notifications are opt-in per agent profile setting."
+    },
+    {
+      "id": "support-ws-gateway",
+      "title": "Support WebSocket gateway",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "websocket",
+        "gateway",
+        "redis",
+        "pubsub"
+      ],
+      "links": [
+        "ticket-queue-widget"
+      ],
+      "summary": "Infrastructure for real-time support tooling events.",
+      "body": "The support-ws cluster runs 6 pods behind an AWS ALB with sticky sessions on agent-id hash. Redis pub/sub bridges between app servers; channel pattern is support:tickets:{queue_id}. Connection limit per pod is 10,000 with a 60s heartbeat. Horizontal pod autoscaling triggers at 70% memory or 80% connections. No message persists longer than 5 minutes."
+    },
+    {
+      "id": "customer-context-api",
+      "title": "Customer context aggregation API",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "context",
+        "aggregation",
+        "graphql",
+        "resolver"
+      ],
+      "links": [
+        "macro-expansion-service"
+      ],
+      "summary": "Unified customer data for support interactions.",
+      "body": "The context-api aggregates 7 sources: billing, subscriptions, usage, previous tickets, NPS scores, feature flags, and account health. GraphQL resolvers implement a 300ms SLA with DataLoader batching and a 5-second max for the full query. Partial responses are returned with null fields and _errors array. Cache TTL varies by source: billing 60s, usage 5s, tickets 30s."
+    },
+    {
+      "id": "support-data-warehouse",
+      "title": "Support analytics data warehouse",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "warehouse",
+        "etl",
+        "metrics",
+        "reporting"
+      ],
+      "links": [
+        "customer-context-api"
+      ],
+      "summary": "Data pipeline for support team analytics.",
+      "body": "Support events land in Kafka topic support.raw with 7-day retention. dbt transforms run hourly in the support-analytics project, materializing to BigQuery dataset support_prod. Key tables: ticket_facts, agent_performance, macro_usage, resolution_path. PII is hashed with HMAC-SHA256 using a key rotation every 180 days. Looker dashboards refresh every 4 hours."
+    },
+    {
+      "id": "csat-calculation",
+      "title": "CSAT score calculation methodology",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "csat",
+        "survey",
+        "metrics",
+        "weighting"
+      ],
+      "links": [
+        "support-data-warehouse"
+      ],
+      "summary": "How customer satisfaction scores are computed.",
+      "body": "CSAT is calculated on a 1-5 scale from post-resolution surveys sent 24 hours after ticket close, with a 7-day response window. The score excludes tickets resolved in under 5 minutes or escalated to engineering. Weighted by ticket value: enterprise 3x, business 1.5x, free 1x. Minimum 30 responses required for statistical validity. Monthly rolling average is the SLA metric."
+    },
+    {
+      "id": "agent-scorecard-process",
+      "title": "Agent performance scorecard process",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "scorecard",
+        "review",
+        "quality",
+        "calibration"
+      ],
+      "links": [
+        "csat-calculation",
+        "ticket-routing-rules"
+      ],
+      "summary": "Monthly agent evaluation and calibration workflow.",
+      "body": "Scorecards generate on the 3rd of each month covering the previous calendar month. Automated metrics (response time, resolution rate, CSAT, macro accuracy) compose 60% of score. QA reviewers sample 10 random tickets per agent for rubric scoring on tone, accuracy, and process adherence. Calibrations occur weekly among team leads with inter-rater reliability target of 85%."
+    },
+    {
+      "id": "macro-approval-workflow",
+      "title": "Macro publishing approval workflow",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "approval",
+        "macros",
+        "publishing",
+        "compliance"
+      ],
+      "links": [
+        "macro-editor-ui"
+      ],
+      "summary": "Process for releasing macros to production.",
+      "body": "Macros require approval from two groups: the content team for accuracy and legal for compliance if containing pricing, policy, or PII handling instructions. Draft status macros are visible in staging only. Publishing propagates to production within 5 minutes via the config-deployment pipeline. Emergency hotfix macros bypass with VP approval and 48-hour retro review."
+    },
+    {
+      "id": "support-localization",
+      "title": "Support content localization pipeline",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "i18n",
+        "translation",
+        "locales",
+        "macros"
+      ],
+      "links": [
+        "macro-approval-workflow",
+        "support-data-warehouse"
+      ],
+      "summary": "How support macros and articles are translated.",
+      "body": "Source content in English ships to Phrase on merge to main. Tier-1 languages (DE, FR, ES, JA, PT-BR) have a 5-business-day SLA. Macros use ICU MessageFormat with approved terminology from the support-glossary project. Machine translation prefill is reviewed by native speakers for tier-2 languages. Locale-specific macros override via naming convention: macro_key.{locale}."
+    },
+    {
+      "id": "oncall-escalation-runbook",
+      "title": "Support tooling on-call escalation",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "oncall",
+        "escalation",
+        "pagerduty",
+        "runbook"
+      ],
+      "links": [
+        "support-ws-gateway",
+        "support-dashboard-perf"
+      ],
+      "summary": "Operations procedures for support platform incidents.",
+      "body": "L1 on-call receives PagerDuty alerts for ticket pipeline lag exceeding 5 minutes, macro expansion failure rate above 2%, or dashboard error rate above 0.5%. Escalation to L2 at 15 minutes, L3 engineering at 30. Primary runbook is in support-ops/wiki with decision trees for the 12 known failure modes. Post-incident reviews happen within 3 business days for SEV-2 and above."
+    },
+    {
+      "id": "partner-support-portal",
+      "title": "Partner support portal access control",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "partners",
+        "rbac",
+        "portal",
+        "permissions"
+      ],
+      "links": [
+        "customer-context-api",
+        "support-ws-gateway"
+      ],
+      "summary": "Multi-tenant access for partner support organizations.",
+      "body": "Partner agents authenticate via SAML through the partner-idp with JIT provisioning. Data isolation enforces org_id filtering on every query; row-level security policies in Postgres block cross-tenant access at the database layer. Partner macros are namespaced and cannot reference customer variables outside their tenant whitelist. Audit logs retain for 2 years with monthly archive to Glacier."
+    },
+    {
+      "id": "elasticsearch-indexing",
+      "title": "Elasticsearch indexing conventions",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "elasticsearch",
+        "indexing",
+        "mapping",
+        "reindex"
+      ],
+      "links": [],
+      "summary": "How product catalogs are indexed for search.",
+      "body": "Product documents index into Elasticsearch via the catalog-indexer service. Mappings are versioned in catalog-mappings repo; changes require a reindex job with a blue-green alias swap. Index settings use 3 shards and 1 replica for the catalog cluster. Always validate mappings against the schema validator before deploy."
+    },
+    {
+      "id": "search-query-dsl",
+      "title": "Search query DSL standards",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "elasticsearch",
+        "query",
+        "dsl",
+        "filters"
+      ],
+      "links": [
+        "elasticsearch-indexing"
+      ],
+      "summary": "Backend conventions for building search queries.",
+      "body": "The search-gateway service builds Elasticsearch queries using the internal query-builder library. All user-facing queries must use filtered context for security scoping. Never construct raw JSON query strings; always use the typed builder. Query timeout is 200ms to the cluster; fallback to cached results after that."
+    },
+    {
+      "id": "search-ranking",
+      "title": "Search ranking and relevance",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "ranking",
+        "relevance",
+        "boosting",
+        "ml"
+      ],
+      "links": [
+        "search-query-dsl"
+      ],
+      "summary": "How search results are ranked.",
+      "body": "Ranking uses a hybrid score combining BM25 text relevance with a lightweight GBDT model served by rank-svc. Feature extraction happens in the search-gateway at query time. Model versions are pinned via ml-model-registry; promote only after A/B test shows >2% click-through lift. Boosting rules live in rank-config repo."
+    },
+    {
+      "id": "recs-model-serving",
+      "title": "Recommendations model serving",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "recommendations",
+        "ml",
+        "serving",
+        "feature-store"
+      ],
+      "links": [
+        "search-ranking"
+      ],
+      "summary": "Serving infrastructure for recs models.",
+      "body": "Recommendation models serve from recs-inference cluster using Triton server with TensorRT optimization. Models load from ml-model-registry S3 path; warm-up requires 500 sample requests before marking healthy. Batch inference runs for email campaigns via recs-batch-job on the data-warehouse cluster with spot instances."
+    },
+    {
+      "id": "feature-store",
+      "title": "Feature store conventions",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "features",
+        "feast",
+        "ml",
+        "offline"
+      ],
+      "links": [
+        "recs-model-serving"
+      ],
+      "summary": "ML feature storage and retrieval.",
+      "body": "Features are defined in the feature-store repo using Feast 0.34. Online features serve from Redis cluster with 5ms p99 latency. Offline features materialize to the data warehouse hourly via Airflow dag feature-materialize. Feature definitions require owner team and deprecation date; unused features auto-expire after 90 days."
+    },
+    {
+      "id": "kafka-ingestion",
+      "title": "Kafka ingestion for search",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "kafka",
+        "streaming",
+        "cdc",
+        "debezium"
+      ],
+      "links": [
+        "elasticsearch-indexing",
+        "feature-store"
+      ],
+      "summary": "Real-time data ingestion pipeline.",
+      "body": "Product changes stream from PostgreSQL via Debezium into Kafka topic catalog.changes with 3 partitions. The catalog-indexer consumes with auto-offset reset none and commits every 100 messages. Schema registry enforces Avro schemas; breaking changes require a new topic version. Consumer lag alerts fire at >1000 messages."
+    },
+    {
+      "id": "search-api-gateway",
+      "title": "Search API gateway patterns",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "gateway",
+        "graphql",
+        "caching",
+        "rate-limit"
+      ],
+      "links": [
+        "search-query-dsl"
+      ],
+      "summary": "GraphQL gateway for search and recs.",
+      "body": "The search-api-gateway exposes GraphQL with persisted queries only; no ad-hoc query execution in production. Query complexity scoring limits depth to 5 and breadth to 20 fields. Rate limits are 100 req/min per API key for search, 50 for recommendations. CDN caching varies on query hash and user segment."
+    },
+    {
+      "id": "redis-caching",
+      "title": "Redis caching strategy",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "redis",
+        "cache",
+        "ttl",
+        "eviction"
+      ],
+      "links": [
+        "search-api-gateway",
+        "recs-model-serving"
+      ],
+      "summary": "Caching layer for search and recommendations.",
+      "body": "Redis cluster runs in cache mode with allkeys-lru eviction. Search result pages cache 30 seconds; recommendation slots cache 5 minutes. Cache keys include version prefix for invalidation on deploy. Hot key detection alerts on >10k hits/sec; shard manually if forecast exceeds 50k. Monitor with redis-exporter."
+    },
+    {
+      "id": "recs-ab-testing",
+      "title": "Recommendations A/B testing",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "ab-test",
+        "experiment",
+        "metrics",
+        "analysis"
+      ],
+      "links": [
+        "recs-model-serving",
+        "search-ranking"
+      ],
+      "summary": "Experiment framework for recs changes.",
+      "body": "A/B tests for recommendations run via the internal experiment-platform with 2-week minimum duration. Primary metric is click-through rate; guardrail metrics include revenue per session and unsubscribe rate. Traffic split uses user-id hash modulo 100; never use session-based assignment for recs. Analysis uses the sequential testing library."
+    },
+    {
+      "id": "search-analytics",
+      "title": "Search analytics pipeline",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "analytics",
+        "clickstream",
+        "bigquery",
+        "dashboard"
+      ],
+      "links": [
+        "search-api-gateway",
+        "recs-ab-testing"
+      ],
+      "summary": "Analytics for search behavior and performance.",
+      "body": "Search events flow through Kafka topic search.events to BigQuery via the bq-loader service. Tables partition by date with 90-day retention in hot storage. The search-team dashboard queries a materialized view updated hourly. Zero-result queries are flagged daily for synonym expansion opportunities. PII hashes with SHA-256 before load."
+    },
+    {
+      "id": "vector-search",
+      "title": "Vector search for semantic matching",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "vector",
+        "embedding",
+        "ann",
+        "milvus"
+      ],
+      "links": [
+        "search-query-dsl"
+      ],
+      "summary": "Semantic product search using embeddings.",
+      "body": "Vector search runs on Milvus cluster with HNSW index for approximate nearest neighbor. Product embeddings are 768-dimensional from the text-embedding-3 model. Search combines vector similarity with keyword match via the hybrid-rerank endpoint. Index rebuilds weekly offline; incremental updates via upsert API for new products."
+    },
+    {
+      "id": "embedding-generation",
+      "title": "Embedding generation pipeline",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "embedding",
+        "transformer",
+        "batch",
+        "gpu"
+      ],
+      "links": [
+        "vector-search",
+        "feature-store"
+      ],
+      "summary": "How product and query embeddings are created.",
+      "body": "Embeddings generate in batch via the embed-worker on GPU nodes with A100 instances. Product embeddings refresh weekly from catalog snapshots in S3. Query embeddings compute on-the-fly with 50ms SLA using the embed-api service with ONNX Runtime. Model versions pin in ml-model-registry; rollback triggers if cosine drift >0.05."
+    },
+    {
+      "id": "search-synonyms",
+      "title": "Search synonym management",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "synonyms",
+        "thesaurus",
+        "curation",
+        "expansion"
+      ],
+      "links": [
+        "search-analytics",
+        "search-query-dsl"
+      ],
+      "summary": "Process for managing search synonyms.",
+      "body": "Synonyms live in search-config/synonyms with environment-specific files. Curators review zero-result queries weekly; proposed synonyms need 3+ independent user queries to qualify. Synonym expansion applies at query time, not index time, to avoid reindex costs. Bi-directional synonyms require approval from search-team lead; uni-directional auto-approve."
+    },
+    {
+      "id": "recs-personalization",
+      "title": "User personalization service",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "personalization",
+        "profile",
+        "real-time",
+        "events"
+      ],
+      "links": [
+        "recs-model-serving",
+        "kafka-ingestion"
+      ],
+      "summary": "Real-time user profile for recommendations.",
+      "body": "The user-profile service maintains real-time interest vectors from click and purchase events. Events arrive via Kafka with 30-second Flink aggregation windows. Profile updates propagate to recs-inference via gRPC streaming with 100ms fanout. Cold-start users get segment-based defaults from the cohort-lookup table refreshed daily."
+    },
+    {
+      "id": "search-monitoring",
+      "title": "Search health monitoring",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "monitoring",
+        "slo",
+        "alerting",
+        "dashboard"
+      ],
+      "links": [
+        "redis-caching",
+        "search-api-gateway"
+      ],
+      "summary": "Operational monitoring for search services.",
+      "body": "Search SLO targets 99.9% availability with 150ms p99 latency for result pages. Alerts fire on 5-minute error rate >0.1% or latency p99 >300ms. The search-health dashboard shows cluster shard allocation, query volume, and zero-result rate. Runbooks for each alert live in ops-wiki; on-call escalates to search-team after 15 minutes."
+    },
+    {
+      "id": "oauth2-token-exchange",
+      "title": "OAuth2 token exchange flow",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "oauth2",
+        "token",
+        "exchange",
+        "jwt",
+        "delegation"
+      ],
+      "links": [],
+      "summary": "Token exchange for service-to-service auth.",
+      "body": "The identity-gateway service implements RFC 8693 token exchange. Clients pass a subject_token and requested_token_type; the service returns a new JWT with audience-restricted scopes. Exchange requests are logged in identity-audit with a 90-day retention. Cached exchanges expire in 5 minutes."
+    },
+    {
+      "id": "jwt-signing-rotation",
+      "title": "JWT signing key rotation",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "jwt",
+        "keys",
+        "rotation",
+        "jwk",
+        "signing"
+      ],
+      "links": [
+        "oauth2-token-exchange"
+      ],
+      "summary": "How signing keys rotate without downtime.",
+      "body": "Auth services publish JWK sets at /.well-known/jwks.json with active and retiring keys. Keys rotate every 90 days; retiring keys remain valid for 72 hours. The identity-keys service generates 2048-bit RSA pairs, storing private material in Vault. All services reload JWKs every 5 minutes."
+    },
+    {
+      "id": "session-hydration",
+      "title": "Session hydration for edge",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "session",
+        "hydration",
+        "edge",
+        "redis",
+        "sso"
+      ],
+      "links": [
+        "oauth2-token-exchange"
+      ],
+      "summary": "Rehydrating sessions at the edge layer.",
+      "body": "The edge-identity service hydrates opaque session cookies into JWT claims at the CDN layer. Session data lives in Redis cluster session-redis with 24-hour TTL. Hydration misses forward to identity-gateway; successful hydrations are cached for 60 seconds. Session cookies use __Host- prefix and SameSite=strict."
+    },
+    {
+      "id": "redis-session-tier",
+      "title": "Redis session storage tiering",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "redis",
+        "session",
+        "cache",
+        "tiering",
+        "eviction"
+      ],
+      "links": [
+        "session-hydration"
+      ],
+      "summary": "Tiered Redis for session durability.",
+      "body": "Session Redis runs in two tiers: hot (r6g.2xlarge, 7-day eviction) and warm (r6g.xlarge, 30-day eviction). Hot tier serves 95% of lookups; warm tier handles rehydration of dormant sessions. Cross-region replication uses Redis Cluster mode with 3 shards and 2 replicas per shard."
+    },
+    {
+      "id": "redis-failover",
+      "title": "Redis cluster failover",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "redis",
+        "failover",
+        "cluster",
+        "sentinel",
+        "dr"
+      ],
+      "links": [
+        "redis-session-tier"
+      ],
+      "summary": "Automated Redis failover procedures.",
+      "body": "Redis Sentinel monitors all identity clusters with a quorum of 3 sentinels. Failover completes within 10 seconds; clients use sentinel discovery. During failover, session hydration degrades to origin-lookup mode. DR region Redis replica is promoted via terraform taint and apply; RPO is 5 seconds with AOF everysec."
+    },
+    {
+      "id": "secrets-distribution",
+      "title": "Secrets distribution for identity",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "vault",
+        "secrets",
+        "tls",
+        "distribution",
+        "pki"
+      ],
+      "links": [
+        "jwt-signing-rotation",
+        "redis-failover"
+      ],
+      "summary": "How identity services consume secrets.",
+      "body": "Identity services fetch secrets from Vault via sidecar at startup. TLS certificates use Vault PKI with 30-day TTL and auto-renewal. Signing keys are distributed as Kubernetes secrets by the vault-secrets-operator, refreshed every 6 hours. Never commit secrets; injection fails closed if Vault is unreachable."
+    },
+    {
+      "id": "identity-db-sharding",
+      "title": "Identity database sharding",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "postgres",
+        "sharding",
+        "citus",
+        "identity",
+        "partitioning"
+      ],
+      "links": [],
+      "summary": "Sharding strategy for identity data.",
+      "body": "The identity-db uses Citus with tenant_id as distribution column. User profiles shard by user_id hash; consent records shard by tenant_id range. Co-location is enforced for user-consent joins. Shard count starts at 32 with rebalance at 80% disk usage. Cross-shard queries require explicit coordinator approval."
+    },
+    {
+      "id": "user-consent-api",
+      "title": "User consent management API",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "consent",
+        "gdpr",
+        "api",
+        "granular",
+        "audit"
+      ],
+      "links": [
+        "identity-db-sharding"
+      ],
+      "summary": "API for recording and querying consent.",
+      "body": "The consent-service exposes REST and gRPC for recording granular consent per purpose. Records are immutable; revocation appends a new row with negative timestamp. The API validates against consent-schema v3, rejecting unknown purposes. Consent state is included in JWT claims under custom:consent_purposes as a bitmap."
+    },
+    {
+      "id": "gdpr-deletion",
+      "title": "GDPR right-to-erasure",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "gdpr",
+        "deletion",
+        "erasure",
+        "anonymization",
+        "dpo"
+      ],
+      "links": [
+        "user-consent-api",
+        "identity-db-sharding"
+      ],
+      "summary": "Process for handling erasure requests.",
+      "body": "Erasure requests arrive via privacy-portal and are ticketed in JIRA as GPDR-XXX. The identity-orchestrator queues deletion jobs per subsystem: identity-db anonymizes, analytics-db purges, search-index removes. Hard deletion from cold storage runs after 30-day quarantine. DPO sign-off is required before closing any ticket."
+    },
+    {
+      "id": "mfa-enrollment",
+      "title": "MFA enrollment policies",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "mfa",
+        "totp",
+        "webauthn",
+        "enrollment",
+        "policy"
+      ],
+      "links": [],
+      "summary": "When and how MFA is required.",
+      "body": "MFA is mandatory for admin roles and optional for standard users with risk-based triggers. TOTP is default; WebAuthn is encouraged for security teams. Enrollment spans 7 days with escalating reminders. The mfa-service stores TOTP secrets encrypted with AES-256-GCM; recovery codes are generated as 10x 8-digit alphanumeric strings."
+    },
+    {
+      "id": "device-trust-scoring",
+      "title": "Device trust scoring engine",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "device",
+        "trust",
+        "risk",
+        "fingerprint",
+        "score"
+      ],
+      "links": [
+        "mfa-enrollment",
+        "session-hydration"
+      ],
+      "summary": "Risk scoring for authentication context.",
+      "body": "The device-trust service scores authentication requests using 12 signals: fingerprint stability, geo-velocity, network reputation, and behavioral biometrics. Scores range 0-100; below 30 triggers step-up MFA. Device fingerprints hash 8 browser attributes with 2-bit tolerance for version drift. Models retrain nightly on 90 days of labeled outcomes."
+    },
+    {
+      "id": "account-recovery",
+      "title": "Self-service account recovery",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "recovery",
+        "identity",
+        "verification",
+        "liveness",
+        "proofing"
+      ],
+      "links": [
+        "mfa-enrollment"
+      ],
+      "summary": "Secure account recovery flows.",
+      "body": "Recovery requires email verification plus either SMS OTP or security questions. High-value accounts add document liveness check via third-party provider Onfido. Recovery tokens are single-use with 1-hour expiry, stored in recovery-redis. Rate limiting: 3 attempts per 24 hours, tracked per identity with leaky bucket algorithm."
+    },
+    {
+      "id": "identity-verification-kyc",
+      "title": "KYC identity verification",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "kyc",
+        "verification",
+        "document",
+        "onfido",
+        "compliance"
+      ],
+      "links": [
+        "account-recovery",
+        "gdpr-deletion"
+      ],
+      "summary": "Document-based identity proofing.",
+      "body": "KYC verification uses Onfido for document capture and face matching. Document images are retained 5 years per AML requirements; biometric templates are deleted after 30 days. The kyc-orchestrator manages state machine: pending → document_uploaded → processing → approved | rejected. Manual review queue handles edge cases with 4-hour SLA."
+    },
+    {
+      "id": "scim-provisioning",
+      "title": "SCIM directory provisioning",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "scim",
+        "provisioning",
+        "directory",
+        "sync",
+        "enterprise"
+      ],
+      "links": [
+        "identity-db-sharding",
+        "secrets-distribution"
+      ],
+      "summary": "Enterprise user provisioning via SCIM.",
+      "body": "The scim-bridge implements RFC 7643/7644 for Okta and Azure AD integrations. Sync runs every 15 minutes via webhook with fallback polling. Groups map to tenant roles; users activate with email-verified=false until first login. Deprovisions are soft for 30 days then hard-deleted. Rate limit: 1000 ops/minute per enterprise connection."
+    },
+    {
+      "id": "otel-collector-config",
+      "title": "OpenTelemetry collector configuration",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "opentelemetry",
+        "collector",
+        "pipelines",
+        "batching"
+      ],
+      "links": [],
+      "summary": "How the shared OTel collector processes traces and metrics.",
+      "body": "The central otel-collector runs as a daemonset on every k8s node. It batches spans into 8192-item groups with a 5-second timeout before export. Receivers accept OTLP on gRPC port 4317; exporters push to Tempo and Prometheus with retry and queueing. Tail-based sampling drops health-check spans at 100% and keeps error traces at 100%."
+    },
+    {
+      "id": "otel-instrumentation",
+      "title": "OpenTelemetry SDK instrumentation",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "opentelemetry",
+        "sdk",
+        "traces",
+        "attributes"
+      ],
+      "links": [
+        "otel-collector-config"
+      ],
+      "summary": "Backend service auto- and manual-instrumentation rules.",
+      "body": "Services import `go.opentelemetry.io/otel` v1.24+ and initialize a tracer in main.go. Always set service.name, service.namespace, and deployment.environment attributes on the resource. Manual spans wrap every external API call and database query. Never start a span without a deferred end() call, even on error paths."
+    },
+    {
+      "id": "trace-span-naming",
+      "title": "Trace span naming conventions",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "spans",
+        "naming",
+        "semconv",
+        "hierarchy"
+      ],
+      "links": [
+        "otel-instrumentation"
+      ],
+      "summary": "How spans and operations must be named for consistency.",
+      "body": "Span names use `<operation> <entity>` format: e.g., \"GET /api/orders/{id}\" or \"SELECT orders\". HTTP spans follow OpenTelemetry semantic conventions exactly. Database spans include the table name but never the full SQL. Parent spans represent the entry point; child spans represent internal work. A single request should not exceed 128 spans."
+    },
+    {
+      "id": "trace-baggage",
+      "title": "Trace baggage propagation",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "baggage",
+        "propagation",
+        "context",
+        "headers"
+      ],
+      "links": [
+        "trace-span-naming"
+      ],
+      "summary": "Passing context attributes across service boundaries.",
+      "body": "Baggage carries user-tier, request-priority, and tenant-id across all services via W3C baggage headers. Context propagators inject and extract using propagators.TextMapPropagator. Baggage items are limited to 8192 bytes total; excess is truncated and logged. Never put free-form strings or internal IDs into baggage; use trace attributes instead."
+    },
+    {
+      "id": "frontend-trace-context",
+      "title": "Frontend trace context injection",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "traceparent",
+        "baggage",
+        "headers",
+        "initiator"
+      ],
+      "links": [
+        "trace-baggage"
+      ],
+      "summary": "How web clients start and continue distributed traces.",
+      "body": "The web app generates traceparent and tracestate headers on every XMLHttpRequest and fetch call. Initiator spans are created in the browser via the otel-web SDK with a 30-second timeout. B3 propagation is disabled; only W3C tracecontext is used. The traceparent header is regenerated on hard navigation but preserved on soft navigation (SPA route changes)."
+    },
+    {
+      "id": "rum-real-user-monitoring",
+      "title": "Real User Monitoring (RUM) setup",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "rum",
+        "web-vitals",
+        "performance",
+        "session"
+      ],
+      "links": [
+        "frontend-trace-context"
+      ],
+      "summary": "Capturing frontend performance and experience metrics.",
+      "body": "RUM is collected via the @grafana/faro-web-sdk initialized in index.tsx. It captures Core Web Vitals, uncaught errors, and custom events. Sessions are 4 hours maximum with a 30-minute idle timeout. Performance entries are sampled at 10% for standard users and 100% for paid-tier users. Page loads over 3 seconds LCP trigger an automatic backend trace link."
+    },
+    {
+      "id": "metric-retention",
+      "title": "Metric retention and aggregation",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "prometheus",
+        "retention",
+        "downsampling",
+        "thanos"
+      ],
+      "links": [
+        "otel-collector-config"
+      ],
+      "summary": "How metrics are stored, compacted, and expired.",
+      "body": "Raw Prometheus metrics keep 15 days locally before Thanos ships to object storage. Object storage holds 1-minute resolution for 30 days, then compacts to 5-minute for 90 days, then 1-hour for 1 year. Recording rules pre-aggregate high-cardinality series like http_request_duration_seconds by dropping the path label and keeping method and status."
+    },
+    {
+      "id": "slo-dashboards",
+      "title": "SLO dashboard standards",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "slo",
+        "grafana",
+        "burn-rate",
+        "alerting"
+      ],
+      "links": [
+        "metric-retention"
+      ],
+      "summary": "Building and maintaining SLO-based observability views.",
+      "body": "Every service owns a Grafana dashboard in the slo/ folder of the observability repo. Panels show availability and latency SLOs with a 30-day rolling window. Burn-rate alerts trigger on 2% budget in 1 hour or 5% in 6 hours. Dashboards must include a \"why it matters\" text panel linking to the service runbook. No more than 12 panels per row."
+    },
+    {
+      "id": "alert-routing",
+      "title": "Alert routing and escalation",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "pagerduty",
+        "routing",
+        "severity",
+        "escalation"
+      ],
+      "links": [
+        "slo-dashboards"
+      ],
+      "summary": "How alerts reach the right on-call engineer.",
+      "body": "Alerts route through Alertmanager with severity labels: critical goes to PagerDuty immediately, warning opens a Slack ticket, info logs only. Critical alerts auto-escalate to the team lead if unacknowledged in 15 minutes. Every alert must include a runbook_url annotation and a dashboard_panel link. Flapping alerts are silenced after 3 state changes in 10 minutes."
+    },
+    {
+      "id": "log-aggregation-pipeline",
+      "title": "Log aggregation pipeline",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "loki",
+        "fluent-bit",
+        "labels",
+        "structured"
+      ],
+      "links": [
+        "metric-retention"
+      ],
+      "summary": "How logs flow from containers to queryable storage.",
+      "body": "Fluent-bit runs as a daemonset and tails /var/log/containers/*.log. It parses JSON logs and adds k8s labels: namespace, pod, container, and node. Loki stores logs with a 24-hour index granularity and 1MB chunk size. Query labels must include namespace and service; using \"level=error\" alone is rejected for performance. Retention is 7 days hot, 30 days cold."
+    },
+    {
+      "id": "mobile-crash-reporting",
+      "title": "Mobile crash and trace reporting",
+      "dir": "mobile",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "sentry",
+        "crashlytics",
+        "native",
+        "breadcrumbs"
+      ],
+      "links": [
+        "frontend-trace-context",
+        "otel-instrumentation"
+      ],
+      "summary": "How mobile apps report crashes and session traces.",
+      "body": "iOS uses Sentry SDK 8.x with performance monitoring enabled; Android uses Firebase Crashlytics plus a custom OpenTelemetry bridge. Breadcrumbs are capped at 100 per session and must not include user input. Native crashes symbolicate against dSYMs and ProGuard maps uploaded at build time. ANR (Application Not Responding) events are sampled at 50% on free tiers."
+    },
+    {
+      "id": "network-monitoring",
+      "title": "Network and DNS observability",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "blackbox",
+        "dns",
+        "tcp",
+        "probes"
+      ],
+      "links": [
+        "otel-collector-config",
+        "alert-routing"
+      ],
+      "summary": "External dependency health via synthetic probing.",
+      "body": "Blackbox exporters probe critical dependencies every 15 seconds from 3 regions: us-east, eu-west, ap-south. Probes cover DNS resolution, TCP handshake, TLS validity, and HTTP 200 with body match. Alerts fire on 2 consecutive failures from any single region or 1 failure from all three. Probe results feed into dependency maps in the service catalog."
+    },
+    {
+      "id": "profiling-continuous",
+      "title": "Continuous profiling configuration",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "pyroscope",
+        "cpu",
+        "memory",
+        "flamegraph"
+      ],
+      "links": [
+        "otel-instrumentation",
+        "slo-dashboards"
+      ],
+      "summary": "Always-on profiling for performance regression detection.",
+      "body": "Go services embed pyroscope-go with a 10-second profiling interval in staging and 60-second in production. CPU and alloc-space profiles upload to the shared Pyroscope instance at profiles.internal. Profiles are tagged with git sha, go version, and instance type. Flamegraph diffs between releases are generated automatically for deploys with >5% CPU increase."
+    },
+    {
+      "id": "canary-analysis",
+      "title": "Canary release observability",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "canary",
+        "flagger",
+        "promotion",
+        "analysis"
+      ],
+      "links": [
+        "slo-dashboards",
+        "otel-instrumentation"
+      ],
+      "summary": "Automated canary promotion using observability signals.",
+      "body": "Flagger manages canaries with a 5-minute analysis interval and 10-step weight progression. Promotion requires: error rate below baseline+0.1%, 95th percentile latency below baseline+50ms, and HTTP 200 rate above 99.5%. Metrics come from Prometheus recording rules scoped to canary pods only. Failed canaries auto-rollback within 30 seconds; aborted deploys page SRE on-call."
+    },
+    {
+      "id": "token-naming-convention",
+      "title": "Token naming convention",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "tokens",
+        "naming",
+        "semantic",
+        "css"
+      ],
+      "links": [],
+      "summary": "How design tokens are named and organized.",
+      "body": "Tokens follow a semantic hierarchy: color.background.primary not color.blue.500. The tokens package exports three tiers: primitive, semantic, and component-specific. Primitive tokens are frozen after v2.0; new colors must map to existing primitives. Token changes require design sign-off."
+    },
+    {
+      "id": "theme-structure",
+      "title": "Theme structure and overrides",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "theme",
+        "overrides",
+        "modes",
+        "css"
+      ],
+      "links": [
+        "token-naming-convention"
+      ],
+      "summary": "How themes are composed and extended.",
+      "body": "Themes live in @acme/themes with a base theme and brand overrides per product line. Override files are flat JSON merges, not deep. Each theme must define all semantic tokens; partial themes are rejected at build. Theme switching is CSS-custom-property based, not class-based."
+    },
+    {
+      "id": "dark-mode-implementation",
+      "title": "Dark mode implementation",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "dark",
+        "mode",
+        "media-query",
+        "tokens"
+      ],
+      "links": [
+        "theme-structure",
+        "token-naming-convention"
+      ],
+      "summary": "Supporting dark mode across components.",
+      "body": "Dark mode uses prefers-color-scheme with an optional manual override stored in localStorage key acme-theme. Components must not hardcode colors; always reference semantic tokens. The ThemeProvider handles system preference detection and manual toggle persistence. Test with both settings in Storybook."
+    },
+    {
+      "id": "component-spacing",
+      "title": "Component spacing system",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "spacing",
+        "layout",
+        "stack",
+        "inline"
+      ],
+      "links": [
+        "token-naming-convention"
+      ],
+      "summary": "Standardized spacing between and within components.",
+      "body": "Spacing uses a 4px base grid with tokens at 4, 8, 12, 16, 24, 32, 48, 64. Components expose a gap prop accepting these token names, not arbitrary values. Internal padding is fixed per component variant; never accept padding as a prop. The Stack and Inline layout primitives handle inter-element spacing."
+    },
+    {
+      "id": "layout-primitives",
+      "title": "Layout primitive components",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "layout",
+        "stack",
+        "box",
+        "grid"
+      ],
+      "links": [
+        "component-spacing"
+      ],
+      "summary": "Low-level layout building blocks.",
+      "body": "Four layout primitives exist: Box, Stack, Inline, and Grid. They accept only spacing, sizing, and responsive display props. No color, typography, or event handlers. Stack vertical gap defaults to 16; Inline horizontal gap defaults to 8. Grid uses CSS grid with a 12-column default and configurable gap."
+    },
+    {
+      "id": "responsive-behavior",
+      "title": "Responsive behavior patterns",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "responsive",
+        "breakpoints",
+        "mobile",
+        "adaptive"
+      ],
+      "links": [
+        "layout-primitives",
+        "component-spacing"
+      ],
+      "summary": "How components adapt to viewport changes.",
+      "body": "Breakpoints are mobile-first: 0, 480, 768, 1024, 1280. Components use min-width queries only; no max-width. The useBreakpoint hook returns the current breakpoint name; prefer CSS-based responsive props to avoid re-renders. Complex responsive behavior is handled by the Adaptive component, not inline logic."
+    },
+    {
+      "id": "icon-system",
+      "title": "Icon system and usage",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "icons",
+        "svg",
+        "sprite",
+        "a11y"
+      ],
+      "links": [
+        "component-spacing"
+      ],
+      "summary": "How icons are delivered and consumed.",
+      "body": "Icons live in @acme/icons as optimized SVG sprites, not individual components. The Icon component accepts a name prop and size token. All icons have a 24px default viewBox with 2px stroke width. Decorative icons set aria-hidden; meaningful icons require an aria-label. Never inline SVGs in product code."
+    },
+    {
+      "id": "accessibility-requirements",
+      "title": "Accessibility requirements",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "a11y",
+        "wcag",
+        "focus",
+        "screen-reader"
+      ],
+      "links": [
+        "icon-system"
+      ],
+      "summary": "Mandatory accessibility standards for components.",
+      "body": "All components meet WCAG 2.1 AA minimum. Focus indicators use a 2px offset outline in color.focus, never browser defaults. Interactive elements have minimum 44x44px touch targets. Screen reader announcements use the Announcer utility, not aria-live directly. Keyboard navigation order matches visual order."
+    },
+    {
+      "id": "form-patterns",
+      "title": "Form component patterns",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "forms",
+        "validation",
+        "inputs",
+        "labels"
+      ],
+      "links": [
+        "accessibility-requirements",
+        "component-spacing"
+      ],
+      "summary": "Standardized form building blocks.",
+      "body": "Form fields compose Label, Input, HelperText, and ErrorMessage subcomponents. Validation messages appear on blur for format errors, on submit for required errors. The Field component wires these together with a provided id. Error state uses color.text.error and an error icon. Never disable submit buttons for invalid forms."
+    },
+    {
+      "id": "button-variants",
+      "title": "Button variants and hierarchy",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "button",
+        "variants",
+        "hierarchy",
+        "states"
+      ],
+      "links": [
+        "accessibility-requirements",
+        "token-naming-convention"
+      ],
+      "summary": "Button types and their proper usage.",
+      "body": "Five button variants exist: primary, secondary, tertiary, destructive, and ghost. Primary is reserved for the single main action per view. Destructive requires confirmation for irreversible actions. Loading state preserves layout with a spinner replacing text. Disabled buttons show a tooltip explaining why on hover."
+    },
+    {
+      "id": "component-documentation",
+      "title": "Component documentation standards",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "docs",
+        "storybook",
+        "props",
+        "examples"
+      ],
+      "links": [],
+      "summary": "Required documentation for every component.",
+      "body": "Every component has a Storybook story file with Default, AllVariants, and Playground stories. Props tables are auto-generated from TypeScript interfaces. Usage guidelines include do/don't examples with images. Design rationale links to Figma specs. Migration notes are required for breaking changes."
+    },
+    {
+      "id": "component-versioning",
+      "title": "Component library versioning",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "semver",
+        "breaking",
+        "deprecation",
+        "changelog"
+      ],
+      "links": [
+        "component-documentation"
+      ],
+      "summary": "How the design system is versioned and released.",
+      "body": "The design system uses semantic versioning with a six-week release cadence. Breaking changes are batched and announced eight weeks in advance. Deprecated props emit console warnings for two minor versions before removal. The @acme/components-next package hosts beta APIs. Changelogs categorize changes by component."
+    },
+    {
+      "id": "release-checklist",
+      "title": "Design system release checklist",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "release",
+        "checklist",
+        "qa",
+        "sign-off"
+      ],
+      "links": [
+        "component-versioning",
+        "component-documentation"
+      ],
+      "summary": "Steps before publishing a new version.",
+      "body": "Releases require design QA sign-off, accessibility audit pass, and visual regression approval. The checklist runs in Jira with mandatory reviewers from design, engineering, and a11y teams. Alpha releases go to the internal dashboard first. Beta tags publish to npm with the next dist-tag. No Friday releases."
+    },
+    {
+      "id": "figma-code-connect",
+      "title": "Figma to code connect",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "figma",
+        "design",
+        "sync",
+        "tokens"
+      ],
+      "links": [
+        "token-naming-convention",
+        "component-documentation"
+      ],
+      "summary": "Keeping design tools and code in sync.",
+      "body": "Tokens sync from code to Figma via the Tokens Studio plugin on a nightly CI job. Component variants in Figma match code prop names exactly; mismatches block release. The Figma Code Connect feature displays usage snippets from the actual component source. Designers use only published library components, not detached instances."
+    },
+    {
+      "id": "package-exports",
+      "title": "Package exports and tree-shaking",
+      "dir": "frontend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "exports",
+        "tree-shaking",
+        "bundle",
+        "esm"
+      ],
+      "links": [
+        "component-versioning",
+        "icon-system"
+      ],
+      "summary": "How the library is packaged for consumption.",
+      "body": "@acme/components publishes ESM and CJS with explicit exports map; no deep imports allowed. Each component is a separate entry point for optimal tree-shaking. The build uses Rollup with preserveModules for readable output. SideEffects is false in package.json; CSS imports are handled by the bundler plugin."
+    },
+    {
+      "id": "notebook-review-flow",
+      "title": "Notebook review and merge process",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "notebooks",
+        "review",
+        "git",
+        "merge"
+      ],
+      "links": [],
+      "summary": "How data science notebooks are reviewed before merging.",
+      "body": "All notebooks in ds-experiments require review through the nbstripout-cleaned .ipynb files. Reviewers check for hardcoded paths, secrets, and unbounded loops. Merge only after kernel restart and full re-execution. The ds-platform team owns the review rotation with a 24-hour SLA."
+    },
+    {
+      "id": "notebook-versioning",
+      "title": "Notebook versioning conventions",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "git",
+        "notebooks",
+        "nbstripout",
+        "diff"
+      ],
+      "links": [
+        "notebook-review-flow"
+      ],
+      "summary": "How notebooks are stored in git to enable useful diffs.",
+      "body": "Install nbstripout globally on all analyst machines. Output cells and execution counts are stripped before commit. Attach a run timestamp in a markdown cell at top. For long-running experiments, save outputs separately to s3://ds-artifacts/experiments/ with the commit hash as prefix."
+    },
+    {
+      "id": "experiment-registry",
+      "title": "Experiment registry and tracking",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "mlflow",
+        "experiments",
+        "tracking",
+        "registry"
+      ],
+      "links": [
+        "notebook-review-flow"
+      ],
+      "summary": "Central tracking for all data science experiments.",
+      "body": "Every experiment logs to the internal MLflow server at mlflow.internal.company.com. Set tags for team, project code, and data version. Metrics must include at minimum: train_auc, val_auc, and runtime_seconds. Never log artifacts larger than 500MB; use the artifact store with reference links instead."
+    },
+    {
+      "id": "model-promotion-criteria",
+      "title": "Model promotion to staging",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "models",
+        "promotion",
+        "validation",
+        "staging"
+      ],
+      "links": [
+        "experiment-registry"
+      ],
+      "summary": "Rules for moving models from experiment to staging.",
+      "body": "A model promotes to staging only after passing the model-card checklist and a holdout evaluation on data no older than 30 days. The ds-ops team runs the promotion pipeline. Thresholds are project-specific but must be documented in the model card. No manual model uploads to the staging registry."
+    },
+    {
+      "id": "kernel-environments",
+      "title": "Jupyter kernel environment management",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "kernels",
+        "conda",
+        "environments",
+        "reproducibility"
+      ],
+      "links": [
+        "notebook-versioning"
+      ],
+      "summary": "Standard environments for notebook execution.",
+      "body": "Base kernels live in the ds-kernels repo with lockfiles generated by conda-lock. Analysts create derived envs with explicit version pins. Kernel specs are stored per-project, not per-user. The nightly CI rebuilds all base kernels and runs smoke tests against a sample notebook suite."
+    },
+    {
+      "id": "compute-cluster-usage",
+      "title": "GPU cluster scheduling for experiments",
+      "dir": "infra",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "gpu",
+        "slurm",
+        "cluster",
+        "scheduling"
+      ],
+      "links": [
+        "kernel-environments",
+        "experiment-registry"
+      ],
+      "summary": "How GPU resources are requested and allocated.",
+      "body": "Submit jobs via slurm to the vulcan-cluster partition. Default walltime is 4 hours; request extensions through the ds-ops queue. Multi-GPU jobs must use the ngc partition with explicit resource justification. Idle GPUs for 30 minutes are preempted. Monitor queue depth at grafana.internal.company.com/slurm."
+    },
+    {
+      "id": "data-source-catalog",
+      "title": "Curated data source catalog",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "catalog",
+        "datasets",
+        "lineage",
+        "access"
+      ],
+      "links": [
+        "experiment-registry"
+      ],
+      "summary": "Approved data sources for experimentation.",
+      "body": "The data-catalog repo lists all approved sources with owner, refresh frequency, and PII classification. Raw extracts go to s3://ds-raw/; cleaned datasets to s3://ds-curated/. Every dataset has a schema version and a breaking-change policy. Access requests route through the data-governance board with a 2-day turnaround."
+    },
+    {
+      "id": "feature-store-conventions",
+      "title": "Feature store definitions and serving",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "features",
+        "feast",
+        "serving",
+        "offline"
+      ],
+      "links": [
+        "data-source-catalog",
+        "model-promotion-criteria"
+      ],
+      "summary": "How features are defined, stored, and served.",
+      "body": "Feature definitions live in ds-features/ with offline stores in Parquet and online in Redis. Feature views require an owner, freshness SLA, and backfill test. The feast apply job runs hourly from the ds-platform CI. Never define features directly in notebooks; always use the feature store SDK with version pinning."
+    },
+    {
+      "id": "model-monitoring",
+      "title": "Production model monitoring",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "monitoring",
+        "drift",
+        "alerts",
+        "performance"
+      ],
+      "links": [
+        "model-promotion-criteria"
+      ],
+      "summary": "Ongoing monitoring for deployed models.",
+      "body": "Deployed models emit prediction distributions to Prometheus via the model-gateway. Drift detection runs every 15 minutes against the training reference. Alert thresholds: PSI > 0.2 or accuracy drop > 5% triggers a page. Dashboards are in Grafana under the ml-monitoring folder. Retrain triggers are automated for critical models."
+    },
+    {
+      "id": "incident-response-ml",
+      "title": "ML incident response procedures",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "incident",
+        "rollback",
+        "ml",
+        "response"
+      ],
+      "links": [
+        "model-monitoring",
+        "model-promotion-criteria"
+      ],
+      "summary": "How to respond to model failures in production.",
+      "body": "ML incidents follow the standard SEV scale with an added ML-specific runbook. First step: shadow mode the failing model and route traffic to the previous version. The on-call ds-engineer has authority to roll back without full RCA. Post-incident reviews include data drift analysis and feature distribution comparisons."
+    },
+    {
+      "id": "notebook-template-repo",
+      "title": "Standard notebook templates",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "templates",
+        "notebooks",
+        "standards",
+        "onboarding"
+      ],
+      "links": [
+        "notebook-versioning",
+        "kernel-environments"
+      ],
+      "summary": "Starting templates for common experiment types.",
+      "body": "The ds-templates repo provides cookiecutter templates for EDA, training, and evaluation notebooks. Each template includes the company header, import block, MLflow setup, and a standard directory layout. New hires run through the template tutorial in week one. Updates to templates are versioned and announced in #ds-platform."
+    },
+    {
+      "id": "sensitive-data-handling",
+      "title": "Sensitive data in notebooks",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "pii",
+        "privacy",
+        "anonymization",
+        "compliance"
+      ],
+      "links": [
+        "data-source-catalog",
+        "notebook-review-flow"
+      ],
+      "summary": "Rules for working with sensitive data in experiments.",
+      "body": "PII may only appear in notebooks running on the airgapped vault-cluster with no outbound network. Anonymization must use approved methods from the privacy toolkit; no hand-rolled hashing. Output from sensitive notebooks is classified and stored separately. Quarterly access reviews are mandatory for vault-cluster credentials."
+    },
+    {
+      "id": "shared-utils-package",
+      "title": "DS shared utilities package",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "python",
+        "package",
+        "shared",
+        "utilities"
+      ],
+      "links": [
+        "kernel-environments",
+        "notebook-template-repo"
+      ],
+      "summary": "Common code library for data science workflows.",
+      "body": "The ds-utils package on internal PyPI contains plotting helpers, metric calculators, and connector wrappers. Version with semver; breaking changes need a migration guide. All functions require type hints and a docstring example. CI runs pytest and mypy strict. Publish through the ds-platform team's release pipeline only."
+    },
+    {
+      "id": "experiment-documentation",
+      "title": "Experiment documentation standards",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "documentation",
+        "experiments",
+        "markdown",
+        "reproducibility"
+      ],
+      "links": [
+        "experiment-registry",
+        "notebook-review-flow"
+      ],
+      "summary": "Required documentation for every experiment.",
+      "body": "Every experiment needs a README with hypothesis, methodology, results, and caveats. Link the MLflow experiment id and the exact data version used. Include a reproducibility section with kernel name, commit hash, and runtime. The ds-leads review documentation quarterly for completeness and clarity."
+    },
+    {
+      "id": "scheduled-retraining",
+      "title": "Scheduled model retraining pipeline",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "retraining",
+        "pipeline",
+        "schedule",
+        "automation"
+      ],
+      "links": [
+        "model-promotion-criteria",
+        "model-monitoring"
+      ],
+      "summary": "Automated retraining workflows for deployed models.",
+      "body": "Retraining pipelines are defined in ds-pipelines/ with Argo Workflows. Triggers: schedule (weekly default), drift alert, or manual. Pipelines reuse the original experiment's container image and data query, updated for the new date range. Success criteria match the original promotion thresholds. Failed retrainings alert the model owner directly."
+    },
+    {
+      "id": "stripe-webhook-handling",
+      "title": "Stripe webhook handling",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "stripe",
+        "webhooks",
+        "idempotency",
+        "signatures"
+      ],
+      "links": [],
+      "summary": "Secure processing of Stripe webhook events.",
+      "body": "Verify Stripe signatures using the webhook secret from Vault before parsing payloads. Store every event_id in Redis for 24 hours to deduplicate. Return 200 within 5 seconds; defer heavy work to a Sidekiq job. Log the event type and id but never full card objects."
+    },
+    {
+      "id": "partner-auth-patterns",
+      "title": "Partner authentication patterns",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "oauth",
+        "api-keys",
+        "jwt",
+        "rotation"
+      ],
+      "links": [
+        "stripe-webhook-handling"
+      ],
+      "summary": "Standard auth mechanisms for external APIs.",
+      "body": "OAuth 2.0 flows use the partner-oauth gem with PKCE for public clients. API keys are scoped per environment and stored in AWS Secrets Manager. Rotate keys every 90 days; the old key remains valid for a 48-hour grace period. Never commit credentials to application code."
+    },
+    {
+      "id": "salesforce-sync",
+      "title": "Salesforce data synchronization",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "salesforce",
+        "bulk-api",
+        "soql",
+        "sync"
+      ],
+      "links": [
+        "partner-auth-patterns"
+      ],
+      "summary": "Bidirectional sync with Salesforce objects.",
+      "body": "Use the Bulk API 2.0 for batches over 2,000 records; REST API for smaller operations. SOQL queries must include LastModifiedDate filters to stay within 15-minute sync windows. Map Salesforce 18-character IDs to our internal UUIDs in the crm_mappings table. Handle 503s with exponential backoff starting at 2 seconds."
+    },
+    {
+      "id": "twilio-rate-limits",
+      "title": "Twilio rate limiting",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "twilio",
+        "rate-limits",
+        "messaging",
+        "queues"
+      ],
+      "links": [
+        "partner-auth-patterns"
+      ],
+      "summary": "Respecting Twilio API rate constraints.",
+      "body": "Message sends are capped at 100 per second per Twilio account SID. Use the twilio-ruby gem with built-in retry logic for 429 responses. Queue overflow goes to SQS dlq-twilio-retry with a 15-minute visibility timeout. Log segment costs per send; alert if daily spend exceeds $5,000."
+    },
+    {
+      "id": "notification-failover",
+      "title": "Notification provider failover",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "failover",
+        "sendgrid",
+        "twilio",
+        "circuit-breaker"
+      ],
+      "links": [
+        "twilio-rate-limits"
+      ],
+      "summary": "Graceful degradation across notification vendors.",
+      "body": "Primary email is SendGrid; fallback to Mailgun after 3 consecutive 5xx errors or 10-second latency. Circuit breaker opens for 60 seconds on either threshold. SMS primary is Twilio; fallback to AWS SNS for US numbers only. Track failover events in Datadog metric partner.failover.count."
+    },
+    {
+      "id": "partner-health-dashboard",
+      "title": "Partner API health dashboard",
+      "dir": "ops",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "monitoring",
+        "slos",
+        "latency",
+        "availability"
+      ],
+      "links": [
+        "notification-failover"
+      ],
+      "summary": "Operational visibility into external dependencies.",
+      "body": "Dashboard at grafana.internal/d/partner-health shows P99 latency and error rate per integration. SLO: 99.9% availability measured from our edge, not the partner's status page. Yellow alert at 2% error rate for 5 minutes; red at 5% or any payment provider outage. Runbook links must be attached to every panel."
+    },
+    {
+      "id": "incident-escalation",
+      "title": "Partner incident escalation",
+      "dir": "process",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "incident",
+        "escalation",
+        "communication",
+        "sev"
+      ],
+      "links": [
+        "partner-health-dashboard"
+      ],
+      "summary": "When and how to escalate partner outages.",
+      "body": "Sev-1 partner outage: page oncall within 5 minutes, notify account manager within 30. Sev-2: Slack channel #partner-incidents, update status page if customer-visible. Every partner integration doc must list a 24/7 contact number and a support portal URL. Post-incident review within 48 hours for sev-1 or sev-2."
+    },
+    {
+      "id": "payment-reconciliation",
+      "title": "Payment reconciliation jobs",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "reconciliation",
+        "stripe",
+        "ach",
+        "nightly"
+      ],
+      "links": [
+        "stripe-webhook-handling"
+      ],
+      "summary": "Nightly verification of payment ledger integrity.",
+      "body": "The reconcile-payments job runs at 3 AM UTC, comparing Stripe payouts to our transactions table. Discrepancies over $1.00 trigger a Slack alert to #payments-ops. ACH transfers use a 3-business-day lag window. Archive results to S3 bucket payment-reconciliation with 7-year retention for audit purposes."
+    },
+    {
+      "id": "data-quality-checks",
+      "title": "Partner data quality checks",
+      "dir": "data",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "quality",
+        "anomalies",
+        "schema",
+        "validation"
+      ],
+      "links": [
+        "salesforce-sync",
+        "payment-reconciliation"
+      ],
+      "summary": "Detecting corrupt or unexpected partner payloads.",
+      "body": "Great Expectations runs hourly against partner ingested data. Row count delta from prior run must be within 30% unless flagged as backfill. Schema changes trigger a PagerDuty alert; reject unknown fields rather than silently drop. Quarantine bad records to s3://data-quarantine/partner/ with original timestamp."
+    },
+    {
+      "id": "graphql-federation",
+      "title": "GraphQL federation for partners",
+      "dir": "backend",
+      "target": false,
+      "scaleTier": 16,
+      "keywords": [
+        "graphql",
+        "federation",
+        "gateway",
+        "schema"
+      ],
+      "links": [
+        "partner-auth-patterns"
+      ],
+      "summary": "Exposing unified partner data via federated GraphQL.",
+      "body": "Partner data sources join through Apollo Federation v2 with @key directives on entity types. Gateway runs in us-east-1 with 99.95% SLO. Subgraph changes require schema checks in CI; breaking changes need 30-day deprecation. Query cost complexity is capped at 1,000 points; reject overruns with 429."
+    }
+  ]
+}

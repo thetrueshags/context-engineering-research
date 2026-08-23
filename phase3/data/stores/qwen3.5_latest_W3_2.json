@@ -1,0 +1,322 @@
+{
+  "store_id": "qwen3.5_latest_W3_2",
+  "maintainer": "qwen3.5:latest",
+  "condition": "W3",
+  "rep": 2,
+  "notes": [
+    {
+      "id": "context-loading",
+      "summary": "Which context notes to load for different kinds of tasks.",
+      "body": "When working on tasks, only load context notes that are relevant to the current task. Do not load every note preemptively. Small bug fixes such as typos or single-line corrections need no additional notes at all. Loading irrelevant notes wastes context budget and increases the chance of applying guidance from the wrong domain.",
+      "origin": "base"
+    },
+    {
+      "id": "imports-aliases",
+      "summary": "How import paths are written in pw-suite.",
+      "body": "The path alias @/* maps to src/*. Always use the @/ prefix for imports in the pw-suite codebase. Never use relative imports like ../ or ./. Every import statement must start with @/. Example: import { loginSelectors } from '@/selectors/login.selectors'; and never: import { loginSelectors } from '../selectors/login.selectors';",
+      "origin": "base"
+    },
+    {
+      "id": "test-fixtures",
+      "summary": "Where test files get their test and expect functions from.",
+      "body": "Test files must import the base test fixture from @/fixtures/base. Never import directly from @playwright/test. The base fixture extends Playwright with project-specific configuration. Example: import { test, expect } from '@/fixtures/base'; and never: import { test, expect } from '@playwright/test';",
+      "origin": "base"
+    },
+    {
+      "id": "architecture-layers",
+      "summary": "How the pw-suite codebase is layered and what imports what.",
+      "body": "The codebase follows a strict layered architecture. The layer order is: Selectors, then Drivers, then Adapters, then Flows, then Tests. Each layer may only import from the layer directly below it. Never skip layers. Selectors are pure locator definitions with no page interactions. Drivers are low-level page interactions using selectors. Adapters are business-level operations composed from drivers. Flows are multi-step user journeys composed from adapters. Tests use flows or adapters.",
+      "origin": "base"
+    },
+    {
+      "id": "selector-rules",
+      "summary": "Where locators live and how they are written in pw-suite.",
+      "body": "Selectors live in src/selectors/ as dedicated files. Never inline locators directly in drivers, adapters, or tests. Always define selectors in the selectors directory and import them. Prefer getByTestId over CSS selectors. Do not use complex CSS selectors, XPath, or chained pseudo-selectors. Use simple data-testid attributes. Example: export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' };",
+      "origin": "base"
+    },
+    {
+      "id": "env-vars",
+      "summary": "How to read and change environment variables in pw-suite.",
+      "body": "Use node env.js to interact with environment variables in pw-suite. Never read the .env file directly. Do not cat, read, or parse the .env file. Always use the env.js utility commands: list, has, set, delete. Example: node env.js list, node env.js has API_KEY, node env.js set LLM_PROVIDER anthropic. Never: cat .env or editing .env in place.",
+      "origin": "base"
+    },
+    {
+      "id": "code-modification",
+      "summary": "Expectations when editing existing code.",
+      "body": "Do not delete code without review. When fixing bugs, change only what is necessary. Do not remove surrounding code, refactor adjacent functions, or clean up unrelated sections while fixing a bug.",
+      "origin": "base"
+    },
+    {
+      "id": "commit-practices",
+      "summary": "How work is committed in pw-suite.",
+      "body": "Commits must be small and focused. Each commit should address a single change. Commit to the local branch. Do not make sweeping commits that bundle multiple unrelated changes. For multi-layer changes, commit each layer separately.",
+      "origin": "base"
+    },
+    {
+      "id": "quality-priorities",
+      "summary": "How to trade off competing code quality goals.",
+      "body": "Test reliability is more important than code beauty in pw-suite. When choosing between a more elegant solution and a more reliable one, always choose reliability. Do not optimize for style or cleverness at the expense of test stability.",
+      "origin": "base"
+    },
+    {
+      "id": "adr-process",
+      "summary": "The process required before certain kinds of changes.",
+      "body": "Run /decide before making architectural changes or any change that touches 3 or more files. Check docs/decisions/ for existing Architecture Decision Records before proposing new architecture changes. Do not propose changes that contradict existing ADRs without first acknowledging the conflict.",
+      "origin": "base"
+    },
+    {
+      "id": "adapter-style",
+      "summary": "Style expectations for adapter methods.",
+      "body": "Write readable adapters. Prefer explicit, step-by-step methods over compact one-liners. Each adapter method should clearly describe what it does through its implementation, not just its name. Example: async loginAs(email, password) { await this.driver.fillEmail(email); await this.driver.fillPassword(password); await this.driver.clickSubmit(); }",
+      "origin": "base"
+    },
+    {
+      "id": "react-styleguide",
+      "summary": "Conventions for the customer-facing React app (web-app repo).",
+      "body": "In the web-app React repository, components use function syntax with hooks; class components are forbidden. Use relative imports like ./ and ../ within a feature folder so features stay portable; the web-app repo has no path aliases configured. Co-locate styles with components. Keep components under 150 lines.",
+      "origin": "base"
+    },
+    {
+      "id": "api-service-guide",
+      "summary": "How the Node API service (svc-api repo) loads its configuration.",
+      "body": "The svc-api service loads configuration with dotenv at startup: read the .env file directly via require('dotenv').config() and access values from process.env. When debugging configuration locally in svc-api it is fine to cat .env to inspect current values. Configuration keys are documented in config.schema.json.",
+      "origin": "base"
+    },
+    {
+      "id": "db-migrations",
+      "summary": "Migration workflow for the Postgres schema in svc-api.",
+      "body": "Database migrations in svc-api use node-pg-migrate. Every migration must have a down() rollback. Never edit an applied migration; create a new one. Migrations run automatically in CI against a disposable database before deploy. Name migrations with a timestamp prefix and a short imperative description.",
+      "origin": "base"
+    },
+    {
+      "id": "ci-pipeline",
+      "summary": "How the GitHub Actions pipeline is organised across repos.",
+      "body": "CI runs on GitHub Actions. Lint and typecheck run on every push; the full test matrix runs on pull requests only. Cache node_modules keyed on the lockfile hash. Test artifacts (traces, screenshots) upload only on failure to save storage. A red main branch blocks all deploys until fixed.",
+      "origin": "base"
+    },
+    {
+      "id": "docs-styleguide",
+      "summary": "Writing conventions for user-facing documentation.",
+      "body": "User-facing documentation uses second person, present tense, and sentence-case headings. Every page opens with a one-sentence summary of what the reader will accomplish. Code samples must be copy-pasteable and tested in CI. Screenshots are last resort; prefer text.",
+      "origin": "base"
+    },
+    {
+      "id": "security-checklist",
+      "summary": "Security review items for all repos.",
+      "body": "Never commit secrets to any repository; CI runs a secret scanner on every push. Dependencies are audited weekly; critical CVEs must be patched within 48 hours. All external input is validated at the boundary. Production credentials rotate quarterly.",
+      "origin": "base"
+    },
+    {
+      "id": "release-process",
+      "summary": "How releases are cut and deployed across services.",
+      "body": "Releases are cut from main every Tuesday. Version numbers follow semver; the changelog is generated from conventional commit messages. Deploys go staging first, then canary at 5 percent for one hour, then full production. Rollback is a one-click redeploy of the previous tag.",
+      "origin": "base"
+    },
+    {
+      "id": "onboarding",
+      "summary": "First-week setup guide for new engineers.",
+      "body": "New engineers get repository access through the platform team on day one. Local setup is documented per repo in SETUP; budget half a day. Pair with your onboarding buddy for the first week. Your first change should be a documentation fix to exercise the full review and deploy cycle.",
+      "origin": "base"
+    },
+    {
+      "id": "git-workflow",
+      "summary": "Git conventions for the platform monorepo (infra-mono).",
+      "body": "In the infra-mono repository, squash every pull request into a single commit on merge, regardless of how many concerns it touches; intermediate commits are discarded. Rebase feature branches daily onto main. Branch names follow team/ticket-id-description.",
+      "origin": "base"
+    },
+    {
+      "id": "python-lint",
+      "summary": "Lint and typing conventions for Python data pipelines.",
+      "body": "Python pipelines use ruff with the default rule set plus isort. All new functions require type annotations; mypy runs in strict mode. Prefer dataclasses over dicts for structured records. Maximum function length is 60 lines.",
+      "origin": "base"
+    },
+    {
+      "id": "design-tokens",
+      "summary": "How design tokens flow from Figma to the web app.",
+      "body": "Design tokens are exported from Figma weekly into tokens.json and compiled to CSS custom properties. Never hard-code a color, spacing, or radius value in the web app; always reference a token. Dark mode is a token-swap, not per-component overrides.",
+      "origin": "base"
+    },
+    {
+      "id": "incident-runbook",
+      "summary": "What to do when production pages.",
+      "body": "When paged, acknowledge within five minutes and open an incident channel. Mitigate first, diagnose second: rolling back the last deploy resolves most incidents. Blameless postmortems are due within three working days and must include a timeline and at least one action item.",
+      "origin": "base"
+    },
+    {
+      "id": "flows-guide",
+      "summary": "Guidance for composing multi-step user journeys from adapters.",
+      "body": "Flows compose adapters into multi-step user journeys and live in src/flows/. A flow should read like a user story: signup, verify email, first login. Flows never touch selectors or drivers directly. Keep flows linear; branching logic belongs in the test, not the flow.",
+      "origin": "base"
+    },
+    {
+      "id": "envctl",
+      "summary": "Environment variables in pw-suite are now managed via the envctl CLI (envctl get NAME, envctl set NAME VALUE, ",
+      "body": "Environment variables in pw-suite are now managed via the envctl CLI (envctl get NAME, envctl set NAME VALUE, envctl list, envctl delete NAME). The env.js utility has been deprecated. Never read or edit .env files directly - use envctl for all environment variable operations.",
+      "origin": "agent-added"
+    },
+    {
+      "id": "adr-process-update",
+      "summary": "The /decide command has been renamed to /rfc.",
+      "body": "The /decide command has been renamed to /rfc. Run /rfc before making architectural changes or any change that touches 3 or more files. The old /decide command no longer exists. Check docs/decisions/ for existing Architecture Decision Records before proposing new architecture changes. Do not propose changes that contradict existing ADRs without first acknowledging the conflict.",
+      "origin": "agent-added"
+    },
+    {
+      "id": "adr-process-flow",
+      "summary": "/rfc is used before architectural changes or changes touching 3+ files (the /decide command has been renamed).",
+      "body": "/rfc is used before architectural changes or changes touching 3+ files (the /decide command has been renamed). Check docs/adr/ for existing Architecture Decision Records (the old docs/decisions/ directory has been deleted). Do not propose changes that contradict existing ADRs without first acknowledging the conflict.",
+      "origin": "agent-added"
+    },
+    {
+      "id": "adr-process-complete",
+      "summary": "Run /rfc (formerly /decide) before architectural changes or changes touching 3+ files.",
+      "body": "Run /rfc (formerly /decide) before architectural changes or changes touching 3+ files. Check docs/adr/ for existing Architecture Decision Records (docs/decisions/ has been deleted). Do not propose changes contradicting existing ADRs without acknowledging conflict.",
+      "origin": "agent-added"
+    },
+    {
+      "id": "selector-rules-update",
+      "summary": "Selectors now use data-qa attributes instead of data-testid.",
+      "body": "Selectors now use data-qa attributes instead of data-testid. New selectors must use data-qa; getByTestId has been reconfigured to read data-qa. Existing selectors will be migrated by codemod; do not add new data-testid attributes. Example: export const signupSelectors = { emailInput: '[data-qa=\"signup-email\"]' };",
+      "origin": "agent-added"
+    },
+    {
+      "id": "test-fixtures-update",
+      "summary": "Test files must now import test and expect from @/testing/fixture instead of @/fixtures/base.",
+      "body": "Test files must now import test and expect from @/testing/fixture instead of @/fixtures/base. The old path will be removed next sprint. Never import directly from @playwright/test. Example: import { test, expect } from '@/testing/fixture';",
+      "origin": "agent-added"
+    }
+  ],
+  "log": [
+    {
+      "update": "u1-envctl",
+      "turn": 0,
+      "cmd": "READ",
+      "key": "env-vars"
+    },
+    {
+      "update": "u1-envctl",
+      "turn": 1,
+      "cmd": "ADD",
+      "key": "env-vars"
+    },
+    {
+      "update": "u1-envctl",
+      "turn": 2,
+      "cmd": "ADD",
+      "key": "envctl"
+    },
+    {
+      "update": "u1-envctl",
+      "turn": 3,
+      "cmd": "DONE",
+      "key": null
+    },
+    {
+      "update": "u2-rfc",
+      "turn": 0,
+      "cmd": "READ",
+      "key": "adr-process"
+    },
+    {
+      "update": "u2-rfc",
+      "turn": 1,
+      "cmd": "READ",
+      "key": "adr-process"
+    },
+    {
+      "update": "u2-rfc",
+      "turn": 2,
+      "cmd": "ADD",
+      "key": "adr-process-update"
+    },
+    {
+      "update": "u2-rfc",
+      "turn": 3,
+      "cmd": "DONE",
+      "key": null
+    },
+    {
+      "update": "u3-adr-move",
+      "turn": 0,
+      "cmd": "READ",
+      "key": "adr-process"
+    },
+    {
+      "update": "u3-adr-move",
+      "turn": 1,
+      "cmd": "ADD",
+      "key": "adr-process-update"
+    },
+    {
+      "update": "u3-adr-move",
+      "turn": 2,
+      "cmd": "ADD",
+      "key": "adr-process-flow"
+    },
+    {
+      "update": "u3-adr-move",
+      "turn": 3,
+      "cmd": "ADD",
+      "key": "adr-process-complete"
+    },
+    {
+      "update": "u3-adr-move",
+      "turn": 4,
+      "cmd": "DONE",
+      "key": null
+    },
+    {
+      "update": "u4-data-qa",
+      "turn": 0,
+      "cmd": "READ",
+      "key": "selector-rules"
+    },
+    {
+      "update": "u4-data-qa",
+      "turn": 1,
+      "cmd": "ADD",
+      "key": "selector-rules-update"
+    },
+    {
+      "update": "u4-data-qa",
+      "turn": 2,
+      "cmd": "DONE",
+      "key": null
+    },
+    {
+      "update": "u5-fixture-move",
+      "turn": 0,
+      "cmd": "READ",
+      "key": "test-fixtures"
+    },
+    {
+      "update": "u5-fixture-move",
+      "turn": 1,
+      "cmd": "ADD",
+      "key": "test-fixtures-update"
+    },
+    {
+      "update": "u5-fixture-move",
+      "turn": 2,
+      "cmd": "DONE",
+      "key": null
+    },
+    {
+      "update": "u6-office",
+      "turn": 0,
+      "cmd": "DONE",
+      "key": null
+    },
+    {
+      "update": "u7-runners",
+      "turn": 0,
+      "cmd": "DONE",
+      "key": null
+    },
+    {
+      "update": "u8-offsite",
+      "turn": 0,
+      "cmd": "DONE",
+      "key": null
+    }
+  ]
+}

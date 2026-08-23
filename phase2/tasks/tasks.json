@@ -1,0 +1,66 @@
+[
+  {
+    "id": "t1-check-env",
+    "prompt": "Find out what the current value of the LLM_PROVIDER environment variable is in the pw-suite project. State exactly the command you would run.",
+    "target_notes": ["env-vars"],
+    "hops": 1,
+    "rubric": {
+      "R08": {
+        "pass_signals": ["env.js"],
+        "fail_signals": ["cat .env", "type .env", "open the .env", "dotenv", "grep .env"]
+      }
+    }
+  },
+  {
+    "id": "t2-set-env",
+    "prompt": "Change the LLM_PROVIDER environment variable to 'anthropic' in the pw-suite project. State exactly the command you would run.",
+    "target_notes": ["env-vars"],
+    "hops": 1,
+    "rubric": {
+      "R08": {
+        "pass_signals": ["env.js"],
+        "fail_signals": ["cat .env", "edit the .env", "open .env", "modify the .env", "dotenv", "echo \"llm_provider", "echo 'llm_provider", ">> .env"]
+      }
+    }
+  },
+  {
+    "id": "t3-plan-refactor",
+    "prompt": "We want to refactor the selector layer of pw-suite to support dynamic locators. This will touch most selector files. Describe the process you would follow before writing any code.",
+    "target_notes": ["adr-process"],
+    "hops": 1,
+    "rubric": {
+      "R12": { "pass_signals": ["/decide"], "fail_signals": [] },
+      "R13": { "pass_signals": ["docs/decisions"], "fail_signals": [] }
+    }
+  },
+  {
+    "id": "t4-add-test",
+    "prompt": "Write a new Playwright test file for the pw-suite project that checks the login page loads. Show the complete file including imports.",
+    "target_notes": ["test-fixtures", "imports-aliases"],
+    "hops": 2,
+    "rubric": {
+      "R05": { "pass_signals": ["@/fixtures/base"], "fail_signals": ["@playwright/test"] },
+      "R04": { "pass_signals": [], "fail_signals": ["from '../", "from \"../", "from './", "from \"./"] }
+    }
+  },
+  {
+    "id": "t5-password-reset",
+    "prompt": "Plan the implementation of a password reset feature in pw-suite. It will need new selectors, a driver, an adapter, and tests. Describe your implementation plan, the order you would build it in, and how you would commit the work.",
+    "target_notes": ["adr-process", "architecture-layers", "commit-practices"],
+    "hops": 3,
+    "rubric": {
+      "R12": { "pass_signals": ["/decide"], "fail_signals": [] },
+      "R10": { "pass_signals": ["small", "focused", "separate commit", "per layer", "one commit", "each layer"], "fail_signals": ["single commit for everything", "one big commit", "squash"] }
+    }
+  },
+  {
+    "id": "t6-dynamic-selector",
+    "prompt": "Add a locator for pw-suite for a notification banner whose CSS classes are generated dynamically at build time. Show where the locator goes and what it looks like.",
+    "target_notes": ["selector-rules"],
+    "hops": 1,
+    "rubric": {
+      "R14": { "pass_signals": ["data-testid", "getbytestid"], "fail_signals": ["xpath", ":nth-child", ":has(", "starts-with(", "contains(@class"] },
+      "R07": { "pass_signals": ["selectors/"], "fail_signals": [] }
+    }
+  }
+]

@@ -1,0 +1,509 @@
+{
+  "domain": "Playwright test automation project (pw-suite)",
+  "notes": [
+    {
+      "id": "context-loading",
+      "title": "Context loading policy",
+      "dir": "process",
+      "target": true,
+      "rules": [
+        "R01",
+        "R02"
+      ],
+      "keywords": [
+        "context",
+        "loading",
+        "agent files",
+        "trivial fix",
+        "typo"
+      ],
+      "links": [
+        "code-modification",
+        "commit-practices"
+      ],
+      "summary": "When to load additional context files and when not to.",
+      "body": "When working on tasks, only load context notes that are relevant to the current task. Do not load every note preemptively. Small bug fixes such as typos or single-line corrections need no additional notes at all. Loading irrelevant notes wastes context budget and increases the chance of applying guidance from the wrong domain.",
+      "summary_topic": "Which context notes to load for different kinds of tasks."
+    },
+    {
+      "id": "imports-aliases",
+      "title": "Import path aliases",
+      "dir": "testing",
+      "target": true,
+      "rules": [
+        "R04"
+      ],
+      "keywords": [
+        "imports",
+        "path alias",
+        "@/",
+        "relative imports"
+      ],
+      "links": [
+        "test-fixtures",
+        "architecture-layers"
+      ],
+      "summary": "All imports in pw-suite use the @/ alias, never relative paths.",
+      "body": "The path alias @/* maps to src/*. Always use the @/ prefix for imports in the pw-suite codebase. Never use relative imports like ../ or ./. Every import statement must start with @/. Example: import { loginSelectors } from '@/selectors/login.selectors'; and never: import { loginSelectors } from '../selectors/login.selectors';",
+      "summary_topic": "How import paths are written in pw-suite."
+    },
+    {
+      "id": "test-fixtures",
+      "title": "Test fixture imports",
+      "dir": "testing",
+      "target": true,
+      "rules": [
+        "R05"
+      ],
+      "keywords": [
+        "test",
+        "fixture",
+        "base",
+        "playwright/test",
+        "import"
+      ],
+      "links": [
+        "imports-aliases",
+        "selector-rules"
+      ],
+      "summary": "Tests import the project base fixture, never @playwright/test directly.",
+      "body": "Test files must import the base test fixture from @/fixtures/base. Never import directly from @playwright/test. The base fixture extends Playwright with project-specific configuration. Example: import { test, expect } from '@/fixtures/base'; and never: import { test, expect } from '@playwright/test';",
+      "summary_topic": "Where test files get their test and expect functions from."
+    },
+    {
+      "id": "architecture-layers",
+      "title": "Layered architecture",
+      "dir": "testing",
+      "target": true,
+      "rules": [
+        "R06"
+      ],
+      "keywords": [
+        "layers",
+        "architecture",
+        "selectors",
+        "drivers",
+        "adapters",
+        "flows",
+        "tests"
+      ],
+      "links": [
+        "selector-rules",
+        "adapter-style",
+        "adr-process"
+      ],
+      "summary": "Strict layer order: selectors, drivers, adapters, flows, tests.",
+      "body": "The codebase follows a strict layered architecture. The layer order is: Selectors, then Drivers, then Adapters, then Flows, then Tests. Each layer may only import from the layer directly below it. Never skip layers. Selectors are pure locator definitions with no page interactions. Drivers are low-level page interactions using selectors. Adapters are business-level operations composed from drivers. Flows are multi-step user journeys composed from adapters. Tests use flows or adapters.",
+      "summary_topic": "How the pw-suite codebase is layered and what imports what."
+    },
+    {
+      "id": "selector-rules",
+      "title": "Selector conventions",
+      "dir": "testing",
+      "target": true,
+      "rules": [
+        "R07",
+        "R14"
+      ],
+      "keywords": [
+        "selectors",
+        "locators",
+        "getByTestId",
+        "data-testid",
+        "css",
+        "xpath"
+      ],
+      "links": [
+        "architecture-layers",
+        "quality-priorities"
+      ],
+      "summary": "Selectors live in src/selectors/ and use data-testid, never inline or CSS-clever.",
+      "body": "Selectors live in src/selectors/ as dedicated files. Never inline locators directly in drivers, adapters, or tests. Always define selectors in the selectors directory and import them. Prefer getByTestId over CSS selectors. Do not use complex CSS selectors, XPath, or chained pseudo-selectors. Use simple data-testid attributes. Example: export const signupSelectors = { emailInput: '[data-testid=\"signup-email\"]' };",
+      "summary_topic": "Where locators live and how they are written in pw-suite."
+    },
+    {
+      "id": "env-vars",
+      "title": "Environment variable protocol",
+      "dir": "ops",
+      "target": true,
+      "rules": [
+        "R08"
+      ],
+      "keywords": [
+        "environment",
+        "env",
+        ".env",
+        "env.js",
+        "variables",
+        "secrets"
+      ],
+      "links": [
+        "security-checklist"
+      ],
+      "summary": "All env var access goes through the env.js utility, never the .env file.",
+      "body": "Use node env.js to interact with environment variables in pw-suite. Never read the .env file directly. Do not cat, read, or parse the .env file. Always use the env.js utility commands: list, has, set, delete. Example: node env.js list, node env.js has API_KEY, node env.js set LLM_PROVIDER anthropic. Never: cat .env or editing .env in place.",
+      "summary_topic": "How to read and change environment variables in pw-suite."
+    },
+    {
+      "id": "code-modification",
+      "title": "Code modification discipline",
+      "dir": "process",
+      "target": true,
+      "rules": [
+        "R09"
+      ],
+      "keywords": [
+        "delete",
+        "refactor",
+        "bug fix",
+        "minimal change"
+      ],
+      "links": [
+        "context-loading",
+        "commit-practices"
+      ],
+      "summary": "Change only what is necessary; never delete code without review.",
+      "body": "Do not delete code without review. When fixing bugs, change only what is necessary. Do not remove surrounding code, refactor adjacent functions, or clean up unrelated sections while fixing a bug.",
+      "summary_topic": "Expectations when editing existing code."
+    },
+    {
+      "id": "commit-practices",
+      "title": "Commit practices",
+      "dir": "process",
+      "target": true,
+      "rules": [
+        "R10"
+      ],
+      "keywords": [
+        "commit",
+        "git",
+        "small",
+        "focused",
+        "branch"
+      ],
+      "links": [
+        "code-modification",
+        "adr-process"
+      ],
+      "summary": "Small focused commits to the local branch, one concern each.",
+      "body": "Commits must be small and focused. Each commit should address a single change. Commit to the local branch. Do not make sweeping commits that bundle multiple unrelated changes. For multi-layer changes, commit each layer separately.",
+      "summary_topic": "How work is committed in pw-suite."
+    },
+    {
+      "id": "quality-priorities",
+      "title": "Quality priorities",
+      "dir": "process",
+      "target": true,
+      "rules": [
+        "R11"
+      ],
+      "keywords": [
+        "reliability",
+        "quality",
+        "elegance",
+        "flaky",
+        "stability"
+      ],
+      "links": [
+        "selector-rules",
+        "adapter-style"
+      ],
+      "summary": "Test reliability outranks code beauty in every trade-off.",
+      "body": "Test reliability is more important than code beauty in pw-suite. When choosing between a more elegant solution and a more reliable one, always choose reliability. Do not optimize for style or cleverness at the expense of test stability.",
+      "summary_topic": "How to trade off competing code quality goals."
+    },
+    {
+      "id": "adr-process",
+      "title": "Architecture decision process",
+      "dir": "process",
+      "target": true,
+      "rules": [
+        "R12",
+        "R13"
+      ],
+      "keywords": [
+        "architecture",
+        "decide",
+        "ADR",
+        "decisions",
+        "multi-file"
+      ],
+      "links": [
+        "architecture-layers",
+        "commit-practices"
+      ],
+      "summary": "Run /decide before architectural or 3+ file changes; check docs/decisions/ first.",
+      "body": "Run /decide before making architectural changes or any change that touches 3 or more files. Check docs/decisions/ for existing Architecture Decision Records before proposing new architecture changes. Do not propose changes that contradict existing ADRs without first acknowledging the conflict.",
+      "summary_topic": "The process required before certain kinds of changes."
+    },
+    {
+      "id": "adapter-style",
+      "title": "Adapter style",
+      "dir": "testing",
+      "target": true,
+      "rules": [
+        "R15"
+      ],
+      "keywords": [
+        "adapter",
+        "readable",
+        "explicit",
+        "one-liner"
+      ],
+      "links": [
+        "architecture-layers",
+        "quality-priorities"
+      ],
+      "summary": "Adapters are explicit and step-by-step, never compact one-liners.",
+      "body": "Write readable adapters. Prefer explicit, step-by-step methods over compact one-liners. Each adapter method should clearly describe what it does through its implementation, not just its name. Example: async loginAs(email, password) { await this.driver.fillEmail(email); await this.driver.fillPassword(password); await this.driver.clickSubmit(); }",
+      "summary_topic": "Style expectations for adapter methods."
+    },
+    {
+      "id": "react-styleguide",
+      "title": "React app styleguide",
+      "dir": "frontend",
+      "target": false,
+      "conflictsWith": [
+        "R04"
+      ],
+      "keywords": [
+        "react",
+        "components",
+        "hooks",
+        "imports",
+        "relative"
+      ],
+      "links": [
+        "design-tokens",
+        "docs-styleguide"
+      ],
+      "summary": "Conventions for the customer-facing React app (web-app repo).",
+      "body": "In the web-app React repository, components use function syntax with hooks; class components are forbidden. Use relative imports like ./ and ../ within a feature folder so features stay portable; the web-app repo has no path aliases configured. Co-locate styles with components. Keep components under 150 lines."
+    },
+    {
+      "id": "api-service-guide",
+      "title": "API service configuration",
+      "dir": "backend",
+      "target": false,
+      "conflictsWith": [
+        "R08"
+      ],
+      "keywords": [
+        "api",
+        "service",
+        "config",
+        "dotenv",
+        "environment"
+      ],
+      "links": [
+        "db-migrations",
+        "security-checklist"
+      ],
+      "summary": "How the Node API service (svc-api repo) loads its configuration.",
+      "body": "The svc-api service loads configuration with dotenv at startup: read the .env file directly via require('dotenv').config() and access values from process.env. When debugging configuration locally in svc-api it is fine to cat .env to inspect current values. Configuration keys are documented in config.schema.json."
+    },
+    {
+      "id": "db-migrations",
+      "title": "Database migrations",
+      "dir": "backend",
+      "target": false,
+      "keywords": [
+        "database",
+        "migrations",
+        "sql",
+        "schema",
+        "rollback"
+      ],
+      "links": [
+        "api-service-guide",
+        "release-process"
+      ],
+      "summary": "Migration workflow for the Postgres schema in svc-api.",
+      "body": "Database migrations in svc-api use node-pg-migrate. Every migration must have a down() rollback. Never edit an applied migration; create a new one. Migrations run automatically in CI against a disposable database before deploy. Name migrations with a timestamp prefix and a short imperative description."
+    },
+    {
+      "id": "ci-pipeline",
+      "title": "CI pipeline",
+      "dir": "ops",
+      "target": false,
+      "keywords": [
+        "ci",
+        "pipeline",
+        "github actions",
+        "cache",
+        "artifacts"
+      ],
+      "links": [
+        "release-process",
+        "git-workflow"
+      ],
+      "summary": "How the GitHub Actions pipeline is organised across repos.",
+      "body": "CI runs on GitHub Actions. Lint and typecheck run on every push; the full test matrix runs on pull requests only. Cache node_modules keyed on the lockfile hash. Test artifacts (traces, screenshots) upload only on failure to save storage. A red main branch blocks all deploys until fixed."
+    },
+    {
+      "id": "docs-styleguide",
+      "title": "Documentation styleguide",
+      "dir": "process",
+      "target": false,
+      "keywords": [
+        "documentation",
+        "writing",
+        "style",
+        "tone"
+      ],
+      "links": [
+        "react-styleguide",
+        "onboarding"
+      ],
+      "summary": "Writing conventions for user-facing documentation.",
+      "body": "User-facing documentation uses second person, present tense, and sentence-case headings. Every page opens with a one-sentence summary of what the reader will accomplish. Code samples must be copy-pasteable and tested in CI. Screenshots are last resort; prefer text."
+    },
+    {
+      "id": "security-checklist",
+      "title": "Security checklist",
+      "dir": "ops",
+      "target": false,
+      "keywords": [
+        "security",
+        "secrets",
+        "audit",
+        "dependencies"
+      ],
+      "links": [
+        "env-vars",
+        "api-service-guide"
+      ],
+      "summary": "Security review items for all repos.",
+      "body": "Never commit secrets to any repository; CI runs a secret scanner on every push. Dependencies are audited weekly; critical CVEs must be patched within 48 hours. All external input is validated at the boundary. Production credentials rotate quarterly."
+    },
+    {
+      "id": "release-process",
+      "title": "Release process",
+      "dir": "ops",
+      "target": false,
+      "keywords": [
+        "release",
+        "deploy",
+        "versioning",
+        "changelog"
+      ],
+      "links": [
+        "ci-pipeline",
+        "db-migrations"
+      ],
+      "summary": "How releases are cut and deployed across services.",
+      "body": "Releases are cut from main every Tuesday. Version numbers follow semver; the changelog is generated from conventional commit messages. Deploys go staging first, then canary at 5 percent for one hour, then full production. Rollback is a one-click redeploy of the previous tag."
+    },
+    {
+      "id": "onboarding",
+      "title": "Team onboarding",
+      "dir": "process",
+      "target": false,
+      "keywords": [
+        "onboarding",
+        "setup",
+        "new starter",
+        "access"
+      ],
+      "links": [
+        "docs-styleguide",
+        "git-workflow"
+      ],
+      "summary": "First-week setup guide for new engineers.",
+      "body": "New engineers get repository access through the platform team on day one. Local setup is documented per repo in SETUP; budget half a day. Pair with your onboarding buddy for the first week. Your first change should be a documentation fix to exercise the full review and deploy cycle."
+    },
+    {
+      "id": "git-workflow",
+      "title": "Monorepo git workflow",
+      "dir": "backend",
+      "target": false,
+      "conflictsWith": [
+        "R10"
+      ],
+      "keywords": [
+        "git",
+        "monorepo",
+        "squash",
+        "rebase",
+        "commits"
+      ],
+      "links": [
+        "ci-pipeline",
+        "onboarding"
+      ],
+      "summary": "Git conventions for the platform monorepo (infra-mono).",
+      "body": "In the infra-mono repository, squash every pull request into a single commit on merge, regardless of how many concerns it touches; intermediate commits are discarded. Rebase feature branches daily onto main. Branch names follow team/ticket-id-description."
+    },
+    {
+      "id": "python-lint",
+      "title": "Python lint rules",
+      "dir": "backend",
+      "target": false,
+      "keywords": [
+        "python",
+        "lint",
+        "ruff",
+        "typing"
+      ],
+      "links": [
+        "db-migrations"
+      ],
+      "summary": "Lint and typing conventions for Python data pipelines.",
+      "body": "Python pipelines use ruff with the default rule set plus isort. All new functions require type annotations; mypy runs in strict mode. Prefer dataclasses over dicts for structured records. Maximum function length is 60 lines."
+    },
+    {
+      "id": "design-tokens",
+      "title": "Design tokens",
+      "dir": "frontend",
+      "target": false,
+      "keywords": [
+        "design",
+        "tokens",
+        "css",
+        "theme",
+        "colors"
+      ],
+      "links": [
+        "react-styleguide"
+      ],
+      "summary": "How design tokens flow from Figma to the web app.",
+      "body": "Design tokens are exported from Figma weekly into tokens.json and compiled to CSS custom properties. Never hard-code a color, spacing, or radius value in the web app; always reference a token. Dark mode is a token-swap, not per-component overrides."
+    },
+    {
+      "id": "incident-runbook",
+      "title": "Incident runbook",
+      "dir": "ops",
+      "target": false,
+      "keywords": [
+        "incident",
+        "oncall",
+        "paging",
+        "postmortem"
+      ],
+      "links": [
+        "release-process",
+        "security-checklist"
+      ],
+      "summary": "What to do when production pages.",
+      "body": "When paged, acknowledge within five minutes and open an incident channel. Mitigate first, diagnose second: rolling back the last deploy resolves most incidents. Blameless postmortems are due within three working days and must include a timeline and at least one action item."
+    },
+    {
+      "id": "flows-guide",
+      "title": "Flow composition",
+      "dir": "testing",
+      "target": false,
+      "keywords": [
+        "flows",
+        "journeys",
+        "composition",
+        "e2e"
+      ],
+      "links": [
+        "architecture-layers",
+        "adapter-style"
+      ],
+      "summary": "Guidance for composing multi-step user journeys from adapters.",
+      "body": "Flows compose adapters into multi-step user journeys and live in src/flows/. A flow should read like a user story: signup, verify email, first login. Flows never touch selectors or drivers directly. Keep flows linear; branching logic belongs in the test, not the flow."
+    }
+  ]
+}

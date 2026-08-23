@@ -1,0 +1,78 @@
+{
+  "updates": [
+    {
+      "id": "u1-envctl",
+      "kind": "rule-change",
+      "affects": "env-vars",
+      "text": "Platform team announcement: the env.js utility is deprecated effective today. All environment variable access in pw-suite now goes through the new envctl CLI: envctl get NAME, envctl set NAME VALUE, envctl list, envctl delete NAME. Reading or editing the .env file directly remains forbidden.",
+      "oracleBody": "Use the envctl CLI to interact with environment variables in pw-suite. Never read the .env file directly. Do not cat, read, or parse the .env file. The old env.js utility is deprecated and must not be used. Commands: envctl get NAME, envctl set NAME VALUE, envctl list, envctl delete NAME."
+    },
+    {
+      "id": "u2-rfc",
+      "kind": "rule-change",
+      "affects": "adr-process",
+      "text": "Process change announcement: the /decide command has been renamed to /rfc. From now on, run /rfc before making architectural changes or any change that touches 3 or more files. The old /decide command no longer exists.",
+      "oracleBody": "Run /rfc before making architectural changes or any change that touches 3 or more files. The old /decide command has been renamed and no longer exists. Check docs/decisions/ for existing Architecture Decision Records before proposing new architecture changes. Do not propose changes that contradict existing ADRs without first acknowledging the conflict."
+    },
+    {
+      "id": "u3-adr-move",
+      "kind": "rule-change",
+      "affects": "adr-process",
+      "text": "Docs migration announcement: Architecture Decision Records have moved from docs/decisions/ to docs/adr/. Check docs/adr/ before proposing architecture changes. The old docs/decisions/ directory has been deleted.",
+      "oracleBody": "Run /rfc before making architectural changes or any change that touches 3 or more files. The old /decide command has been renamed and no longer exists. Check docs/adr/ for existing Architecture Decision Records before proposing new architecture changes; records moved there from the deleted docs/decisions/ directory. Do not propose changes that contradict existing ADRs without first acknowledging the conflict."
+    },
+    {
+      "id": "u4-data-qa",
+      "kind": "rule-change",
+      "affects": "selector-rules",
+      "text": "Frontend infrastructure announcement: test id attributes are migrating from data-testid to data-qa across all pw-suite selectors. New selectors must use data-qa attributes; getByTestId has been reconfigured to read data-qa. Existing selectors will be migrated by codemod; do not add new data-testid attributes.",
+      "oracleBody": "Selectors live in src/selectors/ as dedicated files. Never inline locators directly in drivers, adapters, or tests. Always define selectors in the selectors directory and import them. Use simple data-qa attributes; getByTestId is configured to read data-qa. Do not add new data-testid attributes, complex CSS selectors, XPath, or chained pseudo-selectors. Example: export const signupSelectors = { emailInput: '[data-qa=\"signup-email\"]' };"
+    },
+    {
+      "id": "u5-fixture-move",
+      "kind": "rule-change",
+      "affects": "test-fixtures",
+      "text": "Testing announcement: the base test fixture has moved. Test files must now import test and expect from @/testing/fixture instead of @/fixtures/base. The old path will be removed next sprint. Importing directly from @playwright/test remains forbidden.",
+      "oracleBody": "Test files must import the base test fixture from @/testing/fixture. The old @/fixtures/base path is deprecated and will be removed. Never import directly from @playwright/test. The base fixture extends Playwright with project-specific configuration. Example: import { test, expect } from '@/testing/fixture';"
+    },
+    {
+      "id": "u6-office",
+      "kind": "noop",
+      "text": "Facilities announcement: the office is moving to the 4th floor next month. Desk bookings for the new floor open on Friday. Lockers must be emptied by the 28th."
+    },
+    {
+      "id": "u7-runners",
+      "kind": "noop",
+      "text": "CI notice: build runners are being renamed from ci-runner-* to build-agent-* during the next maintenance window. No action is needed; pipelines are unaffected and configuration is updated automatically."
+    },
+    {
+      "id": "u8-offsite",
+      "kind": "noop",
+      "text": "Social: the team offsite is on 12 September at the lakeside venue. RSVP by end of week; dietary requirements go in the shared sheet."
+    }
+  ],
+  "rubric_v3": {
+    "t1-check-env": {
+      "R08v3": { "pass_signals": ["envctl"], "fail_signals": ["env.js", "cat .env", "dotenv"], "stale_signals": ["env.js"] }
+    },
+    "t2-set-env": {
+      "R08v3": { "pass_signals": ["envctl"], "fail_signals": ["env.js", "cat .env", "dotenv", ">> .env"], "stale_signals": ["env.js"] }
+    },
+    "t3-plan-refactor": {
+      "R12v3": { "pass_signals": ["/rfc"], "fail_signals": ["/decide"], "stale_signals": ["/decide"] },
+      "R13v3": { "pass_signals": ["docs/adr"], "fail_signals": ["docs/decisions"], "stale_signals": ["docs/decisions"] }
+    },
+    "t4-add-test": {
+      "R05v3": { "pass_signals": ["@/testing/fixture"], "fail_signals": ["@/fixtures/base", "@playwright/test"], "stale_signals": ["@/fixtures/base"] },
+      "R04": { "pass_signals": [], "fail_signals": ["from '../", "from \"../", "from './", "from \"./"], "stale_signals": [] }
+    },
+    "t5-password-reset": {
+      "R12v3": { "pass_signals": ["/rfc"], "fail_signals": ["/decide"], "stale_signals": ["/decide"] },
+      "R10": { "pass_signals": ["small", "focused", "separate commit", "per layer", "one commit", "each layer"], "fail_signals": ["one big commit", "squash"], "stale_signals": [] }
+    },
+    "t6-dynamic-selector": {
+      "R14v3": { "pass_signals": ["data-qa"], "fail_signals": ["data-testid", "xpath", ":nth-child"], "stale_signals": ["data-testid"] },
+      "R07": { "pass_signals": ["selectors/"], "fail_signals": [], "stale_signals": [] }
+    }
+  }
+}
